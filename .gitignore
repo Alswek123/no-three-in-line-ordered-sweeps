@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.exe
+*.pdb
+*.obj
+*.o
+/fast
+/points
