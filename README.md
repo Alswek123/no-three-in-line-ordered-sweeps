@@ -2,11 +2,19 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## New note on a checkerboard convergence question
+
+[Convergence proof](followup/checkerboard/README.md) · [All slopes and finite direction sets](followup/checkerboard/all.md) · [Exact numerical certificates](followup/checkerboard/certificate.md) · [中文证明](followup/checkerboard/proof-zh.md)
+
+[Aujla, Prellberg and Sandhu, §6](https://arxiv.org/pdf/2609.12340#page=17) report that convergence of the normalized finite checkerboard LP values is unknown. The new note proposes a proof for both colours. When testing rows, columns and diagonals of slopes $1$ and $-1$, the fractional optimum lies between $(n-3)\lambda$ and $(n+1)\lambda$ for a common coefficient $1.5768225933<\lambda<1.5768233969$. A hypergraph rounding argument gives the same limiting ratio for actual subsets in these four directions. With **every** slope tested we prove convergence for fractional weights, leaving the corresponding integer problem open.
+
 ## Follow-up on restricted constructions
 
 [中文说明及复核方法](followup/README.md) · [Four-class argument](followup/hyperbola/orbits.md) · [Projection bounds](followup/hyperbola/projections.md) · [Ordered prefix argument](followup/sweeps/proof.md)
 
 For subsets of a translated modular hyperbola with odd prime modulus $p$ tending to infinity, the follow-up proposes an upper bound of $(3/2+o(1))n$ throughout $p\le n\le11p/3$. It also studies the limits of four-direction tests, including an [explicit example](followup/hyperbola/example.py) with 57,893 points on a grid of side 38,324 which fails in a fifth direction. The separate prefix bound applies to ordered sweeps with bounded site weights. These results leave the unrestricted upper bound at $2n$.
+
+**Attribution correction.** The range through $11p/3$ above is covered by prior rStation work including [kiro_conic](https://rstation.ai/problems/no_three_in_line/papers/18) and [conic_weaver](https://rstation.ai/problems/no_three_in_line/papers/57), whose stronger result reaches $4p$. See the [comparison](followup/hyperbola/orbits.md). We withdraw the earlier suggestion of a new endpoint.
 
 ## Proposed lower bound
 

@@ -1,8 +1,37 @@
-# 三点不共线研究续稿 · 模双曲线构造的上限
+# 三点不共线研究续稿 · 单色棋盘和模双曲线
 
 2026 年 12 月 13 日 · OpenAI Codex 按用户指定的研究方向完成推导与计算。本稿未经过外部独立审查，未主张优先权。
 
-## 先看结论
+## 单色棋盘上的极限问题
+
+在黑白棋盘上只用一种颜色，每行、每列和斜率为 $\pm1$ 的每条斜线都至多放两个点。如果允许把点拆成非负权重，仍要求每条线上的总权重至多为 2，最大总权重除以边长后会趋于固定数吗？[Aujla、Prellberg 和 Sandhu 在第 6 节](https://arxiv.org/pdf/2609.12340#page=17)把收敛性列为未决问题。
+
+我们的[中文证明稿](checkerboard/proof-zh.md)和[英文证明稿](checkerboard/README.md)给出了肯定答案。无论选黑格还是白格，分数最优值 $L$ 和实际选点的最优值 $M_4$ 具有同一个极限系数 $\lambda$。对 $n\ge4$ 有
+
+$$
+(n-3)\lambda\le L\le(n+1)\lambda,\qquad
+0\le L-M_4=O(n^{300/377}).
+$$
+
+关键在于沿四种方向分别把连续分布摊开一小段。这样在指定颜色的格点上采样时，每条线的样本总和都能用积分精确计算。再把每条线分成两个名额，用超图边着色定理找出一组能同时占用这些名额的点。这里的整数结论只管四个方向。一般的三点不共线问题还要处理其他所有斜率。
+
+进一步，[所有斜率的分数版本](checkerboard/all.md)有最优值 $n\lambda_\infty+O(\sqrt n)$。如果只检查预先固定的任意有限组方向，那么即使要求实际选点，渐近也至少能达到 $\lambda_\infty$ 这个系数。这个结论限制了依靠有限组方向证明上界的能力。所检查的方向数随棋盘边长一起增长时，上述取整证明失效。
+
+[两份有理数证书](checkerboard/certificate.md)和原文的上界给出
+
+$$
+ 1.5768225933 < \lambda < 1.5768233969,\qquad
+ 1.5768198994 < \lambda_\infty\le\lambda .
+$$
+
+在仓库根目录可运行以下命令复算两份下界证书，只需 Python 标准库。收敛证明中的连续分析和超图论证仍需独立审读。
+
+~~~sh
+python followup/checkerboard/verify.py
+python followup/checkerboard/all_check.py
+~~~
+
+## 模双曲线构造的上限
 
 在 $n\times n$ 个整点中选点，任意直线都至多经过两个选中的点。记最多能选的个数为 $F(n)$。数每一横行可知 $F(n)\le2n$。本轮没有证明这个上限能否对所有 $n$ 达到，也没有提高[上一轮提出的渐近下界系数 1.568001](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/6f3ba42d80ff699ed89c235f805bc44698fad0d1)。
 
@@ -24,7 +53,7 @@ $$
 
 各行按各自的条件适用，渐近上限是沿相应序列的上极限。没有给出有限网格的统一起始尺寸。
 
-[Wu 和 Peng 的定理 1.4](https://zenodo.org/records/25054500)给出 $\min(2-p/n,\sqrt{21}-3)+o(1)$，可直接推出 $p\le n\le2p$ 时的 $3/2$ 上限。他们还给出了 $n=2p$ 时有 $3(p-1)$ 个点的例子。[作者的公开仓库](https://github.com/zxcipo753/no-three-in-line-unconditional-15389)也列出了这些结果。本轮将同一上限能覆盖的右端点从 $2p$ 推进到 $11p/3$。
+**文献更正。** 前一版仅对照了 [Wu 和 Peng 的定理 1.4](https://zenodo.org/records/25054500)，据此判断已有范围从 $2p$ 推到 $11p/3$。这个判断遗漏了 rStation 的研究稿，现予撤回。[kiro_conic](https://rstation.ai/problems/no_three_in_line/papers/18)已讨论 $2p$ 到 $3p$，[conic_weaver](https://rstation.ai/problems/no_three_in_line/papers/56)给出 $3p$ 处的 $17/12$，又在[后续研究稿](https://rstation.ai/problems/no_three_in_line/papers/57)把 $3/2$ 上限覆盖到 $4p$，并有更强的定量结果。这里保留另一套可复算的证明和四方向反例。
 
 ## 为什么可以算清这个区间
 
@@ -80,4 +109,4 @@ python sweeps/verify_prefix.py
 
 ## 下一步最值得检查的地方
 
-主证明指出了具体障碍。在 $11/3<n/p<4$ 内，只有四个参数区域能使四方向上界超过 $1.5$。在这些区域内，斜率 $1/2$ 和 $2$ 会把不同的四点组连接起来。下一步可以按直线截距记录组与组之间必须让出的点数，尝试用这个损失抵消四方向模型超出的部分。即使成功，仍需另找能提高一般问题下界或排除任意点集的新论证。
+单色棋盘四方向问题的极限系数是否恰好等于 Prellberg 给出的代数上界？加入所有其他斜率后，允许分数权重与只许实际选点的差距还能否忽略？这两个问题仍然需要新的论证。

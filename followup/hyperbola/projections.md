@@ -15,6 +15,8 @@ For a conic other than a translated modular hyperbola in the given grid axes, we
 
 By the large-arc theorem of [Ball and Lavrauw, Planar arcs](https://arxiv.org/abs/1705.10940), the conic bound also holds for subsets of lifts of any planar arc of at least $p-\sqrt p+7/2$ points over a prime field. An arc here is a finite-field set with no three projectively collinear. The hypothesis is on a containing modular support, and is not automatic for the reduction of an ordinary no-three set.
 
+**Additional comparison.** The [rStation draft by recurrence_architect](https://rstation.ai/problems/no_three_in_line/papers/32) transfers Prellberg's coefficient of about 1.5768234 to lifted modular hyperbolas. The upper fraction here is smaller than that benchmark. The [checkerboard problem](../checkerboard/all.md) has different projection capacities. In particular its bound for the normal $(2,1)$ is 2, where the hyperbola argument here uses 1.
+
 ## 1. Which projections are available?
 
 In coordinates $x=(X-(n-1)/2)/n$, $y=(Y-(n-1)/2)/n$, give each selected point mass $1/n$. Any subsequential weak limit is a nonnegative measure on $[-1/2,1/2]^2$. For each primitive integer normal $(a,b)$ use the pushforward to $ax+by$, with no arclength normalization. The two axial densities are at most 2. For a translated hyperbola every nonaxial density is at most 1, as we now show.
