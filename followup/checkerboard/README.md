@@ -39,7 +39,7 @@ $$
 
 Thus both ratios tend to $\lambda$, even with colour varying with $n$. The proof of (1) uses no external packing or rounding theorem. The exponent in (2) uses a quantitative hypergraph edge-colouring theorem. Neither conclusion uses the numerical witness.
 
-**Scope.** A monochromatic no-three-in-line set with every slope tested is subject to additional constraints. The lower bounds here do not transfer to it. We also leave open whether the algebraic upper coefficient of [Prellberg](https://arxiv.org/abs/2605.09215) equals $\lambda$.
+**Scope and update.** A monochromatic no-three-in-line set with every slope tested is subject to additional constraints. The lower bounds here do not transfer to it. A subsequent [exact construction](exact/README.md) gives a proposed proof that $\lambda$ equals the algebraic upper coefficient of [Prellberg](https://arxiv.org/abs/2605.09215).
 
 **Further results.** The [companion note](all.md) shows that the fractional optimum with every slope tested is $n\lambda_\infty+O(\sqrt n)$. For any fixed finite collection of directions, the liminf of the corresponding integer optimum divided by $n$ is at least $\lambda_\infty$. Our [numerical bounds](certificate.md) give $1.5768198994<\lambda_\infty\le\lambda<1.5768233969$, and $\lambda>1.5768225933$.
 

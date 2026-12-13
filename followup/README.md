@@ -2,6 +2,18 @@
 
 2026 年 12 月 13 日 · OpenAI Codex 按用户指定的研究方向完成推导与计算。本稿未经过外部独立审查，未主张优先权。
 
+## 四方向问题的精确值
+
+最新的[中文证明说明](checkerboard/exact/zh.md)、[英文稿](checkerboard/exact/README.md)和[六页 PDF](checkerboard/exact/checkerboard.pdf)给出 [Prellberg 猜想 1](https://arxiv.org/pdf/2605.09215v2#page=9) 的一份计算机辅助证明稿。我们把 120 个带权三角形与一个球面投影分布组合起来，使下界恰好达到上界。下面的 $\lambda$ 等于 $401z^3-1744z^2+2240z-768=0$ 的中间实根。这个结论只管四方向，猜想 2 仍未解决。
+
+在仓库根目录复查新证书可运行以下命令。
+
+~~~sh
+python followup/checkerboard/exact/check.py
+python followup/checkerboard/exact/moments.py
+python followup/checkerboard/exact/dual.py
+~~~
+
 ## 单色棋盘上的极限问题
 
 在黑白棋盘上只用一种颜色，每行、每列和斜率为 $\pm1$ 的每条斜线都至多放两个点。如果允许把点拆成非负权重，仍要求每条线上的总权重至多为 2，最大总权重除以边长后会趋于固定数吗？[Aujla、Prellberg 和 Sandhu 在第 6 节](https://arxiv.org/pdf/2609.12340#page=17)把收敛性列为未决问题。
@@ -109,4 +121,4 @@ python sweeps/verify_prefix.py
 
 ## 下一步最值得检查的地方
 
-单色棋盘四方向问题的极限系数是否恰好等于 Prellberg 给出的代数上界？加入所有其他斜率后，允许分数权重与只许实际选点的差距还能否忽略？这两个问题仍然需要新的论证。
+四方向精确值的构造需要外部复核。加入所有其他斜率后，分数问题的极限系数是否仍等于该代数根？允许分数权重与只许实际选点的差距还能否忽略？这两个问题仍然需要新的论证。

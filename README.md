@@ -2,7 +2,21 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
-## New note on a checkerboard convergence question
+## Proposed proof of Prellberg's four-direction LP conjecture
+
+[Six-page manuscript](followup/checkerboard/exact/checkerboard.pdf) · [Proof and exact certificate](followup/checkerboard/exact/README.md) · [中文说明](followup/checkerboard/exact/zh.md)
+
+The new draft addresses [Conjecture 1 in Prellberg's second arXiv version](https://arxiv.org/pdf/2605.09215v2#page=9). We construct a continuum measure attaining the proposed upper coefficient $\alpha=1.5768233968738\ldots$, the middle root of $401z^3-1744z^2+2240z-768$. Combining it with the transfer below gives $(n-3)\alpha\le L(n,\varepsilon)\le(n+1)\alpha$ for both colours and $n\ge4$. The construction combines a spherical distribution with a mixture of 120 triangles. Two exact implementations check the latter by slices and moments. The proof awaits external review.
+
+This addresses the fractional checkerboard problem with four directions. It does not prove Conjecture 2 or improve the unrestricted lower bound in the original sweep note.
+
+~~~sh
+python followup/checkerboard/exact/check.py
+python followup/checkerboard/exact/moments.py
+python followup/checkerboard/exact/dual.py
+~~~
+
+## Underlying convergence and rounding arguments
 
 [Convergence proof](followup/checkerboard/README.md) · [All slopes and finite direction sets](followup/checkerboard/all.md) · [Exact numerical certificates](followup/checkerboard/certificate.md) · [中文证明](followup/checkerboard/proof-zh.md)
 

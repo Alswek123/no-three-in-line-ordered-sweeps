@@ -1,5 +1,7 @@
 # Exact numerical bounds for the two limits
 
+**Update.** The later [cubic-field certificate](exact/README.md) gives a proposed proof of equality with the upper coefficient for four directions. We retain the step densities below as independent bounds, particularly for the all-slopes relaxation.
+
 For the [four-direction limit](README.md) we get
 
 $$
