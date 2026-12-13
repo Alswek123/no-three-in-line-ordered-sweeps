@@ -1,0 +1,10 @@
+simplex p = 2 gap > 5342 / 10^6
+simplex p = 3 gap > 3482 / 10^6
+simplex p = 5 gap > 5472 / 10^6
+simplex p = 7 gap > 3142 / 10^6
+tree product <= 37178406593/31250000000
+upper intercept <= 466677190827/250000000000
+coefficient >= 78280031856 / 10^12
+PASS ordered mass < 1.86671 - 0.078/C for C >= 1
+E H G max(g/ell^2) <= 1/1000000000000 41374155293/1000000000000 708097118847/1000000000000 341854535629/250000000000
+PASS all arithmetic checks

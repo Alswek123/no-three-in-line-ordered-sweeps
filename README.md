@@ -2,6 +2,14 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Follow-up on restricted constructions
+
+[中文说明及复核方法](followup/README.md) · [Four-class argument](followup/hyperbola/orbits.md) · [Projection bounds](followup/hyperbola/projections.md) · [Ordered prefix argument](followup/sweeps/proof.md)
+
+For subsets of a translated modular hyperbola with odd prime modulus $p$ tending to infinity, the follow-up proposes an upper bound of $(3/2+o(1))n$ throughout $p\le n\le11p/3$. It also studies the limits of four-direction tests, including an [explicit example](followup/hyperbola/example.py) with 57,893 points on a grid of side 38,324 which fails in a fifth direction. The separate prefix bound applies to ordered sweeps with bounded site weights. These results leave the unrestricted upper bound at $2n$.
+
+## Proposed lower bound
+
 On an $n\times n$ grid of integer points, how many points can we mark without putting three on any line? Write $F(n)$ for the maximum. The row count gives $F(n)\le 2n$. The proposed computer-assisted lower bound is
 
 $$
