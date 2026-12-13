@@ -1,57 +1,75 @@
-# No three in line · ordered sweeps and a gap between two tests
+# No three in line · an ordered sweep above 1.568001
 
-**Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. These are proposed mathematical results. No independent human review, external replay, priority claim or endorsement is implied.
+**Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
-For an $n\times n$ grid of integer points, let $F(n)$ be the most points one can select with no three collinear. The row count gives $F(n)\le 2n$. The general problem remains open in this work.
+On an $n\times n$ grid of integer points, how many points can we mark without putting three on any line? Write $F(n)$ for the maximum. The row count gives $F(n)\le 2n$. The proposed computer-assisted lower bound is
 
-| Result | Scope | Details |
+$$
+\liminf_{n\to\infty}\frac{F(n)}n
+\ \ge\ \frac{963379857023021}{614400000000000}
+\ >\ 1.568001 .
+$$
+
+This would give $F(n)\ge\lceil1.568001n\rceil$ for every sufficiently large $n$. The argument uses [Theorem 2 of Prellberg's preprint](https://arxiv.org/pdf/2612.12629v1). It supplies no starting value of $n$. The original problem remains open here. For comparison, [a proposal for problem 98a](https://github.com/teorth/optimizationproblems/pull/747) reports a separate bound of 1.56400215.
+
+**Start with the [new certificate](refinement.md)** and the [geometric and asymptotic argument](construction.md). The latter describes the earlier 60 by 60 table, with the same definitions and proof for the new table. Independent review would be valuable for the pivot and slope enclosure, the lifting argument and the analytic reduction below.
+
+![Ordered density and clock on the left, global-only density on the right](profiles.svg)
+
+The left panel shows the 96 by 96 density with contours of equal arrival time in white. The right panel shows a 160 by 160 density which passes the global cubic test but fails the pointwise ordered test for every atomless clock. Darker cells carry greater density within each plot. The scales differ. The pictures show weights before selection.
+
+## Results about the method
+
+| Question | Proposed result | Proof and data |
 | --- | --- | --- |
-| $\liminf F(n)/n\ge 31320020326669/20000000000000>1.566001$ | A computer-assisted application of [Prellberg's Theorem 2](https://arxiv.org/pdf/2612.12629v1) | [Construction](construction.md) · [run record](record.md) |
-| A gap larger than 0.006 | The global cubic constraint admits mass above 1.866. Every continuous sweep satisfying the pointwise condition in the note has mass below 1.86. | [Separation](separation.md) · [order-sensitive proof](ordered.md) |
-| $\limsup M_n<1.8668$ | Discrete mass assignments under the site, marginal and weighted triple hypotheses, even with lattice-scale oscillations | [Discrete projection proof](ceiling.md) |
+| What if only the total conflict budget is checked? | The global supremum is in $(1.86665,1.86671]$. It agrees on grids and in the continuum under the specified global hypotheses. | [Interval](interval.md) · [projection proof](ceiling.md) · [exact cubic integration](separation.md) |
+| What changes if every pivot must obey a budget? | Continuous ordered sweeps have mass below 1.84, giving a gap between the model suprema larger than 0.02665. | [Joint line inequality](overlap.md) · [two-part argument](ordered.md) |
+| Can arbitrary microscopic orderings on the grid be modeled? | At fixed site bound, the ordered supremum can be approached with finite tables that depend on residues. If the total density is locally balanced in all fixed residue classes, even an arbitrary order gives limiting mass at most 1.84. | [Reduction and balance corollary](periodic.md) |
 
-The last two results constrain certificate methods. **Neither is an upper bound below 2 for the grid problem.** They can be checked without invoking the probabilistic selection theorem.
-
-![Density for the ordered construction and the separate global-only example](profiles.svg)
-
-Darker cells have greater density within each plot. The scales differ. The left panel shows the density and clock in `v60.dat`. The right panel shows `ring32.dat`, which would fail the ordered test at any choice of atomless clock. The panels show weights, not selected grid sites.
-
-## What to check first
-
-The [separation argument](separation.md) is short to reproduce. The key step is to give triples whose latest point falls in the final part of the sweep extra weight. The resulting positive cross terms can be bounded from below by the mean squared distance between two independent points, one from each part.
-
-For the grid lower bound, the [construction note](construction.md) gives the exact input, the passage from continuous chords to primitive directions, and the integer enclosure of the whole pivot and slope domain. The proof relies on the ordered sweep theorem in a preprint. As a comparison, the [Uyar entry for problem 98a](https://github.com/teorth/optimizationproblems/pull/708) reports a separate unrefereed bound above 1.5630813. Its publication status and this repository's checks are distinct.
+These limits concern mass assignments with specific constraints. They imply no improvement to the upper bound $2n$ for arbitrary grid sets. The analytic reduction and the interval arguments do not rely on Prellberg's probabilistic theorem for their upper bounds. Several notes retain the weaker constants first obtained on smaller inputs.
 
 ## Reproduce
 
-Use Python 3.10 or newer with only the standard library. Run commands from this directory. The fast checks verify the table hashes, line bounds, two upper estimates and global-only witness. They skip the computationally intensive angular cover.
+Use Python 3.10 or newer with only the standard library. Run commands in this directory. The short checks below read stored inputs and check arithmetic. They skip the exhaustive angular computation.
 
-```sh
-python verify.py
-python order_again.py upper.dat
-python margin.py
-```
+~~~sh
+python check96.py
+python overlap.py upper.dat
+python overlap_again.py upper.dat
+python residue_checks.py
+~~~
 
-For the complete grid certificate, build with a recent Clang supporting signed 128-bit arithmetic, C++20 and overflow trapping. Keep `-ftrapv`. Budget hours on a multicore machine. The second argument to `verify.py` here is a worker count that can be reduced.
+For the full grid certificate build with a recent Clang supporting C++20, signed 128-bit arithmetic and overflow traps. Keep the overflow flag. Budget hours on a multicore machine. The number of workers can be reduced.
 
-```sh
+~~~sh
 clang++ -std=c++20 -O3 -ftrapv -pthread fast.cpp -o fast
-python verify.py ./fast 10
-```
+python check96.py ./fast 18
+~~~
 
-`margin.py` reads the stored transcript to check the small final scaling factor. Its conclusion about the cover depends on reproducing that transcript.
+On Windows use the path to the executable, for example **python check96.py fast.exe 18**. The full command compares every deterministic line with [the six-level transcript](angular96.txt). The run must exit successfully and reproduce all counts, maxima and digests. It visits 5,380,940 triangles. Two complete runs from separate builds on the same machine matched all six levels. Further details including the original compiler flags are in [the run record](refinement.md).
 
-The full command rechecks the small inputs, runs the exhaustive verifier and compares the deterministic counters, maxima and digests at every depth with [angular.txt](angular.txt). Require a successful exit and the complete match. The original run used the Clang driver supplied with Zig on Windows. On Windows use the corresponding executable path, e.g. `python verify.py fast.exe 10`.
+For the global relaxation use the following commands. The exact primal integration and the second dual check may take minutes.
 
-For optional spot comparisons run
+~~~sh
+python interval.py
+python tight_again.py u32.dat
+~~~
 
-```sh
-python spot.py v60.dat
+The optional comparison below runs a slower arbitrary-precision calculation on six triangles. Compare both outputs with [spots96.txt](spots96.txt). This diagnostic is separate from the exhaustive cover.
+
+~~~sh
+python spot.py v96.dat
 clang++ -std=c++20 -O3 -ftrapv -pthread points.cpp -o points
-cut -d' ' -f1-5 spots.txt | ./points v60.dat
-```
+cut -d' ' -f1-5 spots96.txt | ./points v96.dat
+~~~
 
-Both outputs should agree with [spots.txt](spots.txt). These examples check individual scores, including the worst root triangle. They do not replace the cover. See [the run record](record.md) for the original command and the scope of verification.
+The [previous verification record](record.md) covers the 60 by 60 construction above 1.566001, the original model gap and the smaller global witness. For that version use **python verify.py**, **python margin.py** and optionally **python verify.py ./fast 18** for the old full cover.
+
+## 中文摘要
+
+在 $n\times n$ 个格点中选点，要求每条直线上最多出现两个选中的点。本研究稿结合 Prellberg 预印本的定理 2，提出对所有充分大的 $n$ 可选出至少 $\lceil1.568001n\rceil$ 个点。新证书使用 96 × 96 的密度表，逐层检查了 5,380,940 个三角形。同一台机器上的两次完整运行逐层吻合。全文和复核代码均在本仓库中，尚待外部独立审阅。
+
+另外，连续逐点扫描模型的上限为 1.84，而只约束总冲突的模型最优值大于 1.86665、至多 1.86671。两者相差超过 0.02665。这些上限只约束相应证明方法，原题仍未解决。
 
 ## Background and credits
 

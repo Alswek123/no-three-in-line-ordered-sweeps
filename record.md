@@ -1,4 +1,4 @@
-# Verification record
+# Verification record for the 60 by 60 sweep
 
 Checks on 13 December 2026 in the same research session. All mathematical claims here remain unrefereed. An outside implementation or review would be especially valuable for the angular enclosure, the use of the ordered-sweep theorem and the normalization in the two-part projection bound.
 
@@ -24,7 +24,7 @@ zig c++ -std=c++20 -O3 -g0 -DNDEBUG -march=native -fno-exceptions -fno-rtti -Wno
 
 Total 2,298,984 triangles, 1,954,638 accepted leaves. The first run took about 3,647 seconds alongside other computations. Timings depend strongly on the machine. See [angular.txt](angular.txt) for integer maxima, digests and locations of worst unresolved triangles. Only elapsed times were stripped. Additional digits in the lower bound use [the scaling calculation](construction.md) and `margin.py`.
 
-I rebuilt the LF-normalized source with `zig c++ -std=c++20 -O3 -g0 -ftrapv -pthread` and ran `python verify.py ./repeated.exe 16`. This second full pass took about 2,061 seconds and matched every recorded integer at all six levels. It is a same-source replay on the same machine. The full replay command is in [README.md](README.md). It checks the stored counters against the computed values. The site-to-site lifting proof and the geometric justification of the envelopes require mathematical review in addition to replay.
+I rebuilt the LF-normalized source with `zig c++ -std=c++20 -O3 -g0 -ftrapv -pthread` and ran `python verify.py ./repeated.exe 16`. This second full pass took about 2,061 seconds and matched every recorded integer at all six levels. It is a same-source replay on the same machine. The historical full replay command is in [README.md](README.md). It checks the stored counters against the computed values. The site-to-site lifting proof and the geometric justification of the envelopes require mathematical review in addition to replay.
 
 ## Cross-checks and scope
 

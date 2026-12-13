@@ -91,5 +91,6 @@ def check(path):
     print("gap >",gap*unit//1-1,"/ 10^14")
     if M<=Q(1866,1000) or gap<=0:raise ValueError("insufficient separation")
     print("PASS cubic relaxation mass > 1.866")
+    return M,cap,energy
 
 if __name__=="__main__":check(sys.argv[1])

@@ -14,14 +14,14 @@ Consider two model suprema.
 The identity in [the order-sensitive proof](ordered.md) shows that the local condition implies the global condition. The following bounds show that the converse fails even at the level of optimal values.
 
 $$
-M_{\rm ord}\ \le\ 1.86\ <\ 1.866\ <\
+M_{\rm ord}\ \le\ 1.84\ <\ 1.866\ <\
 \frac{477704959}{256000000}
 \ \le\ M_{\rm glob}\ \le\ 1.8668.
 $$
 
-In particular these two suprema differ by more than $0.006$. Strict inequalities for individual feasible inputs have been weakened at the supremum where appropriate. These numbers concern the certificate models. They do not imply an upper bound below $2n$ for arbitrary no-three-in-line sets.
+In particular these two suprema differ by more than $0.026$. Strict inequalities for individual feasible inputs have been weakened at the supremum where appropriate. These numbers concern the certificate models. They do not imply an upper bound below $2n$ for arbitrary no-three-in-line sets.
 
-The left inequality uses the extra mixed terms from the final part of the order in [ordered.md](ordered.md). The right inequality follows from the same test polynomial used in [ceiling.md](ceiling.md). Indeed the continuous Hölder argument in Section 3 of [ordered.md](ordered.md) applied to the unweighted total gives $\int A^3\ge 4(M U)^3/G^2$ if the normalized potential average $U$ is positive. Here $U\ge2z-4H/M-E$ from the two marginal bounds. For $M\ge1.8668$ the contradiction in Section 4 of [ceiling.md](ceiling.md) applies verbatim.
+The left inequality uses the joint line inequality from [overlap.md](overlap.md). Run `python overlap.py upper.dat` and `python overlap_again.py upper.dat` to check its arithmetic. The right inequality follows from the same test polynomial used in [ceiling.md](ceiling.md). Indeed the continuous Hölder argument in Section 3 of [ordered.md](ordered.md) applied to the unweighted total gives $\int A^3\ge 4(M U)^3/G^2$ if the normalized potential average $U$ is positive. Here $U\ge2z-4H/M-E$ from the two marginal bounds. For $M\ge1.8668$ the contradiction in Section 4 of [ceiling.md](ceiling.md) applies verbatim.
 
 The global-only witness below was computed for this note. A related [Guy–Kelly optimization report by radon_spectrist](https://rstation.ai/r/no_three_in_line/posts/151) also gives feasible masses above 1.866 in a global relaxation. The point of the present test is a direct comparison using the same conventions and a small checkable witness on the global side. The proof of the displayed gap does not depend on any outside numerical certificate or probabilistic lifting theorem.
 
