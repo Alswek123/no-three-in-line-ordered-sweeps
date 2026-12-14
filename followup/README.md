@@ -6,6 +6,14 @@
 
 [中文进展与验证范围](checkerboard/wide/zh.md)列出了各项结果和复查入口。[Lean 定理](checkerboard/lean/Prellberg.lean)已从[原始题面](checkerboard/lean/Problem.lean)证明猜想 1 的三个极限，包括连续最优值、[有限棋盘转换](checkerboard/lean/bridge.md)和两侧有限界。最新的[有界密度](checkerboard/wide/solid.md)和[有限误差证明稿](checkerboard/wide/finite-rate.md)将四方向和全斜率分数最优值的误差都压到 $O(1/n)$，偶数边长上的误差阶不能再降低。[Lean](checkerboard/lean/FiniteRate.lean)另证四方向上界 $n\alpha+17/(10n)$。对于实际选点，[高容量推广](checkerboard/wide/integer.md)处理每条线至多允许固定的 $k\ge3$ 个点的情形。旧版 PDF 没有收录这些内容。
 
+## 整数选点的新进展
+
+以下是数学证明稿和计算验证，尚未经过独立评审或 Lean 形式化。
+
+* [所有方向都禁三点共线](mono/README.md)时，任选一种颜色，在足够大的棋盘上能选出至少 $1.14n$ 个点。证明使用 Prellberg 的有序随机选点定理。距离 $\alpha n$ 的目标仍有差距。
+* [允许部分方向出现三点共线](mono/directions.md)时，有几种不同的条件能达到 $\alpha n+o(n)$。全局都禁止四点共线，并在横、竖和两条对角线方向禁三点共线。在此基础上，可任选 $n^{2/7}$ 个方向事先禁三点共线。另一个版本可以选定一组占全部互素方向 $2/5$ 的固定方向。还有一个版本能把可能出现三点共线的方向限制在 $O(n^{12/7})$ 个以内。[选点证明](mono/selective.md)和[积分验证](mono/angular.md)分别列出。
+* 只看[四方向整数问题](checkerboard/wide/rounding.md)，对任意固定的 $\delta>0$，分数最优值与实际点数上限的差为 $O_\delta(n^{21/32+\delta})$。下文的早期误差界也保留供对照。
+
 ## 四方向问题的精确值
 
 最新的[中文证明说明](checkerboard/exact/zh.md)、[英文稿](checkerboard/exact/README.md)和[六页 PDF](checkerboard/exact/checkerboard.pdf)给出 [Prellberg 猜想 1](https://arxiv.org/pdf/2605.09215v2#page=9) 的一份计算机辅助证明稿。我们把 120 个带权三角形与一个球面投影分布组合起来，使下界恰好达到上界。下面的 $\lambda$ 等于 $401z^3-1744z^2+2240z-768=0$ 的中间实根。这个结论只管四方向，猜想 2 仍未解决。

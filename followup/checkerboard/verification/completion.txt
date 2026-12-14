@@ -1,0 +1,2 @@
+PASS 120 examples, 3208922 vertices, 4813940 edges
+k=4 exponent at the excluded endpoint 21/32

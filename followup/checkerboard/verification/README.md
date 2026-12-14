@@ -10,6 +10,7 @@ These are captured outputs from one machine. They document reproduction and do n
 | [sweep.txt](sweep.txt) | Run **python -B -S wide/sweep.py**. The columns are the normal, span count and an upper bound on the fraction of capacity in billionths. |
 | [solid.txt](solid.txt) | Run **python -B -S wide/solid.py** for the bounded density. The four columns are the two normal coordinates, span count and upper fraction of capacity in billionths. |
 | [quadrature.txt](quadrature.txt) | Run **python -B -S wide/quadrature.py** for the sharper upper bounds. |
+| [completion.txt](completion.txt) | Run **python -B -S wide/completion.py** for small regression tests of the matching reduction. |
 | [crosscheck.txt](crosscheck.txt) | Run **python -B -S wide/crosscheck.py** for alternative checks of the mixture and the sampling error. |
 
 Both Lean runs built 43 modules from source in separate empty temporary directories with an existing compiled Mathlib cache. Each also used [Lean kernel replay](../lean/KernelReview.lean) on local proof terms in a library environment. Check the last lines for [Prellberg.conjecture_one and Prellberg.uniform_bound](../lean/Prellberg.lean) and the axiom lists. The third axiom check is for [Prellberg.refined_upper](../lean/FiniteRate.lean). See the [setup and scope](../lean/README.md). In a temporary negative control, increasing the first integer coefficient of the first encoded mass by one caused the kernel check of the total mass identity to fail as expected.
