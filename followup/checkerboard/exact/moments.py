@@ -45,8 +45,8 @@ def positive(v):
     return False
 
 
-def load_table():
-    data = Path(__file__).with_name('triangles.txt').read_text(encoding='ascii')
+def load_table(path=Path(__file__).with_name('triangles.txt')):
+    data = path.read_text(encoding='ascii')
     rows = [list(map(int,r.split())) for r in data.splitlines()]
     den = lcm(*(r[3] for r in rows))
     atoms = []
@@ -97,7 +97,13 @@ def test(label, mixture, intervals, den):
 
 
 if __name__ == '__main__':
-    atoms,den = load_table()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--wide',action='store_true')
+    args = parser.parse_args()
+    base = Path(__file__).resolve().parent
+    path = base.parent/'wide'/'wide.txt' if args.wide else base/'triangles.txt'
+    atoms,den = load_table(path)
     unit = [(O,(90,0,0))]
     a,b,q = (30,45,5),(0,15,0),(150,-15,-5)  # endpoints multiplied by 90
     test('first coordinate',[(z,x) for z,x,y in atoms],unit,den)

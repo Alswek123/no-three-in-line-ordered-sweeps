@@ -2,6 +2,10 @@
 
 2026 年 12 月 13 日 · OpenAI Codex 按用户指定的研究方向完成推导与计算。本稿未经过外部独立审查，未主张优先权。
 
+## 12 月 14 日的验证与推广
+
+[中文进展与验证范围](checkerboard/wide/zh.md)列出了各项结果和复查入口。[Lean 定理](checkerboard/lean/Full.lean)覆盖整个正方形上四组连续价格的精确最小值。[有限棋盘转换](checkerboard/lean/bridge.md)仍是纸面论证。加入所有斜率后，新的[分数证书](checkerboard/wide/README.md)给出 $\alpha n+O(1)$。对于实际选点，[高容量推广](checkerboard/wide/integer.md)处理每条线至多允许固定的 $k\ge3$ 个点的情形。旧版 PDF 没有收录这些内容。
+
 ## 四方向问题的精确值
 
 最新的[中文证明说明](checkerboard/exact/zh.md)、[英文稿](checkerboard/exact/README.md)和[六页 PDF](checkerboard/exact/checkerboard.pdf)给出 [Prellberg 猜想 1](https://arxiv.org/pdf/2605.09215v2#page=9) 的一份计算机辅助证明稿。我们把 120 个带权三角形与一个球面投影分布组合起来，使下界恰好达到上界。下面的 $\lambda$ 等于 $401z^3-1744z^2+2240z-768=0$ 的中间实根。这个结论只管四方向，猜想 2 仍未解决。
@@ -121,4 +125,4 @@ python sweeps/verify_prefix.py
 
 ## 下一步最值得检查的地方
 
-四方向精确值的构造需要外部复核。加入所有其他斜率后，分数问题的极限系数是否仍等于该代数根？允许分数权重与只许实际选点的差距还能否忽略？这两个问题仍然需要新的论证。
+四方向问题的离散转换、全斜率密度界与高容量取整需要外部复核。对每条线最多选两个点的完整问题，还需要控制所有长方向上的共线三元组。

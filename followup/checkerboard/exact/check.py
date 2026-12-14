@@ -29,7 +29,7 @@ def constants():
             'root interval')
 
 
-def read(path):
+def read(path, expected=120):
     triangles, masses = [], []
     for j, line in enumerate(path.read_text(encoding='ascii').splitlines()):
         row = list(map(int,line.split()))
@@ -46,7 +46,7 @@ def read(path):
                 ('difference',j))
         triangles.append(T)
         masses.append(mass)
-    require(len(triangles) == 120 and sum(masses) == 1, 'probability')
+    require(len(triangles) == expected and sum(masses) == 1, 'probability')
     return triangles, masses
 
 

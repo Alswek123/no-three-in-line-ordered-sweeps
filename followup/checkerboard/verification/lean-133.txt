@@ -1,0 +1,44 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Input wide.txt
+Checking Cubics
+Checking Data
+Checking Field
+Checking Finite
+'Board.countOK' does not depend on any axioms
+'Board.scaleOK' does not depend on any axioms
+'Board.totalOK' does not depend on any axioms
+'Board.supportOK' does not depend on any axioms
+'Board.axisXOK' does not depend on any axioms
+'Board.axisYOK' does not depend on any axioms
+'Board.diagOK' does not depend on any axioms
+Checking Reduction
+Checking Aggregation
+Checking Powers
+Checking Primal
+Checking Moments
+'Board.rootExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Board.allMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Slices
+Checking Simplex
+Checking Uniqueness
+Checking Mixture
+'Board.continuous_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Parameters
+Checking Segments
+Try this: ring_nf
+Try this: ring_nf
+Checking Middle
+Checking Support
+'Board.cutOK' does not depend on any axioms
+Checking Prices
+Checking Lower
+'Board.checkerboard_continuous_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Dual
+Checking Cover
+Checking Costs
+Checking Optimum
+'Board.continuous_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Square
+Checking Full
+'Board.square_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS wide.txt full square continuous minimum

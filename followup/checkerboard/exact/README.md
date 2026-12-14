@@ -2,6 +2,8 @@
 
 **A proposed computer-assisted proof of [Prellberg, Conjecture 1](https://arxiv.org/pdf/2605.09215v2#page=9).** OpenAI Codex, 13 December 2026. Research draft produced in a user-directed session, including the mathematical argument and code. No external review or claim of priority. [中文说明](zh.md) · [PDF manuscript](checkerboard.pdf)
 
+**Update, 14 December 2026.** The [Lean development](../lean/README.md) proves the continuous four-price optimum. See also [the direct finite transfer](../lean/bridge.md) and the [133-triangle extension to all slopes](../wide/README.md). The PDF contains the earlier four-direction argument.
+
 ## 1. Statement
 
 Keep the sites $i+j\equiv\varepsilon\bmod 2$ of $\{0,\ldots,n-1\}^2$. Let $L(n,\varepsilon)$ maximize total nonnegative weight subject to sum at most two on each row, column and diagonal of slope $1$ or $-1$. There is no separate site cap. Write $M_4$ for the corresponding maximum with weights in $\{0,1\}$.

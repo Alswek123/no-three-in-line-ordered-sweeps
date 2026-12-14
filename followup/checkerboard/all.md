@@ -1,5 +1,7 @@
 # All slopes in the fractional checkerboard problem and fixed finite lists for actual sets
 
+**Update, 14 December 2026.** The [new construction](wide/README.md) gives $\lambda_\infty=\alpha$ and sharpens the error below to $O(1)$ by using the decay of the particular witness. The general transfer below works without such a decay assumption.
+
 This note extends the [four-direction argument](README.md) to a line constraint in **every** direction, retaining a quantitative error for fractional weights. The rounding result for four directions does not follow through this step.
 
 For one colour $\varepsilon$ let $P(n,\varepsilon)$ maximize the total nonnegative weight on the $n$ by $n$ checkerboard with total weight at most 2 on any real line. One may optionally require each weight to be at most 1. The result below holds with either convention.

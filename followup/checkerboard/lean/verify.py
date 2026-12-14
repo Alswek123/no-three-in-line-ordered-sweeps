@@ -1,0 +1,58 @@
+"""Build the complete chain in a new directory with Lean 4.19 and Mathlib."""
+import argparse
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import os
+import subprocess
+import re
+from encode import encode
+
+here = Path(__file__).resolve().parent
+modules = """Cubics Data Field Finite Reduction Aggregation Powers Primal Moments
+Slices Simplex Uniqueness Mixture Parameters Segments Middle Support Prices Lower Dual Cover Costs Optimum Square Full""".split()
+
+
+def build(wide, path):
+    source = here.parent / ('wide/wide.txt' if wide else 'exact/triangles.txt')
+    data = encode(source)
+    if not wide and (here/'Data.lean').read_bytes() != data:
+        raise ValueError('Data.lean out of sync with triangles.txt')
+    print('Input', source.name, flush=True)
+    env = os.environ.copy()
+    env['LEAN_PATH'] = os.pathsep.join([str(path)] + [
+        str(Path(s).resolve()) for s in env.get('LEAN_PATH','').split(os.pathsep)
+        if s and Path(s).resolve() != here])
+    for name in modules:
+        src = name+'.lean'
+        if name == 'Data':
+            (path/src).write_bytes(data)
+        else:
+            code = (here/src).read_text(encoding='utf8')
+            if wide and name in ('Finite','Moments'):
+                if code.count('atoms.length = 120') != 1:
+                    raise ValueError('unexpected count declaration')
+                code = code.replace('atoms.length = 120','atoms.length = 133')
+            (path/src).write_bytes(code.encode('utf8'))
+        print('Checking', name, flush=True)
+        r = subprocess.run(['lean','-s','65536','-o',name+'.olean',src],
+                           cwd=path,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
+                           encoding='utf8',errors='replace')
+        if r.stdout:
+            print(r.stdout, end='', flush=True)
+        r.check_returncode()
+        if 'sorryAx' in r.stdout or 'declaration uses' in r.stdout:
+            raise ValueError('proof gap')
+        if name == 'Full':
+            ax = re.search(r"'Board.square_optimum' depends on axioms:\s*\[([^]]*)\]",r.stdout)
+            if not ax or set(map(str.strip,ax[1].split(','))) != {'propext','Classical.choice','Quot.sound'}:
+                raise ValueError('unexpected axiom report')
+    print('PASS',source.name,'full square continuous minimum',flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--wide',action='store_true',help='substitute the 133-triangle data')
+    args = parser.parse_args()
+    print(subprocess.check_output(['lean','--version'],text=True).strip(),flush=True)
+    with TemporaryDirectory(prefix='checker-',dir=here) as folder:
+        build(args.wide,Path(folder))

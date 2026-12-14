@@ -2,6 +2,12 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Verification and extensions, 14 December 2026
+
+[中文进展与验证范围](followup/checkerboard/wide/zh.md) · [Lean proof](followup/checkerboard/lean/README.md) · [Discrete transfer](followup/checkerboard/lean/bridge.md) · [Every slope](followup/checkerboard/wide/README.md) · [Higher line capacities](followup/checkerboard/wide/integer.md)
+
+Lean proves the attained continuous four-price minimum on the entire square. The discrete step is a separate mathematical argument. A second witness, with 133 triangles and a spherical component, yields a proposed proof that the all-slope fractional maximum is $\alpha n+O(1)$. The higher-capacity argument gives the coefficient $k\alpha/2$ for distinct same-colour points with at most $k$ per line, for each fixed $k\ge3$. Neither extension proves the all-slope integer claim for $k=2$. These extensions are not part of the earlier PDF.
+
 ## Proposed proof of Prellberg's four-direction LP conjecture
 
 [Six-page manuscript](followup/checkerboard/exact/checkerboard.pdf) · [Proof and exact certificate](followup/checkerboard/exact/README.md) · [中文说明](followup/checkerboard/exact/zh.md)
