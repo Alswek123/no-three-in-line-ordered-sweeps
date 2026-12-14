@@ -1,0 +1,5 @@
+PASS norm index 7218, descent modulo 5, root enclosure, constants
+PASS 32 bands, 1448 coefficient pairs, 17 surviving (n,k) pairs
+PASS single site, 29 strict bills, sole exception (n,e,k) = (5, 1, 8)
+Smallest certified price margin (2701, 0, 4259) 609604947504595094683014329255/4648121791606970201689386468316461
+PASS signed gap 1/(3000 sqrt(n)), subject to the analytic inequalities

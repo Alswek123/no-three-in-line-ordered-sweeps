@@ -20,16 +20,16 @@ theorem pay_line (p : Fin 4 → ℤ → ℝ) (w : Site n e → ℝ) (r : Fin 4) 
   intro q _
   by_cases h : level e r q = k <;> simp [h]
 
-theorem weak_dual {p : Fin 4 → ℤ → ℝ} (hp : GridCover n e p) {w : Site n e → ℝ}
-    (hw : Pack w) : (∑ q, w q) ≤ invoice n e p := by
-  have pt (q : Site n e) : 1 ≤ ∑ r, p r (level e r q) := by
-    rw [cost_sum]
-    exact hp.2 q
+theorem pay_bound {p : Fin 4 → ℤ → ℝ} (hp : ∀ r k, 0 ≤ p r k)
+    {w : Site n e → ℝ} (hw : Pack w) {f : Site n e → ℝ}
+    (pt : ∀ q, f q ≤ cost4 p e q.val.1 q.val.2) :
+    (∑ q, f q*w q) ≤ invoice n e p := by
   calc
     _ ≤ ∑ q : Site n e, (∑ r, p r (level e r q))*w q := by
       apply Finset.sum_le_sum
       intro q _
-      exact le_mul_of_one_le_left (hw.1 q) (pt q)
+      rw [cost_sum]
+      exact mul_le_mul_of_nonneg_right (pt q) (hw.1 q)
     _ = ∑ r, ∑ k ∈ levels n e r, p r k * load w r k := by
       simp_rw [Finset.sum_mul]
       rw [Finset.sum_comm]
@@ -39,7 +39,11 @@ theorem weak_dual {p : Fin 4 → ℤ → ℝ} (hp : GridCover n e p) {w : Site n
       rw [mul_comm]
       simp_rw [Finset.sum_mul]
       exact Finset.sum_le_sum fun r _ => Finset.sum_le_sum fun k _ =>
-        mul_le_mul_of_nonneg_left (hw.2 r k) (hp.1 r k)
+        mul_le_mul_of_nonneg_left (hw.2 r k) (hp r k)
+
+theorem weak_dual {p : Fin 4 → ℤ → ℝ} (hp : GridCover n e p) {w : Site n e → ℝ}
+    (hw : Pack w) : (∑ q, w q) ≤ invoice n e p := by
+  simpa using pay_bound hp.1 hw (f:=fun _ => 1) hp.2
 
 abbrev Loads := Fin 4 → ℤ → ℝ
 def limitLoads : Loads := fun _ _ => 2

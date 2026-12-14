@@ -6,6 +6,8 @@
 
 **Update, 14 December.** See the [Lean proof of Prellberg’s Conjecture 1, from the finite LP through all three limits](lean/README.md), the [direct transfer via prices](lean/bridge.md), the [all-slope witness](wide/README.md), and [higher line capacities for actual points](wide/integer.md). The new witness gives $\lambda_\infty=\lambda=\alpha$ and $P(n,\varepsilon)=\alpha n+O(1)$. A further [bounded construction](wide/solid.md) leads to $P(n,\varepsilon)=\alpha n+O(1/n)$ in the [refined paper argument](wide/finite-rate.md). The one-sided estimate $L\le n\alpha+17/(10n)$ is also [formalized](lean/FiniteRate.lean). The older numerical bounds below remain useful independent checks.
 
+[Integer theorem and denominator obstruction](wide/signed.md) · [Periodic correction](wide/periodic.md) · [Typical denominators](wide/typical.md) · [Finite boards](boards/README.md)
+
 ## 1. Question and answer
 
 [Aujla, Prellberg and Sandhu, §6, p. 17](https://arxiv.org/pdf/2609.12340#page=17) identify convergence of the normalized finite LP values as unknown. We give a proof of convergence with an additive constant in the unnormalized problem. We then show that the same limiting coefficient holds for actual subsets subject to the four line families.

@@ -40,6 +40,7 @@ Checking Optimum
 'Board.continuous_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Square
 Checking Full
+Try this: ring_nf
 'Board.square_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Problem
 Checking Window
@@ -73,9 +74,35 @@ Checking Conic
 Checking Integral
 'Prellberg.integer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Prellberg.infinitely_many_boards' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS wide.txt Prellberg Conjecture 1, finite bounds and actual integer sets
+Checking Board22
+'Prellberg.Board22.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Board23
+'Prellberg.Board23.odd_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.Board23.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bias
+Checking Sector
+Checking Volume
+Checking NormIdentity
+Checking NormBound
+Checking Denominator
+'Prellberg.denominator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lattice
+Checking Bands
+Checking Quantized
+Checking Exceptional
+Checking Cash
+Checking CashLift
+Checking LineBill
+Checking Bills
+Checking BillBound
+'Prellberg.gap_numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntegerGap
+'Prellberg.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.gap_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS wide.txt Prellberg Conjecture 1, integer gap, denominator and board bounds
 Checking proof terms against the library environment
-Local modules 45, kernel declarations 1066, unsafe/partial compiler auxiliaries skipped 2194
+Local modules 63, kernel declarations 1632, unsafe/partial compiler auxiliaries skipped 2886
 Replayed Prellberg.conjecture_one, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Prellberg.uniform_bound, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Prellberg.refined_upper, axioms #[propext, Quot.sound, Classical.choice]
@@ -84,4 +111,12 @@ Replayed Prellberg.Conic.count, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Prellberg.Conic.monochrome, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Prellberg.integer_upper, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Prellberg.infinitely_many_boards, axioms #[propext, Quot.sound, Classical.choice]
-PASS kernel replay of the three limits, finite bounds and integer results
+Replayed Prellberg.Board22.bounds, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.Board23.odd_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.Board23.bounds, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.denominator_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.gap_numerical, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.gap_four, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.integer_gap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.five, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the three limits, integer gap, denominator and board bounds

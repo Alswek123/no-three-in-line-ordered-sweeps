@@ -1,0 +1,5 @@
+PASS mean between 2068526721353 and 2068526721354 in units 10^-15
+PASS peak between 3132585362056 and 3132585362057 in units 10^-15
+PASS subadditivity cells 15
+PASS unused capacity cells 31
+PASS 31 nonempty basic cells, phase subdivisions 88

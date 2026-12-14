@@ -32,17 +32,20 @@ theorem level_window (n : ℕ) (e : ℤ) (r : Fin 4)
 def gridPrices (n : ℕ) (e : ℤ) (P Q : ℝ → ℝ) (r : Fin 4) (k : ℤ) :=
   (if r.val < 2 then Q else P) (((k:ℝ)+shift n e r)/radius n)
 
-theorem grid_valid {n : ℕ} (hn : 1 ≤ n) (e : ℤ) {P Q : ℝ → ℝ}
-    (hp : ∀ t, 0 ≤ P t) (hq : ∀ t, 0 ≤ Q t)
-    (h : SquareCover Q Q P P) : GridCover n e (gridPrices n e P Q) := by
+theorem grid_pos {n : ℕ} {e : ℤ} {P Q : ℝ → ℝ}
+    (hp : ∀ t, 0 ≤ P t) (hq : ∀ t, 0 ≤ Q t) :
+    ∀ r k, 0 ≤ gridPrices n e P Q r k := by
+  intro r k
+  unfold gridPrices
+  split
+  · exact hq _
+  · exact hp _
+
+theorem site_fees {n : ℕ} (hn : 1 ≤ n) {e : ℤ} (q : Site n e) :
+    ∃ a b : ℝ, |a| ≤ 1 ∧ |b| ≤ 1 ∧ ∀ P Q : ℝ → ℝ,
+      cost4 (gridPrices n e P Q) e q.val.1 q.val.2 =
+        Q a+Q b+P ((a+b)/2)+P ((a-b)/2) := by
   have hr : 0 < radius n := by unfold radius; positivity
-  refine ⟨?_,?_⟩
-  · intro r k
-    unfold gridPrices
-    split
-    · exact hq _
-    · exact hp _
-  intro q
   obtain ⟨⟨a,b⟩,⟨c,d⟩,i,j⟩ := board_info q
   unfold outer at a b c d
   let x := (q.val.1:ℝ)-center n
@@ -55,13 +58,21 @@ theorem grid_valid {n : ℕ} (hn : 1 ≤ n) (e : ℤ) {P Q : ℝ → ℝ}
     rw [abs_le,le_div_iff₀ hr,div_le_iff₀ hr]
     unfold y radius
     constructor <;> linarith
-  change 1 ≤ Q (x/radius n)+Q (y/radius n)+
+  refine ⟨_,_,u,v,fun P Q => ?_⟩
+  change Q (x/radius n)+Q (y/radius n)+
     P (((level e 2 q.val:ℝ)+shift n e 2)/radius n)+
-    P (((level e 3 q.val:ℝ)+shift n e 3)/radius n)
+    P (((level e 3 q.val:ℝ)+shift n e 3)/radius n) = _
   rw [i,j]
-  change 1 ≤ Q (x/radius n)+Q (y/radius n)+
-    P (((x+y)/2)/radius n)+P (((x-y)/2)/radius n)
+  change Q (x/radius n)+Q (y/radius n)+
+    P (((x+y)/2)/radius n)+P (((x-y)/2)/radius n) = _
   rw [div_right_comm (x+y),div_right_comm (x-y),add_div x y,sub_div x y]
+
+theorem grid_valid {n : ℕ} (hn : 1 ≤ n) (e : ℤ) {P Q : ℝ → ℝ}
+    (hp : ∀ t, 0 ≤ P t) (hq : ∀ t, 0 ≤ Q t)
+    (h : SquareCover Q Q P P) : GridCover n e (gridPrices n e P Q) := by
+  refine ⟨grid_pos hp hq,fun q => ?_⟩
+  obtain ⟨a,b,u,v,H⟩ := site_fees hn q
+  rw [H]
   exact h _ _ u v
 
 theorem rate_cost {n : ℕ} (hn : 1 ≤ n) (e : ℤ) {P Q : ℝ → ℝ}
@@ -83,7 +94,7 @@ theorem rate_cost {n : ℕ} (hn : 1 ≤ n) (e : ℤ) {P Q : ℝ → ℝ}
 
 theorem upper_rate (r : Root) (n : ℕ) (hn : 1 ≤ n) (e : ℤ) :
     optimum n e ≤ (n:ℝ)*alpha r + 17/(10*n) := by
-  obtain ⟨u,⟨hp,hq,pp,pq,h⟩,mass⟩ := profile_attain r
+  obtain ⟨u,hExact,⟨hp,hq,pp,pq,h⟩,mass⟩ := profile_attain r
   have v := grid_valid hn e (P:=expandFee fun t => u.priceP t/u.target)
     (Q:=expandFee fun t => u.priceQ t/u.target)
     (fun _ => div_nonneg (u.posP _) u.posTarget.le)
@@ -101,7 +112,7 @@ theorem upper_rate (r : Root) (n : ℕ) (hn : 1 ≤ n) (e : ℤ) :
   · exact le_of_eq (by ring)
   · have hn' : 0 < (n:ℝ) := by positivity
     have ht := u.posTarget
-    have a := u.target_lower
+    have a := u.target_lower hExact.narrow
     field_simp
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
     linarith only [mul_le_mul_of_nonneg_right a hn'.le,hn']

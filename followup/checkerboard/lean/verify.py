@@ -10,7 +10,8 @@ from encode import encode
 here = Path(__file__).resolve().parent
 modules = """Cubics Data Field Finite Reduction Aggregation Powers Primal Moments
 Slices Simplex Uniqueness Mixture Parameters Segments Middle Support Prices Lower Dual Cover Costs Optimum Square Full
-Problem Window Tickets Rounding GridSites Sampling GridLower PriceSums SampleCover GridUpper Packing Separation Checkerboard Dictionary Prellberg Curvature Midpoints FiniteRate Conic Integral""".split()
+Problem Window Tickets Rounding GridSites Sampling GridLower PriceSums SampleCover GridUpper Packing Separation Checkerboard Dictionary Prellberg Curvature Midpoints FiniteRate Conic Integral
+Board22 Board23 Bias Sector Volume NormIdentity NormBound Denominator Lattice Bands Quantized Exceptional Cash CashLift LineBill Bills BillBound IntegerGap""".split()
 
 
 def build(wide, path, replay=True):
@@ -47,12 +48,17 @@ def build(wide, path, replay=True):
                  'Prellberg': ['Prellberg.conjecture_one','Prellberg.uniform_bound'],
                  'FiniteRate': ['Prellberg.refined_upper'],
                  'Conic': ['Prellberg.Conic.no_three','Prellberg.Conic.count','Prellberg.Conic.monochrome'],
-                 'Integral': ['Prellberg.integer_upper','Prellberg.infinitely_many_boards']}
+                 'Integral': ['Prellberg.integer_upper','Prellberg.infinitely_many_boards'],
+                 'Board22': ['Prellberg.Board22.bounds'],
+                 'Board23': ['Prellberg.Board23.odd_lower','Prellberg.Board23.bounds'],
+                 'Denominator': ['Prellberg.denominator_bound'],
+                 'BillBound': ['Prellberg.gap_numerical'],
+                 'IntegerGap': ['Prellberg.gap_four','Prellberg.integer_gap','Prellberg.five']}
         for theorem in audit.get(name, []):
             ax = re.search("'" + re.escape(theorem) + r"' depends on axioms:\s*\[([^]]*)\]",r.stdout)
             if not ax or set(map(str.strip,ax[1].split(','))) != {'propext','Classical.choice','Quot.sound'}:
                 raise ValueError('unexpected axiom report')
-    print('PASS',source.name,'Prellberg Conjecture 1, finite bounds and actual integer sets',flush=True)
+    print('PASS',source.name,'Prellberg Conjecture 1, integer gap, denominator and board bounds',flush=True)
     if replay:
         print('Checking proof terms against the library environment',flush=True)
         (path/'KernelReview.lean').write_bytes((here/'KernelReview.lean').read_bytes())

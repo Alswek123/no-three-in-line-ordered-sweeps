@@ -36,8 +36,9 @@ lemma intercept {S : Finset Point} (legal : noThree S) (u : Point → ℤ)
   obtain ⟨cS,cu⟩ := Finset.mem_filter.mp hc
   exact legal a aS b bS c cS ba.symm ca.symm bc (along a b c (au.trans bu.symm) (au.trans cu.symm))
 
-lemma integer_feasible {n : ℕ} {e : ℤ} {S : Finset Point} (sub : S ⊆ cells n e)
-    (legal : noThree S) : (S.card:ℝ) ∈ attainable n e := by
+lemma indicator_feasible {n : ℕ} {e : ℤ} {S : Finset Point} (sub : S ⊆ cells n e)
+    (legal : noThree S) : feasible n e (fun p => if p ∈ S then 1 else 0) ∧
+      (∑ p ∈ cells n e, if p ∈ S then (1:ℝ) else 0) = S.card := by
   let w := fun p => if p ∈ S then (1:ℝ) else 0
   have rest (g : Point → ℝ) : (∑ p ∈ cells n e, g p * w p) = ∑ p ∈ S, g p := by
     rw [← Finset.sum_subset sub (by intro x _ hx; simp [w,hx])]
@@ -49,7 +50,8 @@ lemma integer_feasible {n : ℕ} {e : ℤ} {S : Finset Point} (sub : S ⊆ cells
     simp only [ite_mul,one_mul,zero_mul] at r
     rw [r, ← Finset.sum_filter]
     simpa using intercept legal u h l
-  refine ⟨w,⟨fun p _ => by unfold w; split <;> norm_num,lines Prod.fst ?_,lines Prod.snd ?_,
+  change feasible n e w ∧ (∑ p ∈ cells n e, w p) = S.card
+  refine ⟨⟨fun p _ => by unfold w; split <;> norm_num,lines Prod.fst ?_,lines Prod.snd ?_,
     lines (fun a => a.1+a.2) ?_,lines (fun a => a.1-a.2) ?_⟩,?_⟩
   · intro a b c x y
     simp [det,←x,←y]
@@ -62,6 +64,10 @@ lemma integer_feasible {n : ℕ} {e : ℤ} {S : Finset Point} (sub : S ⊆ cells
     unfold det
     linear_combination -(c.1-a.1)*x + (b.1-a.1)*y
   · simpa using rest (fun _ => 1)
+
+lemma integer_feasible {n : ℕ} {e : ℤ} {S : Finset Point} (sub : S ⊆ cells n e)
+    (legal : noThree S) : (S.card:ℝ) ∈ attainable n e :=
+  ⟨_,indicator_feasible sub legal⟩
 
 theorem integer_bound (n : ℕ) (e : ℤ) (he : e=0 ∨ e=1) :
     (Dmono n e:ℝ) ≤ Lmono n e := by

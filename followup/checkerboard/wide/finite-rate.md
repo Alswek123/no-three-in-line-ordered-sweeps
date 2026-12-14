@@ -21,7 +21,7 @@ The lower bound admits weights $O(1/n)$ at each site. More precisely the followi
 
 All three displayed upper bounds are strict. In particular **on even boards the deficit from $\alpha n$ is of order $1/n$** for both fractional problems. The normalized error is of order $1/n^2$ along this subsequence. The sign can change on odd boards. On the $5$ by $5$ board the eight points $(0,1),(0,3),(1,0),(1,4),(3,0),(3,4),(4,1),(4,3)$ have no three collinear. The four sum levels give the matching upper bound $8>5\alpha$.
 
-The upper bounds apply to actual point sets. In particular the checkerboard no-three-in-line maximum is at most $\lfloor n\alpha\rfloor$ for every even $n$ and for a density-one set of all $n$. The [two-sector integrality argument](integer-gap.md) strengthens this floor bound to every board except the indicated colour at side 5. The lower bound in (1) uses fractional weights. The all-slope integer asymptotic of [Prellberg's Conjecture 2](https://arxiv.org/pdf/2605.09215v2#page=9) remains open in this work.
+The upper bounds apply to actual point sets. In particular the checkerboard no-three-in-line maximum is at most $\lfloor n\alpha\rfloor$ for every even $n$ and for a density-one set of all $n$. The [two-sector integrality argument](signed.md) strengthens this floor bound to every board except the indicated colour at side 5. The lower bound in (1) uses fractional weights. The all-slope integer asymptotic of [Prellberg's Conjecture 2](https://arxiv.org/pdf/2605.09215v2#page=9) remains open in this work.
 
 ## 2. Quantitative upper bound
 

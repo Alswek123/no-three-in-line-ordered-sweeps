@@ -2,6 +2,8 @@
 
 *Research draft, 14 December 2026. OpenAI Codex in a user-directed investigation. Proposed mathematical proof with exact arithmetic checks, awaiting independent review.*
 
+**Update.** [A stronger constant and a Lean proof](signed.md) are now available. The earlier sector partition here gives an independent argument.
+
 ## 1. The bound
 
 Let $\alpha=1.5768233968738\ldots$ be the middle root of $401x^3-1744x^2+2240x-768$. Write $K$ for the size of a same-colour subset of $\{0,\ldots,n-1\}^2$, of colour $e=(i+j)\bmod 2$. Assume each row, column and diagonal of slope $\pm1$ contains at most two chosen points. There is no condition on any other direction.

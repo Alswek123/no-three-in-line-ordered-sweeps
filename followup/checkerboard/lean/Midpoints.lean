@@ -5,16 +5,16 @@ open MeasureTheory intervalIntegral
 namespace Board
 noncomputable section
 
-theorem Profile.target_lower (u : Profile) : 0.79 ≤ u.target := by
+theorem Profile.target_lower (u : Profile) (h : 0.795 ≤ u.l ∧ u.l ≤ 0.796) : 0.79 ≤ u.target := by
   have a : 0.33 ≤ u.c-u.p := by unfold Profile.c; linarith [u.bp.2,u.bh.2]
   have b : 0.835 ≤ 2*u.l-u.c-u.p := by
     unfold Profile.c
-    linarith [u.bl.1,u.bp.2,u.bh.1]
-  have d : 0.583 ≤ u.l-u.p := by linarith [u.bl.1,u.bp.2]
+    linarith [h.1,u.bp.2,u.bh.1]
+  have d : 0.583 ≤ u.l-u.p := by linarith [h.1,u.bp.2]
   have s : (u.g-u.l)^2 ≤ 0.072^2 := by
     rw [← neg_sq,neg_sub]
-    exact pow_le_pow_left₀ (by linarith [u.bg.2,u.bl.1])
-      (by linarith [u.bl.2,u.bg.1]) 2
+    exact pow_le_pow_left₀ (by linarith [u.bg.2,h.1])
+      (by linarith [h.2,u.bg.1]) 2
   have C := mul_le_mul a b (by norm_num) (by linarith)
   have D := mul_le_mul u.bh.1 d (by norm_num) (by linarith [u.bh.1])
   have E := pow_le_pow_left₀ (by norm_num) d 2

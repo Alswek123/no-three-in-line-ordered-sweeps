@@ -6,7 +6,7 @@
 
 [中文进展与验证范围](checkerboard/wide/zh.md)列出了各项结果和复查入口。[Lean 定理](checkerboard/lean/Prellberg.lean)已从[原始题面](checkerboard/lean/Problem.lean)证明猜想 1 的三个极限，包括连续最优值、[有限棋盘转换](checkerboard/lean/bridge.md)和两侧有限界。最新的[有界密度](checkerboard/wide/solid.md)和[有限误差证明稿](checkerboard/wide/finite-rate.md)将四方向和全斜率分数最优值的误差都压到 $O(1/n)$，偶数边长上的误差阶不能再降低。[Lean](checkerboard/lean/FiniteRate.lean)另证四方向上界 $n\alpha+17/(10n)$。对于实际选点，[高容量推广](checkerboard/wide/integer.md)处理每条线至多允许固定的 $k\ge3$ 个点的情形。旧版 PDF 没有收录这些内容。
 
-[两项整数统计量的证明](checkerboard/wide/integer-gap.md)进一步表明，除 $5\times5$ 棋盘上能选出 8 点的颜色外，整数解至多有 $\lfloor n\alpha\rfloor$ 个点。离 $n\alpha$ 至少还差 $10^{-6}/\sqrt n$。证明给出了[可复算的代数和枚举检查](checkerboard/wide/integer_gap.py)。
+[整数上界](checkerboard/wide/signed.md)已经过 [Lean](checkerboard/lean/IntegerGap.lean) 验证。除 $5\times5$ 棋盘上能选出 8 点的颜色外，整数解离 $n\alpha$ 超过 $1/(3000\sqrt n)$。[周期修正证明稿](checkerboard/wide/periodic.md)给出一个密度约为 0.20685% 的边长集合，两种颜色在这些尺寸上都必须比 $\lfloor n\alpha\rfloor$ 再少至少一个点。另见[分母的典型大小](checkerboard/wide/typical.md)和[边长 23 奇色的 35 点构造](checkerboard/boards/README.md)。
 
 [有序选点法的新上限](sweeps/terminal/README.md)针对普通棋盘。密度具有正方形的八种对称性时，无论怎样安排顺序，文中两项条件都不能同时支持 $1.595n$ 的目标。另有[离散棋盘的两个版本](sweeps/terminal/discrete.md)。它们限制这类证明方法的效果，不能直接用作一般无三点共线问题的上界。
 

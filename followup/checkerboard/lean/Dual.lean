@@ -12,11 +12,13 @@ structure Profile where
   bp : 0.211 ≤ p ∧ p ≤ 0.212
   bh : 0.063 ≤ h ∧ h ≤ 0.064
   bg : 0.724 ≤ g ∧ g ≤ 0.725
-  bl : 0.795 ≤ l ∧ l ≤ 0.796
-  eq : (1-2*h-l)^2 - (g-l)^2 = h^2/4
+  bl : 0.775 ≤ l ∧ l ≤ 0.820
+
 
 namespace Profile
 variable (u : Profile)
+
+def balanced : Prop := (1-2*u.h-u.l)^2 - (u.g-u.l)^2 = u.h^2/4
 
 def c := (1+u.p)/2-u.h
 def d := (1+u.p)/2+u.h
@@ -102,10 +104,12 @@ theorem raw_le (x : ℝ) (hx : x ≤ 2*u.l-u.g) : u.rawQ x ≤ u.priceQ x := by
 theorem line_le (x : ℝ) : u.lineQ x ≤ u.priceQ x :=
   le_trans (le_max_right _ _) (le_max_left _ _)
 
+def targetQ := u.target + ((1-2*u.h-u.l)^2 - (u.g-u.l)^2 - u.h^2/4)/2
+
 theorem contact (x z : ℝ) : u.leftP x + u.rightP z + u.rawQ (x+z-1) + u.rawQ (1+x-z) =
-    u.target := by
-  unfold leftP rightP target lineP lineQ rawQ c d j
-  linear_combination u.eq/2
+    u.targetQ := by
+  unfold targetQ leftP rightP target lineP lineQ rawQ c d j
+  ring
 
 theorem linear_contact (x z : ℝ) : u.lineP x + u.lineP z + u.lineQ (x+z-1) = u.target := by
   unfold target lineP lineQ c

@@ -1,0 +1,8 @@
+PASS equation (6), number of strict floor improvements up to 1000000 2057
+First six (side, excluded count) [(1536, 2422), (1907, 3007), (2304, 3633), (3072, 4844), (3469, 5470), (3840, 6055)]
+Exact (4) 768 0 K 1211 ordinary slack * 1e9 floored -202883 rejection margin * 1e9 floored 1020669
+Exact (4) 768 1 K 1211 ordinary slack * 1e9 floored -202883 rejection margin * 1e9 floored 1020669
+Exact (4) 1536 0 K 2422 ordinary slack * 1e9 floored -9212 rejection margin * 1e9 floored 1531076
+Exact (4) 1536 1 K 2422 ordinary slack * 1e9 floored -9212 rejection margin * 1e9 floored 1531076
+Exact (4) 1907 0 K 3007 ordinary slack * 1e9 floored 1636438 rejection margin * 1e9 floored 841737
+Exact (4) 1907 1 K 3007 ordinary slack * 1e9 floored 1557913 rejection margin * 1e9 floored 925799

@@ -34,7 +34,10 @@ def main (args : List String) : IO Unit := do
   let env ← importModules deps {} (trustLevel := 0)
   let targets := [`Prellberg.conjecture_one, `Prellberg.uniform_bound, `Prellberg.refined_upper,
     `Prellberg.Conic.no_three, `Prellberg.Conic.count, `Prellberg.Conic.monochrome,
-    `Prellberg.integer_upper, `Prellberg.infinitely_many_boards]
+    `Prellberg.integer_upper, `Prellberg.infinitely_many_boards, `Prellberg.Board22.bounds,
+    `Prellberg.Board23.odd_lower, `Prellberg.Board23.bounds,
+    `Prellberg.denominator_bound, `Prellberg.gap_numerical, `Prellberg.gap_four,
+    `Prellberg.integer_gap, `Prellberg.five]
   for m in `Prellberg.conjectureOne :: targets do
     if env.contains m then throw <| IO.userError s!"already present {m}"
   IO.println s!"Local modules {names.length}, kernel declarations {additions.size}, unsafe/partial compiler auxiliaries skipped {skipped}"
@@ -50,4 +53,4 @@ def main (args : List String) : IO Unit := do
     unless ax.size == 3 && ax.contains `propext && ax.contains `Classical.choice && ax.contains `Quot.sound do
       throw <| IO.userError s!"unexpected axiom set {ax}"
     IO.println s!"Replayed {name}, axioms {ax}"
-  IO.println "PASS kernel replay of the three limits, finite bounds and integer results"
+  IO.println "PASS kernel replay of the three limits, integer gap, denominator and board bounds"
