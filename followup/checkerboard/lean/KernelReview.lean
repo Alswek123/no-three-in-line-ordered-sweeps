@@ -37,7 +37,13 @@ def main (args : List String) : IO Unit := do
     `Prellberg.integer_upper, `Prellberg.infinitely_many_boards, `Prellberg.Board22.bounds,
     `Prellberg.Board23.odd_lower, `Prellberg.Board23.bounds,
     `Prellberg.denominator_bound, `Prellberg.gap_numerical, `Prellberg.gap_four,
-    `Prellberg.integer_gap, `Prellberg.five]
+    `Prellberg.integer_gap, `Prellberg.five,
+    `Prellberg.Board40.four, `Prellberg.Board40.bound,
+    `Prellberg.Board40.value, `Prellberg.Board40.strict_floor,
+    `Prellberg.More.lower24even, `Prellberg.More.lower25odd, `Prellberg.More.lower28even,
+    `Prellberg.Four.exact22even, `Prellberg.Four.exact23even, `Prellberg.Four.exact23odd, `Prellberg.Four.exact28even, `Prellberg.Four.exact33odd, `Prellberg.Four.exact40even,
+    `Prellberg.periodic_cut,
+    `Prellberg.bounded_gaps_four, `Prellberg.bounded_gaps, `Prellberg.board1907]
   for m in `Prellberg.conjectureOne :: targets do
     if env.contains m then throw <| IO.userError s!"already present {m}"
   IO.println s!"Local modules {names.length}, kernel declarations {additions.size}, unsafe/partial compiler auxiliaries skipped {skipped}"
@@ -53,4 +59,4 @@ def main (args : List String) : IO Unit := do
     unless ax.size == 3 && ax.contains `propext && ax.contains `Classical.choice && ax.contains `Quot.sound do
       throw <| IO.userError s!"unexpected axiom set {ax}"
     IO.println s!"Replayed {name}, axioms {ax}"
-  IO.println "PASS kernel replay of the three limits, integer gap, denominator and board bounds"
+  IO.println "PASS kernel replay of the three limits, integer gap, denominator, bounded gaps and board bounds"

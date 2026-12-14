@@ -100,9 +100,50 @@ Checking IntegerGap
 'Prellberg.five' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Prellberg.gap_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Prellberg.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS triangles.txt Prellberg Conjecture 1, integer gap, denominator and board bounds
+Checking LinePrices
+Checking PointTable
+Checking Board40
+'Prellberg.Board40.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.Board40.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Value40
+'Prellberg.Board40.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.Board40.strict_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MoreBoards
+'Prellberg.More.lower24even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.More.lower25odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.More.lower28even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FourSets
+Checking FourTables
+'Prellberg.Four.exact22even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.Four.exact23even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.Four.exact23odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.Four.exact28even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.Four.exact33odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.Four.exact40even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CircleCost
+Checking CircleSum
+Checking Defect
+Checking Slot
+Checking TwoDistances
+Checking Transition
+Checking SlotSum
+Checking MovingP
+Checking MovingQ
+Checking DerivativeBill
+Checking CircularCut
+'Prellberg.periodic_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Enclosure
+Checking Forced
+Checking TwoJumps
+Checking Later
+Checking Early
+Checking Syndetic
+'Prellberg.bounded_gaps_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.bounded_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.board1907' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS triangles.txt Prellberg Conjecture 1, integer gap, denominator, bounded gaps and board bounds
 Checking proof terms against the library environment
-Local modules 63, kernel declarations 1619, unsafe/partial compiler auxiliaries skipped 2819
+Local modules 87, kernel declarations 2048, unsafe/partial compiler auxiliaries skipped 5357
 Replayed Prellberg.conjecture_one, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Prellberg.uniform_bound, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Prellberg.refined_upper, axioms #[propext, Quot.sound, Classical.choice]
@@ -119,4 +160,21 @@ Replayed Prellberg.gap_numerical, axioms #[propext, Quot.sound, Classical.choice
 Replayed Prellberg.gap_four, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Prellberg.integer_gap, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Prellberg.five, axioms #[propext, Quot.sound, Classical.choice]
-PASS kernel replay of the three limits, integer gap, denominator and board bounds
+Replayed Prellberg.Board40.four, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.Board40.bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.Board40.value, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.Board40.strict_floor, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.More.lower24even, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.More.lower25odd, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.More.lower28even, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.Four.exact22even, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.Four.exact23even, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.Four.exact23odd, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.Four.exact28even, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.Four.exact33odd, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.Four.exact40even, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.periodic_cut, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.bounded_gaps_four, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.bounded_gaps, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.board1907, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the three limits, integer gap, denominator, bounded gaps and board bounds

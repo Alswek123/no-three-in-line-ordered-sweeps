@@ -35,7 +35,13 @@ def verify(name,exe=None,threads=8):
     k,A,B,mass,capacity,digest = check(table)
     require(digest==expected,'wrong table')
     require(mass>goal and capacity<2,'mass or capacity')
-    lines = (here/(name+'.txt')).read_text().splitlines()
+    record(table, k, A, B, d0, n0, D**2/2, exe, threads)
+    print('PASS monochrome mass >', goal)
+
+
+def record(table, k, A, B, d0, n0, factor, exe=None, threads=8):
+    """Check the common angular calculation, then apply the lattice factor."""
+    lines = table.with_suffix('.txt').read_text().splitlines()
     require(lines[0]==f'mass {A}/{B}','header')
     d,n = d0,n0
     count = (k*d)**2
@@ -61,11 +67,11 @@ def verify(name,exe=None,threads=8):
     pi_lo = Q(3141592,10**6)
     require(pi_lo<16*arctan_inv(5,6)-4*arctan_inv(239,3),'Machin bound')
     kernel = 3*largest/pi_lo**2
-    risk = kernel*D**2/2
-    require(risk<kernel<1,'risk')
+    risk = kernel*factor
+    require(0<risk<=kernel<1,'risk')
     print('visits',visits,'leaves',leaves)
     print('K <',kernel,'R coefficient <',risk)
-    print('PASS arithmetic for the stored record, mass >',goal,flush=True)
+    print('PASS arithmetic for the stored record',flush=True)
     if exe:
         replay(exe,threads,table,d0,n0,lines)
     else:

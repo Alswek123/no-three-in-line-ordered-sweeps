@@ -6,7 +6,9 @@
 
 **Update, 14 December.** See the [Lean proof of Prellberg’s Conjecture 1, from the finite LP through all three limits](lean/README.md), the [direct transfer via prices](lean/bridge.md), the [all-slope witness](wide/README.md), and [higher line capacities for actual points](wide/integer.md). The new witness gives $\lambda_\infty=\lambda=\alpha$ and $P(n,\varepsilon)=\alpha n+O(1)$. A further [bounded construction](wide/solid.md) leads to $P(n,\varepsilon)=\alpha n+O(1/n)$ in the [refined paper argument](wide/finite-rate.md). The one-sided estimate $L\le n\alpha+17/(10n)$ is also [formalized](lean/FiniteRate.lean). The older numerical bounds below remain useful independent checks.
 
-[Integer theorem and denominator obstruction](wide/signed.md) · [Periodic correction](wide/periodic.md) · [Typical denominators](wide/typical.md) · [Finite boards](boards/README.md)
+[Integer theorem and denominator obstruction](wide/signed.md) · [Periodic correction](wide/periodic.md) · [Typical denominators](wide/typical.md) · [Finite boards](boards/README.md) · [Bounded gaps](wide/gaps.md) · [Two residues](wide/parity-cut.md)
+
+**[Overview and verification map](results.md)** · [Exhaustive searches at 22 and 23](boards/solver/README.md) · [Rational optimum tables](boards/fractional/README.md) · [One integer line at 40](boards/forty.md)
 
 ## 1. Question and answer
 

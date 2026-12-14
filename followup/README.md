@@ -4,11 +4,15 @@
 
 ## 12 月 14 日的验证与推广
 
-[中文进展与验证范围](checkerboard/wide/zh.md)列出了各项结果和复查入口。[Lean 定理](checkerboard/lean/Prellberg.lean)已从[原始题面](checkerboard/lean/Problem.lean)证明猜想 1 的三个极限，包括连续最优值、[有限棋盘转换](checkerboard/lean/bridge.md)和两侧有限界。最新的[有界密度](checkerboard/wide/solid.md)和[有限误差证明稿](checkerboard/wide/finite-rate.md)将四方向和全斜率分数最优值的误差都压到 $O(1/n)$，偶数边长上的误差阶不能再降低。[Lean](checkerboard/lean/FiniteRate.lean)另证四方向上界 $n\alpha+17/(10n)$。对于实际选点，[高容量推广](checkerboard/wide/integer.md)处理每条线至多允许固定的 $k\ge3$ 个点的情形。旧版 PDF 没有收录这些内容。
+[中文进展与验证范围](checkerboard/wide/zh.md)列出了各项结果和复查入口。另有[英文成果摘要](checkerboard/results.md)。[Lean 定理](checkerboard/lean/Prellberg.lean)已从[原始题面](checkerboard/lean/Problem.lean)证明猜想 1 的三个极限，包括连续最优值、[有限棋盘转换](checkerboard/lean/bridge.md)和两侧有限界。最新的[有界密度](checkerboard/wide/solid.md)和[有限误差证明稿](checkerboard/wide/finite-rate.md)将四方向和全斜率分数最优值的误差都压到 $O(1/n)$，偶数边长上的误差阶不能再降低。[Lean](checkerboard/lean/FiniteRate.lean)另证四方向上界 $n\alpha+17/(10n)$。对于实际选点，[高容量推广](checkerboard/wide/integer.md)处理每条线至多允许固定的 $k\ge3$ 个点的情形。旧版 PDF 没有收录这些内容。
 
 [整数上界](checkerboard/wide/signed.md)已经过 [Lean](checkerboard/lean/IntegerGap.lean) 验证。除 $5\times5$ 棋盘上能选出 8 点的颜色外，整数解离 $n\alpha$ 超过 $1/(3000\sqrt n)$。[周期修正证明稿](checkerboard/wide/periodic.md)给出一个密度约为 0.20685% 的边长集合，两种颜色在这些尺寸上都必须比 $\lfloor n\alpha\rfloor$ 再少至少一个点。另见[分母的典型大小](checkerboard/wide/typical.md)和[边长 23 奇色的 35 点构造](checkerboard/boards/README.md)。
 
+[Lean 的区间定理](checkerboard/wide/gaps.md)保证任意连续 1,933 个正整数边长中都有两种颜色同时达不到 $\lfloor n\alpha\rfloor$ 的例子。[两项余数](checkerboard/wide/parity-cut.md)把可排除集合的密度提高到约 0.2385%。[22 阶的两套穷举](checkerboard/boards/solver/README.md)给出最优值 33，23 阶的两种颜色都是 35。这两项的最终排除步骤依赖计算机穷举。[40 阶](checkerboard/boards/forty.md)只需一条线的权重为整数就能排除 63，这一步已形式化。
+
 [有序选点法的新上限](sweeps/terminal/README.md)针对普通棋盘。密度具有正方形的八种对称性时，无论怎样安排顺序，文中两项条件都不能同时支持 $1.595n$ 的目标。另有[离散棋盘的两个版本](sweeps/terminal/discrete.md)。它们限制这类证明方法的效果，不能直接用作一般无三点共线问题的上界。
+
+[方案数的下界](count/README.md)利用有序选点过程的熵来计算。在普通棋盘上恰好选 $n$ 点，合法方案数的自然对数除以 $n\log n$ 后，下极限至少为 $1-422709/(156250\pi^2)>0.72589$。均匀 Guy–Kelly 估计对应的系数约为 0.69604。计算辅助证明将对数差为正且达到 $n\log n$ 量级的结论扩展到普通棋盘点数与边长之比至多为 1.532 的固定正比值，指定一种颜色时覆盖到 1.114。这里不涉及猜测的临界比值。
 
 ## 整数选点的新进展
 

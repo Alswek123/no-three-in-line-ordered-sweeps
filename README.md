@@ -10,6 +10,10 @@ The [formal theorem](followup/checkerboard/lean/Prellberg.lean) proves all three
 
 A [Lean-checked integer upper bound](followup/checkerboard/wide/signed.md) gives $K<n\alpha-1/(3000\sqrt n)$ with just one exceptional board and colour. A [second frequency](followup/checkerboard/wide/periodic.md) rules out the ordinary floor on a set of density greater than 0.00206. See also the [common denominators](followup/checkerboard/wide/typical.md) and [a 35-point set on the odd colour at side 23](followup/checkerboard/boards/README.md). A [second ordered sweep](followup/mono/README.md) yields a proposed $1.146n$ lower bound for either checkerboard colour. The [terminal-point argument](followup/sweeps/terminal/README.md) bounds the symmetric-density **method** on the full square strictly below 1.595 for every clock. See the individual notes for the exact hypotheses and checks.
 
+**[Checkerboard results and verification map](followup/checkerboard/results.md)** · [Bounded gaps in Lean](followup/checkerboard/wide/gaps.md) · [Strengthened density](followup/checkerboard/wide/parity-cut.md) · [Exhaustive searches at sides 22 and 23](followup/checkerboard/boards/solver/README.md) · [Exact LP table](followup/checkerboard/boards/fractional/README.md) · [One integer line at side 40](followup/checkerboard/boards/forty.md)
+
+A [counting argument](followup/count/README.md) gives a lower bound on the number of sets of a given size using the entropy of the sweep. At size $n$ on the full grid the proposed lower coefficient for the log-count in units of $n\log n$ is greater than 0.72589 by an analytic calculation. The [computational extension](followup/count/certificates.md) treats every fixed density up to 1.532. This leaves the Guy–Kelly critical regime open.
+
 ## Proposed proof of Prellberg's four-direction LP conjecture
 
 [Six-page manuscript](followup/checkerboard/exact/checkerboard.pdf) · [Proof and exact certificate](followup/checkerboard/exact/README.md) · [中文说明](followup/checkerboard/exact/zh.md)

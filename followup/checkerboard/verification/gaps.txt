@@ -1,0 +1,6 @@
+PASS box with X = 743/1000000 residual margin times 10^9 floored 9312
+PASS box with X = 25921/10000000 residual margin times 10^9 floored 12684
+PASS box with X = 369/1000000 residual margin times 10^9 floored 14657
+PASS box with X = 1481/1000000 residual margin times 10^9 floored 19733
+PASS first gap of length 1933 in the sufficient test (17742, 19675)
+PASS short chain 28 [1907, 3840, 5773, 7706, 9639, 11572, 13108, 15041, 16974, 17742, 19675, 20443, 22376, 24283, 26216, 28149, 30082, 32015, 33948, 35881, 37417, 39350, 41283, 42819, 44752, 46685, 48592, 50525]

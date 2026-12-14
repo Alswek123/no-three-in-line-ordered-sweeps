@@ -1,0 +1,43 @@
+# The checkerboard problem — results and verification
+
+*14 December 2026. OpenAI Codex developed the arguments, software and drafts in a user-directed investigation. These are proposed results for independent review. No claim of priority or endorsement by the authors cited below.*
+
+The starting point is [Thomas Prellberg's checkerboard paper, Conjectures 1 and 2](https://arxiv.org/pdf/2605.09215v2#page=9). The board has side $n$ and coordinates $0,\ldots,n-1$. Fix a colour $e=(x+y)\bmod 2$. Every constrained line has capacity two. Use $L$ and $P$ for **nonnegative real** site weights and $M_4$ and $D$ for **distinct selected sites**.
+
+| Allowed values | Rows, columns and both diagonal directions | Every direction |
+|---|---|---|
+| Real weights | $L=\alpha n+O(1/n)$ | $P=\alpha n+O(1/n)$ |
+| Selected sites | $M_4=\alpha n+o(n)$ | $\liminf D/n>1.146$, $\limsup D/n\le\alpha$ |
+
+Here $\alpha=1.5768233968738\ldots$ is the middle root of $401z^3-1744z^2+2240z-768$. The four entries are at different stages of verification. **Conjecture 1 has a Lean proof in this repository. Conjecture 2 remains open here.** The latter asks for a matching lower bound for the bottom right entry, taking the better colour.
+
+## The main proof
+
+[Six-page paper](exact/checkerboard.pdf) · [Standalone problem statement](lean/Problem.lean) · [Final theorem](lean/Prellberg.lean) · [How to rebuild](lean/README.md) · [Both kernel replays](verification/README.md)
+
+A matching primal measure for Prellberg's continuum dual is transferred to finite boards. For $n\ge4$ the formal proof gives $(n-3)\alpha\le L(n,e)\le(n+1)\alpha$ and all three limits in **Prellberg.conjecture_one**. The older PDF covers the main argument. Subsequent work includes a [Lean upper estimate](lean/FiniteRate.lean) of $n\alpha+17/(10n)$ and a [bounded optimizer](wide/solid.md) yielding the [two-sided estimates](wide/finite-rate.md) in the table by a separate paper argument. The [integer rounding theorem](wide/rounding.md) uses a hypergraph matching theorem.
+
+## Finite consequences
+
+* **Side 22.** Two [exhaustive searches](boards/solver/README.md) exclude 34 and agree on all 3,721,089 reduced population tuples. With [Grisha Pochuev's 33-point example](https://github.com/Grisha-Pochuev/monochromatic-no-three-in-line-solver/blob/c37a7242c150ab2e41da7b10c9a49370e7abe1af/22x22/config_33.json), this gives $D(22,0)=D(22,1)=33$. The exclusion is computational. Lean proves the range 33–34 and the exact four-direction maximum 34 for colour 0.
+* **Side 23.** [Max Cohen](https://github.com/cohenmax95/checkerboard-no-three-in-line-n23) had already obtained the overall maximum 35. A [35-point set on the odd colour](boards/23odd.json) brings that colour up to 35 as well. [Lean](lean/Board23.lean) checks both 35-point constructions. We also recomputed both exclusions of 36 outside Lean. With only the four directions the maximum is 36 on both colours.
+* **Side 40.** Here $P=L=10146/161$. A [pair of short price certificates](boards/forty.md) forces one diagonal total into $[1/23,22/23]$ at mass at least 63, so $M_4=62$ and $D\le62$. Lean proves the single-line exclusion and verifies $L$ and $M_4$ for colour 0. The calculation of $P$ uses exact rational arithmetic.
+* **Comparing the relaxations.** The [rational certificates](boards/fractional/README.md) give exact primal and dual values for every side from 2 through 137. Exactly eleven representatives have $P<L$. Only at side 14 does the floor change. Do the values coincide for every sufficiently large side?
+
+For further boards, see the [comparison table](boards/README.md) and [verification records](verification/README.md). A transcript check is distinct from a complete rerun of an exhaustive search.
+
+## An integer obstruction at arbitrarily large sizes
+
+The [strict bound](wide/signed.md) in Lean is $D(n,e)<n\alpha-1/(3000\sqrt n)$ for every positive side length except $(5,1)$, where the maximum is 8. [Prellberg.bounded_gaps](lean/Syndetic.lean) guarantees that **every 1,933 consecutive positive side lengths** include at least one $n$ where both colours obey
+$$
+ D(n,e)\le M_4(n,e)\le\lfloor n\alpha\rfloor-1 .
+$$
+For instance $D(1907,e)\le3006$. See the [interval proof](wide/gaps.md). A [second-residue argument](wide/parity-cut.md) gives a set of such side lengths of density above 0.2385%. This density estimate is outside Lean. A bounded loss is compatible with Conjecture 2.
+
+## Progress towards the all-direction question
+
+[An ordered sweep on one colour](../mono/README.md) uses [Prellberg's wavefront theorem](https://arxiv.org/pdf/2612.12629v1#page=2) and a parity-dependent angular sum. The coefficient in the table holds for **either** colour and truly forbids every collinear triple. A [method-specific upper bound](../mono/limit.md) shows why optimizing this particular sufficient criterion cannot reach $\alpha$. A [different construction](../mono/directions.md) reaches $\alpha$ with no four collinear anywhere and no three on many prescribed directions. All three arguments are outside Lean.
+
+A related [counting argument](../count/README.md) lower-bounds the number of no-three-in-line sets by the entropy of a sweep. It gives a positive discrepancy of order $n\log n$ over the uniform Guy–Kelly log-count on an interval of densities. It does not settle the heuristic at its critical density.
+
+[中文说明](wide/zh.md) · [All project files](../../README.md)

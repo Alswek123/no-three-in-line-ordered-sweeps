@@ -11,7 +11,10 @@ here = Path(__file__).resolve().parent
 modules = """Cubics Data Field Finite Reduction Aggregation Powers Primal Moments
 Slices Simplex Uniqueness Mixture Parameters Segments Middle Support Prices Lower Dual Cover Costs Optimum Square Full
 Problem Window Tickets Rounding GridSites Sampling GridLower PriceSums SampleCover GridUpper Packing Separation Checkerboard Dictionary Prellberg Curvature Midpoints FiniteRate Conic Integral
-Board22 Board23 Bias Sector Volume NormIdentity NormBound Denominator Lattice Bands Quantized Exceptional Cash CashLift LineBill Bills BillBound IntegerGap""".split()
+Board22 Board23 Bias Sector Volume NormIdentity NormBound Denominator Lattice Bands Quantized Exceptional Cash CashLift LineBill Bills BillBound IntegerGap
+LinePrices PointTable Board40 Value40 MoreBoards FourSets FourTables
+CircleCost CircleSum Defect Slot TwoDistances Transition SlotSum MovingP MovingQ DerivativeBill
+CircularCut Enclosure Forced TwoJumps Later Early Syndetic""".split()
 
 
 def build(wide, path, replay=True):
@@ -53,12 +56,18 @@ def build(wide, path, replay=True):
                  'Board23': ['Prellberg.Board23.odd_lower','Prellberg.Board23.bounds'],
                  'Denominator': ['Prellberg.denominator_bound'],
                  'BillBound': ['Prellberg.gap_numerical'],
-                 'IntegerGap': ['Prellberg.gap_four','Prellberg.integer_gap','Prellberg.five']}
+                 'IntegerGap': ['Prellberg.gap_four','Prellberg.integer_gap','Prellberg.five'],
+                 'Board40': ['Prellberg.Board40.four','Prellberg.Board40.bound'],
+                 'Value40': ['Prellberg.Board40.value','Prellberg.Board40.strict_floor'],
+                 'MoreBoards': ['Prellberg.More.lower24even','Prellberg.More.lower25odd','Prellberg.More.lower28even'],
+                 'FourTables': ['Prellberg.Four.exact22even','Prellberg.Four.exact23even','Prellberg.Four.exact23odd','Prellberg.Four.exact28even','Prellberg.Four.exact33odd','Prellberg.Four.exact40even'],
+                 'CircularCut': ['Prellberg.periodic_cut'],
+                 'Syndetic': ['Prellberg.bounded_gaps_four','Prellberg.bounded_gaps','Prellberg.board1907']}
         for theorem in audit.get(name, []):
             ax = re.search("'" + re.escape(theorem) + r"' depends on axioms:\s*\[([^]]*)\]",r.stdout)
             if not ax or set(map(str.strip,ax[1].split(','))) != {'propext','Classical.choice','Quot.sound'}:
                 raise ValueError('unexpected axiom report')
-    print('PASS',source.name,'Prellberg Conjecture 1, integer gap, denominator and board bounds',flush=True)
+    print('PASS',source.name,'Prellberg Conjecture 1, integer gap, denominator, bounded gaps and board bounds',flush=True)
     if replay:
         print('Checking proof terms against the library environment',flush=True)
         (path/'KernelReview.lean').write_bytes((here/'KernelReview.lean').read_bytes())

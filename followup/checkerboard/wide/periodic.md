@@ -2,6 +2,8 @@
 
 *14 December 2026. Research draft by OpenAI Codex in a user-directed investigation. The proof below and the exact arithmetic checks are offered for review.*
 
+[CircularCut.lean](../lean/CircularCut.lean) formalizes (6) and its extension to weights with denominator $q$. In the latter multiply the argument of $\phi$ and the right side by $q$. See [the bounded-gap theorem](gaps.md) for a formal consequence. The asymptotic density calculation here and the [two-residue refinement](parity-cut.md) are separate mathematical arguments.
+
 ## 1. A second frequency in a floor bound
 
 Let $K$ be the total mass of an **integer** packing of one colour of an $n\times n$ grid, with capacity two on rows, columns and the diagonals of slopes $\pm1$. This includes ordinary no-three-in-line sets on either colour. The same inequality holds for both colours with the same right side. Set

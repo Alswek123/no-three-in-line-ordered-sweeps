@@ -2,9 +2,22 @@ PASS n=23 e=1 k=35 unique lines=595 triples=6545
 Absolute determinant range 2 372
 PASS n=24 e=0 k=36 unique lines=630 triples=7140
 Absolute determinant range 2 432
+PASS n=25 e=1 k=38 unique lines=703 triples=8436
+Absolute determinant range 2 458
+PASS n=26 e=0 k=39 unique lines=741 triples=9139
+Absolute determinant range 2 498
+PASS n=27 e=0 k=41 unique lines=820 triples=10660
+Absolute determinant range 2 520
+PASS n=27 e=1 k=41 unique lines=820 triples=10660
+Absolute determinant range 2 622
+PASS n=28 e=0 k=42 unique lines=861 triples=11480
+Absolute determinant range 2 576
 PASS four directions only n=22 e=0 k=34 other collinear triples=41
 PASS four directions only n=23 e=0 k=36 other collinear triples=40
 PASS four directions only n=23 e=1 k=36 other collinear triples=34
+PASS four directions only n=28 e=0 k=44 other collinear triples=53
+PASS four directions only n=33 e=1 k=52 other collinear triples=84
+PASS four directions only n=40 e=0 k=62 other collinear triples=78
 PASS identical odd-colour coordinates in Lean
 PASS n=23 e=0 k=35 unique lines=595 triples=6545
 Absolute determinant range 2 390

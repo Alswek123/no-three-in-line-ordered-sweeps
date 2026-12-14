@@ -1,0 +1,8 @@
+PASS mean between 2385012766267 and 2385012766268 in units 10^-15
+PASS peak between 3765557451885 and 3765557451886 in units 10^-15
+PASS unused capacity cells 74
+PASS 31 nonempty basic cells, phase subdivisions 297
+PASS through 1000000 new 2370 old 2057 union 2373
+First five additional (side, excluded count) [(2675, 4218), (5376, 8477), (11943, 18832), (16577, 26139), (18510, 29187)]
+Exact cut 2675 0 K 4218 margin * 1e9 floored 854062
+Exact cut 2675 1 K 4218 margin * 1e9 floored 1736113

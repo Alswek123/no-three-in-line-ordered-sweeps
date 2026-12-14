@@ -1,0 +1,31 @@
+python -B -S verify_records.py
+PASS transcript primary22 COMPLETE 8192 3727980 337835322441
+PASS transcript audit22 EXCLUDED 8192 3721089 3721089 211074932241 121754253887
+PASS transcript even23 EXCLUDED 256 9444 9444 6235657941 3694124481
+PASS transcript odd23 EXCLUDED 1024 50159 50159 21606524400 12881311904
+PASS transcript even28 EXCLUDED 512 11128 11128 14435632049 8245968046
+PASS transcript odd33 EXCLUDED 256 34503 34503 631145992 346502734
+PASS transcript even40 EXCLUDED 64 19207 19207 230038 112760
+python -B -S sanity.py
+PASS prices 22 0 target 34 unit 187 vacancy budget 112
+PASS prices 23 0 target 36 unit 223 vacancy budget 32
+PASS prices 23 1 target 36 unit 17 vacancy budget 4
+PASS prices 33 1 target 52 unit 338 vacancy budget 8
+PASS prices 40 0 target 63 unit 322 vacancy budget 6
+PASS prices 28 0 target 44 unit 347 vacancy budget 34
+PASS ten positive searches, all determinants and line populations
+PASS rejected omitted block
+PASS rejected repeated block
+PASS rejected changed digest
+PASS rejected wrong target
+PASS rejected overlapping shards
+Fresh compile, -O3 -ftrapv without native tuning
+PASS complete replay controls
+PASS complete replay cross
+PASS replay primary22 PARTIAL 8 3644 326188621
+PASS replay audit22 PARTIAL 10 4550 4550 257784828 148767615
+PASS replay even23 PARTIAL 4 148 148 94885522 56241172
+PASS replay odd23 PARTIAL 6 294 294 130760465 77989798
+PASS replay even28 PARTIAL 5 110 110 112251644 64512360
+PASS replay odd33 PARTIAL 4 540 540 9853766 5438697
+PASS replay even40 EXCLUDED 64 19207 19207 230038 112760

@@ -1,0 +1,6 @@
+primary emitted 3727980
+primary orbits 3721089
+marginals 3604829 3980 340
+projections 1143 7810053
+secondary canonical 3721089
+PASS exact equality as sorted tuple sets
