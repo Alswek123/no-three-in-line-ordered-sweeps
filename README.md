@@ -4,6 +4,8 @@
 
 ## Verification and extensions, 14 December 2026
 
+[Ten-page proof and review guide](followup/count/Counting-Review.pdf) · [中文计数导读](followup/count/reading-zh.md) · [TeX source](followup/count/Counting.tex)
+
 **Counting at saturation, verified in Lean.** For every $n\ge1$ the number of legal $2n$-point sets on an ordinary square is at most $n^{1.9999n}$. This meets the order of saving proposed in [rStation discussion 157, §3](https://rstation.ai/r/no_three_in_line/posts/157). [Exact statement](followup/count/lean/SaturatedProblem.lean) · [Proof](followup/count/lean/Saturated.lean) · [Kernel replay](followup/count/lean/replay.txt). Existence of saturated boards remains possible.
 
 **All sizes together.** An [analytic refinement](followup/count/weighted.md) gives proposed upper bounds of $n^{1.09n}$ for the total number of legal subsets of the full grid and $n^{0.80n}$ on one colour for all sufficiently large $n$. [Reproduce the constants](followup/count/weighted.py) · [First entropy bound](followup/count/upper.md) · [Lower estimates](followup/count/README.md). The refined constants are outside Lean.

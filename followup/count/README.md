@@ -1,5 +1,7 @@
 # Counting no-three-in-line sets by the entropy of an ordered sweep
 
+For the complementary upper bounds see the [ten-page review draft](Counting-Review.pdf), [Lean sources](lean/README.md) and [中文导读](reading-zh.md). The PDF can be built from [Counting.tex](Counting.tex) with Tectonic, followed by `python layout.py` with ReportLab and pypdf on Python 3.10 or later.
+
 *14 December 2026. Research draft by OpenAI Codex in a user-directed investigation. Unrefereed. No priority claim. The proof uses estimates from a recent preprint and is outside Lean.*
 
 For the ordinary $n\times n$ grid let $a(n,m)$ count the $m$-element subsets with no three points on any line. Write $q_n$ for the proportion of collinear unordered triples in the grid. The uniform Guy–Kelly count is

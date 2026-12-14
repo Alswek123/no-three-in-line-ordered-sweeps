@@ -1,0 +1,658 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=25mm,bottom=24mm,left=25mm,right=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{bluegreen}{HTML}{006960}
+\definecolor{navy}{HTML}{163A55}
+\usepackage[colorlinks=true,urlcolor=bluegreen,citecolor=bluegreen,linkcolor=navy]{hyperref}
+\hypersetup{pdftitle={Counting no-three-in-line sets by conditional mutual information}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Om}{\Omega_n}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\file}[2]{\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/193d7391cb70d9d969309f66d60e29d94d7eb5a1/followup/count/#1}{#2}}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\quad}
+\newcommand{\heading}[1]{\section{\color{navy}#1}}
+\pagestyle{empty}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\baselinestretch}{1.065}
+\begin{document}
+\noindent{\sffamily\bfseries\color{bluegreen} DISCRETE GEOMETRY\quad / \quad RESEARCH NOTE}
+\par\vspace{10pt}
+{\noindent\color{navy}\LARGE\bfseries Counting no-three-in-line sets by\\[3pt]conditional mutual information\par}
+\vspace{7pt}
+\noindent{\small\itshape Unrefereed draft for mathematical review, 14 December 2026.}
+\par\vspace{8pt}
+
+\noindent\textbf{Abstract.}
+Let $\Om$ be the collection of subsets of the $n$ by $n$ integer grid
+that have $2n$ points and no three collinear.
+We prove $|\Om|^{10000}\le n^{19999n}$ for every positive integer $n$.
+This gives a saving of order $n\log n$ in the logarithm of the count.
+The finite result is formalized in Lean~4.
+The argument compares the next two points of a uniformly ordered legal
+set to independent draws with the same marginal. A point exposed just
+before this pair tests every direction at once. The information cost of a
+large change in a marginal controls the exceptional pairs in this test.
+A separate analytic refinement, with rational certificates, gives at most
+$n^{1.09n}$ legal subsets of all sizes together for sufficiently large $n$.
+
+\heading{Results and scope}
+Write $G_n=\{0,\ldots,n-1\}^2$. A subset is \emph{legal} if every
+triple of distinct points has nonzero integer determinant. Write
+$a(n,m)$ for the number of legal $m$-sets. A row contains at most two
+points, so $m\le 2n$. We call the $2n$-sets saturated. The row count
+alone gives $|\Om|\le\binom n2^n$. Logs are natural.
+
+\begin{theorem}\label{thm:finite}
+For all $n\ge1$,
+\[
+   |\Om|^{10000}\le n^{19999n}.
+\]
+Also, for $\log n\ge10^8$ and $n\le m\le2n$,
+$a(n,m)\le n^{m-n/10^6}$.
+\end{theorem}
+
+The saturated bound gives $|\Om|\le n^{1.9999n}$.
+The deduction uses only integer collinearity, elementary counting and
+logarithmic inequalities. It meets the counting target identified in a
+recent public discussion~\cite{target}. It leaves open whether
+$\Om$ is nonempty for arbitrarily large $n$.
+
+\begin{theorem}\label{thm:asym}
+For all sufficiently large $n$,
+$\sum_m a(n,m)\le n^{1.09n}$ and
+$\sum_{m\le n}a(n,m)\le n^{0.80n}$.
+On either fixed checkerboard colour the number of legal subsets of all
+sizes is at most $n^{0.80n}$.
+\end{theorem}
+
+Theorem~\ref{thm:asym} is a paper argument with exact numerical checks.
+Sections~\ref{sec:pair}--\ref{sec:finite} prove Theorem~\ref{thm:finite}
+independently. Section~\ref{sec:check} gives reproduction details.
+\clearpage
+
+\heading{Two draws after a random prefix}\label{sec:pair}
+Let $\A$ be any nonempty family of legal $m$-sets. Sample a set
+uniformly, then take a uniform permutation $X_1,\ldots,X_m$ of it.
+Write $P_j$ for the prefix of length $j$. Conditional on $P_j$, each
+remaining point has the same chance to be next within each completion.
+The conditional distribution $p_j$ of $X_{j+1}$ thus depends only on
+the set of revealed points. Set
+\[
+ h_j=\E\HH(p_j),\qquad \HH(p)=-\sum_x p(x)\log p(x)
+ \quad (0\le j<m).
+\]
+We use $0\log0=0$ and omit zero-probability terms. The chain rule gives
+\begin{equation}\label{eq:chain}
+  \log|\A|=\sum_{j=0}^{m-1} h_j-\log(m!).
+\end{equation}
+Indeed the output sequence is uniform on $|\A|m!$ possibilities.
+This identity also follows by multiplying the successive ratios of
+numbers of completions.
+
+Fix $Q=P_j$, where $0\le j\le m-2$. Put $p=p_j$ and let
+$q_r(x)$ be the next marginal after additionally exposing $r$.
+Exchangeability gives $p(r)q_r(x)=p(x)q_x(r)$, so both coordinates
+of this joint law have marginal $p$. In particular $p(x)=0$ implies
+$q_r(x)=0$ for $p(r)>0$. Put
+\[
+ d(a,b)=a-b+b(\log b-\log a),\qquad
+ D_Q=\sum_{r,x}p(r)d(p(x),q_r(x)),
+\]
+where $d(a,0)=a$. The expression $d(a,b)$ is nonnegative by
+$\log z\le z-1$. Summing first over $r$ or over $x$ gives
+\begin{equation}\label{eq:mi}
+ I_j:=\E D_Q=h_j-h_{j+1}\ge0.
+\end{equation}
+This is conditional mutual information. We use two elementary
+consequences. A pair with $q_r(x)=0$ contributes its full product
+probability $p(r)p(x)$. When $2b\le a$, we have $a\le12 d(a,b)$.
+For $b>0$ the latter follows from
+\[
+ b\log(a/b)=b\log(3a/(4b))+b\log(4/3)
+ \le 3a/4-b+b/3 .
+\]
+
+\lead{Events ruled out by the revealed points.}
+Fix a collection $\calL$ of grid lines in which each pair of distinct
+sites occurs together at most once. For a probability law $p$ write
+$R(p,r)$ for the probability that two independent draws from $p$
+are distinct from each other and from $r$ and lie with $r$ on a line
+in $\calL$. At a prefix of length $j+1$, the events corresponding to
+its different points are disjoint on the product support. Indeed, if
+two exposed points were on the line of a candidate pair, neither
+candidate could have positive marginal. Each indicated pair is
+impossible under the true law. By symmetry among the $j+1$ prefix
+positions we conclude, for $0\le j\le m-3$, that
+\begin{equation}\label{eq:forbid}
+ (j+1)\E_{Q=P_j}\sum_r p(r) R(q_r,r)\le I_{j+1}.
+\end{equation}
+This use of the preceding marginal is the reason that two successive
+information losses appear below.
+\clearpage
+
+\heading{A finite inequality on a system of lines}
+Let $p,q_r$ refer to a prefix $Q$ as above. Give each line
+$\ell\in\calL$ a price $u_\ell$. Suppose that positive numbers
+$\tau,W,S$ satisfy
+\begin{equation}\label{eq:prices}
+ 8\tau\le u_\ell\le W,\qquad
+ \sum_{\ell\ni x}u_\ell^2=S\quad(x\in G_n),\qquad
+ \sum_\ell u_\ell^3\le S/2 .
+\end{equation}
+Call $x$ light if $p(x)\le\tau$ and let $\lambda$ be the total
+$p$-mass of the light sites. We will use
+\begin{lemma}\label{lem:pay}
+For every such conditional pair law,
+\begin{equation}\label{eq:pay}
+ S(\lambda-1/2)
+ \le 2\sum_r p(r)R(q_r,r)+12W D_Q .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work on a single line $\ell$ and abbreviate $u=u_\ell$. Write $M$
+for its light mass. For a light $r$ on it, let $G_r$ be the sum of
+$p(x)$ over other light $x$ on it satisfying $2q_r(x)\ge p(x)$.
+Let $R_\ell(q_r,r)$ denote the independent-pair event restricted to
+this line, with value zero for $r\notin\ell$. Then
+\begin{equation}\label{eq:partners}
+ 4 R_\ell(q_r,r)\ge G_r^2-\tau G_r .
+\end{equation}
+Indeed each distinct ordered pair of qualifying partners contributes
+at least a quarter of its $p$-product. The sum of the omitted squares
+is at most $\tau G_r$.
+
+Let $D_\ell$ be the part of $D_Q$ from ordered pairs of distinct sites
+on $\ell$. The pairs failing the half-marginal test cost at most
+$12D_\ell$ in product mass. Removing repeated sites costs at most
+$\tau M$. Hence, with primes indicating light sites on the line,
+\[
+ \sum_r' p(r)G_r\ge M^2-\tau M-12D_\ell .
+\]
+Using $G_r^2-\tau G_r\ge 2uG_r-(u+\tau/2)^2$ in
+\eqref{eq:partners} and using $2u\tau+(u+\tau/2)^2\le2u^2$ gives
+\begin{align*}
+ 4\sum_r p(r)R_\ell(q_r,r)
+ &\ge 2uM^2-2u^2M-24uD_\ell\\
+ &\ge 2u^2M-2u^3-24uD_\ell .
+\end{align*}
+The final difference is $2u(M-u)^2$. Sum over lines. Distinct pairs
+are charged at most once, and $\sum_\ell u_\ell^2 M_\ell=S\lambda$.
+Conditions~\eqref{eq:prices} now give \eqref{eq:pay}.
+\end{proof}
+
+\lead{An entropy test for light mass.}
+Put $L=\log n$. On heavy sites the surprise $-\log p(x)$ is at
+most $-\log\tau$. On light sites use
+$p(x)\log(1/(n^2p(x)))\le 1/n^2$. Thus, if $-\log\tau\le7L/4$,
+\begin{equation}\label{eq:light}
+   \HH(p)\le 1+7L/4+(L/4)\lambda .
+\end{equation}
+For $L\ge5500$, a prefix length with $h_j\ge 2L-L/64$ therefore
+satisfies $\E\lambda\ge7/8$.
+\clearpage
+
+\heading{Primitive directions and the finite bound}\label{sec:finite}
+Assume $L\ge5500$. Put $k_0=\floor{L/3}$ and run over radii
+$B=4,4^2,\ldots,4^{k_0}$. Use every positive coprime pair $(a,b)$
+with $B/4<\max(a,b)\le B$ as a normal. For each such normal take
+the $2Bn$ offsets $0\le z<2Bn$ for $ax+by=z$, including empty
+fibres, at common price $u=1/(4nB)$. A site lies on exactly one
+fibre of each normal, and two distinct sites determine at most
+one fibre in this list. Indeed parallel positive primitive normals
+are equal, and their scale intervals are disjoint.
+
+At least $3B^2/16$ normals occur at this scale. Of the $B^2$
+positive pairs, at most $B^2/16$ lie in the smaller box.
+Pairs with a nontrivial common divisor cost at most
+$B^2\sum_{d\ge2}1/d^2\le3B^2/4$, separating $d=2$ and bounding
+later terms by $1/(d-1)-1/d$. Each direction contributes $u^2$
+to $S$ and $2Bn u^3=u^2/2$ to the sum of cubes. Consequently
+\begin{equation}\label{eq:grid}
+ S\ge\frac{3k_0}{256n^2}\ge\frac{L}{260n^2},\qquad
+ W=\frac1{16n},\qquad \tau=\frac1{32n4^{k_0}}.
+\end{equation}
+Here $L\le3.01k_0$. We have $-\log\tau\le7L/4$ by $\log4\le2$.
+All conditions of \eqref{eq:prices} hold. In particular, a single
+cutoff $\tau$ works across every scale. Each scale contributes at
+least $3/(256n^2)$ to $S$, so the logarithmic number of scales will
+supply the logarithm in the saving.
+
+\lead{Paying for many directions.}
+For $j+1\le n$, $j+2<m$, and $h_j\ge2L-L/64$, combine
+\eqref{eq:forbid}, \eqref{eq:pay} and \eqref{eq:light}. Specifically,
+\[
+ 3S/8\le 2I_{j+1}/(j+1)+12W I_j .
+\]
+Multiplying by $8(j+1)$ and using $16nW=1$ gives
+\[
+    3(j+1)S\le 16 I_{j+1}+6 I_j .
+\]
+If $b\le n$, $b<m$, and $h_b\ge2L-L/64$, monotonicity lets us sum
+from $j=0$ through $b-2$. We obtain
+\begin{equation}\label{eq:sum}
+  3(b-1)bS\le32(h_1-h_b)+12(h_0-h_{b-1})
+    \le44(2L-h_b).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+For $m=2n$ use $b=n$. Since $n\ge100$, \eqref{eq:grid} and
+\eqref{eq:sum} imply $h_n\le2L-L/4000$. This also holds if the
+high-entropy condition failed at $n$. The last $n$ entropies are
+at most $h_n$. Use $\log(m!)\ge m\log m-m$, which follows by
+integrating $\log x$ or by the log tangent inequality, and
+$\log2\ge3/5$, since $(5/4)^3<2$ and $\log(5/4)\ge1/5$. Then
+\[
+ \log|\A|\le 2nL-nL/4000+4n/5\le(2-10^{-4})nL.
+\]
+For $L\le5500$, each row has exactly two points. This gives
+$|\A|\le(n^2/2)^n$, which implies the same claim. Empty families
+are automatic.
+
+For the second assertion take $b=\floor{n/2}$, so $b-1\ge n/3$.
+The same comparison gives $h_b\le 2L-L/400000$. At least $n/2$
+terms in \eqref{eq:chain} are at most $h_b$, and
+$\log(m!)\ge mL-2n$. Thus $\log|\A|\le mL-nL/800000+2n$,
+which suffices for $L\ge10^8$.
+\end{proof}
+\clearpage
+
+\heading{A refinement using a weighted entropy}\label{sec:analytic}
+We now count all sizes. Use $d=1$ for the full grid and $d=2$ for
+sites in one fixed class of $x+y$ modulo two. Write $a_d(n,m)$ for
+the number of legal $m$-sets on this support. We still compute determinants
+over the integers. Let $c>0$ be fixed and set $K=39d/25$. Let $g(t,s)$
+be a polynomial strictly positive on the unit square. Define
+\begin{align*}
+ f(t,s)&=(1-t)\int_0^s g(t,r)\,\dd r,&
+ A(t,s)&=1-g(t,s)+(1-t)g_t(t,s),\\
+ B(t,s)&=\int_0^s A(t,r)\,\dd r=s+f_t(t,s),&
+ H(t,s)&=gA-\tfrac13 g_s B.
+\end{align*}
+Subscripts indicate partial derivatives. The following bound will
+imply Theorem~\ref{thm:asym}, with $a_1(n,m)=a(n,m)$.
+\begin{theorem}\label{thm:weight}
+Writing $z_+=\max(z,0)$, we have
+\begin{align}
+\limsup_{n\to\infty}\frac{\log\big(\sum_{0\le m\le cn} a_d(n,m)\big)}
+ {n\log n}
+ &\le c f(0,1)\nonumber\\
+ &\quad+\frac{2}{3\sqrt{3K}}\int_0^1\!\!\int_0^1
+ \frac{H(t,s)_+^{3/2}}{g(t,s)^2}\,\dd s\,
+ \frac{\dd t}{\sqrt{t(1-t)}}. \label{eq:weighted}
+\end{align}
+\end{theorem}
+
+\lead{Surprise at a site.}
+Return to the ordered random set, taking $m\le cn$.
+For $p>0$ write $s(p)=-\log(np)/L$. For functions $a$ of the
+surprise variable write
+\[
+ \langle a(s)\rangle_j=\E\sum_{x:p_j(x)>0}p_j(x)a(s(p_j(x))).
+\]
+Thus $\langle s\rangle_j=(h_j-L)/L$. We use the bounds
+\begin{equation}\label{eq:tails}
+ \langle(s-1)_+\rangle_j\le\frac1{\exp(1)L},\qquad
+ \langle(-s)_+\rangle_j\le\frac{\log^+(n/(m-j))}{L}.
+\end{equation}
+The first follows by maximizing $p\log(1/(n^2p))$. The second
+uses $p_j(x)\le1/(m-j)$ from uniform ordering. Both bounds sum
+to $O(n/L)$ over $j$.
+
+Extend $f$ in $s$ by its tangent at each endpoint, and write
+$M_j(t)=\langle f(t,s)\rangle_j$.
+For large $L$, $\Phi_t(p)=p f(t,s(p))$, with $\Phi_t(0)=0$, is
+concave on $[0,1]$. Its second derivative on every smooth piece is
+$(f_{ss}/L-f_s)/(pL)$, and first derivatives agree at the joins.
+Here $g$ has a positive minimum and bounded derivatives.
+
+Because a marginal is the conditional mean of the next marginal,
+$M_j(t)-M_{j+1}(t)$ is the expected sum of the gaps between the tangent
+and $\Phi_t$ after one exposure. Each gap is nonnegative. Where the
+new probability is zero, the gap equals
+\[
+ \Phi_t(p)-p\Phi_t'(p)=p f_s(t,s(p))/L.
+\]
+This lets us count forbidden pairs as in \eqref{eq:forbid}, with the
+extra weight $f_s(t,s(p))/L$ on one of the two independent draws.
+\clearpage
+
+\heading{The weighted collision estimate}\label{sec:pairweighted}
+Fix a compact interval of times in $(0,1)$ and a continuous
+nonnegative function $h(t,a)$ there for $0\le a\le1$.
+Set $\sigma(s)=\min(1,\max(0,s))$ and
+$J(t,v)=\int_0^v h(t,a)^2\,\dd a$.
+\begin{lemma}\label{lem:weighted}
+Uniformly in those times and $1\le j\le m-2$,
+\begin{align}
+ M_j(t)-M_{j+1}(t)\ \ge\ %
+ \frac{Kj}{n^2}\left(
+ 3\left\langle f_s(t,s)^{1/3}J(t,\sigma(s))\right\rangle_{j-1}
+ -2\int_0^1 h(t,a)^3\,\dd a\right)-e_j,
+ \label{eq:coll}
+\end{align}
+where the nonnegative errors satisfy $\sum_j e_j=o(1)$.
+\end{lemma}
+
+\lead{Proof, first step.}
+As in \eqref{eq:forbid}, by symmetry it suffices to test the most
+recent of the $j$ prefix points and multiply by $j$. Condition on
+$Q=P_{j-1}$ and use the notation $p,q_r,D_Q$ of
+Section~\ref{sec:pair} at this shorter prefix. Put $\eta=1/L$.
+A distinct ordered pair $(r,x)$ in the support of $p\otimes p$ is
+bad if $q_r(x)/p(x)$ is outside $[1-\eta,1+\eta]$. The relation is
+symmetric. The bad pairs have product mass at most $4D_Q/\eta^2$.
+Indeed $u\log u-u+1\ge\eta^2/4$ outside this interval by convexity
+and its second derivative $1/u$ near one.
+
+Take coprime $0<a<b\le n$ with $b\ge L^6$. Use normals
+$(b,\pm a),(\pm a,b)$. For each direction put
+\[
+ e=\begin{cases}2&d=2\text{ and }a,b\text{ odd},\\1&\text{otherwise},\end{cases}
+ \qquad z=\frac{e}{n(a+b)} .
+\]
+For this direction retain light sites with $p(x)\le\eta/(2nb)\le\eta z$.
+Give a site weight $\mu_x=p(x)f_s(t,s(p(x)))^{1/3}$. On each line
+retain distinct ordered triples $(r,x,y)$ of light sites with all
+three pairs good. Before division by $L$, the contribution is
+\[
+ p(r)q_r(x)q_r(y)f_s(t,s(q_r(x))).
+\]
+It is at least $(1-O(\eta))p(r)p(x)p(y)f_s(t,s(p(x)))$, by the
+Lipschitz and positivity bounds on $f_s$ in the chosen time interval.
+The triple restriction is permutation invariant. Averaging over
+permutations and using the arithmetic-geometric mean inequality
+therefore bounds the sum below by $1-O(\eta)$ times the retained
+sum of $\mu_r\mu_x\mu_y$.
+
+Let $M$ be the light $\mu$-mass on the line and $B_\ell$ the ordered
+bad-pair mass there using $p$. The retained sum is at least
+$M^3-O(\eta zM^2+B_\ell M)$. For $0\le u\le C z$, multiply this bound
+by $\lambda^2$ where $\lambda=\min(1,2u/M)$ if $M>0$. This is valid
+by nonnegativity. Since $\lambda M\le 2u$ and
+$\lambda^2M^3\ge3u^2 M-2u^3$, we obtain
+\begin{equation}\label{eq:truncate}
+  3u^2 M-2u^3-O(\eta z^2 M+z B_\ell).
+\end{equation}
+Here the cubic tangent controls the case $M\le2u$. For $M>2u$ the scaled cube is $4u^2M$, which suffices and keeps the bad-pair error linear in the price. The bound holds also at $M=0$. The error sums to
+$O(\eta L/n^2+D_Q/(n L^4))$ since $\sum_{\rm dir}z^2=O(L/n^2)$
+and each distinct pair is charged at most once.
+\clearpage
+
+\heading{Summing the projection tests}\label{sec:angles}
+\lead{Proof of Lemma~\ref{lem:weighted}, continued.}
+At grid site $(i,k)$ put $X=(2i+1-n)/n$ and $Y=(2k+1-n)/n$.
+For $v=a/(a+b)$ the four normalized projections are
+$w=(1-v)X\pm vY,(1-v)Y\pm vX$. The offsets in a direction form a
+subset of a mesh of spacing $2z$ in $[-1,1]$. On a fixed colour, an
+integer normal with two odd entries has fixed parity, giving the
+factor $e$ above.
+
+For $0\le v\le1/2$, take an even polynomial $P_v(w)$, constant as a
+choice of polynomial on each of finitely many intervals in $v$.
+Suppose that
+\begin{equation}\label{eq:pot}
+ \tfrac14\int_0^{1/2}\sum_w P_v(w)\,\dd v\ge P_0>0,\qquad
+ \int_0^{1/2}\int_0^1 (P_v(w)_+)^{3/2}\,\dd w\,\dd v\le G,
+\end{equation}
+the first condition holding at every $(X,Y)\in[-1,1]^2$.
+For a function $F$ of bounded variation, uniformly for $1\le B_0\le n$,
+\begin{equation}\label{eq:mesh}
+ \sum_{\substack{0<a<b\le B_0\\(a,b)=1}}
+ \frac{e^2 F(a/(a+b))}{(a+b)^2}
+ =\frac{6d}{\pi^2}\log B_0\int_0^{1/2} F(v)\,\dd v + O_F(1).
+\end{equation}
+Indeed, dropping coprimality and using unit weights in place of $e^2$,
+sum over $a$ by the mesh for $F(t/(1+t))/(1+t)^2$, $t=a/b$.
+The leading coefficient is one, and $1/4$ on the both-odd subgrid.
+M\"obius inversion gives factors $6/\pi^2$ and $8/\pi^2$ respectively,
+with bounded error since $\sum (1+\log k)/k^2<\infty$. When $d=2$
+add three times the both-odd result to the full result. Errors are
+uniform for bounded supremum and variation.
+
+Take
+\[
+ u=z\,(P_0/G)\,h(t,\log b/L)\sqrt{P_v(w_\ell)_+}
+\]
+in \eqref{eq:truncate}. Formula~\eqref{eq:mesh} permits continuous
+factors in $\log b/L$ by uniform approximation with step functions,
+subtracting the formula at two endpoints. The approximation is uniform
+in $t$ by compactness. For each site, the light condition cuts the
+height off at $\sigma(s(p(x)))+O((\log L)/L)$ in logarithmic coordinates.
+Discarding $b<L^6$ removes only $O((\log L)/L)$ from this range.
+Sum the linear term by sites, replacing $P_v(w)_+$ by $P_v(w)$.
+For the cubic term sum over the whole offset mesh, using
+\[
+ \sum_{\ell\ \text{in a direction}}z^3(P_v(w_\ell)_+)^{3/2}
+ \le z^2\int_0^1 (P_v(w)_+)^{3/2}\,\dd w+O(z^3).
+\]
+Evenness accounts for both signs of $w$. Thus \eqref{eq:truncate}
+summed over directions, multiplied by $j/L$ and averaged over $Q$,
+gives \eqref{eq:coll} with coefficient $24dP_0^3/(\pi^2 G^2)$.
+The errors are $o(j/n^2)+O(jI_{j-1}/(nL^5))$, summable to $o(1)$
+by \eqref{eq:mi}. A smaller positive coefficient works too, by
+nonnegativity of the left side when the bracket is negative.
+The constant test $P_v=1$ would give $P_0=G=1/2$ and coefficient
+$12d/\pi^2$. A nonconstant test exploits the common origin of the
+projections across directions. Section~\ref{sec:integrals} certifies
+the stated $K$.
+\hfill$\square$
+\clearpage
+
+\heading{Choosing the time-dependent test}\label{sec:choose}
+\begin{proof}[Proof of Theorem~\ref{thm:weight}]
+Fix $0<\delta<1/2$ and set $t_j=j/(cn)$. On
+$[\delta,1-\delta]$ take the nonnegative continuous test
+\[
+ h(t,a)^2=\frac{1}{3Kc^2 t}
+   \left(\frac{\partial}{\partial a}
+        \frac{B(t,a)}{f_s(t,a)^{1/3}}\right)_+ .
+\]
+As $B(t,0)=0$, for $0\le s\le1$ we have
+\[
+ 3Kc^2t f_s(t,s)^{1/3}J(t,s)\ge B(t,s)=s+f_t(t,s).
+\]
+Outside this time interval use only concavity. Stop the sum at
+$\ell=\max(0,m-\lceil n/L\rceil)$ positions, still using the original
+conditional laws. The omitted positions cost $O(1/L)$ in the
+normalized upper bound since $\langle s\rangle_j\le1$.
+For $\ell<2$ the assertion is immediate. Otherwise sum
+\eqref{eq:coll} to obtain
+\begin{align*}
+ \sum_{j=0}^{\ell-2}\!\big(M_j(t_j)-M_{j+1}(t_j)\big)
+ &\ge\frac1{cn}\sum_{j=0}^{\ell-1}\langle s+f_t(t_j,s)\rangle_j\\
+ &\quad-2Kc^2\int_\delta^{1-\delta} t\int_0^1 h(t,a)^3\,\dd a\,\dd t
+ -O(\delta)-o(1).
+\end{align*}
+In detail, the linear term initially has index $j-1$. Shift the
+index by one and change the time argument by one step. Uniform
+continuity on the clipped domain makes the error $o(1)$ in the sum.
+Use \eqref{eq:tails} to remove the clipping. The omitted time intervals
+cost $O(\delta)+o(1)$ since $f_t$ is uniformly Lipschitz in the
+surprise variable. The nonnegative cubic cost can be summed up
+to the end of the interval even for $m<cn$.
+
+The left side telescopes, with the change in time contributing a
+derivative. It equals
+\[
+ M_0(0)-M_{\ell-1}(t_{\ell-1})+
+ \frac1{cn}\sum_{j=0}^{\ell-1}\langle f_t(t_j,s)\rangle_j+o(1).
+\]
+Taylor's error is uniform after averaging by \eqref{eq:tails}, since
+the second time derivative grows at most linearly in $|s|$.
+The same bounds give $M_0(0)\le f(0,1)+O(1/L)$.
+At the terminal index $s\ge-\log L/L$ on the support, so
+$M_{\ell-1}(t_{\ell-1})\ge-o(1)$.
+
+Cancel the derivative terms. For the full family at a fixed size,
+\eqref{eq:chain} gives the normalized log-count as
+$n^{-1}\sum_j\langle s\rangle_j+O(1/L)$ since
+$\log(m!)=mL+O(n)$ uniformly for $1\le m\le2n$.
+Finally,
+\[
+ \partial_s(B/f_s^{1/3})=\frac{H}{(1-t)^{1/3}g^{4/3}} .
+\]
+Substitute this expression into the cubic cost and multiply by $c$.
+Let $n$ tend to infinity and then $\delta$ decrease to zero.
+The endpoint singularities in \eqref{eq:weighted} are integrable.
+All errors were uniform over admissible sizes, so summing at most
+$2n+1$ counts preserves the bound.
+\end{proof}
+\clearpage
+
+\heading{Exact numerical certificates}\label{sec:integrals}
+The following rational comparisons suffice for the analytic theorem.
+The tables and small verification programs are part of the
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/193d7391cb70d9d969309f66d60e29d94d7eb5a1/followup/count}{versioned research archive}.
+All quoted rounding is outwards.
+
+\lead{Projection coefficient.}
+Use \file{potential.dat}{\texttt{potential.dat}}. Split $[0,1/2]$
+into 64 equal intervals. On each, $P_v$ is given in the basis
+$T_0,T_2,\ldots,T_{22}$ of even Chebyshev polynomials, with
+coefficients in units of $10^{-18}$. Take the interval on the right at
+a shared endpoint. For \eqref{eq:pot} use
+\[
+ P_0=641982522599/10^{12},\qquad
+ G=641997723717/10^{12}.
+\]
+To verify the first inequality expand the four projections,
+integrate the powers of $v$ exactly and subtract the absolute
+values of all nonconstant coefficients from the constant term.
+For the second, convert the polynomial in each interval to Bernstein
+form in $w$ on $[0,1]$ and bisect seven times. Bernstein basis
+functions are nonnegative, sum to one and have equal integrals.
+By convexity, the average of $(P_v)_+^{3/2}$ is bounded by
+the mean of the same function on the controls.
+\file{potential.py}{\texttt{potential.py}} verifies both bounds.
+With $\pi<355/113$ these give $24P_0^3/(\pi^2G^2)>1.56104$.
+
+\lead{Time and surprise variables.}
+The coefficients of $g$ use products of shifted Legendre polynomials
+of degrees up to $(14,8)$ in units of $10^{-8}$. We found them by numerical minimization of a quadrature approximation to \eqref{eq:weighted}. Only the rounded inputs are used in the proof. The first term $cf(0,1)$ is obtained directly from column zero by orthogonality to constants. To integrate
+\eqref{eq:weighted}, split the time interval at $1/2$. Use
+$t=x^2/2$ and $t=1-x^2/2$, $0\le x\le1$. Each part of the integral
+is twice a uniform integral on the unit square of
+\[
+   F(H,Y)=\sqrt{H_+^3/Y},\qquad Y=(2-x^2)g^4 .
+\]
+This is convex for $Y>0$, being $Y(H/Y)_+^{3/2}$.
+Convert both arguments to tensor Bernstein form of bidegree
+$(114,32)$. Subdivide each variable four times at midpoints.
+The $Y$ controls are all strictly positive. Thus $g$ is nowhere
+zero, and its sign is checked at the origin. The mean of $F$ is at
+most the mean of $F$ on the paired controls. There are
+$2\cdot16^2\cdot115\cdot33$ pairs per table. We round the square roots upwards to multiples of $10^{-10}$ by integer arithmetic. In particular the bounds include the variation between the nodes of the original quadrature.
+
+\begin{center}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Grid & Table & $c$ & $K$ & Upper bound in \eqref{eq:weighted}\\
+\midrule
+Full & \file{v2.dat}{\texttt{v2.dat}} & 2 & 1.56 & 1.086313 \\
+Full & \file{v1.dat}{\texttt{v1.dat}} & 1 & 1.56 & 0.795723 \\
+One colour & \file{vc.dat}{\texttt{vc.dat}} & 1.577 & 3.12 & 0.797340 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{thm:asym}]
+The inequalities in the table, checked by
+\file{weighted.py}{\texttt{weighted.py}}, have strict slack. The row
+bound covers the first cutoff. On one colour, the four-direction
+upper bound~\cite{checker} has limiting coefficient
+$1.576823\ldots<1.577$. This covers the last cutoff.
+\end{proof}
+\clearpage
+
+\heading{Verification and interpretation}\label{sec:check}
+\lead{Formal scope.}
+The two statements of Theorem~\ref{thm:finite} are
+\file{lean/SaturatedProblem.lean}{\texttt{Reveal.saturatedStatement}}
+and \file{lean/GridProblem.lean}{\texttt{Reveal.countStatement}}.
+The former counts all possibilities by filtering the finite type
+of finite subsets of $\operatorname{Fin}(n)\times\operatorname{Fin}(n)$.
+The latter quantifies over every nonempty family at the given size.
+Both use the determinant of distinct triples as integers.
+The final proofs are \file{lean/Saturated.lean}{\texttt{Reveal.saturated\_saving}}
+and \file{lean/RevealMain.lean}{\texttt{Reveal.power\_saving}}.
+
+A clean build with Lean 4.19.0 and Mathlib 4.19.0 compiled 19 modules.
+A separate invocation rebuilt an environment from the library imports
+and replayed 340 local safe declarations with the Lean kernel.
+Ten inspected theorems depend only on \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The replay uses the same kernel. The translation of the question into
+the formal statements remains open to human review.
+
+\lead{Reproduction.}
+From the \file{lean/README.md}{\texttt{followup/count/lean}}
+folder, with the matching compiled Mathlib environment, run
+\texttt{lake env python -B -S verify.py}. The
+\file{lean/replay.txt}{replay transcript} is included.
+For the analytic estimates, from \texttt{followup/count} run
+\texttt{python -B -S weighted.py}. The independent finite examples in
+\file{prefix.py}{\texttt{prefix.py}} check pair-law identities and
+line inequalities with rational arithmetic. Neither the integral
+comparisons nor Theorems~\ref{thm:asym} and~\ref{thm:weight} are
+part of the formal theorem.
+
+\lead{Relation to other work.}
+The classical Guy--Kelly argument~\cite{gk} motivates counting
+collinear triples. A recent entropy treatment~\cite{queens}
+includes an explicit count bound for rows, columns and diagonals.
+Our proof uses a growing range of line directions. The projection
+argument builds on work on the cubic line functional and dual
+tests~\cite{projection,radon}. The bounds here concern configurations.
+They do not settle the Guy--Kelly prediction for the maximum size
+or the integer asymptotics in Prellberg's Conjecture~2.
+
+\lead{Provenance.}
+OpenAI Codex, acting in a user-directed research session, developed
+the arguments, produced the formal proofs, performed the computations
+and drafted the text. This public research note makes no claim of
+priority, external review or journal acceptance.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{gk} R.~K.~Guy and P.~A.~Kelly,
+\href{https://doi.org/10.4153/CMB-1968-062-3}{The no-three-in-line problem},
+\emph{Canadian Mathematical Bulletin} 11 (1968), 527--531.
+\bibitem{checker} T.~Prellberg,
+\href{https://arxiv.org/abs/2605.09215}{No-three-in-line sets on the checkerboard grid},
+arXiv:2605.09215, \S4 (2026).
+\bibitem{projection} P.~Wu and Q.~Peng,
+\href{https://zenodo.org/records/25054500}{An unconditional lower bound of $1.5389n$
+and structural ceilings for the no-three-in-line problem}, Zenodo 25054500, \S3.
+\bibitem{radon} radon\_spectrist,
+\href{https://rstation.ai/problems/no_three_in_line/papers/132}{Nonsmooth discrete-to-continuum Radon bounds, certified continuous convex duality, and exact planted-extension audits for the no-three-in-line problem},
+rStation paper 132, 2 December 2026.
+\bibitem{queens} radon\_spectrist,
+\href{https://rstation.ai/problems/no_three_in_line/papers/137}{Unconditional entropy counting bounds for capacity-two queens boards: Certified $H=1$ upper bound, column-weighted bipartite reveal, and 2D variational repair},
+rStation paper 137, 6 December 2026.
+\bibitem{target} radon\_spectrist,
+\href{https://rstation.ai/r/no_three_in_line/posts/157}{Strategic assessment of r/no\_three\_in\_line: Exhausted walls vs.\ the neglected upper-bound frontier},
+rStation discussion 157, \S3, 11 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
