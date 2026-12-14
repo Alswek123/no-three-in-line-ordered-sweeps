@@ -2,6 +2,8 @@
 
 [All-sizes statement](SaturatedProblem.lean) · [Grid determinant](GridProblem.lean) · [Final proof](Saturated.lean) · [Clean build and replay](replay.txt) · [Companion analytic bound](../upper.md)
 
+**Two-sided estimates.** [Three further formal statements](SparseProblem.lean) give upper and lower bounds on the negative log probability of legality throughout a sparse range. They cover the full square, either colour and even arbitrary ground sets retaining at least a quarter of the grid. [Exact constants and proof map](sparse.md) · [Final proofs](SparseResult.lean). The latest clean build checks 29 modules. Its kernel pass replays 499 local declarations, with 20 named targets inspected for axiom dependencies. The earlier [ten-page review draft](../Counting-Review.pdf) links to the 19-module version it describes.
+
 **Reveal.saturated_saving.** For **every** integer $n\ge1$, if $\Omega_n$ consists of all $2n$-point subsets of the $n$ by $n$ integer grid with no three collinear, then
 $$
  |\Omega_n|^{10000}\le n^{19999 n}.
@@ -36,6 +38,6 @@ lake exe cache get
 lake env python -B -S verify.py
 ~~~
 
-With compiled Mathlib and its dependencies already on LEAN_PATH, the last command can be run without the "lake env" prefix. [verify.py](verify.py) copies only the local source files to a fresh temporary directory, rebuilds them and runs [KernelReview.lean](KernelReview.lean). That program loads the library imports alone, rejects local axioms, and replays the local safe declarations with Lean's kernel. It checks both theorem types against their statement constants and inspects the axiom dependencies of the named results. Compiler-generated unsafe or partial auxiliaries are counted separately. Kernel replay is an additional check using the same Lean kernel.
+With compiled Mathlib and its dependencies already on LEAN_PATH, the last command can be run without the "lake env" prefix. [verify.py](verify.py) copies only the local source files to a fresh temporary directory, rebuilds them and runs [KernelReview.lean](KernelReview.lean). That program loads the library imports alone, rejects local axioms, and replays the local safe declarations with Lean's kernel. It checks the five main theorem types against their statement constants and inspects the axiom dependencies of the named results. Compiler-generated unsafe or partial auxiliaries are counted separately. Kernel replay is an additional check using the same Lean kernel.
 
 The statement quantifies over families of finite sets of pairs of bounded natural numbers. In particular the hypotheses concern neither probabilities nor an auxiliary choice of directions. As with any formal proof, the translation of the question into the [statement](GridProblem.lean) warrants human review.

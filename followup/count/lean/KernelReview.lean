@@ -34,8 +34,11 @@ def main (args : List String) : IO Unit := do
   let env ← importModules deps {} (trustLevel := 0)
   let targets := [`Reveal.PairLaw.identity, `Reveal.Family.symmetry, `Reveal.Atlas.lower,
     `Reveal.Atlas.legal.upper, `Reveal.Grid.block_count, `Reveal.count, `Reveal.power_saving,
-    `Reveal.row_count, `Reveal.full_log, `Reveal.saturated_saving]
-  for m in `Reveal.saturatedStatement :: `Reveal.countStatement :: targets do
+    `Reveal.row_count, `Reveal.full_log, `Reveal.saturated_saving,
+    `Reveal.cubic_cost, `Reveal.all_sizes, `Reveal.sparse_upper,
+    `Reveal.Sparse.triangle_bound, `Reveal.Sparse.extension, `Reveal.Sparse.total_log,
+    `Reveal.sparse_count, `Reveal.dense_upper, `Reveal.dense_count, `Reveal.colour_count]
+  for m in `Reveal.denseStatement :: `Reveal.colourStatement :: `Reveal.sparseStatement :: `Reveal.saturatedStatement :: `Reveal.countStatement :: targets do
     if env.contains m then throw <| IO.userError s!"already present {m}"
   IO.println s!"Local modules {names.length}, kernel declarations {additions.size}, unsafe/partial compiler auxiliaries skipped {skipped}"
   let checked ← Lean.Environment.replay additions env
@@ -47,6 +50,18 @@ def main (args : List String) : IO Unit := do
     | throw <| IO.userError "missing general theorem"
   unless big.type.isConstOf `Reveal.countStatement do
     throw <| IO.userError "general statement mismatch"
+  let some (.thmInfo sparse) := checked.find? `Reveal.sparse_count
+    | throw <| IO.userError "missing sparse theorem"
+  unless sparse.type.isConstOf `Reveal.sparseStatement do
+    throw <| IO.userError "sparse statement mismatch"
+  let some (.thmInfo dense) := checked.find? `Reveal.dense_count
+    | throw <| IO.userError "missing dense-support theorem"
+  unless dense.type.isConstOf `Reveal.denseStatement do
+    throw <| IO.userError "dense statement mismatch"
+  let some (.thmInfo colour) := checked.find? `Reveal.colour_count
+    | throw <| IO.userError "missing colour theorem"
+  unless colour.type.isConstOf `Reveal.colourStatement do
+    throw <| IO.userError "colour statement mismatch"
   let ctx : Core.Context := {fileName := "",fileMap := .ofString ""}
   for name in targets do
     unless checked.contains name do throw <| IO.userError s!"missing {name}"
@@ -54,4 +69,4 @@ def main (args : List String) : IO Unit := do
     unless ax.size == 3 && ax.contains `propext && ax.contains `Classical.choice && ax.contains `Quot.sound do
       throw <| IO.userError s!"unexpected axiom set {ax}"
     IO.println s!"Replayed {name}, axioms {ax}"
-  IO.println "PASS kernel replay of the conditional entropy argument and the all-sizes saturation bound"
+  IO.println "PASS kernel replay of the entropy estimates, saturated count and two-sided sparse bounds"

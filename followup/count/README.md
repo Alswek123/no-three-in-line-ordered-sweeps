@@ -1,5 +1,9 @@
 # Counting no-three-in-line sets by the entropy of an ordered sweep
 
+**Formal count bounds.** [Two-sided estimates in Lean](lean/sparse.md) give the order of the log probability cost in a smaller regime, uniformly over all subsets containing at least a quarter of the grid. These estimates do not rely on the sweep.
+
+**Every direction up to height $H$.** A [variational count at linear size](cutoffs.md) gives the leading cost at scale $n\log H$ for $m\sim cn$ when $H\to\infty$ and the growth exponent of $H$ is sufficiently small. It includes polynomial cutoffs and permits requiring no four collinear anywhere.
+
 **When $m=o(n)$.** A [matching upper and lower argument](sparse.md) gives the leading log probability of legality below, at and above the scale $n/\sqrt{\log n}$. See also the [rational enclosure of the uncapped minimum](uncapped.md). The fractional reduction from the uniform heuristic in the **negative log probability** lies between 13.90% and 13.94% in the upper of these three sublinear regimes.
 
 For the complementary upper bounds see the [ten-page review draft](Counting-Review.pdf), [Lean sources](lean/README.md) and [中文导读](reading-zh.md). The PDF can be built from [Counting.tex](Counting.tex) with Tectonic, followed by `python layout.py` with ReportLab and pypdf on Python 3.10 or later.

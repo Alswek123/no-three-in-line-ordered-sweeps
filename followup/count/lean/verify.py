@@ -8,7 +8,8 @@ import re
 HERE = Path(__file__).resolve().parent
 NAMES = """GridProblem InfoLoss PrimitiveBoxes UniformFamily TwoDraws Average
 Marked LineRisk Atlas Blocked GridLines
-RevealDrop TotalDrop FamilyCount LinePrices RevealMain SaturatedProblem TwoInEach Saturated""".split()
+RevealDrop TotalDrop FamilyCount LinePrices RevealMain SaturatedProblem TwoInEach Saturated
+SparseProblem GrowthCost SparseUpper TriangleCodes TriangleBound Extension GrowthStep BudgetLog SupportCost SparseResult""".split()
 
 
 def check(folder):

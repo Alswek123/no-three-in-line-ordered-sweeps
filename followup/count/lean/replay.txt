@@ -18,8 +18,20 @@ Checking RevealMain
 Checking SaturatedProblem
 Checking TwoInEach
 Checking Saturated
-PASS clean build 19 modules
-Local modules 19, kernel declarations 340, unsafe/partial compiler auxiliaries skipped 137
+Checking SparseProblem
+Checking GrowthCost
+Checking SparseUpper
+Checking TriangleCodes
+Checking TriangleBound
+Checking Extension
+Checking GrowthStep
+Checking BudgetLog
+Checking SupportCost
+Checking SparseResult
+PASS clean build 29 modules
+PANIC at _private.Lean.Environment.0.Lean.AsyncConsts.add Lean.Environment:436:4: duplicate normalized declaration name _private.Extension.0._proof_1 vs. _private.GridLines.0._proof_1
+PANIC at _private.Lean.Environment.0.Lean.AsyncConsts.add Lean.Environment:436:4: duplicate normalized declaration name _private.TriangleCodes.0._proof_1 vs. _private.GridLines.0._proof_1
+Local modules 29, kernel declarations 499, unsafe/partial compiler auxiliaries skipped 169
 Replayed Reveal.PairLaw.identity, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Reveal.Family.symmetry, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Reveal.Atlas.lower, axioms #[propext, Quot.sound, Classical.choice]
@@ -30,4 +42,14 @@ Replayed Reveal.power_saving, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Reveal.row_count, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Reveal.full_log, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Reveal.saturated_saving, axioms #[propext, Quot.sound, Classical.choice]
-PASS kernel replay of the conditional entropy argument and the all-sizes saturation bound
+Replayed Reveal.cubic_cost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.all_sizes, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.sparse_upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Sparse.triangle_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Sparse.extension, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Sparse.total_log, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.sparse_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.dense_upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.dense_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.colour_count, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the entropy estimates, saturated count and two-sided sparse bounds

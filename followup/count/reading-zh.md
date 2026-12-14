@@ -34,9 +34,15 @@ $$
 
 表中的“远小于”表示比值趋于 0。最后一行，$-\log P$ 的主项为 $d I_*m^3\log n/(\pi^2 n^2)$。[两份有理数证书](uncapped.md)给出 $2.5820657<I_*<2.5829736$，所以经典估算中的负对数下降约 13.9%。概率本身的变化要用指数来算。这个结论没有外推到 $m$ 与 $n$ 成正比的情形。
 
+## 从普通棋盘到任意形状
+
+[另一组已经形式化的估计](lean/sparse.md)允许事先任意删掉格点，只需至少保留全棋盘的四分之一。抽样的分母相应改成从剩余格点中选 $m$ 个。只要 $3\le m=o(n/\sqrt{\log n})$，负对数概率就和 $m^3\log n/n^2$ 同阶。Lean 分别给出了 [全棋盘、任意保留集和两种单色的定理](lean/SparseResult.lean)。这些定理给出显式的常数范围，阈值很大，没有确定前面的准确系数。
+
+对于和边长成正比的点数，[限制方向高度的证明稿](cutoffs.md)允许要求每条直线上至多三个点，同时要求一批随 $n$ 增长的方向上至多两个点。比如单色棋盘选约 $1.5n$ 个点，可以要求最简法向量两个分量的绝对值都不超过 $n^{1/200}$ 的所有方向上至多两个点。在这个模型下能算出合法摆法比例的负对数主项。这个放宽版仍未覆盖猜想 2 的全部方向。
+
 ## 复核范围
 
-- 英文稿定理 1 的两个结论见 [Saturated.lean](lean/Saturated.lean) 和 [RevealMain.lean](lean/RevealMain.lean)。[复核说明](lean/README.md)给出了从空目录重建和重放的命令。10 个核查目标均只用 propext、Classical.choice、Quot.sound。内核重放沿用 Lean 自身的内核。
+- 英文稿定理 1 的两个结论见 [Saturated.lean](lean/Saturated.lean) 和 [RevealMain.lean](lean/RevealMain.lean)。[复核说明](lean/README.md)给出了从空目录重建和重放的命令。扩展后的计数证明共编译 29 个模块，内核重放了 499 个声明，20 个核查目标均只用 propext、Classical.choice、Quot.sound。内核重放沿用 Lean 自身的内核。
 - 第 5–9 页的改进对所有放置数量求和。对充分大的 $n$，全棋盘总数至多为 $n^{1.09n}$，固定一种颜色时至多为 $n^{0.80n}$。这些结论依赖[解析推导](weighted.md)和[精确数值核验](weighted.py)，仍需数学审阅，未做 Lean 形式化。
 - 英文稿由 [Counting.tex](Counting.tex) 生成。在同一目录先运行 `tectonic Counting.tex`，再用安装了 ReportLab 和 pypdf 的 Python 3.10 或更高版本运行 `python layout.py` 添加页眉、页脚和示意图。PDF 中的证书链接固定在证明所用的版本。
 
