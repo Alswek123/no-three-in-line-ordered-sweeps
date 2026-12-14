@@ -7,7 +7,7 @@ The starting point is [Thomas Prellberg's checkerboard paper, Conjectures 1 and 
 | Allowed values | Rows, columns and both diagonal directions | Every direction |
 |---|---|---|
 | Real weights | $L=\alpha n+O(1/n)$ | $P=\alpha n+O(1/n)$ |
-| Selected sites | $M_4=\alpha n+o(n)$ | $\liminf D/n>1.146$, $\limsup D/n\le\alpha$ |
+| Selected sites | $M_4=\alpha n+o(n)$ | $\liminf D/n>1.147$, $\limsup D/n\le\alpha$ |
 
 Here $\alpha=1.5768233968738\ldots$ is the middle root of $401z^3-1744z^2+2240z-768$. The four entries are at different stages of verification. **Conjecture 1 has a Lean proof in this repository. Conjecture 2 remains open here.** The latter asks for a matching lower bound for the bottom right entry, taking the better colour.
 

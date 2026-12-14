@@ -18,7 +18,7 @@ using namespace std;
 using I=long long;
 using W=__int128_t;
 using U=unsigned long long;
-constexpr int K=96;
+constexpr int K=128;
 constexpr I scale=100000, unit=1000000, R=8;
 using Triple=array<I,3>;
 void require(bool q,const char* s="check failed"){if(!q){cerr<<s<<"\n";exit(2);}}

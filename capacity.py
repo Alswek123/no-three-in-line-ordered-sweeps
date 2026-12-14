@@ -9,7 +9,7 @@ def read(path):
     data=Path(path).read_bytes()
     values=list(map(int,data.split()))
     k=values[0]
-    if not 1<=k<=96 or len(values)!=1+k*k+(k+1)**2:
+    if not 1<=k<=128 or len(values)!=1+k*k+(k+1)**2:
         raise ValueError("invalid dimensions")
     h=[values[1+i*k:1+(i+1)*k] for i in range(k)]
     t=[values[1+k*k+i*(k+1):1+k*k+(i+1)*(k+1)] for i in range(k+1)]
