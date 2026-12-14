@@ -4,7 +4,7 @@
 
 ## 12 月 14 日的验证与推广
 
-[中文进展与验证范围](checkerboard/wide/zh.md)列出了各项结果和复查入口。[Lean 定理](checkerboard/lean/Prellberg.lean)已从[原始题面](checkerboard/lean/Problem.lean)证明猜想 1 的三个极限，包括连续最优值、[有限棋盘转换](checkerboard/lean/bridge.md)和两侧有限界。加入所有斜率后，新的[分数证书](checkerboard/wide/README.md)给出 $\alpha n+O(1)$。对于实际选点，[高容量推广](checkerboard/wide/integer.md)处理每条线至多允许固定的 $k\ge3$ 个点的情形。旧版 PDF 没有收录这些内容。
+[中文进展与验证范围](checkerboard/wide/zh.md)列出了各项结果和复查入口。[Lean 定理](checkerboard/lean/Prellberg.lean)已从[原始题面](checkerboard/lean/Problem.lean)证明猜想 1 的三个极限，包括连续最优值、[有限棋盘转换](checkerboard/lean/bridge.md)和两侧有限界。最新的[有界密度](checkerboard/wide/solid.md)和[有限误差证明稿](checkerboard/wide/finite-rate.md)将四方向和全斜率分数最优值的误差都压到 $O(1/n)$，偶数边长上的误差阶不能再降低。[Lean](checkerboard/lean/FiniteRate.lean)另证四方向上界 $n\alpha+17/(10n)$。对于实际选点，[高容量推广](checkerboard/wide/integer.md)处理每条线至多允许固定的 $k\ge3$ 个点的情形。旧版 PDF 没有收录这些内容。
 
 ## 四方向问题的精确值
 

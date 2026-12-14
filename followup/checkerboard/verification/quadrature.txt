@@ -1,0 +1,4 @@
+PASS dual, curvatures and all six jumps
+PASS phases 0 0 choices 10240 penalty >= 8985361 / 10000000
+PASS phases 1 0 choices 10240 penalty >= 1309127 / 10000000
+PASS 480 finite costs through side 320 and the eight-point example

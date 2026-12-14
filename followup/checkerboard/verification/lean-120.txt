@@ -62,9 +62,14 @@ Checking Dictionary
 Checking Prellberg
 'Prellberg.conjecture_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Prellberg.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Curvature
+Checking Midpoints
+Checking FiniteRate
+'Prellberg.refined_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 PASS triangles.txt Prellberg Conjecture 1 and uniform finite bounds
 Checking proof terms against the library environment
-Local modules 40, kernel declarations 944, unsafe/partial compiler auxiliaries skipped 2100
+Local modules 43, kernel declarations 975, unsafe/partial compiler auxiliaries skipped 2105
 Replayed Prellberg.conjecture_one, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Prellberg.uniform_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.refined_upper, axioms #[propext, Quot.sound, Classical.choice]
 PASS kernel replay of the finite bounds and the three limits

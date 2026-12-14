@@ -1,0 +1,4 @@
+PASS 133 triangles and 159 exact slice identities
+PASS uniform middle R, S and R+S by exact slices
+PASS 35 normals by interval subdivision, 4272 leaves, fraction <= 0.9995
+PASS 90 exact curvature and direct-sum comparisons

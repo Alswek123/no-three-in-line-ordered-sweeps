@@ -32,7 +32,7 @@ def main (args : List String) : IO Unit := do
         | .axiomInfo _ => throw <| IO.userError s!"local axiom {c.name}"
         | _ => additions := additions.insert c.name c
   let env ← importModules deps {} (trustLevel := 0)
-  for m in [`Prellberg.conjecture_one, `Prellberg.uniform_bound, `Prellberg.conjectureOne] do
+  for m in [`Prellberg.conjecture_one, `Prellberg.uniform_bound, `Prellberg.refined_upper, `Prellberg.conjectureOne] do
     if env.contains m then throw <| IO.userError s!"already present {m}"
   IO.println s!"Local modules {names.length}, kernel declarations {additions.size}, unsafe/partial compiler auxiliaries skipped {skipped}"
   let checked ← Lean.Environment.replay additions env
@@ -41,7 +41,7 @@ def main (args : List String) : IO Unit := do
   unless info.type.isConstOf `Prellberg.conjectureOne do
     throw <| IO.userError "target statement mismatch"
   let ctx : Core.Context := {fileName := "",fileMap := .ofString ""}
-  for name in [`Prellberg.conjecture_one, `Prellberg.uniform_bound] do
+  for name in [`Prellberg.conjecture_one, `Prellberg.uniform_bound, `Prellberg.refined_upper] do
     unless checked.contains name do throw <| IO.userError s!"missing {name}"
     let (ax,_) ← (Lean.collectAxioms name : CoreM (Array Name)).toIO ctx {env := checked}
     unless ax.size == 3 && ax.contains `propext && ax.contains `Classical.choice && ax.contains `Quot.sound do

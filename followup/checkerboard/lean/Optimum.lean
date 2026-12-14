@@ -31,7 +31,9 @@ theorem profileExists (r : Root) : ∃ u : Profile,
   · linear_combination (-2*(5*r.t-69)/83007)*h
 
 set_option maxHeartbeats 2500000 in
-theorem attain (r : Root) : ∃ P Q : ℝ → ℝ, Admissible P Q ∧ expense P Q = alpha r := by
+theorem profile_attain (r : Root) : ∃ u : Profile,
+    Admissible (fun t => u.priceP t/u.target) (fun t => u.priceQ t/u.target) ∧
+    expense (fun t => u.priceP t/u.target) (fun t => u.priceQ t/u.target) = alpha r := by
   obtain ⟨u,hp,hh,hg,hl⟩ := profileExists r
   have z := r.eq
   unfold poly at z
@@ -46,7 +48,7 @@ theorem attain (r : Root) : ∃ P Q : ℝ → ℝ, Admissible P Q ∧ expense P 
       Profile.rawQ Profile.base Profile.c Profile.d Profile.e Profile.f alpha
     rw [h,hp,hh,hg,hl]
     linear_combination (-2*(12299*r.t^3+157452*r.t^2+410886*r.t+151902)/99857421)*z
-  refine ⟨fun t => u.priceP t/u.target, fun t => u.priceQ t/u.target, ?_, ?_⟩
+  refine ⟨u, ?_, ?_⟩
   · refine ⟨u.contP.div_const _,u.contQ.div_const _,fun t _ => div_nonneg (u.posP t)
       u.posTarget.le,fun t _ => div_nonneg (u.posQ t) u.posTarget.le,?_⟩
     intro x y xy hy _
@@ -55,6 +57,10 @@ theorem attain (r : Root) : ∃ P Q : ℝ → ℝ, Admissible P Q ∧ expense P 
   · unfold expense prim
     rw [integral_div,integral_div,← add_div, ← mul_div_assoc, div_eq_iff u.posTarget.ne']
     exact mass
+
+theorem attain (r : Root) : ∃ P Q : ℝ → ℝ, Admissible P Q ∧ expense P Q = alpha r := by
+  obtain ⟨u,a,b⟩ := profile_attain r
+  exact ⟨_,_,a,b⟩
 
 /-- The continuous two-price minimum is attained and is the specified cubic root. -/
 theorem continuous_optimum :

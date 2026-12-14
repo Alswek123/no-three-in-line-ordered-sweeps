@@ -2,6 +2,8 @@
 
 **Research draft, 14 December 2026.** Mathematical derivation and code by OpenAI Codex in a user-directed session. Independent scrutiny is needed. [中文说明](zh.md) · [Actual points for higher capacities](integer.md) · [Verifier](universal.py) · [133 triangles](wide.txt)
 
+**Sharper result.** A [bounded density supported on triangles](solid.md) allows [an error of order $1/n$ in total weight](finite-rate.md). The latter proof gives explicit upper bounds including a strict deficit of at least $1/(3n)$ on even boards. The earlier argument below gives an explicit lower bound with an absolute constant for all $n\ge72$.
+
 ## Result
 
 On one colour of the $n$ by $n$ checkerboard, write $P(n,\varepsilon)$ for the largest total of nonnegative weights with sum at most two on **every** line. A separate site cap of one is optional. For either convention and either colour we obtain

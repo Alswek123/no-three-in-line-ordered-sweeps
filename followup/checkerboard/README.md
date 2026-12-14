@@ -4,7 +4,7 @@
 
 [中文证明](proof-zh.md) · [Numerical certificates](certificate.md) · [All slopes and fixed finite lists](all.md)
 
-**Update, 14 December.** See the [Lean proof of Prellberg’s Conjecture 1, from the finite LP through all three limits](lean/README.md), the [direct transfer via prices](lean/bridge.md), the [all-slope witness](wide/README.md), and [higher line capacities for actual points](wide/integer.md). The new witness gives $\lambda_\infty=\lambda=\alpha$ and $P(n,\varepsilon)=\alpha n+O(1)$. The older numerical bounds below remain useful independent checks.
+**Update, 14 December.** See the [Lean proof of Prellberg’s Conjecture 1, from the finite LP through all three limits](lean/README.md), the [direct transfer via prices](lean/bridge.md), the [all-slope witness](wide/README.md), and [higher line capacities for actual points](wide/integer.md). The new witness gives $\lambda_\infty=\lambda=\alpha$ and $P(n,\varepsilon)=\alpha n+O(1)$. A further [bounded construction](wide/solid.md) leads to $P(n,\varepsilon)=\alpha n+O(1/n)$ in the [refined paper argument](wide/finite-rate.md). The one-sided estimate $L\le n\alpha+17/(10n)$ is also [formalized](lean/FiniteRate.lean). The older numerical bounds below remain useful independent checks.
 
 ## 1. Question and answer
 

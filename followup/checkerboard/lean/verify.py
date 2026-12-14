@@ -10,7 +10,7 @@ from encode import encode
 here = Path(__file__).resolve().parent
 modules = """Cubics Data Field Finite Reduction Aggregation Powers Primal Moments
 Slices Simplex Uniqueness Mixture Parameters Segments Middle Support Prices Lower Dual Cover Costs Optimum Square Full
-Problem Window Tickets Rounding GridSites Sampling GridLower PriceSums SampleCover GridUpper Packing Separation Checkerboard Dictionary Prellberg""".split()
+Problem Window Tickets Rounding GridSites Sampling GridLower PriceSums SampleCover GridUpper Packing Separation Checkerboard Dictionary Prellberg Curvature Midpoints FiniteRate""".split()
 
 
 def build(wide, path, replay=True):
@@ -44,7 +44,8 @@ def build(wide, path, replay=True):
         if 'sorryAx' in r.stdout or 'declaration uses' in r.stdout:
             raise ValueError('proof gap')
         audit = {'Full': ['Board.square_optimum'], 'Checkerboard': ['Board.Grid.prellberg_one'],
-                 'Prellberg': ['Prellberg.conjecture_one','Prellberg.uniform_bound']}
+                 'Prellberg': ['Prellberg.conjecture_one','Prellberg.uniform_bound'],
+                 'FiniteRate': ['Prellberg.refined_upper']}
         for theorem in audit.get(name, []):
             ax = re.search("'" + re.escape(theorem) + r"' depends on axioms:\s*\[([^]]*)\]",r.stdout)
             if not ax or set(map(str.strip,ax[1].split(','))) != {'propext','Classical.choice','Quot.sound'}:
