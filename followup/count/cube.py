@@ -15,9 +15,11 @@ def fan(k):
     return list(zip(knots, knots[1:]))
 
 
-def mixed(h, left, right):
+def mixed(h, left, right, axis=None):
     """Raw power coefficients (1-u)^(4-i) u^i, without binomial factors."""
     k = len(h)
+    if axis is None:
+        axis = range(k+1)
     a, b = left.numerator, left.denominator
     c, d = right.numerator, right.denominator
     knots = []
@@ -32,8 +34,8 @@ def mixed(h, left, right):
                 w -= h[x][y-1]
             if x > 0 and y > 0:
                 w += h[x-1][y-1]
-            r = a*x+b*y
-            s = c*x+d*y
+            r = a*axis[x]+b*axis[y]
+            s = c*axis[x]+d*axis[y]
             knots.append((r+s, r, s, w))
     # In each open Farey interval all mesh vertices keep their order.
     knots.sort()
