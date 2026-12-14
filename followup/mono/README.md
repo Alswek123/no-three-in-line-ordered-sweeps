@@ -4,16 +4,18 @@ Research draft, 14 December 2026. Prepared by OpenAI Codex in a user-directed se
 
 See also [many prescribed directions](directions.md). That separate construction reaches the LP coefficient under a weaker collinearity prohibition.
 
+The [single-conic method](conic.md) has a sharp leading coefficient of one on a single colour for growing prime moduli. A [different obstruction](limit.md) bounds the target mass of the all-direction ordered sweep by a coefficient below 1.36. These are limitations of specific methods.
+
 ## Statement
 
-Let $D_{\rm mono}(n,e)$ be the maximum number of distinct sites of colour $e$ in $\{0,\ldots,n-1\}^2$ with no three collinear in any direction. For **either** colour the 44 by 44 certificate gives
+Let $D_{\rm mono}(n,e)$ be the maximum number of distinct sites of colour $e$ in $\{0,\ldots,n-1\}^2$ with no three collinear in any direction. For **either** colour the 72 by 72 certificate gives
 
 $$
  \liminf_{n\to\infty}\frac{D_{\rm mono}(n,e)}n
- \ \ge\ \frac{27589198352121}{24200000000000}>1.14.
+ \ \ge\ \frac{237642767187227}{207360000000000}>1.146.
 $$
 
-Thus the integer maximum is at least $\lceil1.14 n\rceil$ for every sufficiently large $n$, with no effective starting size here. The [fractional upper estimate](../checkerboard/wide/finite-rate.md) gives limsup at most $\alpha=1.5768233968738\ldots$. The estimates leave [Prellberg's Conjecture 2](https://arxiv.org/pdf/2605.09215v2#page=9) unresolved.
+Thus the integer maximum is at least $\lceil1.146 n\rceil$ for every sufficiently large $n$, with no effective starting size here. The [fractional upper estimate](../checkerboard/wide/finite-rate.md) gives limsup at most $\alpha=1.5768233968738\ldots$. The estimates leave [Prellberg's Conjecture 2](https://arxiv.org/pdf/2605.09215v2#page=9) unresolved.
 
 The construction uses [Prellberg, A discrete wavefront construction for the no-three-in-line problem, Theorem 2](https://arxiv.org/pdf/2612.12629v1#page=2). We apply the theorem on the ordinary square, with zero mass on the other colour. The main change to the [unrestricted construction](../../construction.md) is that the stride of sites of a given colour affects the pair count quadratically. The order is fixed before the sweep. The theorem provides actual subsets through an expectation argument.
 
@@ -80,7 +82,12 @@ Consequently a full-load bound $B<2$ on $\gamma F_p/(sb)$ and an angular bound $
 
 ## 3. Exhaustive checks
 
-For the [44 by 44 table](m44.dat) the sum of heights is $312136272$. The maximum full load is bounded by $4381753718597/2200000000000<2$. The [angular transcript](m44.txt) records 401,452 visited triangles and 332,065 accepted leaves, starting at subdivision 8 and 1,280 slope bins. Its accepted scores give
+For the [72 by 72 table](m72.dat) the sum of heights is $840194395$. The full load is bounded by $3596763680261/1800000000000<2$. The [angular transcript](m72.txt) records 3,153,848 visited triangles and 2,697,162 accepted leaves, starting at subdivision 16 and 2,560 slope bins. It gives
+$$
+ K_*<\frac{1579134369329547}{1579136047114240}<1 .
+$$
+
+The smaller certificate gives the separate lower coefficient $27589198352121/24200000000000>1.14$. For the [44 by 44 table](m44.dat) the sum of heights is $312136272$. The maximum full load is bounded by $4381753718597/2200000000000<2$. The [angular transcript](m44.txt) records 401,452 visited triangles and 332,065 accepted leaves, starting at subdivision 8 and 1,280 slope bins. Its accepted scores give
 
 $$
  K_*<\frac{12633073811004963}{12633088376913920}<1.
@@ -93,11 +100,11 @@ $$
 From the repository root, run the following commands with Python 3.10 or later and a Clang supporting C++20 and signed 128-bit integers.
 
 ~~~sh
-python -B -S followup/mono/verify.py m44
+python -B -S followup/mono/verify.py m72
 clang++ -std=c++20 -O3 -ftrapv -pthread fast.cpp -o fast
-python -B -S followup/mono/verify.py m44 --exe ./fast --threads 8
+python -B -S followup/mono/verify.py m72 --exe ./fast --threads 8
 ~~~
 
-The first command checks the input, the entire line-capacity calculation and the arithmetic and structure of the recorded transcript. Only the last command redoes the angular cover. It compares every per-level digest and counter. The local replay used a fresh compilation without native CPU tuning, and agreed. The code is shared between runs.
+Use **m44** instead of **m72** in both Python commands for the smaller table. The first command checks the input, the entire line-capacity calculation and the arithmetic and structure of the recorded transcript. Only the last command redoes the angular cover. It compares every per-level digest and counter. The local replay used a fresh compilation without native CPU tuning, and agreed. The code is shared between runs.
 
 The numerical search began with a regridded fit of the earlier unrestricted sweep. [Its provenance](../../construction.md#source-of-the-search) includes the original public warped-wavefront input. We imposed the two parity-dependent capacity bounds, jointly varied density and time by linearizing sampled chord constraints, and then reduced and rounded the density. Neither the floating search nor its samples are proof inputs beyond the final integer arrays.

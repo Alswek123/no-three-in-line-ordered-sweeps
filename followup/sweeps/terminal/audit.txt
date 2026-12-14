@@ -1,0 +1,16 @@
+records 248 single 100 paired 148
+coverage 401 first cells 3432 second cells
+upper bound 39554859573/24799285000 at record 60
+checked 20 of 248
+checked 40 of 248
+checked 60 of 248
+checked 80 of 248
+checked 100 of 248
+checked 120 of 248
+checked 140 of 248
+checked 160 of 248
+checked 180 of 248
+checked 200 of 248
+checked 220 of 248
+checked 240 of 248
+PASS 248 tests 7003507 source boxes 262597961 pivot evaluations

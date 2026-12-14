@@ -66,10 +66,22 @@ Checking Curvature
 Checking Midpoints
 Checking FiniteRate
 'Prellberg.refined_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS wide.txt Prellberg Conjecture 1 and uniform finite bounds
+Checking Conic
+'Prellberg.Conic.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.Conic.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.Conic.monochrome' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Integral
+'Prellberg.integer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.infinitely_many_boards' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS wide.txt Prellberg Conjecture 1, finite bounds and actual integer sets
 Checking proof terms against the library environment
-Local modules 43, kernel declarations 988, unsafe/partial compiler auxiliaries skipped 2172
+Local modules 45, kernel declarations 1066, unsafe/partial compiler auxiliaries skipped 2194
 Replayed Prellberg.conjecture_one, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Prellberg.uniform_bound, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Prellberg.refined_upper, axioms #[propext, Quot.sound, Classical.choice]
-PASS kernel replay of the finite bounds and the three limits
+Replayed Prellberg.Conic.no_three, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.Conic.count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.Conic.monochrome, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.integer_upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.infinitely_many_boards, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the three limits, finite bounds and integer results

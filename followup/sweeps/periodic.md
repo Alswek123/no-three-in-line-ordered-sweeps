@@ -33,14 +33,14 @@ There are $q$ terms in this sum. Write $R$ for the Radon transform, integrating 
 
 $$
  A_f(\theta,u,w,z)=R(P_{w,z}f)(\theta,u),\qquad
- K_q[f](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/6f3ba42d80ff699ed89c235f805bc44698fad0d1/x,r)=\frac3{\pi^2}\mathbb E_{w\in\Omega_q}\int_0^\pi
+ K_q\bigl[f\bigr]\!(x,r)=\frac3{\pi^2}\mathbb E_{w\in\Omega_q}\int_0^\pi
  A_f(\theta,e_\theta\cdot x,w,w\cdot r)^2\,d\theta .
 $$
 
 The two strict tests, with a common positive margin $\epsilon$, are
 
 * For each primitive integer normal $v$ of angle $\theta_v\in[0,\pi)$, every $u,z$, and $w=v\bmod q$, require $A_f(\theta_v,u,w,z)/|v|\le 2-\epsilon$.
-* Wherever $f_j(x,r)>0$, require $K_q[s_j](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/6f3ba42d80ff699ed89c235f805bc44698fad0d1/x,r)\le 1-\epsilon$. This includes the whole current layer.
+* Wherever $f_j(x,r)>0$, require $K_q\bigl[s_j\bigr]\!(x,r)\le 1-\epsilon$. This includes the whole current layer.
 
 The first test is finite in direction since $A_f\le\sqrt2 C$. The second involves a continuum of pivots and angles. A finite table here means finite data, with no claim about the cost of checking its inequalities.
 
@@ -171,7 +171,7 @@ By Fubini and the residue averages,
 
 $$
  \frac3{\pi^2}\int A_{\psi_j f_j} A_{s_j}^2\,d\Lambda
- =\mathbb E_r\int\psi_j f_j K_q[s_j](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/6f3ba42d80ff699ed89c235f805bc44698fad0d1/x,r)\,dx .
+ =\mathbb E_r\int\psi_j f_j K_q\bigl[s_j\bigr]\!(x,r)\,dx .
 $$
 
 On the grid, $3/\pi^2$ times the line integral with $S_{j-1}$ in place of $S_j$ equals
@@ -207,7 +207,7 @@ Use the Chinese remainder theorem for modulus $pq$. Uniform primitive normals sp
 
 At each site sample the total height divided by $n$, and order by assigned layer, breaking ties arbitrarily. Discard zero heights. The total divided by $n$ tends to the table mass by residue Riemann sums. For any line through a site, the projected prefix divided by $|v|$ estimates its through-layer mass with error $O_{\rm table}(1/n)$. Along each cell interval the residue cycle has length $q'$, and the number of intervals is bounded independently of the line. Coincidence with a cell edge is harmless by the boundary convention. This proves the full capacity estimate. Bounding the earlier pairs by half the square of the through-layer mass, the cross and squared errors sum to $O_{\rm table}(1)$ since there are $O(b)$ normals of height $b$.
 
-It remains to sum the main term $A_{s_j}^2/(2|v|^2)$ on the lines through the pivot. For a fixed pivot and residue, in each normal residue the angular function has uniformly bounded variation. At a fixed signed distance along the line the point traces part of a circle as the direction varies, crossing each cell edge only boundedly often. Integrate this variation bound over distances in $[-\sqrt2,\sqrt2]$ and use boundedness to square. The sector estimate in Section 2 now gives $R_i\le K_{q'}[s_j](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/6f3ba42d80ff699ed89c235f805bc44698fad0d1/x_i,i\bmod q')\log n+O_{\rm table}(1)$ uniformly. The margins therefore imply the strict hypotheses of [Prellberg's Theorem 2](https://arxiv.org/pdf/2612.12629v1) for all sufficiently large $n$. This proves the reduction.
+It remains to sum the main term $A_{s_j}^2/(2|v|^2)$ on the lines through the pivot. For a fixed pivot and residue, in each normal residue the angular function has uniformly bounded variation. At a fixed signed distance along the line the point traces part of a circle as the direction varies, crossing each cell edge only boundedly often. Integrate this variation bound over distances in $[-\sqrt2,\sqrt2]$ and use boundedness to square. The sector estimate in Section 2 now gives $R_i\le K_{q'}\bigl[s_j\bigr]\!(x_i,i\bmod q')\log n+O_{\rm table}(1)$ uniformly. The margins therefore imply the strict hypotheses of [Prellberg's Theorem 2](https://arxiv.org/pdf/2612.12629v1) for all sufficiently large $n$. This proves the reduction.
 
 ## 6. Balance of the total density suffices
 

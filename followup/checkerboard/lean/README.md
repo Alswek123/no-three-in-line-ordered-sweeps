@@ -16,6 +16,10 @@ The additional theorem **[Prellberg.refined_upper](FiniteRate.lean)** proves $L(
 
 The code also proves convergence for a varying choice of colour along any sequence of side lengths tending to infinity. The result concerns fractional weights in four directions. The [additional slopes](../wide/README.md) and [integer extension](../wide/integer.md) have separate arguments outside this formalization. Conjecture 2, for distinct points with no three collinear, remains open in this work. The identification with the published question is subject to human review.
 
+## Integer results
+
+[Conic.lean](Conic.lean) separately constructs $2p-2$ sites of either colour for each odd prime $p$ on a board of side $2p$. It proves that all triples of distinct sites have nonzero integer determinant. [Integral.lean](Integral.lean) takes the actual maximum over subsets of the original cells. It proves that $D_{\rm mono}(n,e)\ge n-2$ for both colours on arbitrarily large common sizes, and $D_{\rm mono}(n,e)\le n z+17/(10n)$ for every positive size. These integer theorems do not close the gap in Conjecture 2. The [explanation of the modular construction](../../mono/conic.md) includes further mathematical results outside Lean.
+
 ## Intermediate continuous theorem
 
 [Board.square_optimum](Full.lean) proves there is a real number $z$ satisfying
@@ -53,7 +57,7 @@ The two verification commands also work directly with Lean 4.19.0 on PATH and th
 
 [encode.py](encode.py) clears denominators and changes basis from $w$ to $t=w-4$. Run **python -B encode.py --check** to compare the default witness with [Data.lean](Data.lean). Correctness of the main theorem is independent of trusting the encoding script. Lean verifies the actual list in the proof.
 
-After compiling the 43 modules, the script also runs [KernelReview.lean](KernelReview.lean). It loads a library environment without the local project, rejects local safe axiom declarations and replays the project declarations using Lean's own kernel. It skips unsafe and partial declarations, which cannot justify a safe theorem. It checks the final theorem's type and requires the axiom dependencies of all three final theorems to be exactly **propext**, **Classical.choice** and **Quot.sound**. This is a second pass with the same kernel and library. Use **--skip-replay** for compilation and axiom checks alone. All computations in [Finite.lean](Finite.lean) and the extra support check in [Support.lean](Support.lean) use kernel reduction. No native decision tactic or admitted proof is used.
+After compiling the 45 modules, the script also runs [KernelReview.lean](KernelReview.lean). It loads a library environment without the local project, rejects local safe axiom declarations and replays the project declarations using Lean's own kernel. It skips unsafe and partial declarations, which cannot justify a safe theorem. It checks the final theorem's type and requires the axiom dependencies of the eight audited results to be exactly **propext**, **Classical.choice** and **Quot.sound**. This is a second pass with the same kernel and library. Use **--skip-replay** for compilation and axiom checks alone. All computations in [Finite.lean](Finite.lean) and the extra support check in [Support.lean](Support.lean) use kernel reduction. No native decision tactic or admitted proof is used.
 
 ## Proof structure
 

@@ -1,0 +1,23 @@
+PASS dual, curvatures and all six jumps
+PASS second integral, generator identities and large-size constants
+PASS sign -1 sector Q cells 23
+PASS sign -1 sector L cells 15
+PASS sign 1 sector Q cells 23
+PASS sign 1 sector L cells 15
+PASS direct price sums for both colours on 2 through 71
+price test 5 8
+price test 26 41
+price test 52 82
+price test 397 626
+price test 2701 4259
+price test 5402 8518
+price test 8103 12777
+price test 10804 17036
+price test 13505 21295
+price test 16206 25554
+price test 1586229 2501203
+price test 172090991 271357101
+price test 3339913385 5266453569
+price test 10547710554 16631876785
+PASS dyadic enumeration 388 coefficient pairs 29 near pairs
+PASS integer gap, except the specified board and colour

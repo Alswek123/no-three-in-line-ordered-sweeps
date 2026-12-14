@@ -11,6 +11,7 @@ from margin import arctan_inv
 here = Path(__file__).resolve().parent
 # Table hash, initial pivot subdivision, slope bins, stated strict corollary.
 cases = {
+    "m72": ("039cfd8c0427c59a9d235f6aa6f732dcee02793948d079b8f347618d2096b53e",16,2560,Q(1146,1000)),
     "m44": ("470cc903f44f89e008b45d3d61636acaad4718e4c9ac236e60e45637f1ef8880",8,1280,Q(114,100)),
 }
 
