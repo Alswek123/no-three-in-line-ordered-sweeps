@@ -37,6 +37,7 @@ $$
 | Full | $c\le1.532$ | $2.987$ | [24 by 24](g24.dat) |
 | One colour | $c\le0.796$ | $422709/156250$ | [Analytic](#4-a-profile-with-no-computer-calculation) |
 | One colour | $c\le1.114$ | $2.922$ | [27 by 27](g27.dat) |
+| One colour | $c\le1.1268$ | $2.965$ | [48 by 48](g48.dat) |
 
 The single-colour calculation also uses the angular checker. At $m=n$ the normalized log-count on either colour has liminf at least $1-5.844/\pi^2>0.4078$.
 

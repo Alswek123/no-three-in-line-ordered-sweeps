@@ -4,7 +4,7 @@
 
 On one checkerboard colour take nonnegative site weights and require line sums at most two. Write $L$ for the optimum with only rows, columns and the two diagonals, $P$ for the optimum with **every** line constrained. The weights need not be integers or at most one. Always $P\le L$.
 
-**Exact finite result.** From side 2 through 137, there are 204 representatives after reflection. At odd side lengths we test both colours. At even lengths $x\mapsto n-1-x$ interchanges them. We find $P=L$ in 193 cases. The complete list of strict inequalities is below. Colour 0 means $x+y$ even in zero-based coordinates.
+**Exact finite result.** From side 2 through 145, there are 216 representatives after reflection. At odd side lengths we test both colours. At even lengths $x\mapsto n-1-x$ interchanges them. We find $P=L$ in 205 cases. The complete list of strict inequalities is below. Colour 0 means $x+y$ even in zero-based coordinates.
 
 | Side | Colour | $L$ | $P$ |
 |---:|---|---:|---:|

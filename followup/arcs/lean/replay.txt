@@ -1,0 +1,28 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking ArcProblem
+Checking ArcNumeric
+Checking ArcSpacing
+Checking ArcDescent
+Checking ArcProducts
+Checking ArcTangents
+'ArcLift.tangent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ArcGroups
+Checking ArcAccounts
+Checking ArcLevels
+Checking ArcAxes
+Checking ArcBoard
+Checking ArcLong
+'ArcLift.long_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ArcAffine
+Checking ArcColumn
+Checking ArcWindow
+'ArcLift.long_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ArcMain
+'ArcLift.eight_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS clean build 16 modules
+Local modules 16, kernel declarations 209, unsafe/partial compiler auxiliaries skipped 154
+Replayed ArcLift.tangent_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed ArcLift.long_injective, axioms #[propext, Quot.sound, Classical.choice]
+Replayed ArcLift.long_window, axioms #[propext, Quot.sound, Classical.choice]
+Replayed ArcLift.eight_fifths, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the arc tangent estimate and the eight-fifths long-window bound

@@ -202,6 +202,18 @@ PASS 135 1  four  541294/2543  all  541294/2543  difference 0
 PASS 136 0  four 8004178/37327  all 8004178/37327  difference 0
 PASS 137 0  four 8968260/41519  all 8968260/41519  difference 0
 PASS 137 1  four 1024168/4741  all 1024168/4741  difference 0
-PASS side lengths 2 to 137 representatives 204
+PASS 138 0  four 8316914/38223  all 8316914/38223  difference 0
+PASS 139 0  four  354821/1619  all  354821/1619  difference 0
+PASS 139 1  four  295216/1347  all  295216/1347  difference 0
+PASS 140 0  four 2374948/10759  all 2374948/10759  difference 0
+PASS 141 0  four 4493444/20211  all 4493444/20211  difference 0
+PASS 141 1  four 1096212/4931  all 1096212/4931  difference 0
+PASS 142 0  four 1103145/4927  all 1103145/4927  difference 0
+PASS 143 0  four 9899572/43905  all 9899572/43905  difference 0
+PASS 143 1  four 5014576/22241  all 5014576/22241  difference 0
+PASS 144 0  four 4679690/20611  all 4679690/20611  difference 0
+PASS 145 0  four 20997212/91843  all 20997212/91843  difference 0
+PASS 145 1  four 4793624/20967  all 4793624/20967  difference 0
+PASS side lengths 2 to 145 representatives 216
 PASS only floor change at side 14
-PASS equalities 193 strict comparisons 11
+PASS equalities 205 strict comparisons 11

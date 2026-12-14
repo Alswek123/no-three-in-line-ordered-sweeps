@@ -1,0 +1,5 @@
+PASS q 1 patterns 22 profiles 39
+PASS q 2 patterns 295 profiles 351
+PASS q 3 patterns 5927 profiles 3159
+PASS q 4 patterns 168774 profiles 28431
+PASS q 5 patterns 6493644 profiles 255879

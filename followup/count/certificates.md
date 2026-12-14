@@ -26,7 +26,7 @@ The integrand is zero off the board. The [ordinary-grid reduction](../../constru
 | [g18](g18.dat) | full | $3249767/2160000$ | $897919/450000$ | [39,596](g18.txt) |
 | [g24](g24.dat) | full | $2451827/1600000$ | $798629/400000$ | [111,912](g24.txt) |
 
-The [27 by 27 single-colour table](g27.dat) gives coefficient $16243043820623/14580000000000>1.114$, line bound $5388107689397/2700000000000$ and [122,820 angular triangles](g27.txt).
+The [27 by 27 single-colour table](g27.dat) gives coefficient $16243043820623/14580000000000>1.114$, line bound $5388107689397/2700000000000$ and [122,820 angular triangles](g27.txt). The [48 by 48 table](g48.dat) extends the density to $103853157333113/92160000000000>1.1268$ with line bound $3831924674753/1920000000000$ and [373,936 angular triangles](g48.txt).
 
 The line check and the angular cover in each case certify the strict margins of the entropy inequality. The base clock bound is $K(p)<1$ on every triangle. The code [fast.cpp](../../fast.cpp) uses the same directed integer bounds as in [the enclosure argument](../../construction.md). A per-level pass requires that each accepted score divided by the slope-bin count and $10^{12}$, multiplied by $303964/10^6>3/\pi^2$, be less than one. Remaining triangles are subdivided. A complete run has no unresolved triangles. Transcript arithmetic alone does not verify the enclosure.
 
@@ -67,4 +67,4 @@ clang++ -O3 -std=c++20 -pthread -ftrapv fast.cpp -o fast
 python -B -S followup/count/check.py --level 2 --exe ./fast --threads 6
 ~~~
 
-Use **--case g18**, **--case g24** or **--case g27** for a single example. Increasing **--level** subdivides every slope interval of the cubic integral. The checker also verifies the uniform value $I=3$ on three meshes and the consistency of one-sided values at every slope breakpoint. [Recorded checks](checks.txt) include a separate build and complete angular replay. The two executions share the same angular algorithm.
+Use **--case g18**, **--case g24**, **--case g27** or **--case g48** for a single example. Increasing **--level** subdivides every slope interval of the cubic integral. The checker also verifies the uniform value $I=3$ on three meshes and the consistency of one-sided values at every slope breakpoint. [Recorded checks](checks.txt) include a separate build and complete angular replay. The two executions share the same angular algorithm.

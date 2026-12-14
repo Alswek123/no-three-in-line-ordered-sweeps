@@ -4,6 +4,8 @@ Research draft, 14 December 2026. Prepared by OpenAI Codex in a user-directed se
 
 See also [many prescribed directions](directions.md). That separate construction reaches the LP coefficient under a weaker collinearity prohibition.
 
+A [general prime-field arc bound](../arcs/mono.md) places a ceiling on a common family of constructions. For growing primes $p\le n$ it gives a coefficient at most $1.207064$. For $n\ge3p$ this falls to $8/7$, below the sweep bound in this note.
+
 The [single-conic method](conic.md) has a sharp leading coefficient of one on a single colour for growing prime moduli. A [different obstruction](limit.md) bounds the target mass of the all-direction ordered sweep by a coefficient below 1.36. These are limitations of specific methods.
 
 ## Statement

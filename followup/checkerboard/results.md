@@ -22,7 +22,7 @@ A matching primal measure for Prellberg's continuum dual is transferred to finit
 * **Side 22.** Two [exhaustive searches](boards/solver/README.md) exclude 34 and agree on all 3,721,089 reduced population tuples. With [Grisha Pochuev's 33-point example](https://github.com/Grisha-Pochuev/monochromatic-no-three-in-line-solver/blob/c37a7242c150ab2e41da7b10c9a49370e7abe1af/22x22/config_33.json), this gives $D(22,0)=D(22,1)=33$. The exclusion is computational. Lean proves the range 33–34 and the exact four-direction maximum 34 for colour 0.
 * **Side 23.** [Max Cohen](https://github.com/cohenmax95/checkerboard-no-three-in-line-n23) had already obtained the overall maximum 35. A [35-point set on the odd colour](boards/23odd.json) brings that colour up to 35 as well. [Lean](lean/Board23.lean) checks both 35-point constructions. We also recomputed both exclusions of 36 outside Lean. With only the four directions the maximum is 36 on both colours.
 * **Side 40.** Here $P=L=10146/161$. A [pair of short price certificates](boards/forty.md) forces one diagonal total into $[1/23,22/23]$ at mass at least 63, so $M_4=62$ and $D\le62$. Lean proves the single-line exclusion and verifies $L$ and $M_4$ for colour 0. The calculation of $P$ uses exact rational arithmetic.
-* **Comparing the relaxations.** The [rational certificates](boards/fractional/README.md) give exact primal and dual values for every side from 2 through 137. Exactly eleven representatives have $P<L$. Only at side 14 does the floor change. Do the values coincide for every sufficiently large side?
+* **Comparing the relaxations.** The [rational certificates](boards/fractional/README.md) give exact primal and dual values for every side from 2 through 145. Exactly eleven representatives have $P<L$. Only at side 14 does the floor change. Do the values coincide for every sufficiently large side?
 
 For further boards, see the [comparison table](boards/README.md) and [verification records](verification/README.md). A transcript check is distinct from a complete rerun of an exhaustive search.
 
@@ -37,6 +37,8 @@ For instance $D(1907,e)\le3006$. See the [interval proof](wide/gaps.md). A [seco
 ## Progress towards the all-direction question
 
 [An ordered sweep on one colour](../mono/README.md) uses [Prellberg's wavefront theorem](https://arxiv.org/pdf/2612.12629v1#page=2) and a parity-dependent angular sum. The coefficient in the table holds for **either** colour and truly forbids every collinear triple. A [method-specific upper bound](../mono/limit.md) shows why optimizing this particular sufficient criterion cannot reach $\alpha$. A [different construction](../mono/directions.md) reaches $\alpha$ with no four collinear anywhere and no three on many prescribed directions. All three arguments are outside Lean.
+
+The [prime-field arc obstruction](../arcs/mono.md) applies when distinct residues modulo a growing prime $p\le n$ form an arc. This construction has asymptotic coefficient at most $1.207064$ on one colour, and at most $8/7$ for $n\ge3p$. A separate [Lean theorem for the ordinary square](../arcs/lean/README.md) gives $5|S|<8n$ for every such arc with $p\ge7$ and $n\ge6p$.
 
 A related [counting argument](../count/README.md) lower-bounds the number of no-three-in-line sets by the entropy of a sweep. It gives a positive discrepancy of order $n\log n$ over the uniform Guy–Kelly log-count on an interval of densities. It does not settle the heuristic at its critical density.
 

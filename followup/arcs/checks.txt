@@ -1,0 +1,5 @@
+PASS moments, heavy-block correction and both endpoints
+PASS six price sheets, block bounds and monochromatic coefficient
+PASS four prices, curvature and thresholds 53, 62
+cover vertices 207937 minimum 10000000017/10000000000 (about 1.0000000017) cost 2270285001961/1440000000000 (about 1.5765868069)
+PASS conic comparison
