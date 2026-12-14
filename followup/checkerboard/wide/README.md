@@ -143,4 +143,4 @@ python -B -S ../exact/moments.py --wide
 python -B -S ../exact/dual.py
 ~~~
 
-The moment check uses a separate implementation of the three base projection identities. The [Lean project](../lean/README.md) can also use the new table. Its four-direction proof does not verify the interval bounds in §2 or the discrete arguments in §§3–4.
+The moment check uses a separate implementation of the three base projection identities. The [Lean project](../lean/README.md) can also use the new table. It proves the finite four-direction LP bounds and all three limits of Conjecture 1. The interval bounds in §2 and the all-slope arguments in §§3–4 remain outside Lean.

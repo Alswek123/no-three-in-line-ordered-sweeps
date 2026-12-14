@@ -1,8 +1,20 @@
-# Lean verification of the continuous four-direction optimum
+# A Lean proof of Prellberg’s checkerboard LP conjecture
 
-**14 December 2026.** Formalization and code by OpenAI Codex in a user-directed research session. The proof uses Lean 4.19.0 and Mathlib v4.19.0. [Return to the checkerboard problem](../README.md) · [From this theorem to the finite board](bridge.md) · [中文说明](../wide/zh.md)
+**14 December 2026.** Formalization and code by OpenAI Codex in a user-directed research session. The proof uses Lean 4.19.0 and Mathlib v4.19.0. [Return to the checkerboard problem](../README.md) · [A guide to the discrete proof](bridge.md) · [中文说明](../wide/zh.md)
 
-## Main theorem
+## Statement and scope
+
+Compare the statement file [Problem.lean](Problem.lean), which imports only Mathlib, with the [LP on page 5](https://arxiv.org/pdf/2605.09215v2#page=5) and [Conjecture 1 on page 9](https://arxiv.org/pdf/2605.09215v2#page=9) of Thomas Prellberg's *No-three-in-line sets on the checkerboard grid*. The points are integer pairs $0\le x,y<n$ with $(x+y)\bmod 2=e$. The weights are nonnegative real numbers on that colour. Every level of $x,y,x+y,x-y$ has weight at most two. The optimization imposes no additional upper bound per site. Write $L(n,e)$ for its maximum.
+
+**[Prellberg.conjecture_one](Prellberg.lean)** proves [Prellberg.conjectureOne](Problem.lean) without hypotheses. It gives a common limiting ratio $L(n,e)/n$ for odd boards of both colours and even boards of either colour, and identifies that ratio as the middle of the three distinct real roots of the stated cubic. The theorem **Prellberg.uniform_bound** in the same file proves attainment and
+
+$$
+  (n-3)z\le L(n,e)\le(n+1)z \quad (n\ge4,\ e=0,1).
+$$
+
+The code also proves convergence for a varying choice of colour along any sequence of side lengths tending to infinity. The result concerns fractional weights in four directions. The [additional slopes](../wide/README.md) and [integer extension](../wide/integer.md) have separate arguments outside this formalization. Conjecture 2, for distinct points with no three collinear, remains open in this work. The identification with the published question is subject to human review.
+
+## Intermediate continuous theorem
 
 [Board.square_optimum](Full.lean) proves there is a real number $z$ satisfying
 
@@ -20,7 +32,7 @@ $$
 
 The definitions are [SquareCover, ValidPrice and toll](Square.lean), and [squareCosts](Full.lean). Centering the unit square by $u=2U-1,\ v=2V-1$ turns the four forms into these coordinates, with all four density caps equal to one. The theorem does not assume symmetry of the prices.
 
-This is the **continuous dual** problem. The [finite duality and grid transfer](bridge.md), [all-slope tests](../wide/README.md) and [integer results](../wide/integer.md) remain outside the Lean theorem. In particular, the full finite LP conjecture is not yet an end-to-end Lean proof.
+The [discrete argument](bridge.md) applies this continuous result in both directions. The last 15 proof modules include the transfer, finite separation argument and limiting statements.
 
 ## Rebuild
 
@@ -39,7 +51,7 @@ The two verification commands also work directly with Lean 4.19.0 on PATH and th
 
 [encode.py](encode.py) clears denominators and changes basis from $w$ to $t=w-4$. Run **python -B encode.py --check** to compare the default witness with [Data.lean](Data.lean). Correctness of the main theorem is independent of trusting the encoding script. Lean verifies the actual list in the proof.
 
-Inspect the final axiom report. The expected dependencies of **Board.square_optimum** are **propext**, **Classical.choice** and **Quot.sound**. All computations in [Finite.lean](Finite.lean) and the extra support check in [Support.lean](Support.lean) use kernel reduction. No native decision tactic or admitted proof is used.
+After compiling the 40 modules, the script also runs [KernelReview.lean](KernelReview.lean). It loads a library environment without the local project, rejects local safe axiom declarations and replays the project declarations using Lean's own kernel. It skips unsafe and partial declarations, which cannot justify a safe theorem. It checks the final theorem's type and requires the axiom dependencies of both final theorems to be exactly **propext**, **Classical.choice** and **Quot.sound**. This is a second pass with the same kernel and library. Use **--skip-replay** for compilation and axiom checks alone. All computations in [Finite.lean](Finite.lean) and the extra support check in [Support.lean](Support.lean) use kernel reduction. No native decision tactic or admitted proof is used.
 
 ## Proof structure
 
@@ -48,6 +60,10 @@ Inspect the final axiom report. The expected dependencies of **Board.square_opti
 3. [Uniqueness](Uniqueness.lean) and [Mixture](Mixture.lean) use polynomial approximation on a compact interval to obtain the identities for every continuous test. [Parameters](Parameters.lean) isolates the cubic value of the objective.
 4. [Segments](Segments.lean), [Middle](Middle.lean), [Support](Support.lean), [Prices](Prices.lean) and [Lower](Lower.lean) integrate any folded cover against the witness. The result is **Board.checkerboard_continuous_lower**.
 5. [Dual](Dual.lean), [Cover](Cover.lean), [Costs](Costs.lean) and [Optimum](Optimum.lean) construct and verify attaining prices by polynomial inequalities and exact integration. This rederives the [Prellberg upper cover](https://arxiv.org/pdf/2605.09215v2#page=10) without invoking the Python subdivision of 31 cells. [Square](Square.lean) and [Full](Full.lean) prove the equivalence with the full four-price minimum by symmetrizing and unfolding.
+
+6. [Problem](Problem.lean) records the original LP. [Window](Window.lean), [Tickets](Tickets.lean), [Rounding](Rounding.lean), [GridSites](GridSites.lean), [Sampling](Sampling.lean) and [GridLower](GridLower.lean) convert any finite cover into a continuous one. They integrate a coupled rounding rule to avoid losing the parity constraint.
+7. [PriceSums](PriceSums.lean), [SampleCover](SampleCover.lean) and [GridUpper](GridUpper.lean) sample the continuous witness in the opposite direction, using disjoint translates of unit intervals to control total cost.
+8. [Packing](Packing.lean) and [Separation](Separation.lean) prove the required finite duality by separating a compact convex image from a closed convex capacity region. [Checkerboard](Checkerboard.lean) proves attainment and squeezes the ratios. [Dictionary](Dictionary.lean) identifies the reindexed problem with the unscaled integer levels, including negative differences. [Prellberg](Prellberg.lean) proves the root ordering, finite bounds and three limits.
 
 ## Four segments in place of the sphere
 

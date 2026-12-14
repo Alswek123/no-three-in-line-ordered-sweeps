@@ -9,10 +9,11 @@ from encode import encode
 
 here = Path(__file__).resolve().parent
 modules = """Cubics Data Field Finite Reduction Aggregation Powers Primal Moments
-Slices Simplex Uniqueness Mixture Parameters Segments Middle Support Prices Lower Dual Cover Costs Optimum Square Full""".split()
+Slices Simplex Uniqueness Mixture Parameters Segments Middle Support Prices Lower Dual Cover Costs Optimum Square Full
+Problem Window Tickets Rounding GridSites Sampling GridLower PriceSums SampleCover GridUpper Packing Separation Checkerboard Dictionary Prellberg""".split()
 
 
-def build(wide, path):
+def build(wide, path, replay=True):
     source = here.parent / ('wide/wide.txt' if wide else 'exact/triangles.txt')
     data = encode(source)
     if not wide and (here/'Data.lean').read_bytes() != data:
@@ -42,17 +43,30 @@ def build(wide, path):
         r.check_returncode()
         if 'sorryAx' in r.stdout or 'declaration uses' in r.stdout:
             raise ValueError('proof gap')
-        if name == 'Full':
-            ax = re.search(r"'Board.square_optimum' depends on axioms:\s*\[([^]]*)\]",r.stdout)
+        audit = {'Full': ['Board.square_optimum'], 'Checkerboard': ['Board.Grid.prellberg_one'],
+                 'Prellberg': ['Prellberg.conjecture_one','Prellberg.uniform_bound']}
+        for theorem in audit.get(name, []):
+            ax = re.search("'" + re.escape(theorem) + r"' depends on axioms:\s*\[([^]]*)\]",r.stdout)
             if not ax or set(map(str.strip,ax[1].split(','))) != {'propext','Classical.choice','Quot.sound'}:
                 raise ValueError('unexpected axiom report')
-    print('PASS',source.name,'full square continuous minimum',flush=True)
+    print('PASS',source.name,'Prellberg Conjecture 1 and uniform finite bounds',flush=True)
+    if replay:
+        print('Checking proof terms against the library environment',flush=True)
+        (path/'KernelReview.lean').write_bytes((here/'KernelReview.lean').read_bytes())
+        r = subprocess.run(['lean','-s','65536','--run','KernelReview.lean',*modules],
+                           cwd=path,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
+                           encoding='utf8',errors='replace')
+        print(r.stdout,end='',flush=True)
+        r.check_returncode()
+        if 'PASS kernel replay' not in r.stdout:
+            raise ValueError('kernel replay did not finish')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--wide',action='store_true',help='substitute the 133-triangle data')
+    parser.add_argument('--skip-replay',action='store_true',help='omit the second kernel pass')
     args = parser.parse_args()
     print(subprocess.check_output(['lean','--version'],text=True).strip(),flush=True)
     with TemporaryDirectory(prefix='checker-',dir=here) as folder:
-        build(args.wide,Path(folder))
+        build(args.wide,Path(folder),not args.skip_replay)

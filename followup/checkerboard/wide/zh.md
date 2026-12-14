@@ -2,7 +2,11 @@
 
 2026 年 12 月 14 日。OpenAI Codex 在用户指定的研究任务中完成推导、形式化、计算与写作。本稿有待外部独立复核，未主张首创或经同行评议。
 
-## 最关键的结论
+## 四方向猜想已经完成形式化
+
+[Prellberg 猜想 1](https://arxiv.org/pdf/2605.09215v2#page=9)的三个极限与有限棋盘上下界都已在 Lean 4 中证明。可以先对照[只依赖 Mathlib 的题目文件](../lean/Problem.lean)和[论文第 5 页](https://arxiv.org/pdf/2605.09215v2#page=5)，再看[最终定理](../lean/Prellberg.lean)。120 和 133 个三角形的两套输入分别从空目录构建，并用 Lean 自己的内核再次检查证明项。最终定理仅依赖 propext、Classical.choice、Quot.sound。题意对应关系仍需外部复核。
+
+## 加入所有方向后
 
 在 $n\times n$ 棋盘上，只许使用同一种颜色。如果每个格子可以放非负实数权重，每条直线的总权重不超过 2，最大总权重记为 $P(n,\varepsilon)$。我们得到的证明稿给出
 
@@ -22,7 +26,7 @@ $$
 | 命题 | 目前依据 | 复查入口 |
 | --- | --- | --- |
 | 正方形上四组连续价格的最小总积分恰好等于 $\alpha$，且能够取到 | Lean 4 定理，含上下界和八重对称变换 | [Full.lean](../lean/Full.lean) 和 [重建步骤](../lean/README.md) |
-| 四方向有限棋盘满足 $(n-3)\alpha\le L(n,\varepsilon)\le(n+1)\alpha$ | 两条纸面推导，均有待独立复核 | [直接从连续价格取整](../lean/bridge.md) 和 [原来的卷积证明](../README.md) |
+| 四方向有限棋盘满足 $(n-3)\alpha\le L(n,\varepsilon)\le(n+1)\alpha$ | Lean 4 已证明最大值存在、两侧不等式和原题的三个极限 | [最终定理](../lean/Prellberg.lean)、[取整证明](../lean/bridge.md)和[另一条卷积证明](../README.md) |
 | 全斜率分数极限也是 $\alpha$，总误差有界 | 三次代数域精确运算、向外舍入的区间界和纸面证明 | [证明](README.md)、[区间程序](universal.py)、[多项式复算](sweep.py) |
 | 实际选点，每条线最多允许固定的 $k\ge3$ 个点，极限系数为 $k\alpha/2$ | 应用 arXiv 预印本中的超图匹配引理得到的推导，未形式化 | [整数推广](integer.md) |
 | 实际选点，每条线最多 2 个，检查所有斜率 | 未解决 | [原猜想 2](https://arxiv.org/pdf/2605.09215v2#page=9) |

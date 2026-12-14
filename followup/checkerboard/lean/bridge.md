@@ -1,6 +1,6 @@
 # From the verified continuous minimum to the finite LP
 
-This is a short **paper argument** for the discrete step. Its only continuum input is [Board.square_optimum](Full.lean). It gives a second route to [the bounds for the four-direction LP](../README.md) that does not require identifying an optimizer among Borel measures.
+This is a guide to the Lean proof of the discrete step. See [GridLower](GridLower.lean), [GridUpper](GridUpper.lean) and the [original LP and final theorems](Prellberg.lean). Its only continuum input is [Board.square_optimum](Full.lean). It gives a second route to [the bounds for the four-direction LP](../README.md) that does not require identifying an optimizer among Borel measures.
 
 Write $b=(n-1)/2$ and fix a colour $\varepsilon\in\{0,1\}$. For the finite **dual**, charge nonnegative prices $a_i,b_j,c_k,d_l$ on the levels
 
@@ -9,6 +9,8 @@ $$
 $$
 
 At each site $(X,Y)$ of this colour the four incident prices must sum to at least one. The objective is twice the sum of all prices. This finite dual is feasible and the packing LP is feasible and bounded, so the minimum equals the packing maximum $L$ by finite linear programming duality.
+
+The Lean proof only needs a threshold form of this fact. For a positive target $M$, consider the line loads of all nonnegative weight vectors of total mass $M$. They form a compact convex set. If it misses the region of loads at most 2, strict separation gives a functional larger on the compact set. Its coefficients on the active lines are nonnegative, since the other region extends arbitrarily far down each coordinate. Evaluate it on the vector of twos and on each placement of mass $M$ at a single site. After rescaling by the separating threshold this gives a cover of cost less than $M$. [Separation.lean](Separation.lean) uses this argument, and weak duality gives the converse.
 
 On the continuous square $[-1,1]^2$, the Lean theorem gives the minimum $\alpha$ of the sum of integrals over $[-1,1]$ of four nonnegative continuous prices satisfying
 

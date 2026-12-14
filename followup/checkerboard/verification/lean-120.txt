@@ -41,4 +41,30 @@ Checking Optimum
 Checking Square
 Checking Full
 'Board.square_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS triangles.txt full square continuous minimum
+Checking Problem
+Checking Window
+Checking Tickets
+Checking Rounding
+Checking GridSites
+Checking Sampling
+Checking GridLower
+'Board.Grid.lower_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceSums
+Checking SampleCover
+Checking GridUpper
+'Board.Grid.upper_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Packing
+Checking Separation
+'Board.Grid.finite_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Checkerboard
+'Board.Grid.prellberg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Dictionary
+Checking Prellberg
+'Prellberg.conjecture_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS triangles.txt Prellberg Conjecture 1 and uniform finite bounds
+Checking proof terms against the library environment
+Local modules 40, kernel declarations 944, unsafe/partial compiler auxiliaries skipped 2100
+Replayed Prellberg.conjecture_one, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.uniform_bound, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the finite bounds and the three limits
