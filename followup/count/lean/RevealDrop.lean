@@ -8,12 +8,12 @@ variable {V : Type} [Fintype V] [DecidableEq V]
 
 /-- Numerical conditions on an incidence system at side length n. -/
 structure Scale (V : Type) [Fintype V] (n : ℕ) (S t W : ℝ) : Prop where
-  side : 16 ≤ n
-  large : 100000000 ≤ Real.log n
+  side : 100 ≤ n
+  large : 5500 ≤ Real.log n
   size : Fintype.card V = n * n
   threshold : -Real.log t ≤ 7/4 * Real.log n
-  density : Real.log n ≤ 1000 * (n:ℝ)^2 * S
-  damping : 4*(n:ℝ)*W ≤ 1
+  density : Real.log n ≤ 260 * (n:ℝ)^2 * S
+  damping : 16*(n:ℝ)*W ≤ 1
 
 variable {n j : ℕ} {S t W : ℝ} {F : Family V} {p : V → ℝ}
 
@@ -50,8 +50,8 @@ theorem Scale.first (s : Scale V n S t W) (F : Family V) (hj : j < F.m) :
   linarith
 
 theorem Scale.many (s : Scale V n S t W) (ht : 0 < t) (hj : j < F.m)
-    (hi : 2*Real.log n - Real.log n/32 ≤ F.avgH j) :
-    3/4 ≤ F.expect j (fun A => smallMass (F.prob A) t) := by
+    (hi : 2*Real.log n - Real.log n/64 ≤ F.avgH j) :
+    7/8 ≤ F.expect j (fun A => smallMass (F.prob A) t) := by
   have hc := F.expect_mono j (f := F.localH)
     (g := fun A => 7/4*Real.log n + 1 + (Real.log n/4) * smallMass (F.prob A) t)
     fun A ha => s.light_bound ht (F.nn A) (F.norm ha hj)
@@ -75,14 +75,14 @@ theorem Atlas.Weights.gain (hw : L.Weights w S t W) (hj : j+1 < F.m) :
 
 theorem Scale.drop (s : Scale V n S t W) (hw : L.Weights w S t W) (hl : L.legal F)
     (hj : j+1+1 < F.m) (hjn : j+1 ≤ n)
-    (hi : 2*Real.log n - Real.log n/32 ≤ F.avgH j) :
-    ((j:ℝ)+1)*S ≤ 8 * F.gap (j+1) + 12 * F.gap j := by
+    (hi : 2*Real.log n - Real.log n/64 ≤ F.avgH j) :
+    3*((j:ℝ)+1)*S ≤ 16 * F.gap (j+1) + 6 * F.gap j := by
   have h1 := s.many hw.small (by omega : j < F.m) hi
   have h2 := hw.gain (F := F) (by omega : j+1 < F.m)
   have h3 := hl.mean_bound hj
-  have h4 : S/4 ≤ 2*F.expect j (F.recent (L.exposure F)) + 12*W*F.gap j := by
+  have h4 : 3*S/8 ≤ 2*F.expect j (F.recent (L.exposure F)) + 12*W*F.gap j := by
     linarith only [h2, mul_le_mul_of_nonneg_left h1 hw.pos.le]
-  have h5 : 4*((j:ℝ)+1)*W ≤ 1 := by
+  have h5 : 16*((j:ℝ)+1)*W ≤ 1 := by
     have hh : (j:ℝ)+1 ≤ n := by exact_mod_cast hjn
     exact le_trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hh (by norm_num))
       hw.top) s.damping

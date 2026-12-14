@@ -15,8 +15,11 @@ Checking TotalDrop
 Checking FamilyCount
 Checking LinePrices
 Checking RevealMain
-PASS clean build 16 modules
-Local modules 16, kernel declarations 311, unsafe/partial compiler auxiliaries skipped 108
+Checking SaturatedProblem
+Checking TwoInEach
+Checking Saturated
+PASS clean build 19 modules
+Local modules 19, kernel declarations 340, unsafe/partial compiler auxiliaries skipped 137
 Replayed Reveal.PairLaw.identity, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Reveal.Family.symmetry, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Reveal.Atlas.lower, axioms #[propext, Quot.sound, Classical.choice]
@@ -24,4 +27,7 @@ Replayed Reveal.Atlas.legal.upper, axioms #[propext, Quot.sound, Classical.choic
 Replayed Reveal.Grid.block_count, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Reveal.count, axioms #[propext, Quot.sound, Classical.choice]
 Replayed Reveal.power_saving, axioms #[propext, Quot.sound, Classical.choice]
-PASS kernel replay of the conditional entropy argument and power saving
+Replayed Reveal.row_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.full_log, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.saturated_saving, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the conditional entropy argument and the all-sizes saturation bound

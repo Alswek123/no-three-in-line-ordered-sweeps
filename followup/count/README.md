@@ -45,6 +45,8 @@ The method is to make a nonuniform first-moment expression a **lower bound on th
 
 **Companion upper bound.** [Expose two more points after a random prefix](upper.md) to obtain $\limsup \log(1+a_d(n,m))/(n\log n)\le U_{1.56d}(c)<c$ at every fixed positive density. For example the full-grid coefficient at $m=n$ lies between $0.72589$ and $0.839$ for all sufficiently large $n$. The upper bound is independent of the wavefront preprint. A [separate Lean theorem](lean/README.md) verifies a smaller saving at $n\le m\le2n$.
 
+The [weighted refinement](weighted.md) replaces $0.839$ by $0.80$ at size $n$ and bounds the full-grid total across sizes by $n^{1.09n}$ for all sufficiently large $n$. For saturated sets, the [all-sizes theorem in Lean](lean/SaturatedProblem.lean) uses only natural numbers in its conclusion.
+
 ## 1. An entropy inequality
 
 Order positive masses $m_v\le C/n$ in advance. Assume that, with fixed $\epsilon>0$ as in the cited theorem, every line has mass at most $2-\epsilon$ and

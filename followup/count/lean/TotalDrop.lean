@@ -10,9 +10,9 @@ variable {I : Type} {L : Atlas V I} {w : I → ℝ} {S t W : ℝ} {n : ℕ} {F :
 
 theorem drop_sum (s : Scale V n S t W) (hw : L.Weights w S t W) (hl : L.legal F)
     (k : ℕ) (hkm : k+1 < F.m) (hkn : k+1 ≤ n)
-    (he : 2*Real.log n - Real.log n/32 ≤ F.avgH (k+1)) :
-    (k:ℝ) * (k+1) * S ≤
-    16*(F.avgH 1 - F.avgH (k+1)) + 24*(F.avgH 0 - F.avgH k) := by
+    (he : 2*Real.log n - Real.log n/64 ≤ F.avgH (k+1)) :
+    3*(k:ℝ) * (k+1) * S ≤
+    32*(F.avgH 1 - F.avgH (k+1)) + 12*(F.avgH 0 - F.avgH k) := by
   induction k with
   | zero => simp
   | succ k ih =>

@@ -8,7 +8,7 @@ import re
 HERE = Path(__file__).resolve().parent
 NAMES = """GridProblem InfoLoss PrimitiveBoxes UniformFamily TwoDraws Average
 Marked LineRisk Atlas Blocked GridLines
-RevealDrop TotalDrop FamilyCount LinePrices RevealMain""".split()
+RevealDrop TotalDrop FamilyCount LinePrices RevealMain SaturatedProblem TwoInEach Saturated""".split()
 
 
 def check(folder):

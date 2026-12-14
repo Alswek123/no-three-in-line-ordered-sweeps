@@ -9,22 +9,22 @@ namespace Reveal
 
 namespace Grid
 
-def levels (n : ℕ) := ⌊Real.log n / 4⌋₊
+def levels (n : ℕ) := ⌊Real.log n / 3⌋₊
 
-theorem big {n : ℕ} (h : 100000000 ≤ Real.log n) : 16 ≤ n := by
+theorem big {n : ℕ} (h : 5500 ≤ Real.log n) : 100 ≤ n := by
   rcases n.eq_zero_or_pos with hn | hn
   · subst n; norm_num at h
   have h1 := Real.log_le_sub_one_of_pos (show (0:ℝ) < n by exact_mod_cast hn)
-  have h2 : (16:ℝ) ≤ n := by linarith
+  have h2 : (100:ℝ) ≤ n := by linarith
   exact_mod_cast h2
 
-theorem level_bounds {n : ℕ} (h : 100000000 ≤ Real.log n) :
-    Real.log n ≤ 5*(levels n:ℝ) ∧ (levels n:ℝ) ≤ Real.log n/4 := by
+theorem level_bounds {n : ℕ} (h : 5500 ≤ Real.log n) :
+    Real.log n ≤ (301/100)*(levels n:ℝ) ∧ (levels n:ℝ) ≤ Real.log n/3 := by
   unfold levels
-  have ht := Nat.lt_floor_add_one (Real.log n/4)
+  have ht := Nat.lt_floor_add_one (Real.log n/3)
   exact ⟨by linarith,Nat.floor_le (by linarith)⟩
 
-theorem scale {n : ℕ} (h : 100000000 ≤ Real.log n) :
+theorem scale {n : ℕ} (h : 5500 ≤ Real.log n) :
     Scale (Site n) n (total n (levels n)) (t n (levels n)) (W n) := by
   have hn : 0 < n := by have := big h; omega
   obtain ⟨hl,hu⟩ := level_bounds h
@@ -46,11 +46,12 @@ end Grid
 theorem power_saving : countStatement := by
   intro n m hn hm hu A ha hA
   let F : Family (Site n) := ⟨A,m,ha,fun T ht => (hA T ht).1⟩
-  have hp : 0 < n := by have := Grid.big hn; omega
+  have hsmall : 5500 ≤ Real.log n := by linarith
+  have hp : 0 < n := by have := Grid.big hsmall; omega
   have hk : 0 < Grid.levels n := by
-    have h : 0 < (Grid.levels n:ℝ) := by linarith [(Grid.level_bounds hn).1]
+    have h : 0 < (Grid.levels n:ℝ) := by linarith [(Grid.level_bounds hsmall).1]
     exact_mod_cast h
   have hl := Grid.allowed (Grid.levels n) F (fun T ht => (hA T ht).2)
-  exact count (Grid.scale hn) (Grid.weights hp hk) hl hm hu
+  exact count (Grid.scale hsmall) (Grid.weights hp hk) hl hm hu hn
 
 end Reveal

@@ -29,6 +29,8 @@ Thus the number of **all** legal subsets, summed over sizes, is at most $n^{1.31
 
 These estimates count configurations. They allow the existence of saturated sets at arbitrarily large sizes. In particular they do not resolve the extremal conjectures on the full grid or a checkerboard colour.
 
+**Further results.** The [weighted version](weighted.md) improves the two totals to $n^{1.09n}$ and $n^{0.80n}$. At saturation a [separate Lean proof](lean/SaturatedProblem.lean) gives the weaker exponent $1.9999n$ for every positive $n$, meeting the order of the counting target in [§3 of discussion 157](https://rstation.ai/r/no_three_in_line/posts/157).
+
 ### Context and idea
 
 The [capacity-two queens counting paper](https://rstation.ai/problems/no_three_in_line/papers/137) studies fixed-direction counts and reveal inequalities. Here we exploit the many different scales of *all* primitive directions to save a positive multiple of $n\log n$ in the logarithm, even at nonsaturated densities. The angular test adapts [a projection argument](../../ceiling.md) and the [parity version](../mono/limit.md). See also [Wu and Peng](https://zenodo.org/records/25054500) and [radon_spectrist's work on cubic projection bounds](https://rstation.ai/problems/no_three_in_line/papers/132). We require no construction theorem or distributional assumption about typical legal sets.

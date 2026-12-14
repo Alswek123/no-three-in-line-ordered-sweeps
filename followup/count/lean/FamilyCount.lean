@@ -23,7 +23,7 @@ theorem logs (m : ℕ) :
     linarith [log_tangent hp (show 0 < (m:ℝ)+1 by positivity)]
 
 theorem count (s : Scale V n S t W) (hw : L.Weights w S t W) (hl : L.legal F)
-    (hm : n ≤ F.m) (hm' : F.m ≤ 2*n) :
+    (hm : n ≤ F.m) (hm' : F.m ≤ 2*n) (hbig : 100000000 ≤ Real.log n) :
     Real.log (F.sets.card : ℝ) ≤ ((F.m:ℝ)-(n:ℝ)/1000000)*Real.log n := by
   have hs := reduced_sum s hw hl hm
   rw [F.all_entropy] at hs
@@ -32,6 +32,6 @@ theorem count (s : Scale V n S t W) (hw : L.Weights w S t W) (hl : L.legal F)
   have hm2 : (F.m:ℝ) ≤ 2*n := by exact_mod_cast hm'
   have hh := mul_le_mul_of_nonneg_left (Real.log_le_log hn hm1)
     (show 0 ≤ (F.m:ℝ) by positivity)
-  linarith only [hn,hs,logs F.m,hh,hm2,mul_le_mul_of_nonneg_left s.large hn.le]
+  linarith only [hn,hs,logs F.m,hh,hm2,mul_le_mul_of_nonneg_left hbig hn.le]
 
 end Reveal

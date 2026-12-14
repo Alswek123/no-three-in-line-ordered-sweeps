@@ -4,7 +4,9 @@
 
 ## 12 月 14 日的验证与推广
 
-[随机揭点的计数证明稿](count/upper.md)给出一个对所有斜率有效的上界。把各个大小的合法点集全部相加，对充分大的 $n$，普通棋盘的方案数至多为 $n^{1.319n}$，固定单色的方案数至多为 $n^{0.990n}$。取恰好 $n$ 个点时，普通棋盘上方案数的对数除以 $n\log n$，由[熵下界](count/README.md)和新上界可夹在 0.72589 和 0.839 之间。常数和小棋盘检验可用 Python 复算。[Lean 计数定理](count/lean/README.md)另证了一条较保守的界。若 $\log n\ge10^8$ 且 $n\le m\le2n$，则至多有 $n^{m-n/10^6}$ 个合法的 $m$ 点集。上述更强的常数仍属证明稿。这些界都允许存在满额点集。
+[满额计数的 Lean 定理](count/lean/SaturatedProblem.lean)证明，对每个正整数 $n$，普通棋盘上恰好有 $2n$ 个点的合法方案至多有 $n^{1.9999n}$ 个。[内核重放](count/lean/replay.txt)通过。这给出了[公开讨论第 3 节](https://rstation.ai/r/no_three_in_line/posts/157)中提出的计数降幅。最大点数问题仍然开放。
+
+[加权熵证明稿](count/weighted.md)另给出一个对所有斜率有效的上界。把各个大小的合法点集全部相加，对充分大的 $n$，普通棋盘的方案数至多为 $n^{1.09n}$，固定单色的方案数至多为 $n^{0.80n}$。取恰好 $n$ 个点时，普通棋盘上方案数的对数除以 $n\log n$，由[熵下界](count/README.md)和新上界可夹在 0.72589 和 0.80 之间。常数和小棋盘检验可用 Python 复算。[Lean 计数定理](count/lean/README.md)另证了一条较保守的界。若 $\log n\ge10^8$ 且 $n\le m\le2n$，则至多有 $n^{m-n/10^6}$ 个合法的 $m$ 点集。上述更强的常数仍属证明稿。这些界都允许存在满额点集。
 
 [中文进展与验证范围](checkerboard/wide/zh.md)列出了各项结果和复查入口。另有[英文成果摘要](checkerboard/results.md)。[Lean 定理](checkerboard/lean/Prellberg.lean)已从[原始题面](checkerboard/lean/Problem.lean)证明猜想 1 的三个极限，包括连续最优值、[有限棋盘转换](checkerboard/lean/bridge.md)和两侧有限界。最新的[有界密度](checkerboard/wide/solid.md)和[有限误差证明稿](checkerboard/wide/finite-rate.md)将四方向和全斜率分数最优值的误差都压到 $O(1/n)$，偶数边长上的误差阶不能再降低。[Lean](checkerboard/lean/FiniteRate.lean)另证四方向上界 $n\alpha+17/(10n)$。对于实际选点，[高容量推广](checkerboard/wide/integer.md)处理每条线至多允许固定的 $k\ge3$ 个点的情形。旧版 PDF 没有收录这些内容。
 

@@ -12,7 +12,7 @@ namespace Grid
 def price (n k : ℕ) : ℝ := 1 / (4*(n:ℝ)*radius k)
 def w (n : ℕ) (i : Index) := price n i.1.1
 def t (n K : ℕ) : ℝ := 1/(32*(n:ℝ)*4^K)
-def W (n : ℕ) : ℝ := 1/(4*(n:ℝ))
+def W (n : ℕ) : ℝ := 1/(16*(n:ℝ))
 def total (n K : ℕ) : ℝ := ∑ v ∈ slopes K, price n v.1 ^ 2
 
 variable {n K : ℕ}
@@ -60,8 +60,10 @@ theorem powers (hn : 0 < n) {i : Index} (hi : i ∈ (grid K n).J) :
     (show i ∈ pencils K n from hi)).1).1
   have he : (radius i.1.1:ℝ) ≤ 4^K := by
     exact_mod_cast (show radius i.1.1 ≤ 4^K from Nat.pow_le_pow_right (by decide) h)
-  have hr : 1 ≤ (radius i.1.1:ℝ) := by
-    have hr : 0 < radius i.1.1 := by unfold radius; positivity
+  have hr : 4 ≤ (radius i.1.1:ℝ) := by
+    have hr : 4 ≤ radius i.1.1 := by
+      simpa [radius] using (Nat.pow_le_pow_right (show 0 < 4 by decide)
+        (show 1 ≤ i.1.1+1 by omega))
     exact_mod_cast hr
   have hp : 0 < (radius i.1.1:ℝ) := by linarith
   unfold t w price W
