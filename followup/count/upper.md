@@ -12,6 +12,8 @@ $$
 $$
  \log(1+a_d(n,m))\ \le\ U_K(m/n)\,n\log n+O(n\log\log n). \tag{1}
 $$
+A [Lean theorem from integer determinants](lean/README.md) establishes a smaller explicit saving for the range $n\le m\le2n$. It has no numerical proof inputs. The sharper estimate (1) is a separate paper argument.
+
 An elementary choice is $K=12d/\pi^2$. The [rational projection test](potential.py) gives $K=39d/25$. In particular $U_K(c)<c$ for every fixed $c>0$.
 
 | Grid | $m/n$ | Upper bound on the leading coefficient, rounded up |

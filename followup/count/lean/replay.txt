@@ -1,0 +1,27 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking GridProblem
+Checking InfoLoss
+Checking PrimitiveBoxes
+Checking UniformFamily
+Checking TwoDraws
+Checking Average
+Checking Marked
+Checking LineRisk
+Checking Atlas
+Checking Blocked
+Checking GridLines
+Checking RevealDrop
+Checking TotalDrop
+Checking FamilyCount
+Checking LinePrices
+Checking RevealMain
+PASS clean build 16 modules
+Local modules 16, kernel declarations 311, unsafe/partial compiler auxiliaries skipped 108
+Replayed Reveal.PairLaw.identity, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Family.symmetry, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Atlas.lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Atlas.legal.upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Grid.block_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.power_saving, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the conditional entropy argument and power saving

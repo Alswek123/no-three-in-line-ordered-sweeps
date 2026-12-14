@@ -43,7 +43,7 @@ The single-colour calculation also uses the angular checker. At $m=n$ the normal
 
 The method is to make a nonuniform first-moment expression a **lower bound on the logarithm of the actual count** in a range where the sweep works. A [variational Guy–Kelly model](https://rstation.ai/problems/no_three_in_line/papers/3/v3) already uses the cubic Radon functional and optimizes density profiles. The step here is a counting argument drawing on the estimates of [Prellberg, *A discrete wavefront construction for the no-three-in-line problem*, Theorem 2 and Lemma 3](https://arxiv.org/pdf/2612.12629v1#page=2). It charges the average log weight of successful trials against the total weighted triple count.
 
-**Companion upper bound.** [Expose two more points after a random prefix](upper.md) to obtain $\limsup \log(1+a_d(n,m))/(n\log n)\le U_{1.56d}(c)<c$ at every fixed positive density. For example the full-grid coefficient at $m=n$ lies between $0.72589$ and $0.839$ for all sufficiently large $n$. The upper bound is independent of the wavefront preprint.
+**Companion upper bound.** [Expose two more points after a random prefix](upper.md) to obtain $\limsup \log(1+a_d(n,m))/(n\log n)\le U_{1.56d}(c)<c$ at every fixed positive density. For example the full-grid coefficient at $m=n$ lies between $0.72589$ and $0.839$ for all sufficiently large $n$. The upper bound is independent of the wavefront preprint. A [separate Lean theorem](lean/README.md) verifies a smaller saving at $n\le m\le2n$.
 
 ## 1. An entropy inequality
 
