@@ -40,6 +40,6 @@ For instance $D(1907,e)\le3006$. See the [interval proof](wide/gaps.md). A [seco
 
 The [prime-field arc obstruction](../arcs/mono.md) applies when distinct residues modulo a growing prime $p\le n$ form an arc. This construction has asymptotic coefficient at most $1.207064$ on one colour, and at most $8/7$ for $n\ge3p$. A separate [Lean theorem for the ordinary square](../arcs/lean/README.md) gives $5|S|<8n$ for every such arc with $p\ge7$ and $n\ge6p$.
 
-A related [counting argument](../count/README.md) lower-bounds the number of no-three-in-line sets by the entropy of a sweep. It gives a positive discrepancy of order $n\log n$ over the uniform Guy–Kelly log-count on an interval of densities. It does not settle the heuristic at its critical density.
+A related [counting argument](../count/README.md) lower-bounds the number of no-three-in-line sets by the entropy of a sweep. It gives a positive discrepancy of order $n\log n$ over the uniform Guy–Kelly log-count on an interval of densities. It does not settle the heuristic at its critical density. A [separate upper bound](../count/upper.md) gives at most $n^{0.990n}$ legal subsets of all sizes combined on one colour for all sufficiently large $n$.
 
 [中文说明](wide/zh.md) · [All project files](../../README.md)

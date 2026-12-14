@@ -4,6 +4,8 @@
 
 ## Verification and extensions, 14 December 2026
 
+**Counting all sets.** A [random-prefix argument](followup/count/upper.md) gives proposed upper bounds of $n^{1.319n}$ for the total number of no-three-in-line subsets on the full square and $n^{0.990n}$ for a single colour, for sufficiently large $n$. [Reproduce the constants](followup/count/potential.py) · [Small exact tests](followup/count/prefix.py) · [Lower estimates](followup/count/README.md). This counting result allows saturated boards and is outside the Lean proofs.
+
 **Arbitrary arc lifts.** A [new long-window theorem](followup/arcs/README.md) gives $5|S|<8n$ for a no-three-in-line set on an ordinary square when the distinct residues are an arc modulo a prime $7\le p\le n/6$. [Lean statement](followup/arcs/lean/ArcProblem.lean) · [Kernel replay](followup/arcs/lean/replay.txt). The [single-colour argument](followup/arcs/mono.md) limits this construction to a coefficient at most $1.207064$ for $n\ge p$ and growing $p$.
 
 [中文进展与验证范围](followup/checkerboard/wide/zh.md) · [Lean proof](followup/checkerboard/lean/README.md) · [Discrete transfer](followup/checkerboard/lean/bridge.md) · [Every slope](followup/checkerboard/wide/README.md) · [Higher line capacities](followup/checkerboard/wide/integer.md)
