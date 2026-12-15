@@ -11,6 +11,8 @@ The starting point is [Thomas Prellberg's checkerboard paper, Conjectures 1 and 
 
 Here $\alpha=1.5768233968738\ldots$ is the middle root of $401z^3-1744z^2+2240z-768$. The four entries are at different stages of verification. **Conjecture 1 has a Lean proof in this repository. Conjecture 2 remains open here.** The latter asks for a matching lower bound for the bottom right entry, taking the better colour.
 
+**Two layers.** At total size $(\alpha-o(1))n$ on one colour, a [new construction](../mono/layers2/README.md) gives two equally large layers with no three in either layer and no four in their union. No mixed triples occur in the two extreme height ranges specified there. Mixed triples at intermediate heights are still allowed. The probabilistic proof and the [two enclosure computations](../mono/layers2/intervals.md) are outside Lean.
+
 **Arbitrary directions.** A [finer 23-round calculation](../mono/local/heights.md) allows any $n^{2/5+o(1)}$ prescribed directions and $n^{8/5+o(1)}$ additional arbitrary lines simultaneously in an actual set at the LP coefficient with no four collinear. It uses the halfspace cover alone. The all-direction integer bound is unchanged.
 
 **Sums of squares.** The [logarithmic-degree draft](../lifts/logsos/README.md) constructs pseudoexpectations for the all-direction problem on either colour. With fixed slack in the target $\alpha n$, the degree can grow proportionally to $\log n$. For $o(\log n)$ degrees, the normalized optimum tends to $\alpha$. The argument uses the bounded density for the checkerboard application. The new asymptotic argument is outside Lean.

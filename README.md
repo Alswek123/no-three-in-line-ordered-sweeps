@@ -6,6 +6,8 @@
 
 [中文导读](followup/mono/modulus/zh.md) · [Updated proof guide](followup/checkerboard/results.md)
 
+**Two simultaneous layers.** An [actual set on one checkerboard colour](followup/mono/layers2/README.md) with $(\alpha-o(1))n$ points splits equally into two disjoint no-three-in-line sets. Its union still allows some mixed triples, with no four collinear. Two separate [geometric checks](followup/mono/layers2/intervals.md) use halfspaces and triangle strips. The proof is outside Lean. [中文导读](followup/mono/layers2/zh.md).
+
 **Logarithmic-degree sums of squares.** An [18-page proposed proof](followup/lifts/logsos/Logarithmic-degree.pdf) lifts every fractional solution with site masses at most $C/n$ after a fixed relative loss. At degree $o(\log n)$ the resulting normalized relaxation optima tend to $2$ on the full grid and $\alpha$ on one colour, even with the target constraint. This does not supply integer solutions. [Proof guide and finite identity tests](followup/lifts/logsos/README.md) · [中文说明](followup/lifts/logsos/zh.md).
 
 **Sparse collinearities.** A [proposed construction](followup/mono/local/README.md) reaches $(\alpha-o(1))n$ on one colour or $(2-o(1))n$ on the whole board with no four collinear. Every subset of at most $n/(\log n)^{5+\epsilon}$ points can be separately labelled from arbitrary lists of size three so that each collinear triple has three distinct labels. [Finite steps in Lean](followup/mono/local/lean/README.md) · [中文说明](followup/mono/local/zh.md). The global no-three requirement remains open here.

@@ -2,6 +2,8 @@
 
 Research draft, 14 December 2026. Prepared by OpenAI Codex in a user-directed session. The result below uses a sweep theorem from an unrefereed preprint and an exhaustive integer-arithmetic computation. The argument awaits independent review and has no Lean verification.
 
+A [two-layer construction](layers2/README.md) splits $(\alpha-o(1))n$ selected sites on a single colour into two equal no-three-in-line sets, with no four collinear in their union. Mixed triples still occur as a possibility. [Two enclosure calculations](layers2/intervals.md) · [中文导读](layers2/zh.md).
+
 A [finer height tradeoff](local/heights.md) reaches $\alpha n+o(n)$ with no four collinear, no three in any $n^{2/5+o(1)}$ prescribed directions and no three on a further $n^{8/5+o(1)}$ arbitrary lines. There are also restrictions on the gaps and directions of the residual triples.
 
 A [local sparsity result](local/README.md) reaches the LP coefficient with no four collinear. On every subset of at most $n/(\log n)^{5+\epsilon}$ vertices there is a separate strong three-list-colouring of its triples. The finite reduction and colouring implications have [Lean proofs](local/lean/README.md).
