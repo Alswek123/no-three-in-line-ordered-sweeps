@@ -19,4 +19,5 @@ order 7 directions 0..p-1 denote slopes, p is vertical
 7 (0, 1, 5, 7) 194580 candidates 0 kept
 7 (0, 1, 6, 7) 194580 candidates 0 kept
 normalized counts {(12, True, (3, 3, 3)): 54, (12, False, (3, 3, 3)): 12}
+PASS all 12 exceptional normalized sets map to the subgroup triangle
 PASS q=9, no further equality case with a four-secant, 229376 tests

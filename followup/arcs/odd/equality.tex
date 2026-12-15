@@ -1,12 +1,12 @@
 \parttitle{Equality}\label{equality}
 The following refinement is independent of the proof of the
-lower bound. The cases $q\ge11$ are treated by hand. We isolate
-the finite checks for smaller fields.
+lower bound. All orders are treated without enumeration.
 
 \begin{thm}\label{class}
 For odd $q\ne7$, every set in Theorem~\ref{main} with equality
 is a nonsingular conic together with an external point, a point
-lying on two tangents. For $q=7$ there is an additional possibility.
+lying on two tangents. For $q=7$ there is exactly one further projective equivalence
+class, represented by the nine points in the last paragraph of this section.
 \end{thm}
 
 \sub{A useful criterion}
@@ -81,49 +81,3 @@ forcing $U$ to be a scalar multiple of $X_0X_1X_2$, which has
 no fourth double point. Their line is one of the arrangement
 lines, since otherwise $3t\le M$, false for $q>7$.
 The criterion above applies.
-
-\sub{Checks in the four smallest odd orders}
-For $q=9$, the only additional possibilities from \eqref{weight}
-are two fourfold points, one fourfold point and two triple points,
-or a single fivefold point. The first and last involve fewer than
-nine arrangement lines, so are excluded by \eqref{sign}. In the
-middle case at least one point of $S$ lies on no line containing
-three or more points of $S$, since $4+3+3<11$. Put the four-secant
-at infinity, normalize its four marked directions to
-$0,1,\infty,a$, and translate such an affine point to the origin.
-The other six affine points are one per remaining direction from
-the origin. A dilation sets the first of their $x$-coordinates
-to one. The script \texttt{nine.py} tests the $7\cdot8^5$
-choices in $\F_3[i]$ with $i^2=-1$. None meets the required bound.
-
-For $q=3,5,7$ put a line with the largest intersection at infinity.
-Its size is three or four by \eqref{weight}. Normalize three of
-its directions to $0,1,\infty$, allowing all choices of a fourth
-when needed. This uses the transitivity of the projective linear
-group of a line on ordered triples, induced by linear changes of
-affine coordinates. Translate one affine point to the origin.
-The script \texttt{small.py} enumerates the remaining affine sets,
-pruning when the maximum size or the target in \eqref{weight} is
-exceeded. The table counts normalized sets, with no claim that they
-are inequivalent.
-\[
-\begin{array}{c|rrr}
- q&\text{common selected point on all rich lines}
-   &\text{no common one}&\text{with a four-secant}\\ \hline
- 3&2&0&0\\
- 5&24&0&0\\
- 7&54&12&0
-\end{array}
-\]
-Here a rich line contains at least three points of $S$.
-The common-point cases meet the criterion above. In order seven,
-take the directions $0,1,\infty$ and the six affine points
-\[
-       (0,0),\ (1,2),\ (2,5),\ (4,6),\ (5,4),\ (6,3).
-\]
-The affine points have distinct $x,y,y-x$ projections within
-each family, so no further triples use the points at infinity.
-The two other triples are on $y=3x+6$ and $y=5x$.
-They partition the affine points, so there is no other affine
-triple. The three rich lines use disjoint sets of selected points.
-No deletion of one point can remove all three triples.

@@ -1,0 +1,128 @@
+\sub{Two elementary observations}
+Call a selected point \emph{clean} if it is on no rich line, where
+a rich line contains at least three selected points. Call a point
+\emph{simple} if it is on just one rich line and that line is a
+trisecant. There are at most two clean points by \sref{tangent}.
+
+\begin{lem}\label{oneclean}
+In the presence of a clean point, if one trisecant has two or more
+simple points then no other trisecant has three simple points.
+\end{lem}
+\begin{proof}
+Work in the dual. Take the line belonging to the clean point as
+the line at infinity. Multiply all the functions in \eqref{cross}
+by the same nonzero scalar to give the constant $-1$ there.
+Every remaining line has function value $1$ at infinity, and they
+all have distinct directions. Take the two triple points as
+$(0,0),(1,0)$. A line corresponding to a simple point cannot be
+their connector. Hence the simple points on the two trisecants give
+lines
+\[
+ x=a_i y,\quad x=1+b_j y,\qquad
+ f_i=1+u_i/y,\quad f_j=1+v_j/y,
+\]
+since the only pole is simple and at $y=0$. The crossing of any
+such pair is ordinary. From \eqref{sign},
+$u_i+v_j=-2/(a_i-b_j)$. Subtract for two distinct values
+$a_1,a_2$. This makes $(a_1-b_j)(a_2-b_j)$ independent of $j$,
+so there are at most two choices for $b_j$.
+\end{proof}
+
+\begin{lem}\label{twoclean}
+With two clean points, take them as the vertical and horizontal
+points at infinity. The remaining points are the graph of a
+permutation. If $A,B$ are simple points on a trisecant $ABC$,
+then $C$ is their midpoint. If $P,Q$ are simple points on different
+trisecants of slopes $m,n$, the slope $s$ of $PQ$ satisfies $s^2=mn$.
+\end{lem}
+\begin{proof}
+Cleanness forbids any repetition of an $x$ or $y$ coordinate.
+At $A$ the slopes to the other affine points are the nonzero
+field elements, with $m$ repeated and one slope missing.
+Their product is $1$ by the permutation property, so the missing
+slope is $-m$. The same holds for $B$. Write $y=mx+c$ for the
+trisecant. The product of $m$ minus the slopes to the points $D$
+off this triple is therefore the same from $A$ and from $B$.
+From $A$ the product is
+\[
+  \frac{\prod_D(mx_D+c-y_D)}{\prod_D(x_D-x_A)},\qquad
+  \prod_D(x_D-x_A)=\frac{-1}{(x_B-x_A)(x_C-x_A)}.
+\]
+The numerators agree and are nonzero. Equating the denominators
+gives $x_A+x_B=2x_C$, proving the first assertion.
+
+On the dual line corresponding to $P$ use the slope parameter $z$
+of lines through $P$. The function in \eqref{cross} has its zero
+at $-m$ and its pole at $m$. At infinity it takes the same nonzero
+value as the function for $Q$, by \eqref{sign} applied to the
+vertical clean point. Hence at their ordinary crossing the sign
+rule gives $(s+m)/(s-m)=-(s+n)/(s-n)$, or $s^2=mn$.
+\end{proof}
+
+\sub{The four smallest orders}
+By \eqref{weight}, order three gives a single trisecant. In order
+five a four-secant alone cannot cover five selected points.
+Two trisecants disjoint on the selected set leave a clean point
+and violate Lemma~\ref{oneclean}. Here and below, overlaps between
+rich lines count only their common \emph{selected} points.
+
+In order nine the case of just trisecants was covered above.
+A single five-secant or two four-secants could not cover nine
+points. A four-secant and two trisecants have ten incidences.
+They must cover at least nine points, so there is a clean point
+and at most one overlap. By Lemma~\ref{oneclean} the two trisecants
+must share a selected point $O$. There are now two clean points.
+In the chart of Lemma~\ref{twoclean}, translated to put $O$ at the
+origin, the four simple points form two opposite pairs.
+The sum of the nine affine points is zero, so the four points on
+the four-secant also sum to zero. Since $4\ne0$ in the field,
+their line contains $O$, a contradiction.
+
+In order seven a four-secant and a trisecant would have to be
+disjoint on the selected set. Two clean points remain.
+Lemma~\ref{twoclean} would make each vertex of the triple the
+midpoint of the other two, impossible in characteristic seven.
+Suppose there are three trisecants without a common selected point.
+A single overlap is ruled out by Lemma~\ref{oneclean}. With two
+overlaps on distinct points there are two clean points. Call the
+two trisecants with two simple points each the end lines.
+They have distinct slopes $m,n$, since otherwise every join between
+simple points on opposite ends would have slope $-m$ by
+Lemma~\ref{twoclean}, which is impossible. Take their intersection
+as origin. For two simple points $(x,mx),(y,ny)$ on opposite ends,
+the slope identity gives
+\[
+              (ny-mx)^2=mn(y-x)^2,\qquad mx^2=ny^2 .
+\]
+The two simple points on each end line are thus opposite about the
+origin. By the midpoint assertion the two distinct overlaps must
+both be the origin. This excludes the case.
+
+\sub{The exceptional orbit}
+It remains to consider a partition of the nine points into three
+triples. The three supporting lines cannot be concurrent. Otherwise
+put them in parallel columns, so the first two triples have at least
+five possible interpolated ordinates in the third column. Indeed,
+for any three-element sets $A,B\subset\F_7$ we have $|A+B|\ge5$.
+If the sum had size at most four, two distinct translates $A+b$
+would always overlap in at least two elements. At least four distinct
+nonzero differences occur in $B-B$ by inspection of three elements,
+whereas $A$ has just six ordered differences between distinct elements.
+The resulting extra transversal triple is impossible.
+
+Use the three sides of the coordinate triangle. The nine points are
+\[
+     (0,1,a),\quad (b,0,1),\quad (1,c,0),\qquad
+          a\in A,\ b\in B,\ c\in C,
+\]
+for three-element subsets of $\F_7^\times$. Absence of transversal
+triples is precisely $-1\notin ABC$. Then $|AB|=3$, since $AB$
+is disjoint from $-C^{-1}$. All the translates $Ab$ coincide, so
+the stabilizer of $A$ has at least three elements and its order
+divides three. Thus $A,B$ are cosets of the unique subgroup $H$
+of order three, as is $C$ by the same argument. Since $-1\notin H$,
+we have $ABC=H$. Diagonal rescaling multiplies the three parameter
+sets by arbitrary scalars with product one. We can therefore take
+$A=B=C=H=\{1,2,4\}$. This example works, and deleting any one
+point leaves two triples. This proves uniqueness of the additional
+projective class and completes Theorem~\ref{class}.

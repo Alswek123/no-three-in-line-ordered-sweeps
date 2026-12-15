@@ -8,6 +8,31 @@ def weight(n):
     return n*(n-2)+(n%2)
 
 
+def check_triangle(points, infinity, heavy):
+    """Find a projective map from the normalized set to the subgroup example."""
+    assert len(heavy) == 2
+    def coefficients(index):
+        m,b = divmod(index,7)
+        return (1,0,-b) if m == 7 else (-m,1,-b)
+    rows = [(0,0,1)] + [coefficients(j) for j in heavy]
+    (_,_,_), (a,b,_), (c,d,_) = rows
+    assert (a*d-b*c) % 7
+    vectors = [(x,y,1) for x,y in points]
+    vectors += [(1,m,0) if m != 7 else (0,1,0) for m in infinity]
+    def canon(p):
+        s = next(x for x in p if x % 7)
+        return tuple(x*pow(s,-1,7) % 7 for x in p)
+    target = {canon(p) for t in (1,2,4) for p in ((0,1,t),(t,0,1),(1,t,0))}
+    for u in range(1,7):
+        for v in range(1,7):
+            transformed = {canon([scale*sum(a*b for a,b in zip(row,p))
+                                   for row,scale in zip(rows,(1,u,v))])
+                           for p in vectors}
+            if transformed == target:
+                return
+    raise AssertionError(points)
+
+
 def search(q, infinity):
     # Fix three of the selected directions and translate one affine point to zero.
     # The fourth direction, if present, is enumerated without symmetry reduction.
@@ -32,6 +57,9 @@ def search(q, infinity):
             # in the same selected direction at infinity.
             common = any(all(j//q==i for j in heavy) for i in infinity)
             key = (cost,common,tuple(sorted([c]+[load[j] for j in heavy])))
+            if not common:
+                assert q == 7 and c == 3
+                check_triangle([pts[i] for i in chosen],infinity,heavy)
             counter[key] += 1
             examples.setdefault(key,[pts[i] for i in chosen])
             return
@@ -70,3 +98,7 @@ if __name__=='__main__':
             for a in range(2,p):
                 stats.update(search(p,(0,1,a,p)))
         print('normalized counts',dict(stats))
+        if p==7:
+            n = sum(v for (cost,common,pattern),v in stats.items() if not common)
+            assert n==12
+            print('PASS all',n,'exceptional normalized sets map to the subgroup triangle')

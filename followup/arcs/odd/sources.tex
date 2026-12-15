@@ -12,14 +12,14 @@ lower bound for permutations, a problem discussed by Cooper and
 Hyatt \cite{ch}. The projective statement does not require any
 pair of directions to have this property.
 
-\sub{Scope of the checks}
-Theorem~\ref{main} and the classification for $q\ge11$ use only
-the proof on the preceding pages. The computational part of the
-classification uses the two enumerations described above. A
-separate example check in the accompanying files tests the
-dimension argument by solving linear systems. The calculations
-are for reproducibility. The proposed proof requires independent
-review.
+\sub{Formal verification}
+A separate \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/2c00b398b3fd0d384656664bc816333ebcde014b/followup/arcs/odd/lean}{Lean 4 proof}
+covers the exact minimum in Theorem~\ref{main} using Mathlib's
+projective space. It uses affine graphs over a rational function
+field to avoid parallel lines, and a product over the $q+1$ directions
+for the tangent numerator before cancellation. The equality classification
+and the triples corollary are additional arguments given here. Neither
+requires a finite search. Independent review is welcome.
 
 \begin{thebibliography}{9}\small
 \bibitem{bbft}

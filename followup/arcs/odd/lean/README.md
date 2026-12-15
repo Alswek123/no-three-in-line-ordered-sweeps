@@ -21,7 +21,7 @@ lake env python -B -S verify.py
 
 With the compiler and matching Mathlib already on the search paths, only `python -B -S verify.py` is needed. The proof can also be built with `lake build OddStandard`. [The verifier](verify.py) copies the sources to a temporary directory and compiles each with the ordinary Lean compiler. It rejects errors, warnings, panics and unexpected stderr. [KernelReview.lean](KernelReview.lean) is an audit program separate from the proof. It loads the library dependencies, replays the local safe declarations using `Lean.Environment.replay` and checks the axiom dependencies of the listed targets. The allowed set consists of `propext`, `Classical.choice` and `Quot.sound`. The compiler also generates implementation auxiliaries marked unsafe or partial. Lean's replay omits these and the log records their count.
 
-This is a second check by the Lean kernel with the imported library as its base. Independent mathematical review and priority assessment remain open. The optional classification of equality cases in Section 5 of the paper lies outside this formalization.
+This is a second check by the Lean kernel with the imported library as its base. Independent mathematical review and priority assessment remain open. The optional classification of equality cases in Section 5 of the paper lies outside this formalization. The paper gives a proof of the classification without computer search.
 
 ### Single-file check
 
