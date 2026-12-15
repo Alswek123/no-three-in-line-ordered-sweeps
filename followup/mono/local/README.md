@@ -63,10 +63,11 @@ Send $\delta,\gamma$ to zero slowly while including longer initial segments of a
 
 ## Reproducing the full-angle checks
 
-Use the [interval enclosures](../peeling/intervals.md) with the following parameters. In the notation there, all bins are used (mask 1), the pivot denominator is 2048, and the final comparison is $608V<5200NP^2$. The two covers can give different orders. Either suffices.
+Use the [interval enclosures](../peeling/intervals.md) with the following parameters. In the notation there, all bins are used (mask 1), the pivot denominator is 2048, and the final comparison is $608V<5200NP^2$. The two covers can give different orders. Either suffices for the result above. A third, finer halfspace run uses pivot denominator 4096 and comparison $608V<5000NP^2$. It gives [a stronger direction tradeoff](heights.md), and can also be used for the result above.
 
 | Method | Slope bins $N$ | Offset bins $M$ | Rounds | Total squares tested | Remaining |
 |---|---:|---:|---:|---:|---:|
+| [Halfspaces, threshold 5](height50.txt) | 16,384 | 32,768 | 23 | 9,138,267 | 0 |
 | [Halfspaces](height52.txt) | 8,192 | 16,384 | 14 | 1,295,327 | 0 |
 | [Triangle strips](height52tri.txt) | 10,240 | 16,384 | 14 | 1,812,144 | 0 |
 

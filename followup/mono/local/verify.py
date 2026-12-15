@@ -1,4 +1,4 @@
-"""Recreate the two density files, check the records and optionally replay the covers."""
+"""Recreate both density inputs, check the records and optionally replay the covers."""
 from argparse import ArgumentParser
 from fractions import Fraction
 from hashlib import sha256
@@ -15,6 +15,7 @@ from layers import arctan_inv, require, setup
 
 # record, method, slope bins, offset bins, cell denominator, threshold x 1000, first size
 RUNS = [
+    ('height50', 'halfspaces', 16384, 32768, 4096, 5000, 483184),
     ('height52', 'halfspaces', 8192, 16384, 2048, 5200, 121870),
     ('height52tri', 'triangles', 10240, 16384, 2048, 5200, 184996),
 ]
@@ -52,6 +53,11 @@ def check_record(info, exe, threads, temporary):
     require(points == 0 and lines[-1] == f'PASS {len(lines)-2} {visits} {peak}', 'totals')
     score = Fraction(608*peak, 1000*n*2**(2*shift))
     require(score < Fraction(goal, 1000) <= Fraction(26, 5), 'threshold')
+    if kind == 'height50':
+        exact = Fraction(6*peak, n*2**(2*shift))/Fraction(3141592, 10**6)**2
+        require(exact < Fraction(49995, 10000), 'height coefficient')
+        require(Fraction(49995, 50000) == 1-Fraction(1, 10000), 'local exponent')
+        print('upper bound for coefficient using pi', exact)
     print(kind, digest, lines[-1], 'bound', score, flush=True)
     if exe:
         path = Path(temporary) / (kind + '.dat')

@@ -2,6 +2,8 @@
 
 Research draft, 14 December 2026. Prepared by OpenAI Codex in a user-directed session. The result below uses a sweep theorem from an unrefereed preprint and an exhaustive integer-arithmetic computation. The argument awaits independent review and has no Lean verification.
 
+A [finer height tradeoff](local/heights.md) reaches $\alpha n+o(n)$ with no four collinear, no three in any $n^{2/5+o(1)}$ prescribed directions and no three on a further $n^{8/5+o(1)}$ arbitrary lines. There are also restrictions on the gaps and directions of the residual triples.
+
 A [local sparsity result](local/README.md) reaches the LP coefficient with no four collinear. On every subset of at most $n/(\log n)^{5+\epsilon}$ vertices there is a separate strong three-list-colouring of its triples. The finite reduction and colouring implications have [Lean proofs](local/lean/README.md).
 
 The [reverse elimination construction](peeling/README.md) reaches the LP coefficient with no four collinear anywhere and no three in a fixed family of density 51% among primitive directions. [Other direction restrictions](directions.md) give different tradeoffs. These separate results allow triples in untested directions.

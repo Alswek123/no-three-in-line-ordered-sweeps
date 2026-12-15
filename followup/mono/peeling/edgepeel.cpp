@@ -203,7 +203,7 @@ int main(int argc,char**argv){
     load(argv[1]);
     int th=atoi(argv[2]),n=atoi(argv[3]),m=atoi(argv[4]),d=atoi(argv[5]),goal=atoi(argv[6]);
     string mask=argv[7];
-    check(th>0&&th<=64&&100<=n&&n<=16384&&256<=m&&m<=16384&&H%m==0&&m%64==0);
+    check(th>0&&th<=64&&100<=n&&n<=16384&&256<=m&&m<=32768&&H%m==0&&m%64==0);
     check(128<=d&&d<=4096&&H%d==0&&1000<=goal&&goal<=8000);
     check(!mask.empty()&&n%mask.size()==0);
     for(char c:mask)check(c=='0'||c=='1');
