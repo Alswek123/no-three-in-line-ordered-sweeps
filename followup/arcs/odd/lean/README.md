@@ -21,7 +21,7 @@ lake env python -B -S verify.py
 
 With the compiler and matching Mathlib already on the search paths, only `python -B -S verify.py` is needed. The proof can also be built with `lake build OddStandard`. [The verifier](verify.py) copies the sources to a temporary directory and compiles each with the ordinary Lean compiler. It rejects errors, warnings, panics and unexpected stderr. [KernelReview.lean](KernelReview.lean) is an audit program separate from the proof. It loads the library dependencies, replays the local safe declarations using `Lean.Environment.replay` and checks the axiom dependencies of the listed targets. The allowed set consists of `propext`, `Classical.choice` and `Quot.sound`. The compiler also generates implementation auxiliaries marked unsafe or partial. Lean's replay omits these and the log records their count.
 
-This is a second check by the Lean kernel with the imported library as its base. Independent mathematical review and priority assessment remain open. The optional classification of equality cases in Section 5 of the paper lies outside this formalization. The paper gives a proof of the classification without computer search.
+This is a second check by the Lean kernel with the imported library as its base. Independent mathematical review and priority assessment remain open. The command above checks the original minimum alone. The [full proof of equality](equality.md) below includes Section 5 and its converse for every odd order.
 
 ### Single-file check
 
@@ -31,6 +31,20 @@ This is a second check by the Lean kernel with the imported library as its base.
 python -B -S single.py BBFT11.lean
 lake env lean -s 65536 BBFT11.lean
 ~~~
+
+## Full proof including equality in all odd orders
+
+[Classification and proof map](equality.md) · [Formal statements](TinyClassification.lean) · [Single-file replay](equality_replay.txt)
+
+[The full driver](verify_equality.py) takes the same setup as the original proof. It joins all 152 local proof sources and builds a fresh single module by default. The optional second command compiles the same sources individually in dependency order. Both execute [KernelEquality](KernelEquality.lean) and check the axiom dependencies of 198 selected statements. The last command only writes the standalone source and requires a new filename.
+
+~~~sh
+lake env python -B -S verify_equality.py
+lake env python -B -S verify_equality.py --modules
+python -B -S single_equality.py EqualityJoined.lean
+~~~
+
+The joined replay checks 2,107 declarations from the local proof, skips 251 compiler auxiliaries marked unsafe or partial, and reports the axioms of each selected target. The SHA-256 of the [bundler](single_equality.py) output is `4481ec105a27277c8c909ef9cdcf9a2b945c721584c53db14579c3b1a2581617` with UTF-8 and LF line endings. The 49 new sources comprise 13 Eq modules for the conic argument and the larger orders, and 36 Tiny modules for the remaining cases, the converse and the final equivalences.
 
 ## Extension to larger sets and triples
 

@@ -2,7 +2,7 @@
 
 [Lean theorem in Mathlib terminology](lean/OddStandard.lean) · [Kernel replay](lean/replay.txt) · [Seven-page paper](Odd-secants.pdf) · [中文导读](zh.md) · [Original conjecture, page 6](https://arxiv.org/pdf/1303.4117#page=6)
 
-**Research draft, 15 December 2026.** OpenAI Codex developed the argument and checks in a user-directed investigation. The exact minimum has a complete Lean proof. Independent review of the work, including the separate equality classification, remains open. No acceptance or priority is claimed.
+**Research draft, 15 December 2026.** OpenAI Codex developed the argument and checks in a user-directed investigation. The minimum, the [classification of all minimizers](lean/equality.md) and the collinear-triple corollary have Lean proofs. Independent review remains open. No acceptance or priority is claimed.
 
 For every odd prime power $q$, write $o(S)$ for the number of lines meeting a set $S$ in an odd number of points, including lines meeting it once. The result is
 
@@ -35,7 +35,7 @@ python -B -S nine.py
 
 * [rank.py](rank.py) constructs matrices from the original uncancelled binary forms and checks rank losses and the dimension inequality in [31 sample calculations](rank.txt). The matrices use formal coefficients, avoiding the loss of information that could occur by evaluating only at rational points.
 * [small.py](small.py) treats the equality search for orders 3, 5 and 7. [nine.py](nine.py) uses the quadratic extension of the field of three elements to check the remaining four-secant case at order 9. The [output](small.txt) counts normalized sets before identifying projective equivalences. The order-seven check explicitly maps all 12 exceptional normalized sets to the subgroup triangle. Both the bound and the classification have proofs without computer search.
-* [Lean 4.19.0 verification](lean/README.md) covers the complete minimum in Theorem 1, including sharpness and projective duality. [The final theorem](lean/OddStandard.lean) uses Mathlib's projective points and two-dimensional subspaces of an arbitrary three-dimensional vector space. Its statement uses no project-specific definitions. The classification in Section 5 for all odd orders remains outside the original Lean proof. See the [larger replay](lean/replay_larger.txt) for the collinear-triple corollary.
+* [Lean 4.19.0 verification](lean/README.md) covers the complete minimum in Theorem 1, including sharpness and projective duality. [The final theorem](lean/OddStandard.lean) uses Mathlib's projective points and two-dimensional subspaces of an arbitrary three-dimensional vector space. Its statement uses no project-specific definitions. [TinyClassification](lean/TinyClassification.lean) gives both directions of Section 5 for every odd order in projective coordinates. In particular the same sets minimize the number of odd secants and the number of collinear triples. See the [full kernel replay](lean/equality_replay.txt).
 
 To compile the article without running heads, run Tectonic on [articlebody.tex](articlebody.tex). To add them, use Tectonic, Python, pypdf and ReportLab.
 
