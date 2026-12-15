@@ -1,0 +1,65 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking OddDegree
+Checking OddSpace
+Checking OddLines
+Checking OddRank
+Checking OddLower
+Checking OddMinimal
+Checking OddUpper
+Checking OddPencil
+Checking OddPole
+Checking OddConcurrent
+Checking OddCompatible
+Checking OddCount
+Checking OddCover
+Checking OddReduction
+Checking OddQuadratic
+Checking OddSquare
+Checking OddShape
+Checking OddContradiction
+Checking OddDirection
+Checking OddAffine
+Checking OddProjective
+Checking OddFrame
+Checking OddIncidence
+Checking OddProjectiveLower
+Checking OddParabola
+Checking OddSharp
+Checking OddDual
+Checking OddSecants
+Checking OddEquivalence
+Checking OddSubspaces
+Checking OddStandard
+Local modules 31, kernel declarations 709, unsafe/partial compiler auxiliaries skipped 105
+Replayed OddSecants.Data.lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Data.minimal_multiple, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Data.degree_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Pencil.ordinary_D, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Pencil.sign, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Pencil.compatible, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Pencil.bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Pencil.odd_weight, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Pencil.reduce, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Pencil.triple_square, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Pencil.make_linear, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Pencil.contradiction, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Pencil.lower_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Shift.lift_le, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.affine_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.canonical, axioms #[propext, Classical.choice, Quot.sound]
+Replayed OddSecants.inc_change, axioms #[propext, Classical.choice, Quot.sound]
+Replayed OddSecants.projective_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.roots_parity, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.example_exact, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.odd_secants_minimum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.is_line_iff, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.equation_unique, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.duality, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.coordinates, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.BBFT11, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.project_bij, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.ker_description, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.identify_line, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.transport_fold, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.BBFT11_projective, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of BBFT Conjecture 11, including sharpness
