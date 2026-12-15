@@ -1,0 +1,19 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking SparseTriples
+Checking Ear
+Checking TripleColour
+'SparseTriples.low_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseTriples.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseTriples.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NoThreeLocal
+'SparseTriples.delete_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseTriples.two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Local modules 4, kernel declarations 56, unsafe/partial compiler auxiliaries skipped 52
+Replayed SparseTriples.low_vertex, axioms #[propext, Quot.sound, Classical.choice]
+Replayed SparseTriples.private_star, axioms #[propext, Quot.sound, Classical.choice]
+Replayed SparseTriples.reduce_family, axioms #[propext, Quot.sound, Classical.choice]
+Replayed SparseTriples.lists, axioms #[propext, Quot.sound, Classical.choice]
+Replayed SparseTriples.three, axioms #[propext, Quot.sound, Classical.choice]
+Replayed SparseTriples.delete_colour, axioms #[propext, Quot.sound, Classical.choice]
+Replayed SparseTriples.two_thirds, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of finite reduction, sparse-triple colouring and extraction

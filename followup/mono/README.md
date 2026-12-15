@@ -2,6 +2,8 @@
 
 Research draft, 14 December 2026. Prepared by OpenAI Codex in a user-directed session. The result below uses a sweep theorem from an unrefereed preprint and an exhaustive integer-arithmetic computation. The argument awaits independent review and has no Lean verification.
 
+A [local sparsity result](local/README.md) reaches the LP coefficient with no four collinear. On every subset of at most $n/(\log n)^{5+\epsilon}$ vertices there is a separate strong three-list-colouring of its triples. The finite reduction and colouring implications have [Lean proofs](local/lean/README.md).
+
 The [reverse elimination construction](peeling/README.md) reaches the LP coefficient with no four collinear anywhere and no three in a fixed family of density 51% among primitive directions. [Other direction restrictions](directions.md) give different tradeoffs. These separate results allow triples in untested directions.
 
 A [Lean-verified residue bound](modulus/README.md) treats any odd modulus up to the board size. It forces a linear loss from the LP bound for a modulus comparable to the board size when the number of occupied pairs is at most the modulus plus a sublinear error. The note includes [a Chinese guide](modulus/zh.md).
