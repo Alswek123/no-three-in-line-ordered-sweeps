@@ -1,0 +1,104 @@
+\parttitle{Objective and products of inequalities}\label{sec:size}
+
+\begin{lem}\label{target}
+Uniformly for $a\in[0,1]^G$ and every polynomial $f$ of degree at
+most $4d$,
+\begin{equation}\label{obj}
+         \Lw(\size_a f^2)\ \ge\
+          \left((1-\epsilon)\sum_{i\in V}a_i\max(p_i,n^{-3})
+                            -o(n)\right)\Lw(f^2).
+\end{equation}
+\end{lem}
+\begin{proof}
+Take the admissible representative of $f=\sum_I c_Ix_I$.
+The actual variable $\size_a(Y)$ has mean
+$\mu_a=(1-\epsilon)\sum_{i\in V}a_i\max(p_i,n^{-3})$ and satisfies
+\[
+          |\size_a(Y)-\mu_a|=o(n)
+\]
+except with conditional probability at most $\exp(-n^{0.06})$,
+with uniform error rates. Indeed use \eqref{sizeconc} with
+$u_i=a_i q_i$ and Lemma~\ref{hered}, so that
+$\sum_i u_i m_i=\mu_a+o(n)$. Then use independent thinning on
+at most $2n$ occupied sites, with deviations $n^{0.8}$ bounded
+by the exponential estimate of \sref{sec:sweep}. It follows by
+\eqref{thin2} that
+\begin{equation}\label{actualobj}
+     \widehat\E[\size_a(Y) f(Y)^2]\ge
+                         (\mu_a-o(n))\widehat\E f(Y)^2 .
+\end{equation}
+
+Fix $i\in V$. Let $g_i$ be the sum of the terms $c_I x_I$ in $f$
+for which $I\cup\{i\}$ contains a high triple. The admissible
+representative of $x_i f$ evaluates on $Y$ to $Y_i(f(Y)-g_i(Y))$.
+Indeed terms creating a tested triple or violating $\cP$ already
+vanish at $Y$ after multiplication by $Y_i$. Since $x_i=x_i^2$
+and $4d+1\le D$, Proposition~\ref{psd} gives
+\begin{equation}\label{projected}
+   \Lw(\size_a f^2)\ge (1-o(1))\sum_i a_i\widehat\E
+                                    [Y_i(f(Y)-g_i(Y))^2].
+\end{equation}
+
+Every forbidden triple for $I\cup\{i\}$ must involve $i$, since $I$
+is legal. The other two sites are a pair on a high line through $i$.
+Such pairs in $I$ are disjoint and on distinct lines. Hence
+inclusion-exclusion gives the exact expression
+\begin{equation}\label{atone}
+          g_i(Y)=\sum_{A}(-1)^{|A|/2+1}Y_A\partial_A f(Y)
+\end{equation}
+over nonempty $A$ of size at most $4d$ formed from pairs on
+distinct high lines through $i$, excluding $i$ itself. Indeed for
+each $I$ this sums over all nonempty subsets of its forbidden pairs.
+An $I$ containing $i$ has no such pair.
+
+On $Y_i=1$ there are at most
+$\sum_{j\le D}\binom{\lfloor M_1 L\rfloor}j\le n^{\omega(c)+o(1)}$
+possible nonzero terms in \eqref{atone}, by $\cP$ and
+$\binom{m'}j\le(e m'/j)^j$ for $j\ge1$. Conversely a fixed $A$
+with $Y_A=1$ can serve at most $O(D^2(1+M_1 L))$ occupied $i$,
+since one of the lines through two points of $A$ must contain $i$
+and no such high line has more than $2+M_1L$ occupied points.
+Cauchy--Schwarz on \eqref{atone}, followed by \eqref{thin1}, yields
+\[
+     \sum_i\widehat\E[Y_i g_i(Y)^2]
+           \le n^{\omega(c)+o(1)}(1+1/\theta)^D\widehat\E f(Y)^2
+           =o(n)\widehat\E f(Y)^2 .
+\]
+In \eqref{projected} the cross term is therefore also
+$o(n)\widehat\E f(Y)^2$ by Cauchy--Schwarz and $|\Y|\le 2n$.
+Use \eqref{actualobj} and \eqref{psdineq} to conclude.
+\end{proof}
+
+\sub{Completing the proof of Theorem~\ref{main}}
+Take $a'_i=a_i\one_{\{p_i\ge n^{-3}\}}$. By \eqref{obj} and
+$\sum_{p_i<n^{-3}}p_i\le n^{-1}$, for sufficiently large $n$
+we have $\Lw((\size_{a'}-m)f^2)\ge0$ with $m$ from \eqref{goal}.
+For every subset of the tiny positive sites $0<p_i<n^{-3}$,
+set the corresponding variables to zero in the arguments of
+$\Lw$. This preserves positivity on squares and the equations.
+The objective with $a'$ is unchanged by this substitution.
+One can restore $a$ using nonnegativity of
+$\Lw(x_i f^2)=\Lw((x_i f)^2)$ for each remaining site.
+Average the resulting functionals by retaining each tiny variable
+with probability $n^3 p_i$ independently. Denote this average by
+$\Lw_0$. It has the required exact first moments, is nonnegative on
+squares up to polynomial degree $D$ inside the square, and satisfies
+$\Lw_0((\size_a-m)f^2)\ge0$ for $\deg f\le4d$.
+
+In the quotient by the equations, for a line count
+$R=\sum_{i\in\ell}x_i$ one has $R(R-1)(R-2)=0$ by expanding into
+ordered triples of distinct points. The identity used in \cite{r131}
+is
+\[
+                   2-R=2\left(\frac{(R-1)(R-2)}2\right)^2
+                              +\big(R(2-R)\big)^2 .
+\]
+It holds modulo this cubic by evaluation at $R=0,1,2$. The box factors
+$x_i,1-x_i$ are their own squares. Absorb pairs of target factors
+into a square. Replacing all line and box factors and expanding gives
+a sum of squares, each optionally multiplied by one remaining target
+factor. A product of total degree at most $2d$ before the replacements
+uses polynomials inside the resulting squares of degree at most $4d$.
+
+Thus $\Lw_0$ is nonnegative on all required products.
+Restrict it to degree $2d$. This proves the theorem. \hfill$\square$

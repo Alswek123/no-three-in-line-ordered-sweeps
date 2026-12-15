@@ -6,6 +6,8 @@
 
 [中文导读](followup/mono/modulus/zh.md) · [Updated proof guide](followup/checkerboard/results.md)
 
+**Logarithmic-degree sums of squares.** An [18-page proposed proof](followup/lifts/logsos/Logarithmic-degree.pdf) lifts every fractional solution with site masses at most $C/n$ after a fixed relative loss. At degree $o(\log n)$ the resulting normalized relaxation optima tend to $2$ on the full grid and $\alpha$ on one colour, even with the target constraint. This does not supply integer solutions. [Proof guide and finite identity tests](followup/lifts/logsos/README.md) · [中文说明](followup/lifts/logsos/zh.md).
+
 **Sparse collinearities.** A [proposed construction](followup/mono/local/README.md) reaches $(\alpha-o(1))n$ on one colour or $(2-o(1))n$ on the whole board with no four collinear. Every subset of at most $n/(\log n)^{5+\epsilon}$ points can be separately labelled from arbitrary lists of size three so that each collinear triple has three distinct labels. [Finite steps in Lean](followup/mono/local/lean/README.md) · [中文说明](followup/mono/local/zh.md). The global no-three requirement remains open here.
 
 **Arbitrary odd moduli.** The [rectangle construction](followup/mono/modulus/README.md) gives a strict loss on a short-by-long rectangle. Applying it to the residue pairs occupied by a single colour gives a [Lean theorem](followup/checkerboard/lean/Modulus.lean) for every odd $3\le p\le n$, including composite moduli. The reduction may contain collinear triples. [Both kernel replays](followup/checkerboard/lean/ModularReplay.txt) passed. The [one-percent extension](followup/mono/modulus/one-percent.md) and [connected component estimate](followup/mono/modulus/components.md) are separate proposed proofs.

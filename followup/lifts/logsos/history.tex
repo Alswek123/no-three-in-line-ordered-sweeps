@@ -1,0 +1,126 @@
+\parttitle{Hereditary restrictions}\label{sec:history}
+
+Call a set \emph{valid} if it passes the tested line capacities.
+A valid set may have high triples. Write $w(S)=\Prob(\X=S)$ for the
+original law. All valid histories have positive probability.
+For $R\subseteq V$ use the insertion ratio
+\[
+ \rho_R(S)=
+  \begin{cases}
+     w(S\cup R)/w(S)&S\cap R=\varnothing,\\
+     0&\text{otherwise}
+  \end{cases}
+           \qquad(S\text{ valid}).
+\]
+Allow $R=\varnothing$, with ratio one. The numerator may vanish.
+For every function $g$ of a history we have
+\begin{equation}\label{switch}
+  \E[\one_{\{R\subseteq\X\}} g(\X\setminus R)]
+                       =\E[\rho_R(\X)g(\X)] .
+\end{equation}
+This follows by removing $R$ from histories containing it.
+Insertion ratios are also used in \cite{r131}.
+
+For a single insertion preserving validity, the absolute log ratio
+is at most
+\begin{equation}\label{crude}
+        O(L+K\log(2B)+K B).
+\end{equation}
+Indeed the new success replaces a rejection, with probability at
+least $c_0 m_i$ on the new path. At most $2K$ existing successes
+and at most $Kn$ rejections have a changed trial factor. At an
+existing success the ratio is between $c_0/B$ and $B/c_0$, and at a
+rejection the absolute change of log probability is $O(B/n)$.
+All such comparisons use the deterministic denominators. We can
+therefore change any $L^{O(1)}$ memberships through valid
+intermediate histories at a likelihood cost at most
+$\exp(L^{O(1)})$ in either direction.
+
+\sub{Three restrictions}
+For a site $i$ write
+\[
+   R_i(S)=\sum_{\ell\text{ high through }i}
+                r_\ell\one_{\{r_\ell\ge2\}},\qquad
+        r_\ell=|(S\setminus\{i\})\cap\ell|.
+\]
+Thus $R_i$ counts other sites on lines making a high triple with $i$.
+Let $\eta>0$ be a sufficiently small constant to be fixed in
+\sref{sec:insert}, and $M_1$ a sufficiently large constant.
+For valid $S$ require the following property $\cP$.
+\begin{enumerate}
+\item Each nonempty $U\subseteq S$ with $|U|\le2D$ has a point
+with at most two neighbours in $U$.
+\item $E_i(S)\le\eta L$ for all $i\in V$.
+\item $R_i(S)\le M_1 L$ for $i\in S$.
+\end{enumerate}
+This property is preserved by taking subsets. The first condition
+implies there are at most $2|U|$ tested pairs in any such $U$ by
+repeated deletion. We will use the conditioned law
+$\widehat\X=(\X\mid\cP)$, with expectation denoted by $\widehat\E$.
+
+\begin{lem}\label{hered}
+We have $\Prob(\cP)=1-o(1)$ and
+$\Prob(i\in\widehat\X)=(1+o(1))m_i$ uniformly.
+For every legal $I$ with $|I|\le D$ satisfying $\cP$,
+\begin{equation}\label{lower}
+                \Prob(I\subseteq\widehat\X)\ge\exp(-L^{O(1)}).
+\end{equation}
+\end{lem}
+\begin{proof}
+Consider valid $k$-point sets violating the first condition by
+having minimum degree at least three in their neighbour graph.
+In a uniform random ordering let $v_0,v_1$ count vertices having
+zero or one previous neighbour, respectively. Each vertex of degree
+$j$ has each of these probabilities $1/(j+1)$. Thus some ordering
+has $2v_0+v_1\le3k/4$. In that ordering a vertex with no previous
+neighbour costs at most $n^2$ positions and one with a previous
+neighbour at most $2nkK$. With two or more there are at most
+$(kK)^2$ choices by intersecting two distinct tested lines through
+previous vertices. Validity gives distinct lines.
+Allowing the three types at each step, the count is at most
+$n^{3k/4}\exp(O(k\log L))$ for $4\le k\le2D$.
+Multiplication by $(3C/n)^k$ from \eqref{jointbd} and summation
+give $o(1)$.
+
+For a specified site $i$, witnesses not containing it have the same
+bound multiplied by $3m_i$ on also requiring $i$. For those
+containing it we can omit the $n^2$ for the first vertex, up to a
+factor $k$ specifying which vertex equals $i$.
+Indeed count relative positions with the first vertex at the origin,
+allowing differences of size $n$ in each coordinate. Once the index
+of $i$ is specified translation is fixed. The exponential factor above
+absorbs the enlarged square. Multiplying by
+$3m_i(3C/n)^{k-1}$ again gives $o(m_i)$ after summation.
+
+The second condition holds even with $\eta/2$ except with probability
+at most $n^{-8}$. Use the expansion of \eqref{expE} with
+\eqref{jointbd} in place of the stopped bound, take $r$ a sufficiently
+large fixed constant, and sum over $i$. The logarithm of the
+expectation is $O_r(\log H)=o(L)$. The third condition also holds
+with $M_1/2$ and for \emph{all} $i\in V$, except with probability
+at most $n^{-8}$. Indeed from $R_i$ sites one can choose at least
+$R_i/3$ disjoint pairs on the indicated lines. For a fixed $i$
+there are at most $\sum_{h\le n}O(h)(2n/h)^2=O(n^2 L)$ possible
+pairs. For $s=\lfloor M_1 L/6\rfloor$, the probability of $s$
+disjoint occupied pairs is bounded by $(C_6 L)^s/s!$ by
+\eqref{jointbd}. Take $M_1$ large and sum over the sites. These
+estimates give the two probabilistic assertions by \eqref{mass}.
+
+For \eqref{lower} start from a history satisfying the first
+condition and the strengthened versions of the other two, a set of
+histories of probability $1-o(1)$. Remove all points of $I$ if
+present, all occupied neighbours of $I$, and all occupied sites
+on high lines determined by pairs of $I$. Then insert $I$.
+This changes at most $O(KD+D^2(1+M_1 L))$ memberships. The new
+set is valid. Its two parts have no tested pairs between them, so
+the first condition holds. The second holds since $D\le\eta L/2$
+on decreasing $c$. At an old remaining point, each line receiving
+$j\ge1$ insertions increases its contribution to $R_i$ by at most
+$j+1$. Thus the increase is at most $2D$. At a new point, high lines
+to another new point have no further sites by construction and
+legality. The other lines obey the original strengthened bound.
+This proves the third condition when $2D\le M_1 L/2$.
+The number of preimages of any final history is at most
+$\exp(L^{O(1)})$ by the bound on changes. Use \eqref{crude} and sum
+over initial histories to prove \eqref{lower}.
+\end{proof}

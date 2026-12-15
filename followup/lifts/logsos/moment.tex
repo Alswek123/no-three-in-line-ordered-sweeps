@@ -1,0 +1,162 @@
+\parttitle{Positivity after removing forbidden moments}\label{sec:moment}
+
+Let $\widehat m_i=\Prob(i\in\widehat\X)$ and use retention
+probabilities
+\begin{equation}\label{retention}
+         q_i=(1-\epsilon)\max(p_i,n^{-3})/\widehat m_i .
+\end{equation}
+They lie in $[\theta,1-\theta]$ for some fixed $\theta>0$ by
+Lemma~\ref{hered}. Conditional on $\widehat\X$, keep each of its
+sites with probability $q_i$, independently. Write $\Y$ for the
+result with indicators $Y_i$ and $Y_A=\prod_{i\in A}Y_i$.
+The expectation $\widehat\E$ includes this thinning when needed.
+We will correct the tiny first moments at the end.
+
+On squarefree monomials put
+\begin{equation}\label{pseudo}
+       \Lw(x_A)=
+          \begin{cases}
+            \widehat\E Y_A & A\subseteq V\text{ is legal},\\
+            0 & \text{otherwise}.
+          \end{cases}
+\end{equation}
+Extend linearly after Boolean reduction, in all degrees.
+Every multiple of a Boolean relation or forbidden monomial is
+annihilated. Call a multilinear polynomial admissible if it is
+supported on legal monomials of $V$ satisfying $\cP$.
+In any factor of a product evaluated by $\Lw$ one may take the
+admissible representative by reducing powers, setting unused variables
+to zero and discarding forbidden terms and those violating $\cP$.
+Indeed the latter terms and all supersets have zero actual
+probability by heredity. When comparing to ordinary expectations
+take this representative \emph{before} evaluating. Write
+$\partial_A$ for differentiation once in each variable in $A$
+and $\|f\|_1$ for the sum of absolute coefficients.
+
+\begin{lem}[Thinning estimates]\label{thin}
+For admissible $f$ of degree at most $D$,
+\begin{align}
+ \sum_{|A|=k}\widehat\E\,[Y_A(\partial_A f(Y))^2]
+       &\le \binom Dk\theta^{-k}\widehat\E f(Y)^2,               \label{thin1}\\
+               \|f\|_1^2&\le \exp(L^{O(1)})\widehat\E f(Y)^2.    \label{thin2}
+\end{align}
+\end{lem}
+\begin{proof}
+For \eqref{thin1}, as in \cite{r131}, condition on $\widehat\X=S$
+and use the orthonormal basis on $S$ of products of
+$(Y_i-q_i)/\sqrt{q_i(1-q_i)}$. Only $A\subseteq S$ contribute.
+Differentiation retains terms containing $A$, each losing its $A$
+factors and acquiring $\prod_{i\in A}[q_i(1-q_i)]^{-1/2}$.
+The derivative is independent of the retention on $A$, so $Y_A$
+supplies $\prod_{i\in A}q_i$. Each original squared coefficient is
+counted at most $\binom Dk$ times.
+
+At any Boolean input supported on $S$ the sum of squares of the
+basis elements of degree at most $D$ is bounded by $n^{3D}$ for
+large $n$, by $|S|\le n^2$ and fixed $\theta$. Cauchy--Schwarz
+thus bounds $|f(\one_J)|^2$ for $J\subseteq S$ by
+$n^{3D}\widehat\E[f(Y)^2\mid\widehat\X=S]$. Average over histories
+containing a specified admissible support $J$ of size at most $D$
+and use \eqref{lower}. The coefficient on each admissible support
+$I$ is an alternating sum of these evaluations over $J\subseteq I$.
+There are at most $(D+1)n^{2D}$ coefficients, proving \eqref{thin2}.
+\end{proof}
+
+\begin{prop}\label{psd}
+Uniformly over admissible real polynomials $f$ of degree at most $D$,
+\begin{equation}\label{psdineq}
+       |\Lw(f^2)-\widehat\E f(Y)^2|\le o(1)\,\widehat\E f(Y)^2 .
+\end{equation}
+Consequently $\Lw(g^2)\ge0$ for every polynomial $g$ of degree at most $D$.
+\end{prop}
+\begin{proof}
+For a finite set $U$ of sites let $\bad(U)$ indicate a collinear
+triple on a high line. Define
+\[
+  \mu_F=\sum_{T\subseteq F}(-1)^{|F|-|T|}\bad(T),
+       \qquad \bad(U)=\sum_{F\subseteq U}\mu_F .
+\]
+Then $|\mu_F|\le2^{|F|}$. If any point of $F$ lies in no such
+triple within $F$, pairing subsets with and without it gives
+$\mu_F=0$. Also $\mu_\varnothing=0$.
+
+Write $f=\sum_I c_I x_I$. Since $\Y$ already passes the low tests,
+\[
+ \widehat\E f(Y)^2-\Lw(f^2)
+  =\sum_F\mu_F
+     \sum_{I,J:\,F\subseteq I\cup J} c_Ic_J\,\widehat\E Y_{I\cup J}.
+\]
+For fixed $F$ partition by the \emph{exact} intersections $A=I\cap F$,
+$B'=J\cap F$. The inner sum then equals
+\begin{equation}\label{exact}
+ \sum_{A\cup B'=F}
+   \widehat\E\!\left[Y_F
+    \partial_A f(Y^{B'\setminus A=0})
+    \partial_{B'} f(Y^{A\setminus B'=0})\right].
+\end{equation}
+Here the superscript sets just the listed coordinates to zero.
+For example, differentiation retains the terms containing $A$,
+and setting $B'\setminus A$ to zero excludes any other element of
+$F$ from their original support. Multiplication by $Y_F$ restores
+the removed factors using the Boolean identities. Thus no sum over
+choices of witnessing triples is needed for the inversion.
+
+Only partners of \sref{sec:geometry} occur in nonzero contributions.
+Apply $2|ab|\le g a^2+g^{-1}b^2$ in \eqref{exact}, using $g(A,B')$.
+The two sums are equal after exchange, so the absolute defect is at most
+\begin{equation}\label{isolated}
+   \sum_A\sum_R a_R
+      \widehat\E\!\left[Y_{A\cup R}
+          \big(\partial_A f(Y^{R=0})\big)^2\right],
+\end{equation}
+
+where $a_R=\sum_{B':B'\setminus A=R}2^{|A\cup B'|}g(A,B')$
+with the partner restrictions. Here $A$ is legal and nonempty
+with $|A|\le D$. The weights in \eqref{weights} are used in both
+directions.
+
+For $S$ satisfying $\cP$ let
+$\widehat\rho_R(S)=\rho_R(S)\one_{\{S\cup R\text{ valid and satisfies }\cP\}}$.
+Identity \eqref{switch} holds for the conditioned law with this
+ratio by heredity. Require the independent retentions on $R$ in
+\eqref{isolated}, remove $R$ by that identity and restore the
+retentions elsewhere. This gives
+\begin{align*}
+ &\widehat\E\!\left[Y_{A\cup R}
+          \big(\partial_A f(Y^{R=0})\big)^2\right]\\
+ &\hspace{14mm}=\left(\prod_{u\in R}q_u\right)
+       \widehat\E\!\left[\widehat\rho_R(\widehat\X)
+                                Y_A(\partial_A f(Y))^2\right].
+\end{align*}
+Indeed the derivative on the left is independent of marks on $R$,
+and on the right the ratio vanishes on histories already meeting $R$.
+
+On regular histories satisfying Lemma~\ref{units}, Lemma~\ref{insert}
+and Proposition~\ref{geom} with $C_{11}=C_7$ give simultaneously
+for all $A$ of size $k$ under consideration
+\begin{equation}\label{fgood}
+           \sum_R a_R\widehat\rho_R(\widehat\X)
+                 \le C_{12}^k k!\,H^{-k/3}+n^{-0.06}.
+\end{equation}
+The exceptional conditional probability is at most $\exp(-n^{0.02})$
+by \eqref{regular}, Lemma~\ref{units} and $\Prob(\cP)=1-o(1)$.
+Even there the left side is at most $\exp(L^{O(1)})$ by
+\eqref{crude}, the formula for the weights and the bound
+$n^{O(D)}$ on choices of partners. Each Boolean derivative value
+has absolute value at most $\|f\|_1$ and there are $n^{O(D)}$
+choices of $A$. By \eqref{thin2} the exceptional contribution is
+$o(\widehat\E f(Y)^2)$.
+
+Discarding the factors $q_u\le1$, use \eqref{thin1} on the remaining
+bound. The relative defect is at most $o(1)$ plus
+\[
+ \sum_{k=1}^D
+      \left(C_{12}^k k!\,H^{-k/3}+n^{-0.06}\right)
+           \binom Dk\theta^{-k}
+   \le\sum_{k=1}^D\left(\frac{C_{12}D}{\theta H^{1/3}}\right)^k
+                           +n^{-0.06}(1+1/\theta)^D=o(1)
+\]
+on decreasing $c$. This proves \eqref{psdineq}, including the
+zero-norm case by \eqref{thin2}. Take admissible representatives
+for the last assertion.
+\end{proof}

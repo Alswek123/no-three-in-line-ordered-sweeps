@@ -1,0 +1,58 @@
+\parttitle{Parameters and the order of trials}\label{sec:profile}
+
+Use natural logarithms. Set $V=\{i\in G:p_i>0\}$, and set variables
+outside $V$ to zero. We may take $V\ne\varnothing$. Unless otherwise
+specified, site indices range over $V$. Write
+\begin{equation}\label{params}
+ L=\log n,\qquad H=\lceil L^6\rceil,\qquad D=5d,\qquad
+ m_i=(1-\epsilon/3)\max(p_i,n^{-3}).
+\end{equation}
+The masses $m_i$ for the initial process are distinct in meaning from
+the scalar target $m$. With $\delta=\epsilon/6$ and all $n$ large,
+\begin{equation}\label{mass}
+   n^{-3}/2\le m_i\le C/n,\qquad
+   A_\ell:=\sum_{i\in\ell}m_i\le 2-2\delta .
+\end{equation}
+A line's height $h$ is the maximum absolute entry of its primitive
+integer direction. A \emph{tested} line has $h\le H$. A \emph{high}
+line has $h>H$. We use only lines through lattice points with integer
+directions. There are $O(h)$ directions at height $h$ and at most
+$2n/h$ sites on a line of that height for $h\le n$. Denote the
+number of tested directions by $K=O(H^2)$. The tested lines through
+a site form its pencil. Two distinct sites are neighbours if the
+line joining them is tested.
+
+For a set $S$ define the weighted neighbour count at $i$ by
+\begin{equation}\label{energy}
+ E_i(S)=\sum_{\substack{j\in S\\ j\text{ neighbour of }i}}
+                        \frac1{h(ij)} .
+\end{equation}
+The two elementary estimates we use on a pencil are
+\begin{equation}\label{pencil}
+       \sum_{j\sim i}\frac{2m_j}{h(ij)}\le C_1\log H,\qquad
+       \sum_{j\sim i}\frac{m_j}{h(ij)^2}=O(1).
+\end{equation}
+They follow by $A_\ell\le 2C/h$. Fix $M_0>C_1+4$.
+We will say that $i$ is typical for $S$ if $E_i(S)\le M_0\log H$.
+The constants below, apart from the degree parameter $c$, can
+all be chosen depending only on $C,\epsilon$. First choose large
+fixed $M,T_0,J$, in that order, with $J>3T_0+30$. Put
+\begin{equation}\label{batches}
+  B=H^M,\qquad T=\lceil T_0\log H\rceil,\qquad e_b=2^b H^{-J}
+                              \quad(1\le b\le T).
+\end{equation}
+In particular $K,B,T$ are powers of $\log n$ or smaller,
+$He_T=o(1)$ and $e_1=n^{-o(1)}$. Any bound denoted by
+$\exp(L^{O(1)})$ has an exponent polynomially bounded in $L$.
+We choose $c>0$ sufficiently small after the fixed constants.
+An exponent denoted $\omega(c)$ can change from one bound to
+another and tends to zero as $c\downarrow0$. An exponent $o(1)$
+tends to zero as $n\to\infty$ for fixed constants.
+
+Partition $V$ into $T$ ordered batches so that on each tested line
+of height $h$ each batch has mass at most $C_2/(hT)$, with
+$C_2=4C$. To see existence use independent uniform labels.
+On a line the count is dominated by the binomial count on all its
+grid sites, at most $2n/h$ trials with probability $1/T$. Exponential
+tails at $4n/(hT)$ permit a union bound. Order the sites within each
+batch arbitrarily and fix this order throughout.

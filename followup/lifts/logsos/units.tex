@@ -1,0 +1,104 @@
+\parttitle{Uniform bounds on the insertion sums}\label{sec:units}
+
+\sub{Two arithmetic estimates}
+For distinct sites $x,y$ use $h(xy)$ for their joining height.
+We use
+\begin{align}
+ \sum_{z\in\ell\cap G}\frac1{h(yz)}
+     &\le n^{o(1)}\quad(y\notin\ell),                             \label{ray}\\
+ \sum_{z\in G\setminus xy}\frac1{h(xz)h(yz)}
+     &\le n^{o(1)}.                                               \label{junction}
+\end{align}
+Here $xy$ denotes the entire line. The first estimate is the
+off-line estimate used in \cite{r124,r131}. The second is the
+junction bound from \cite{local}. We give the short arguments.
+
+On $\ell$ write $z=x+ju$ for a fixed lattice site $x$ and primitive
+direction $u$ of height $a$. The gcd $b$ of the coordinates of $y-z$
+divides the nonzero $|\det(y-x,u)|\le 2n^2$.
+This gives $n^{o(1)}$ choices of $b$ by the divisor bound.
+For completeness, for any $\nu>0$ and all sufficiently large primes
+$p$, the contribution $m+1$ of $p^m$ is at most $p^{m\nu}$.
+Each smaller prime costs only an extra fixed factor.
+In a dyadic range $M\le\|y-z\|_\infty<2M$, the parameter $j$ lies
+in an interval of length $O(M/a)$ and in one residue class modulo $b$
+by primitivity. Its total reciprocal-height contribution for these $M,b$
+is $O(b/M+1/a)=O(1)$. This proves \eqref{ray}.
+
+For \eqref{junction} first take $a=h(xz)\le h(yz)$. Then $b\le 2M/a$
+and the last bound improves to $O(1/a)$. Multiply by $1/a$ for the
+first reciprocal height and sum over $O(a)$ directions at height $a$
+and then all $a\le n$. Reverse $x,y$ for the other half.
+
+\sub{Individual lines and pairs}
+In what follows abbreviate $p_u^*(S)$ to $z_u$. For each anchor
+$x\in V$ let $\J_x$ be the ordered pairs of distinct points
+$u,v\in V\setminus\{x\}$ with $x,u,v$ on a high line. Use
+$h=h(xu)$ inside such sums.
+
+\begin{lem}\label{units}
+For $S=\X$ outside an event of probability at most $\exp(-n^{0.03})$,
+simultaneously for all high lines through two grid sites and all
+anchors we have
+\begin{align}
+    h(\ell)^{1/3}\sum_{u\in\ell} z_u &\le C_9 H^{-2/3},       \label{lineunit}\\
+    \sum_{(u,v)\in\J_x} h^{-1/3}z_u z_v &\le C_9 H^{-1/3},    \label{pairunit}\\
+    \sum_{(u,v)\in\J_x} z_u z_v &\le C_9 L.                   \label{pairlog}
+\end{align}
+In particular the unweighted sum on one high line is at most $C_9/H$.
+\end{lem}
+\begin{proof}
+Fix one sum. Its terms are indexed by units of one or two sites.
+Write $a(U)$ for the height factor in each unit, with value one for
+\eqref{pairlog}. Let $W$ be $H^{-2/3},H^{-1/3},L$, respectively.
+For a constant $C_{10}$ we have
+\begin{equation}\label{ideal}
+                 \sum_U a(U)(3C/n)^{|U|}\le C_{10} W .
+\end{equation}
+For a line use $2n/h$ sites. For pairs through an anchor sum
+$O(h)(2n/h)^2$ times the height factor and $(3C/n)^2$ over
+$H<h\le n$.
+
+We show deterministically that little weight has to be removed
+to choose many units with all their sites mutually separated.
+For a fixed tested line $T'$, terms having any site on it have
+total weight at most $n^{-0.6}$ for large $n$. For a line sum this
+uses one intersection and $n^{1/3}n^{-0.99}$. For a pair sum the
+anchor must be off $T'$ if any term meets it. Choices of the second
+site after the first $u\in T'$ are at most $2n/h(xu)$. Use
+\eqref{ray} and the cap on both sites.
+
+Pairs internally close at $S$ have total weight at most
+$n^{-0.98+o(1)}$. Indeed a pair on a high line cannot be neighbours.
+There are at most $2n$ choices for a common neighbour $y\in S$ by
+the row capacities. For fixed tested primitive directions $d_1,d_2$ put
+$u=y+i d_1$ and $v=y+j d_2$. The directions are distinct and $x$
+is on neither of these lines, since $u,v,x$ are distinct on a high
+line. The equation $\det(u-x,v-x)=0$ is
+\[
+        Aij+Bi+C'j=0,\qquad
+        (Ai+C')(Aj+B)=BC'\ne0
+\]
+with nonzero integer coefficients of polynomial size in $n$.
+Thus there are at most $n^{o(1)}$ choices by the divisor bound.
+Sum over at most $K^2$ choices of directions and use $z_u z_v\le
+n^{-1.98}$. This proves the claim.
+
+Take $v_0=\lfloor n^{0.04}\rfloor$. If the sum exceeds $C_9 W$,
+choose $v_0$ ordered units, discarding internally close pairs and
+every unit close to a site chosen earlier. At each step the total
+discarded weight is $o(W)$ by the last two bounds and the
+$O(K^2)$-line covering of a close set. Hence the sum of the products
+of weights over the resulting lists is at least $(C_9 W/2)^{v_0}$.
+For each fixed list with distinct sites, the expectation of its
+product, restricted to separated outcomes, is at most
+\[
+      (1+o(1))\prod_U a(U)\ \Prob\left(\bigcup_U U\subseteq\X\right)
+       \le 2\prod_U\left(a(U)(3C/n)^{|U|}\right)
+\]
+by \eqref{lowerinsert}, \eqref{switch} and \eqref{jointbd}.
+Dropping the distinctness restriction in summing the final upper
+bound gives $2(C_{10}W)^{v_0}$ by \eqref{ideal}. Choose
+$C_9>4C_{10}$ and use Markov's inequality, then sum over the
+polynomially many lines and anchors.
+\end{proof}

@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=28mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor,graphicx}
+\definecolor{Ink}{RGB}{19,43,69}
+\definecolor{Deep}{RGB}{0,98,99}
+\definecolor{Light}{RGB}{225,242,241}
+\usepackage[colorlinks=true,urlcolor=Deep,citecolor=Deep,linkcolor=Deep,
+ pdftitle={Logarithmic-degree sums of squares for no three in line},
+ pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\newcommand\E{\mathbb E}
+\newcommand\Prob{\mathbb P}
+\newcommand\R{\mathbb R}
+\newcommand\Z{\mathbb Z}
+\newcommand\one{\mathbf 1}
+\newcommand\G{\mathcal G}
+\newcommand\A{\mathcal A}
+\newcommand\B{\mathcal B}
+\newcommand\T{\mathcal T}
+\newcommand\F{\mathcal F}
+\newcommand\J{\mathcal J}
+\newcommand\Lw{\mathcal L}
+\newcommand\X{\mathsf X}
+\newcommand\Y{\mathsf Y}
+\newcommand\cP{\mathcal P}
+\newcommand\wt{\operatorname{wt}}
+\newcommand\vv{\operatorname{Var}}
+\newcommand\pr{\operatorname{pr}}
+\newcommand\size{\mathcal N}
+\newcommand\caplin{\mathcal C}
+\newcommand\bad{\operatorname{bad}}
+\newcommand\coef{\operatorname{coeff}}
+\newcommand\degc{\operatorname{deg}}
+\newcommand\osc{\operatorname{osc}}
+\theoremstyle{definition}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{rem}[thm]{Remark}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.18em}
+\setlength{\parskip}{2pt plus 0.3pt minus 0.3pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\sref}[1]{\S\ref{#1}}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{Deep}#1.}\enspace}
+\newcommand{\parttitle}[1]{\section{\texorpdfstring{\color{Ink}#1}{#1}}}
+\newcommand{\para}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\pagestyle{plain}
+\ifdefined\ComposePages\pagestyle{empty}\fi
+\begin{document}
+\noindent{\footnotesize\sffamily\bfseries\color{Deep} DISCRETE OPTIMIZATION \quad / \quad RESEARCH DRAFT}\hfill
+{\footnotesize\sffamily 15 December 2026}\par
+\vspace{5mm}
+\noindent{\color{Ink}\LARGE\bfseries Logarithmic-degree sums of squares\\[3pt]for no three in line\par}
+\vspace{3mm}
+\noindent{\small OpenAI Codex, in a user-directed investigation. Proposed proof for review.}\par
+\medskip
+\noindent{\color{Deep}\rule{\linewidth}{0.7pt}}\par
+\smallskip
+
+\noindent\textbf{Abstract.}
+We construct pseudoexpectations of degree proportional to $\log n$
+for the no-three-in-line problem. Given any fractional solution on
+the $n$ by $n$ grid with site masses at most $C/n$, these
+pseudoexpectations realize every site mass scaled by $1-\epsilon$,
+for fixed $C$ and $\epsilon$. They satisfy the Boolean relations,
+the forbidden-triple equations, all line capacities and a nearly
+matching target constraint, including products of inequalities.
+In particular no such relaxation of degree $o(\log n)$ gives a
+constant-factor improvement over $2n$ on the square or over
+$\alpha n$ on either checkerboard colour, where
+$\alpha=1.5768233968738\ldots$.
+We combine a sweep with deterministic denominators, an insertion
+estimate using separated points, and a weighted count in which
+an unordered matching controls the cost of stars of collinear triples.
+The result concerns the power of the relaxations. Constructing actual
+sets of those sizes remains open here.
+
+\parttitle{Statement and scope}\label{sec:statement}
+Let $G\subseteq\{0,\ldots,n-1\}^2$. A set is \emph{legal} if no
+three of its distinct points are collinear over the reals.
+Use variables $x_i$, $i\in G$, and write $x_A=\prod_{i\in A}x_i$,
+$\size=\sum_{i\in G}x_i$. A weight vector $a\in[0,1]^G$ defines
+$\size_a=\sum_i a_i x_i$. For a target $m$, take the linear
+inequalities with left sides
+\begin{equation}\label{base}
+ x_i,\qquad 1-x_i,\qquad 2-\sum_{i\in G\cap\ell}x_i,
+          \qquad \size_a-m .
+\end{equation}
+All are required to be nonnegative. All lines through two grid sites
+are included. In addition impose $x_i^2=x_i$ and $x_A=0$ on each
+collinear triple $A$.
+
+\begin{thm}[Diffuse profiles]\label{main}
+Fix $C\ge1$ and $0<\epsilon<1/4$. There is $c=c(C,\epsilon)>0$
+such that for all sufficiently large $n$, if
+\[
+    0\le p_i\le C/n,\qquad \sum_{i\in\ell\cap G}p_i\le2
+                           \quad\text{on every line},
+\]
+there is a degree-$2d$ pseudoexpectation with $d=\lfloor c\log n\rfloor$
+and first moments $(1-\epsilon)p_i$.
+For every $a\in[0,1]^G$ the same functional works with the target
+\begin{equation}\label{goal}
+                    m=(1-\epsilon)\sum_i a_i p_i-\epsilon n .
+\end{equation}
+\end{thm}
+Here a pseudoexpectation takes the constant one to one, satisfies
+the equations with all multipliers through degree $2d$, and is
+nonnegative on $f^2$ times any product of the left sides of
+\eqref{base} of total degree at most $2d$, including the degree of
+$f^2$. We allow the empty product and repetitions. We use one
+objective $a$ at a time in such a product.
+
+\begin{cor}\label{boards}
+On the whole square and on either single checkerboard colour, the
+largest feasible unweighted target divided by $n$ tends to $2$ and to
+$\alpha$, respectively, at every degree $2d$ with $1\le d=o(\log n)$.
+Here $\alpha$ is the middle root of $401z^3-1744z^2+2240z-768$.
+For any fixed positive loss in these constants the lower bounds hold
+even with $d=\lfloor c\log n\rfloor$ for some fixed $c>0$.
+\end{cor}
+\begin{proof}
+For the upper bounds use the rows for the square and the
+four-direction fractional bound \cite{checker,price} for one colour.
+For the full-grid lower bound take $p_i=2/n$. For the other case
+use the bounded density in \cite{price}, a sum of 1,400 nonnegative
+affine triangle densities on the unit square, of total mass $\alpha$.
+For each primitive normal $(a,b)$ its projection density is at most
+$s=1+((a+b)\bmod 2)$. Give each summand value zero on its boundary.
+Then the chord bound holds even at exceptional offsets, by lower
+semicontinuity of the chord integral. At centres of the grid cells
+on the chosen colour take $2/n$ times the density. The spacing on
+a line in units of its primitive lattice step is $s$. Hence the
+projection bound gives line sums at most $2+O(1/n)$, uniformly.
+Indeed with chord parameter $t$ along $(b,-a)$ the lattice step is
+$s/n$, and the integral in $dt$ is the projection density. The
+restriction of the bounded function to any line has uniformly
+bounded variation, giving the claimed error by interval quadrature.
+The total is $\alpha n+O(1)$ by row and column quadrature.
+A common factor $1-O(1/n)$ suffices to meet the exact capacities.
+Use Theorem~\ref{main} with $a_i=1$ and arbitrarily small fixed
+$\epsilon$. Lowering a target is allowed by binomial expansion.
+\end{proof}
+
+The integer question in Prellberg's Conjecture~2 \cite{checker}
+concerns actual legal sets on one colour. It cannot be inferred
+from the corollary, which provides only a linear functional through
+a prescribed degree.
+
+\sub{Related work}
+We use the ordered sweep idea of Prellberg \cite{wave} and a
+simultaneous-success argument and a lattice sum from \cite{local}.
+Papers 130 and 131 of \texttt{radon\_spectrist} \cite{r130,r131}
+report results on the whole grid at degree four and at each fixed
+degree. In particular we adopt from \cite{r131} the strategy of
+thinning a low-height process, zeroing forbidden moments, estimating
+the error with Boolean derivatives and reducing line inequalities to
+squares. We give the arguments needed here. The changes address
+the dependence on degree and allow nonuniform profiles.
+We make no claim of priority.
+
+\sub{Outline}
+We first construct a probability law enforcing every low line.
+A stopped martingale argument in batches bounds the trial probabilities
+on each line after averaging, despite possibly large fluctuations at
+individual sites. This gives the joint bounds needed to study the
+effect of inserting points. We impose a few hereditary restrictions
+on the law and thin by independent marks. Setting moments containing
+a high collinear triple to zero could spoil positivity through
+cancellation between many small terms. We bound this change
+relative to the actual second moment of every admissible polynomial.
+The central count keeps track of those points on more than one
+conflicting line. A second inclusion-exclusion at one distinguished
+point controls the objective.
+
+\input{profile.tex}
+\input{sweep.tex}
+\input{history.tex}
+\input{insertion.tex}
+\input{units.tex}
+\input{geometry.tex}
+\input{moment.tex}
+\input{size.tex}
+\input{sources.tex}
+\end{document}

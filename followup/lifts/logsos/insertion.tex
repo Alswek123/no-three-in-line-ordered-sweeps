@@ -1,0 +1,89 @@
+\parttitle{Factoring insertion costs}\label{sec:insert}
+
+Use the original law $w$ in all insertion ratios. A valid history
+$S$ is called regular if \eqref{regular} holds for its trial
+probabilities. Write
+\[
+      p_u^*(S)=\min\{\rho_{\{u\}}(S),n^{-0.99}\}.
+\]
+These capped ratios are distinct from the prescribed $p_i$.
+Call two points close at $S$ if they coincide, are neighbours,
+or have a common neighbour in $S$. The points close to one point
+are covered by $O(K^2)$ tested lines, using its at most $2K$
+occupied neighbours.
+
+\begin{lem}\label{insert}
+The following inequalities hold.
+\begin{enumerate}
+\item Suppose $S$ is regular, $R$ is disjoint from $S$,
+$|R|\le D$, and $S\cup R$ is valid and satisfies $\cP$. Then for a
+fixed $C_7$,
+\begin{equation}\label{upperinsert}
+              \rho_R(S)\le C_7^{|R|}\prod_{u\in R}p_u^*(S).
+\end{equation}
+\item If $|R|\le n^{0.05}$ and its points are pairwise not close at
+$S$, then for every valid history, without regularity,
+\begin{equation}\label{lowerinsert}
+              \prod_{u\in R}p_u^*(S)\le (1+o(1))\rho_R(S).
+\end{equation}
+\end{enumerate}
+\end{lem}
+\begin{proof}
+All trial factors below are evaluated along the indicated complete
+history, incorporating only earlier successes. We first show that
+for a possible single insertion $u$ at a regular $S$,
+\begin{equation}\label{single}
+          \rho_{\{u\}}(S)\le (2CB/n)\exp(C_8(1+E_u(S))).
+\end{equation}
+The new success costs at most $2CB/n$. At an old success the change
+on a short line gives at most a fixed factor, with only boundedly
+many such successes. On a long line any gain in log probability is
+at most $4C/h$ since the unclipped product gains at most this in
+its logarithm and clipping from above does not increase the gain.
+The gains at old successes therefore contribute $O(1+E_u(S))$
+in the logarithm. At a rejection the gain in log probability is at
+most $2t_j(S)$. On a long line a gain requires another success of
+$S$ on it, since changing from empty to one success can only
+increase a live factor. Summing by \eqref{regular} gives the same
+bound. This proves \eqref{single}. Choose $\eta$ with
+$C_8\eta<0.005$. The cap in $p_u^*$ is inactive in part 1 by
+the second condition of $\cP$.
+
+We compare $\log\rho_R$ to the sum of the single log ratios.
+The contributions are grouped by the site of the trial.
+\begin{itemize}
+\item At an old success $j$ there is at most one insertion per tested
+line through $j$. All affected live log factors add before clipping.
+A long line gives only a nonnegative increment. The effect of such
+increments together, after upper clipping at $\log B$, is at most
+the sum of their separate effects. Dropping negative increments in
+the joint term costs at most their absolute sum in the comparison.
+These can occur only on short lines and are bounded, with $O(|R|)$
+such incidences over all old successes.
+\item At a new success $u$ the joint success probability divided by
+that for the single insertion has logarithm bounded above by a
+constant per earlier neighbouring insertion. There are at most
+$2|R|$ tested pairs in $R$ by $\cP$. Rejection factors at $u$ in
+other single insertions give in total $O(|R|^2B/n)$ over $u$.
+\item At a common rejection $j$ there is no discrepancy unless two
+or more earlier neighbouring insertions affect the trial. If they
+use at least two lines through $j$, there are at most $|R|^2K^2$
+such sites by intersections. Their total cost is at most
+$O(|R|^3K^2B/n)=o(1)$. In the remaining case both insertions are
+on the same tested line through $j$. The joint and single trial
+probabilities are at most a constant times $t_j(S)$, since one
+line factor changes and a zero stays zero. Thus the discrepancy
+summed over that line is bounded by a constant by \eqref{regular}.
+There are at most $2|R|$ such lines, each determined by a tested
+pair in $R$.
+\end{itemize}
+This proves \eqref{upperinsert}.
+
+For part 2 assume all singleton ratios are positive. Then the joint
+insertion is possible by the absence of tested pairs in $R$. The
+terms from the successes agree exactly because no two insertions
+share an old success as neighbour and they do not affect one
+another. At common rejections only the different-line intersection
+case remains. Its absolute discrepancy is $O(|R|^3K^2B/n)=o(1)$,
+proving \eqref{lowerinsert}.
+\end{proof}

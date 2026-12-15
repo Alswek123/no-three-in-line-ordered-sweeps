@@ -1,0 +1,192 @@
+\parttitle{A weighted count of conflict patterns}\label{sec:geometry}
+
+Fix any numbers $0\le z_u\le n^{-0.99}$ satisfying
+\eqref{lineunit}--\eqref{pairlog}.
+Fix a legal set $A$, $1\le k=|A|\le D$. Consider all legal partners
+$B'$ of size at most $D$ such that every point of $U=A\cup B'$
+belongs to a high line containing at least three points of $U$.
+Call all such lines \emph{conflicts} of $U$. Do not impose any further
+condition on low lines. Write
+\[
+  I=A\cap B',\qquad R=B'\setminus A,\qquad Q=A\setminus B'.
+\]
+Both $R$ and $Q$ are nonempty. Every conflict contains at least
+one point from each. In the estimates $R$ will be the set to insert.
+The count must be weighted asymmetrically, with reciprocal weights
+when $A,B'$ are exchanged. Such weights for fixed degrees appear
+in \cite{r131}. We use different weights according to the incidences
+of the individual points.
+
+Call a point of $R$ or $Q$ multiple if it lies on two or more
+conflicts. Otherwise call it simple. Relative to $R$ we call a
+conflict fixed if it contains two points of $A$. Any other
+conflict is a pair of points of $R$ on a high line through one
+anchor from $Q$. This follows from legality of $A,B'$.
+Use the analogous definitions with roles exchanged for $Q$.
+Let $t_R$ be the number of multiple points of $R$ that lie
+on a fixed conflict. Put
+\[
+ b_R=\max(t_R,\one_{\{R\text{ has a multiple point}\}}),
+\]
+and define $t_Q,b_Q$ by exchange.
+
+\sub{Reciprocal weights}
+For a conflict let $(q,r,s)$ denote its three intersection sizes
+with $Q,R,I$. The table is exhaustive by $q,r\ge1$, $q+s,r+s\le2$.
+Define $\gamma_\ell$ by the second column at height $h=h(\ell)$.
+\[
+\begin{array}{c|l|c}
+ (q,r,s)& \gamma_\ell&\text{cost in the simple case}\\ \hline
+ (2,1,0)& h^{1/3}\text{ if the point of }R\text{ is simple, else }1
+          &O(H^{-2/3})\\
+ (1,2,0)& h^{-1/3}\text{ if the point of }Q\text{ is simple, else }1
+          &O(H^{-1/3})\\
+ (2,2,0)& 1&O(H^{-2})\\
+ (1,1,1)& 1&O(H^{-1})
+\end{array}
+\]
+Here private means in $Q$ or $R$. Take
+\begin{equation}\label{weights}
+       g(A,B')=n^{(b_R-b_Q)/10}\prod_{\ell\text{ conflict}}\gamma_\ell .
+\end{equation}
+By construction $g(A,B')g(B',A)=1$.
+
+\begin{prop}\label{geom}
+For any fixed $C_{11}\ge1$, with $c$ sufficiently small,
+uniformly for $k=|A|\le D$ as above,
+\begin{equation}\label{geom1}
+  \sum_{B'} 2^{|A\cup B'|} g(A,B') C_{11}^{|R|}
+                      \prod_{u\in R}z_u
+            \le C_{12}^k k!\,H^{-k/3}+ n^{-0.06}.
+\end{equation}
+The sum is over the legal partners described at the start of the
+section. The constant $C_{12}$ may depend on $C_{11}$.
+\end{prop}
+
+\sub{All private points simple}
+The third column of the table bounds the sum of $\gamma_\ell$
+times the product of the $z_u$ over positions of its $r$ new points
+in $R$. In the first, third and fourth rows use \eqref{lineunit}
+on the fixed line. In the second use \eqref{pairunit}.
+The new points of different conflicts are disjoint. Ignoring
+unwanted coincidences and additional incidence requirements only
+enlarges the count. The power of $H$ saved is at least $(q+s)/3$
+on each line, and every element of $A$ is covered. The product
+thus saves $k/3$ in powers of $H$.
+
+There are at most $C_{13}^k k!$ ways to specify the incidence data
+before choosing the new coordinates. Indeed choose $I\subseteq A$.
+Partition $Q$ into unordered pairs of two types and singletons of two
+types by the table. If $u$ singletons are in the last row, the number
+of labelled partitions is at most $C_{14}^k k!/u!$, by ordering the
+elements of $Q$ and forgetting the order of those $u$ singletons.
+Assign to each such singleton a point in $I$. This costs $|I|^u$,
+and $|I|^u/u!\le e^{|I|}$. The new points have no further labels
+to choose. There are at most $k$ lines, $|R|\le 2k$ and $|U|\le3k$.
+These observations absorb $2^{|U|}C_{11}^{|R|}$ and all fixed factors
+into a constant to the power $k$.
+
+\sub{At least one multiple point}
+Fix $I$ and the subset of $Q$ counted by $t_Q$, choices costing at
+most $4^k$. We now count placements of sites of $R$ using the
+weights $z_u$ and $\gamma_\ell$, leaving the power of $n$ in
+\eqref{weights} and the constant factors for the end.
+An upper bound can use several descriptions of a placement. It
+suffices to cover each genuine placement with its full weight.
+In particular we can omit any factors $\gamma_\ell\le1$. Every
+positive power of $h$ is tied to a simple point of $R$ on a fixed
+line, which we will charge when placing that point.
+
+\para{Starting with multiple points}
+When $t_R>0$, mark the $t_R$ points counted by it. At each mark
+specify one fixed conflict and a different second conflict, either
+fixed or an anchored pair. When the latter has its other endpoint
+at a mark, draw a directed edge to that mark. We can partition marks
+into left and right so that at least one quarter of these edges go
+from left to right, by a uniform independent assignment. Keep that
+quarter or more and drop the other directed-edge requirements.
+The following placements together cost at most
+$n^{-(0.24-o(1))t_R}$.
+\begin{itemize}
+\item Two fixed conflicts determine the mark by intersection, costing
+at most $n^{-0.99}$. A mark whose directed edge was dropped can be
+placed on its fixed line at bounded cost by \eqref{lineunit}.
+\item Group all marks whose second conflict uses an unmarked partner
+by the identity of that partner. In each group place the first mark
+and the partner together. The mark is on a fixed line and the
+partner is on the line from that mark to a specified anchor off the
+fixed line. The cost is
+\[
+           n^{-1.98}\sum_{z\text{ on fixed line}} 2n/h(xz)
+                      \le n^{-0.98+o(1)}
+\]
+by \eqref{ray}, with $x$ the anchor. Each further mark of this group
+is determined by two distinct lines at cost at most $n^{-0.99}$.
+\item All targets of the kept directed edges are now placed.
+For each kept edge its source is determined by intersection, costing
+at most $n^{-0.99}$.
+\end{itemize}
+Every mark outside the directed-edge case has paid at least a
+factor $n^{-0.98+o(1)}$ in savings, and at least one quarter of
+the directed-edge sources have paid $n^{-0.99}$. There are at most
+$(2D)^{O(t_R)}=n^{o(t_R)}$ choices of the descriptions. Indeed
+one can number the marks, choose the fixed pairs of anchors, the
+second witnesses by their types, anchors and indices, the groups
+by numbers at most $t_R$, and the partition. A partner on an
+anchored pair cannot be a simple point with positive power of $h$.
+
+When $t_R=0$ but $b_R=1$, start with one multiple point $z$
+and two anchored pairs through it. Their anchors $x,y$ are distinct,
+the partners are distinct, and $z$ is off $xy$. Their cost is at most
+\[
+    4n^{2-2.97}\sum_{z\notin xy}\frac{1}{h(xz)h(yz)}
+                        \le n^{-0.97+o(1)}
+\]
+by \eqref{junction}, before the $O(D^2)$ choices of anchors.
+If $b_R=0$ there is no starting cost. Thus in all three cases we
+can use $n^{-(0.24-o(1))b_R}$ as our bound.
+
+\para{Finishing the placement}
+Place all remaining points with a fixed conflict, in any order,
+at cost at most $C_{15} k^2 H^{-2/3}$ per point by \eqref{lineunit}.
+This includes the possibly positive line weight. The bound tends
+to zero since $D=O(L)$ and $H\ge L^6$.
+
+Each still unplaced point is in an anchored pair. Take a maximal
+matching of the pairs entirely among these points. If the matching
+has $s$ pairs, the total cost of placing those endpoints is at most
+\begin{equation}\label{match}
+          \frac{(C_{16} k H^{-1/3}+ C_{16} t_Q L)^s}{s!}.
+\end{equation}
+Indeed a simple anchor uses \eqref{pairunit} with its negative
+power of $h$. A multiple anchor in this row is on a line fixed
+relative to $Q$, so it belongs to the specified $t_Q$ choices.
+Use \eqref{pairlog} for those anchors. The $s$ pairs of the
+matching are unordered and disjoint, so ordering them counts
+at least $s!$ times, even if we drop restrictions after ordering.
+Maximality leaves only sites having a pair with an already placed
+site. Place each of them at cost at most $C_{17} kD/H$ by choosing
+the anchor and placed site and using \eqref{lineunit}. Both the
+initial and final ordered lists in this paragraph sum to bounded
+cost over their possible lengths.
+
+For $s\le D\le5c L$, sum \eqref{match} using $s!\ge(s/e)^s$.
+Its $s$th term for $s\ge1$ is at most
+$(C_{18}(1+t_Q)L/s)^s$. The log of the sum through $D$ is at most
+\[
+ O(\log L)+5c L\log(C_{18}/(5c))+5c L\log(1+t_Q)
+           \le \big(\omega(c)+o(1)\big)(1+t_Q)L
+\]
+for small $c$. This is where unordered pairs permit logarithmic
+degree.
+
+Finally $2^{|A\cup B'|}C_{11}^{|R|}$, the choices of $I$ and
+the marked subset of $Q$, and polynomially many choices of counts
+cost at most $n^{\omega(c)+o(1)}$. Restoring \eqref{weights}, for
+fixed $b_R,b_Q$ with $b_R+b_Q\ge1$ the exponent of $n$ is at most
+\[
+    -0.24 b_R+(b_R-b_Q)/10+
+                     (\omega(c)+o(1))(1+b_R+b_Q).
+\]
+First decrease $c$ and then take $n$ large. Summation gives at most
+$n^{-0.06}$. This proves Proposition~\ref{geom}. \hfill$\square$

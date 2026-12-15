@@ -1,0 +1,288 @@
+\parttitle{An ordered process with deterministic denominators}\label{sec:sweep}
+
+The process in this section chooses an actual set $\X$. Write $X_i$
+for its indicators. Each tested line receives at most two successes.
+The denominator at a trial will be a deterministic sum of increments,
+starting either at the beginning of that line or just after its first
+success. In particular the law of a trial needs only the indicators
+at its earlier neighbours. This locality will be used twice.
+
+\sub{Definition}
+Call the tested lines of height at most $\lceil 8C\rceil$ short and
+the remaining tested lines long. Long lines have $A_\ell\le1/2$.
+Just before the trial of $i$ write $N_\ell$ for the number of previous
+successes on the line. Define the factor $F_{i\ell}$ as follows.
+\begin{itemize}
+\item For $N_\ell=2$ the factor is zero.
+\item On a short line with $N_\ell<2$ the factor is
+$(2-N_\ell)/(2-\sum_{j<i,\,j\in\ell} m_j)$.
+\item On a long line the factor is one when $N_\ell=0$.
+With one success at $u$ the factor is
+$1/(1-\sum_{u<j<i,\,j\in\ell}m_j)$.
+\end{itemize}
+Whenever positive, the factor is between $1/2$ and $1/\delta$.
+Write $W_i$ for the product of all $K$ factors through $i$.
+Write $W_{i,-\ell}$ for the product omitting the indicated factor,
+defined even if that factor vanishes. Set
+\begin{equation}\label{trial}
+ t_i=m_i\min(W_i,B),\qquad
+ q^-_{i\ell}=m_i\min(W_{i,-\ell},\delta B),\qquad
+ q^+_{i\ell}=m_i\min(W_{i,-\ell},2B).
+\end{equation}
+Take $X_i$ Bernoulli with conditional probability $t_i$ using fresh
+randomness.
+
+For positive $F_{i\ell}$,
+\begin{equation}\label{bracket}
+             q^-_{i\ell}\le t_i/F_{i\ell}\le q^+_{i\ell}.
+\end{equation}
+The upper bound on every trial is $CB/n$. At an unblocked site
+$t_i\ge c_0 m_i$ with $c_0>0$ fixed, since only the bounded number of
+short directions can have positive factors below one.
+Every set obeying the tests has positive probability.
+
+As the history accumulates we also use $W_i,W_{i,-\ell}$ for the
+running products at a later site $i$, evaluated up to the current
+prefix. Long live factors have logarithm at most $4C/h$, and a
+positive logarithm there requires one success. The short directions
+are bounded in number. Thus, for the current success set $S$,
+\begin{equation}\label{typical}
+ \max(W_i,W_{i,-\ell})\le C_3\exp(4C E_i(S))
+             \le\delta B/8\quad\text{when $i$ is typical for $S$},
+\end{equation}
+where we choose $M$ large enough for the last inequality.
+
+\begin{prop}[Sweep estimates]\label{joint}
+For the law just defined, uniformly for $|I|\le n^{0.06}$,
+\begin{equation}\label{jointbd}
+       \Prob(I\subseteq\X)\le 3^{|I|}\prod_{i\in I}m_i,\qquad
+       \Prob(i\in\X)=(1+o(1))m_i.
+\end{equation}
+With probability at least $1-\exp(-n^{0.07})$ the history satisfies
+\begin{equation}\label{regular}
+       \sum_{i\in\ell}t_i\le C_4/h(\ell)
+                           \quad\text{for every tested line}.
+\end{equation}
+For each fixed vector $u\in[0,1]^V$,
+\begin{equation}\label{sizeconc}
+       \left|\sum_i u_i(X_i-m_i)\right|=o(n)
+\end{equation}
+with the same probability bound and a uniform error rate.
+\end{prop}
+
+\sub{Stopping rule}
+Monitor the following inequalities on each tested line $\ell$ of
+height $h$, separately for each batch $b$ and every prefix $P$ in
+that batch, including the whole batch.
+\begin{equation}\label{monitor}
+           \left|\sum_{i\in P\cap\ell}(q^\pm_{i\ell}-m_i)\right|
+                            \le\frac{e_b}{hT}.
+\end{equation}
+If either sign first violates this at a site $j$, stop \emph{before}
+its trial. The check uses no randomness from this trial. Write
+$\X_*$ for the successes through the last executed trial, or all
+successes if there is no stop. The process without the stopping rule
+is coupled to this one by using the same uniforms.
+
+\sub{Comparison up to the stopping time}
+
+For a future site follow each of its factors from the start, until
+its own trial. At an earlier trial $j$ on a tested line $\ell$ use
+the auxiliary multiplier
+\begin{equation}\label{mult}
+                 \frac{1-a X_j}{1-a t_j}.
+\end{equation}
+Here $a=1/(2-N_\ell)$ on a live short line, $a=1$ on a long line
+with one success and $a=0$ otherwise. After a factor reaches zero
+it stays zero. The product of these multipliers on the pencil,
+with an optional single line omitted, is a nonnegative martingale
+of initial value one. Write $Z_i$ or $Z_{i,-\ell}$ for its final
+value before trial $i$. The use of the letter $Z$ here is local
+to this section.
+
+While a factor is live and $a\ne0$, put $s$ equal to its current
+denominator, either $2$ minus a prefix sum or $1$ minus the sum
+since the first success. The actual multiplier is
+\[
+ \frac{1-a X_j}{1-m_j/s}
+     =\frac{1-a X_j}{1-a t_j}
+         \,\frac{1-(t_j/F_{j\ell})/s}{1-m_j/s}.
+\]
+The second factor on the right is predictable. The formula applies
+also to a killing success. When $a=0$ no comparison factor is needed.
+
+Consider the product through any executed prefix, ending no later
+than batch $b$. During the active part of a line $1/s$ is
+nondecreasing and bounded by a constant. By \eqref{bracket}
+and \eqref{monitor}, any interval sum of $t_j/F_{j\ell}-m_j$
+within this part has absolute value at most
+$2\sum_{a\le b} e_a/(hT)\le4 e_b/(hT)$.
+Taking logarithms and summing by parts gives an absolute bound
+\[
+           O(e_b/(hT)+B^2/n)
+\]
+for the accumulated log comparison on the line. The quadratic
+remainder uses at most $n$ terms of size $O(B^2/n^2)$.
+A long line without a success contributes zero. Freeze a comparison
+after killing. Both the running product and its martingale then vanish.
+For a live product, with the same possible omission on both sides,
+\begin{equation}\label{compare}
+ |\log(W/Z)|\le
+     C_5\left(\frac{(1+E_i(\X_*))e_b}{T}
+                 +\frac{K B^2}{n}\right).
+\end{equation}
+The constant $C_5$ is independent of $T_0,J$. The right side
+is $o(1)$ even in the worst case since $E_i(\X_*)=O(H)$ by the
+tests. If $i$ is typical for $\X_*$, choose $T_0$ large enough that
+$|W-Z|\le e_b Z/(20C_2)$. This estimate also applies just before
+the first unexecuted trial in batch $b$.
+
+\begin{lem}\label{stopped}
+For $1\le |I|\le n^{0.12}$,
+\[
+              \Prob(I\subseteq\X_*)\le 2^{|I|}\prod_{i\in I}m_i.
+\]
+\end{lem}
+\begin{proof}
+This is the simultaneous-success argument of \cite{local} with
+a comparison factor. If three required sites are on a tested line,
+the probability is zero. Otherwise track the product of the current
+martingale weights of the required future sites. At a required
+trial $i$, replace its weight by $X_i/m_i$, keeping the new factor
+thereafter. Kill the product if the process stops before the last
+required trial has been executed or if a tested line has insufficient
+remaining capacity for the required future sites. Freeze the product
+after the last required trial.
+
+At a required trial only success contributes. On success other
+multipliers are at most one. Since $t_i\le m_i W_i$, the cost in
+conditional expectation is at most $1+o(1)$ by \eqref{compare}.
+At a nonrequired trial with zero or one affected future factor use the
+mean-one property. If two or more are affected on just one line,
+there can be only two, and on a live history no success has occurred
+there. The only nonzero coefficient in this case is $1/2$ on a short
+line. A success at the trial kills the product. The mean factor is
+at most $(1-t_j)/(1-t_j/2)^2\le1$.
+
+If at least two lines occur, let $c_j$ count pairs of affected
+required sites on different lines to $j$. The number of affected
+sites is at most $2c_j$, so $(1-t_j)^{-2c_j}\le\exp(4c_jt_j)$
+bounds the product of the multipliers. A prescribed pair can be
+charged at most $K^2$ times, by intersecting two different-direction
+lines through its two sites. The accumulated exponent is at most
+$4|I|^2 K^2 CB/n=o(1)$. Discounting by these predictable costs
+and the required-trial bounds gives a nonnegative supermartingale.
+
+The initial value is one. On the desired event the undiscounted
+final value is $\prod_{i\in I}1/m_i$. The total cost is at most
+$(1+o(1))^{|I|}\exp(o(1))\le 2^{|I|}$.
+\end{proof}
+
+\sub{Exceptional sites on a tested line}
+
+Write $U_0=H^{M+J+10}$. We claim that except with probability
+at most $\exp(-n^{0.09})$, on each tested line at most $n/U_0$
+sites are atypical for $\X_*$. First, for fixed $i$ and fixed
+$r>0$, expand the exponential of $rE_i(\X_*)$ as
+\[
+               \prod_{j\sim i}\left(1+
+             \one_{\{j\in\X_*\}}(e^{r/h(ij)}-1)\right).
+\]
+Terms of degree above $2K$ vanish by the tests. By Lemma~\ref{stopped}
+and \eqref{pencil} its expectation is at most
+\begin{equation}\label{expE}
+       \exp\left(\sum_{j\sim i}2m_j (e^{r/h(ij)}-1)\right)
+            \le \exp(r C_1\log H+O_r(1)).
+\end{equation}
+
+Fix a tested line $\ell$. Call the occupied neighbours of $i\in\ell$
+off $\ell$ its witnesses. For an ordered list of $v=\lfloor n^{0.1}\rfloor$
+distinct sites of $\ell$, consider the event that all are atypical and
+the witness sets are pairwise disjoint. Discard neighbours on $\ell$
+in the preceding expansions, costing at most two units of $E_i$ per
+site. In the product of the $v$ remaining expansions keep only terms
+using distinct witness indices across sites and at most $2K$ per site.
+The resulting nonnegative expression agrees with the product on the
+disjointness event. Since $2Kv\le n^{0.12}$, its expectation is at
+most the $v$th power of \eqref{expE}'s upper bound. The event thus
+has probability at most
+\[
+       \exp\big(v[-r(M_0-C_1)\log H+O_r(1)]\big)
+                  \le (4U_0)^{-v}
+\]
+for sufficiently large fixed $r$.
+
+Each off-line witness serves at most $K$ sites of $\ell$ by
+intersection, and each site has at most $2K$ witnesses.
+If there were more than $n/U_0$ atypical sites we could form at
+least $(n/(2U_0))^v$ such lists, discarding at most $1+2K^2$
+choices at each step. Their expected number is at most
+$(n/(4U_0))^v$. Markov's inequality and a union bound prove the
+claim. For a single specified $i$, \eqref{expE} also gives
+\begin{equation}\label{onetail}
+                \Prob(i\text{ atypical for }\X_*)\le H^{-2M-10}
+\end{equation}
+on increasing the fixed $r$.
+
+\sub{Closing the estimates}
+Freeze each martingale at its own site, on global stopping, or
+when it first reaches $B$, whichever comes first. Denote final
+frozen values by $Z^*$. They are bounded by $2B$ since an upward
+step multiplies by at most $(1-CB/n)^{-1}$. We need concentration of
+the following sums about their initial values:
+\begin{equation}\label{zsum}
+      \sum_{i\in P\cap\ell}m_i Z_{i,-\ell}^*,\qquad
+      \frac1n\sum_i u_i m_i Z_i^*
+\end{equation}
+for the prefixes of \eqref{monitor} and any one fixed $u$.
+A trial can affect at most $K$ of the unfrozen terms of the first
+sum. A trial on the specified line affects none, since that line is
+omitted. For the second sum the bound is $Kn$. Thus each martingale
+has jumps bounded by $J_0=O(K B/n)$, also bounding the difference
+between the two possible outcomes. The conditional variance is at most
+$t_j J_0^2$ at trial $j$, and the total is bounded by
+$V_0=O(n B J_0^2)=n^{-1+o(1)}$. The same bounds cover the martingale
+$n^{-1}\sum u_j(X_j-t_j)$ summed over executed trials.
+
+For clarity, if a centred increment $Z$ has $|Z|\le J_0$, then for
+$|\lambda|\le1/J_0$ its conditional exponential moment is at most
+$\exp(2\lambda^2\E[Z^2\mid\mathrm{past}])$ by Taylor expansion.
+Iterating with $|\lambda|=\min(1/J_0,t/(4V_0))$ in both signs
+bounds the probability of deviation $t$ by
+$2\exp(-\min(t/J_0,t^2/(4V_0))/2)$. With $t=n^{-0.3}$ and a union
+bound over all the indicated sums, the failure probability is at most
+$\exp(-n^{0.3})$.
+
+Work on the event of these bounds and the atypical-site claim. If
+\eqref{monitor} first fails, take its prefix, including the offending
+site. Every site in this prefix typical for $\X_*$ has a comparison through the
+instant just before its trial. Equations \eqref{typical} and
+\eqref{compare} show that its omitted martingale never froze early
+at $B$ and both caps on the omitted product are inactive. Hence
+\[
+          |q^\pm_{i\ell}-m_i Z_{i,-\ell}^*|
+                 \le e_b m_i Z_{i,-\ell}^*/(20 C_2).
+\]
+The atypical sites on this line cost $O(B/U_0)$ in total using the
+two caps. Consequently the monitored sum has absolute value at most
+\[
+ n^{-0.3}
+  +\frac{e_b}{20C_2}\left(\frac{C_2}{hT}+n^{-0.3}\right)
+  +O(B/U_0)< \frac{e_b}{hT},
+\]
+a contradiction. In particular $\X=\X_*$ except with probability at
+most $\exp(-n^{0.08})$. Using \eqref{bracket} and $F\le1/\delta$
+now gives \eqref{regular} by summing $q^+$ on each line. Using
+$m_i\ge n^{-3}/2$ and Lemma~\ref{stopped} gives the joint upper
+bound in \eqref{jointbd}.
+
+For \eqref{sizeconc} use the second sum of \eqref{zsum} with the same
+comparison for $t_i$. The atypical sites cost $O(B/U_0)$ after
+division by $n$, by summing the claim over rows. Typical sites cost
+$O(e_T)$ in the normalized sum. Add the bound for the martingale of
+executed trials. Finally for fixed $i$, on the event of no stop and
+typicality we have $t_i/m_i=(1+o(1))Z_i^*$. The contributions to
+both expectations from the complement are $o(1)$ by the caps,
+\eqref{onetail} and the stopping probability. Since $\E Z_i^*=1$,
+this proves the marginal estimate and finishes
+Proposition~\ref{joint}. \hfill$\square$
