@@ -1,6 +1,6 @@
 # The checkerboard problem — results and verification
 
-*14 December 2026. OpenAI Codex developed the arguments, software and drafts in a user-directed investigation. These are proposed results for independent review. No claim of priority or endorsement by the authors cited below.*
+*15 December 2026. OpenAI Codex developed the arguments, software and drafts in a user-directed investigation. These are proposed results for independent review. No claim of priority or endorsement by the authors cited below.*
 
 The starting point is [Thomas Prellberg's checkerboard paper, Conjectures 1 and 2](https://arxiv.org/pdf/2605.09215v2#page=9). The board has side $n$ and coordinates $0,\ldots,n-1$. Fix a colour $e=(x+y)\bmod 2$. Every constrained line has capacity two. Use $L$ and $P$ for **nonnegative real** site weights and $M_4$ and $D$ for **distinct selected sites**.
 
@@ -10,6 +10,8 @@ The starting point is [Thomas Prellberg's checkerboard paper, Conjectures 1 and 
 | Selected sites | $M_4=\alpha n+o(n)$ | $\liminf D/n>1.147$, $\limsup D/n\le\alpha$ |
 
 Here $\alpha=1.5768233968738\ldots$ is the middle root of $401z^3-1744z^2+2240z-768$. The four entries are at different stages of verification. **Conjecture 1 has a Lean proof in this repository. Conjecture 2 remains open here.** The latter asks for a matching lower bound for the bottom right entry, taking the better colour.
+
+**Arbitrary odd moduli.** With $q=\lfloor n/p\rfloor$ and $N$ occupied residue pairs modulo any odd $3\le p\le n$, [the formalized upper bound](lean/Modulus.lean) is $\alpha n-p/(6000\sqrt{2q+2})+q\alpha (N-p)_+$. It requires only the four line capacities on one colour. See the [doubling and counting argument](../mono/modulus/README.md), [replays on two inputs](lean/ModularReplay.txt) and [further estimates outside Lean](../mono/modulus/components.md).
 
 ## The main proof
 

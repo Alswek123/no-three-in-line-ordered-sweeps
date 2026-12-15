@@ -43,7 +43,13 @@ def main (args : List String) : IO Unit := do
     `Prellberg.More.lower24even, `Prellberg.More.lower25odd, `Prellberg.More.lower28even,
     `Prellberg.Four.exact22even, `Prellberg.Four.exact23even, `Prellberg.Four.exact23odd, `Prellberg.Four.exact28even, `Prellberg.Four.exact33odd, `Prellberg.Four.exact40even,
     `Prellberg.periodic_cut,
-    `Prellberg.bounded_gaps_four, `Prellberg.bounded_gaps, `Prellberg.board1907]
+    `Prellberg.bounded_gaps_four, `Prellberg.bounded_gaps, `Prellberg.board1907,
+    `Rectangle.doubled,
+    `Rectangle.rectangle_gap,
+    `Rectangle.two_axes,
+    `Rectangle.Setup.queens, `Rectangle.Queens.bound,
+    `Rectangle.Setup.estimate,
+    `Rectangle.modular_four, `Rectangle.modular_gap, `Rectangle.modular_excess]
   for m in `Prellberg.conjectureOne :: targets do
     if env.contains m then throw <| IO.userError s!"already present {m}"
   IO.println s!"Local modules {names.length}, kernel declarations {additions.size}, unsafe/partial compiler auxiliaries skipped {skipped}"
@@ -59,4 +65,4 @@ def main (args : List String) : IO Unit := do
     unless ax.size == 3 && ax.contains `propext && ax.contains `Classical.choice && ax.contains `Quot.sound do
       throw <| IO.userError s!"unexpected axiom set {ax}"
     IO.println s!"Replayed {name}, axioms {ax}"
-  IO.println "PASS kernel replay of the three limits, integer gap, denominator, bounded gaps and board bounds"
+  IO.println "PASS kernel replay of the three limits, integer gap, denominator, bounded gaps and board bounds, rectangle and modular gaps"

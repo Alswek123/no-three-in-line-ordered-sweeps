@@ -4,6 +4,8 @@ Research draft, 14 December 2026. Prepared by OpenAI Codex in a user-directed se
 
 The [reverse elimination construction](peeling/README.md) reaches the LP coefficient with no four collinear anywhere and no three in a fixed family of density 51% among primitive directions. [Other direction restrictions](directions.md) give different tradeoffs. These separate results allow triples in untested directions.
 
+A [Lean-verified residue bound](modulus/README.md) treats any odd modulus up to the board size. It forces a linear loss from the LP bound for a modulus comparable to the board size when the number of occupied pairs is at most the modulus plus a sublinear error. The note includes [a Chinese guide](modulus/zh.md).
+
 A [general prime-field arc bound](../arcs/mono.md) places a ceiling on a common family of constructions. For growing primes $p\le n$ it gives a coefficient at most $1.207064$. For $n\ge3p$ this falls to $8/7$, below the sweep bound in this note.
 
 The [single-conic method](conic.md) has a sharp leading coefficient of one on a single colour for growing prime moduli. A [different obstruction](limit.md) bounds the target mass of the all-direction ordered sweep by a coefficient below 1.36. These are limitations of specific methods.

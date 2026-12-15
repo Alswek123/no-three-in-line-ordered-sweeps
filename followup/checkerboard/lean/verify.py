@@ -14,7 +14,8 @@ Problem Window Tickets Rounding GridSites Sampling GridLower PriceSums SampleCov
 Board22 Board23 Bias Sector Volume NormIdentity NormBound Denominator Lattice Bands Quantized Exceptional Cash CashLift LineBill Bills BillBound IntegerGap
 LinePrices PointTable Board40 Value40 MoreBoards FourSets FourTables
 CircleCost CircleSum Defect Slot TwoDistances Transition SlotSum MovingP MovingQ DerivativeBill
-CircularCut Enclosure Forced TwoJumps Later Early Syndetic""".split()
+CircularCut Enclosure Forced TwoJumps Later Early Syndetic
+Matching DoubleMap Doubled RectangleGap AxisCharge ResidueBox StripeCap SmallSides FourFive Ordinary Queens Exceptions AllQuotients Modulus""".split()
 
 
 def build(wide, path, replay=True):
@@ -47,7 +48,13 @@ def build(wide, path, replay=True):
         r.check_returncode()
         if 'sorryAx' in r.stdout or 'declaration uses' in r.stdout:
             raise ValueError('proof gap')
-        audit = {'Full': ['Board.square_optimum'], 'Checkerboard': ['Board.Grid.prellberg_one'],
+        audit = {'Doubled': ['Rectangle.doubled'],
+                 'RectangleGap': ['Rectangle.rectangle_gap'],
+                 'AxisCharge': ['Rectangle.two_axes'],
+                 'Queens': ['Rectangle.Setup.queens','Rectangle.Queens.bound'],
+                 'AllQuotients': ['Rectangle.Setup.estimate'],
+                 'Modulus': ['Rectangle.modular_four','Rectangle.modular_gap','Rectangle.modular_excess'],
+                 'Full': ['Board.square_optimum'], 'Checkerboard': ['Board.Grid.prellberg_one'],
                  'Prellberg': ['Prellberg.conjecture_one','Prellberg.uniform_bound'],
                  'FiniteRate': ['Prellberg.refined_upper'],
                  'Conic': ['Prellberg.Conic.no_three','Prellberg.Conic.count','Prellberg.Conic.monochrome'],
@@ -67,7 +74,7 @@ def build(wide, path, replay=True):
             ax = re.search("'" + re.escape(theorem) + r"' depends on axioms:\s*\[([^]]*)\]",r.stdout)
             if not ax or set(map(str.strip,ax[1].split(','))) != {'propext','Classical.choice','Quot.sound'}:
                 raise ValueError('unexpected axiom report')
-    print('PASS',source.name,'Prellberg Conjecture 1, integer gap, denominator, bounded gaps and board bounds',flush=True)
+    print('PASS',source.name,'Prellberg Conjecture 1, integer gap, denominator, bounded gaps and board bounds, rectangle and modular gaps',flush=True)
     if replay:
         print('Checking proof terms against the library environment',flush=True)
         (path/'KernelReview.lean').write_bytes((here/'KernelReview.lean').read_bytes())

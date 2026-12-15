@@ -28,6 +28,8 @@ The [finite boards](../boards/README.md) include a 35-point odd-colour set at si
 
 [Board40.lean](Board40.lean) rules out mass 63 even if only one designated line total is required to be an integer. [Value40.lean](Value40.lean) proves $L_{\rm mono}(40,0)=10146/161$ and the strict comparison against its floor. [MoreBoards.lean](MoreBoards.lean) proves reflection symmetry at even sizes and checks three more all-direction constructions. [FourTables.lean](FourTables.lean) establishes exact **four-direction** integer maxima at five sizes. See the [scope table](../boards/README.md).
 
+[RectangleGap.lean](RectangleGap.lean) transfers a $q$ by $q+1$ board to an odd square and proves a strict bound for each colour. [Modulus.lean](Modulus.lean) applies it to any odd $3\le p\le n$. With $q=\lfloor n/p\rfloor$ and $N$ distinct residue pairs, the upper bound is $\alpha n-p/(6000\sqrt{2q+2})+q\alpha(N-p)_+$. No finite-field arc condition is needed. See the [argument and module map](../../mono/modulus/README.md) and the [two replay excerpts](ModularReplay.txt) for this version. Each clean build checked 101 local modules and the axiom dependencies of 42 results, with 2,334 kernel declarations on the default data and 2,347 on the wide data. These replays check the same formal statements with the same Lean kernel. The stronger estimates in the linked research notes require separate review.
+
 ## Intermediate continuous theorem
 
 [Board.square_optimum](Full.lean) proves there is a real number $z$ satisfying
@@ -65,7 +67,7 @@ The two verification commands also work directly with Lean 4.19.0 on PATH and th
 
 [encode.py](encode.py) clears denominators and changes basis from $w$ to $t=w-4$. Run **python -B encode.py --check** to compare the default witness with [Data.lean](Data.lean). Correctness of the main theorem is independent of trusting the encoding script. Lean verifies the actual list in the proof.
 
-After compiling the 87 modules, the script also runs [KernelReview.lean](KernelReview.lean). It loads a library environment without the local project, rejects local safe axiom declarations and replays the project declarations using Lean's own kernel. It skips unsafe and partial declarations, which cannot justify a safe theorem. It checks the final theorem's type and requires the axiom dependencies of the 33 audited results to be exactly **propext**, **Classical.choice** and **Quot.sound**. This is a second pass with the same kernel and library. Use **--skip-replay** for compilation and axiom checks alone. All computations in [Finite.lean](Finite.lean) and the extra support check in [Support.lean](Support.lean) use kernel reduction. No native decision tactic or admitted proof is used.
+After compiling the 101 modules, the script also runs [KernelReview.lean](KernelReview.lean). It loads a library environment without the local project, rejects local safe axiom declarations and replays the project declarations using Lean's own kernel. It skips unsafe and partial declarations, which cannot justify a safe theorem. It checks the final theorem's type and requires the axiom dependencies of the 42 audited results to be exactly **propext**, **Classical.choice** and **Quot.sound**. This is a second pass with the same kernel and library. Use **--skip-replay** for compilation and axiom checks alone. All computations in [Finite.lean](Finite.lean) and the extra support check in [Support.lean](Support.lean) use kernel reduction. No native decision tactic or admitted proof is used.
 
 ## Proof structure
 

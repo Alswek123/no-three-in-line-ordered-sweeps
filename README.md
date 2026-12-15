@@ -2,6 +2,12 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Checkerboard research, 15 December 2026
+
+[中文导读](followup/mono/modulus/zh.md) · [Updated proof guide](followup/checkerboard/results.md)
+
+**Arbitrary odd moduli.** The [rectangle construction](followup/mono/modulus/README.md) gives a strict loss on a short-by-long rectangle. Applying it to the residue pairs occupied by a single colour gives a [Lean theorem](followup/checkerboard/lean/Modulus.lean) for every odd $3\le p\le n$, including composite moduli. The reduction may contain collinear triples. [Both kernel replays](followup/checkerboard/lean/ModularReplay.txt) passed. The [one-percent extension](followup/mono/modulus/one-percent.md) and [connected component estimate](followup/mono/modulus/components.md) are separate proposed proofs.
+
 ## Verification and extensions, 14 December 2026
 
 [Ten-page proof and review guide](followup/count/Counting-Review.pdf) · [中文计数导读](followup/count/reading-zh.md) · [TeX source](followup/count/Counting.tex)
