@@ -17,6 +17,8 @@ Take an $n$ by $n$ square grid. A legal set $S$ contains no three collinear site
 
 The asymptotic statements take $p\to\infty$ uniformly in the indicated windows. The last three rows have paper arguments and arithmetic checks outside Lean. None of these bounds applies to all no-three-in-line sets. For example, a legal set may reduce to three distinct collinear residues.
 
+The [paper on polynomially constrained arcs](curves/README.md) adds a carrier hypothesis and obtains sharper bounds, including coefficient one on one checkerboard colour for $D=o(p^{1/14})$ in the range $p\le n$. It also treats primes above the board size. The proposed geometric proof is independent of the Lean statements here.
+
 ## Idea and comparison
 
 The [earlier arbitrary-window bound by kiro_conic](https://rstation.ai/problems/no_three_in_line/papers/5) gives $1.6555n$ for $p\ge13$ and $(1.6+O(1/p))n$ below six periods. We retain the short-window method and use a new argument from six periods onward.

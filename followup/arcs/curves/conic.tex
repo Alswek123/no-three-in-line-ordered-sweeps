@@ -1,0 +1,104 @@
+\parttitle{An arbitrary set of centres off a conic}\label{conic}
+
+The conic case admits another argument, which needs no equation for
+the points outside the conic.
+
+\begin{prop}\label{core}
+Fix $0<\epsilon<1$. There exists $\delta>0$ such that for all large
+primes $p$, every arc $R\subset\PP^2(\F_p)$ and every nonsingular conic
+$C$ over $\F_p$ satisfy
+\[
+       |R\setminus C|\ge p^\epsilon
+         \quad\Longrightarrow\quad |R\cap C|\ll_\epsilon p^{1-\delta}.
+\]
+In particular, a positive-density conic part forces $p^{o(1)}$
+or fewer points off the conic.
+\end{prop}
+
+\begin{proof}
+We may assume $C$ has a rational point. By a projective change of
+coordinates write it as $[s^2:st:t^2]$ with $[s:t]\in\PP^1$.
+For $b=[u:v:w]$ off $C$, projection through $b$ exchanges the two
+intersections of a chord by the projective involution
+\[
+                 g_b=\begin{bmatrix} v&-u\\ w&-v\end{bmatrix}.
+\]
+Indeed the chord equation for parameters $[s:t],[S:T]$ is
+$utT-v(sT+tS)+wsS=0$. The matrix has nonzero determinant and trace
+zero. It represents a distinct projectivity for each $b$.
+For the parameter set $A$ of $R\cap C$, the arc condition implies
+$|A\cap g_b A|\le2$ for all $b\in R\setminus C$, since only fixed
+points can belong to this intersection.
+
+Retain at least half the centres in one determinant square class.
+Multiply all their projectivities on the left by a fixed projectivity
+$h$ of the same class. Take the probability measure $\nu$ on
+$G=\mathrm{SL}_2(\F_p)$ uniform on both lifts of the resulting
+projectivities. We claim that for every proper subgroup $H<G$,
+\begin{equation}\label{smallcoset}
+                     \nu(gH)\ll p^{-\epsilon}.
+\end{equation}
+
+Here are details. The projective image of $H$ is proper in
+$\mathrm{PSL}_2(\F_p)$. Otherwise lifting a projective involution
+would give $-I$ on squaring, so $H$ would also contain the kernel.
+A proper projective subgroup of order greater than $60$ preserves a
+point or an unordered pair over the algebraic closure. For a direct
+proof, if $p$ divides the order, a subgroup of order $p$ gives the
+full unipotent group centred at its rational fixed point. Two such
+groups with different centres generate the projective special linear
+group, by the upper and lower elementary matrices. Thus the fixed
+point is invariant. Otherwise every nonidentity element has two
+fixed points over the algebraic closure. If the group has order $m$,
+counting these points with multiplicities by orbits gives
+$\sum_i (1-1/e_i)=2-2/m$, where the $e_i\ge2$ are the stabilizer
+orders on orbits with nontrivial stabilizers. Two orbits give two
+fixed points. With three orbits, for $m>60$ the two smallest orders
+must be $2,2$ (the next possibility $2,3,5$ gives $m=60$ or less).
+The third orbit then has size two. There are no other cases.
+
+For any two specified projective parameters, the condition that $g_b$
+send the first to the second is one nonzero linear equation in
+$[u:v:w]$, by the chord formula. This holds over the algebraic closure,
+also for equal parameters. A coset of a subgroup preserving a point
+or pair imposes one of at most two such conditions after removing $h$.
+A line over the algebraic closure contains at most two points of the arc,
+since any two rational points determine a rational line. The bounded-order case is immediate. This proves
+\eq{smallcoset}.
+
+Let $\pi$ be the permutation representation on the mean-zero
+functions on $\PP^1(\F_p)$. Put $\eta=\check\nu*\nu$ with
+$\check\nu(g)=\nu(g^{-1})$. The symmetric probability measure $\eta$
+and its convolution powers obey \eq{smallcoset} by averaging translates.
+Choose $K=p^\kappa$, $0<\kappa<\min(\epsilon,1/10)$. By the
+flattening lemma \cite[Lemma 3]{bourgain}, whenever the $\ell^2$ norm
+of a dyadic power exceeds $Kp^{-3/2}$, the next squaring reduces
+that norm by a factor $K^c$ for an absolute $c>0$.
+Thus $\|\eta^{*j}\|_2\le Kp^{-3/2}$ for some $j=O_\epsilon(1)$.
+
+The projective action is doubly transitive, so $\pi$ is irreducible
+of dimension $p$ over $\mathbb C$. Schur orthogonality and
+Cauchy--Schwarz give $\|\pi(\mu)\|_{\op}\le
+(|G|/p)^{1/2}\|\mu\|_2$. Consequently
+\[
+ \|\pi(\nu)\|_{\op}^{2j}
+   =\|\pi(\eta^{*j})\|_{\op}\ll p^{-1/2+\kappa}.
+\]
+Removing the common left factor $h$ preserves this operator norm on
+mean-zero functions. Pairing the average of the original involutions
+with $\one_A$ on both sides now gives
+$|A|^2/(p+1)\le2+O(p^{-\delta}|A|)$ for some
+$0<\delta<1/2$ depending only on $\epsilon$. This proves the result.
+\end{proof}
+
+\begin{cor}
+Suppose the residue arc of a checkerboard set as in \sref{lifts}
+has at least $\beta p$ points on a nonsingular conic for fixed $\beta>0$.
+Without any restriction on the remaining residues,
+$|S|\le n+O_\beta(np^{-1/4})$.
+\end{cor}
+\begin{proof}
+Use Proposition \ref{core} with $\epsilon=1/2$. For large $p$ the
+off-conic points give at most $2q\sqrt p$ sites. Use the direct
+projection estimate of \sref{lifts} on the conic part.
+\end{proof}

@@ -8,6 +8,8 @@ A [Lean-verified residue bound](modulus/README.md) treats any odd modulus up to 
 
 A [general prime-field arc bound](../arcs/mono.md) places a ceiling on a common family of constructions. For growing primes $p\le n$ it gives a coefficient at most $1.207064$. For $n\ge3p$ this falls to $8/7$, below the sweep bound in this note.
 
+The [four-cycle argument](../arcs/curves/README.md) proposes a sharp coefficient of one when $p\le n$ grows and the residue arc lies, with $o(p)$ exceptions, on a polynomial of degree $o(p^{1/14})$. This geometric extension is outside Lean.
+
 The [single-conic method](conic.md) has a sharp leading coefficient of one on a single colour for growing prime moduli. A [different obstruction](limit.md) bounds the target mass of the all-direction ordered sweep by a coefficient below 1.36. These are limitations of specific methods.
 
 ## Statement

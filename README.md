@@ -8,6 +8,8 @@
 
 **Arbitrary odd moduli.** The [rectangle construction](followup/mono/modulus/README.md) gives a strict loss on a short-by-long rectangle. Applying it to the residue pairs occupied by a single colour gives a [Lean theorem](followup/checkerboard/lean/Modulus.lean) for every odd $3\le p\le n$, including composite moduli. The reduction may contain collinear triples. [Both kernel replays](followup/checkerboard/lean/ModularReplay.txt) passed. The [one-percent extension](followup/mono/modulus/one-percent.md) and [connected component estimate](followup/mono/modulus/components.md) are separate proposed proofs.
 
+**Arcs on curves.** The [19-page proposed proof](followup/arcs/curves/Arcs-on-curves.pdf) treats [Green's Problem 68](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=33) under an equation of degree $o(p^{1/14})$. It uses two cycles of secants and a sign argument over extension fields. [Proof guide and scope](followup/arcs/curves/README.md) · [中文导读](followup/arcs/curves/zh.md). This work is outside Lean. Both the unrestricted arc question and the unrestricted integer checkerboard conjecture remain open here.
+
 ## Verification and extensions, 14 December 2026
 
 [Ten-page proof and review guide](followup/count/Counting-Review.pdf) · [中文计数导读](followup/count/reading-zh.md) · [TeX source](followup/count/Counting.tex)

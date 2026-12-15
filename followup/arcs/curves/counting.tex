@@ -1,0 +1,140 @@
+\parttitle{The four-cycle estimate}\label{count}
+
+Return to $\F_p$. Restrict $X,Z$ to affine smooth points and delete
+the intersection for distinct curves. Denote the resulting rational
+point sets by $U,T$, of sizes $u,t$. We lose $O(d^2)$ points on either
+curve by B\'ezout. The curve bound on the normalization and the genus
+bound give
+\[
+                        u,t=p+O(d^2\sqrt p).
+\]
+For $p^{1/14}\le d\le\sqrt p$ this already proves the size bound
+of Theorem \ref{mix}, and for $d\ge\sqrt p$ use the bound $dp$ by
+vertical lines. Henceforth assume $d<p^{1/14}$, so $u,t\asymp p$
+for sufficiently large $p$.
+
+\sub{The open sets used for counting}
+An allowed triple consists of three distinct allowed points on a
+line transverse at those three points. We allow degeneracies at the
+unchosen intersections. This enlarges the open used to study
+monodromy. Over the distinct inputs the choice of output is \'etale
+at each allowed root, and the same holds for choices on any subset
+of the edges. Hence every component still dominates the input space
+and the earlier generic calculations apply.
+
+Write $x_4=x_0$, $z_4=z$. For each edge put
+\[
+ x_i=t_i x_{i-1}+(1-t_i)z_i,\qquad t_i\ne0,1,\qquad 1\le i\le4 .
+\]
+For the cycle $W$ require that the differential to the four outputs
+be invertible and $\prod_i t_i\ne1$. The first condition is the
+nonvanishing of the determinant obtained by differentiating the four
+collinearity equations along the four input tangents, holding the
+outputs fixed. For an equation $F=0$ use tangent $(-F_y,F_x)$.
+The second condition also holds on a dense open, since at generic
+inputs varying one output changes one factor. The intersection
+of the opens is dense by irreducibility. Use this $W$ throughout
+the construction of $Y$ in \sref{double}. All required assertions
+there hold on shrinking to these dense opens.
+
+The recurrence around the cycle now determines $x_0$ and hence all
+four inputs rationally from the output coordinates and the four
+scalars, with denominator $1-\prod_i t_i$. Conversely, the scalars
+are regular functions of the distinct collinear points by the
+two coordinate charts on the line direction. Thus $W$ is isomorphic
+to the locus in these coordinates after imposing the curve equations
+and open tests. Clearing denominators gives degrees $O(d)$ throughout,
+with absolutely bounded numbers of equations and inequalities.
+
+\sub{The map to four outputs}
+For $v\in T^3$ and $z\in T$ let $Q(v,z)$ count rational points
+of $W$ above $(v,z)$. Use Proposition \ref{spectral} with $s=3$.
+Lemma \ref{pair} supplies the geometric hypothesis. The output map
+is quasi-finite since it is \'etale. In a term of the $j$-th moment
+the base consists of $j$ triples $v$ and $j$ single outputs $z$,
+all in the smooth open of $Z$. It has $8j$ affine coordinates.
+There are at most $2j$ copies of the cycle, each needing just four
+scalar coordinates. These terms are \'etale over the base, hence
+smooth of dimension $4j$ when nonempty. Formula \eq{matrix} with
+$a=16$ gives, with $J$ an all-ones matrix of the appropriate shape,
+\begin{equation}\label{qh}
+                        \|Q-J\|_{\op}\ll d^7p^{3/2}.
+\end{equation}
+
+\sub{The map to two inputs}
+For a real function $h$ on $T$ let $H_h$ be the symmetric matrix
+on $U$ with entries
+\[
+             H_h(x,y)=\sum_{\text{allowed }(x,y,z)} h(z).
+\]
+A second use of Proposition \ref{spectral} gives
+\begin{equation}\label{one}
+                    \|H_{\one}-J\|_{\op}\ll d^3\sqrt p .
+\end{equation}
+Here the cover is the single-edge incidence over $X^2$, $s=1$.
+For the geometric generic pair $y,y'$ of second inputs, let $x$
+vary. Over the $x$-curve the first choice of output has group
+$\sg_m$ by the moving tangency to $Z$ of \sref{edge}, where $m$ is
+the number of possible outputs. Indeed extending the constants from
+$k(y)$ to their algebraic closure leaves a normal subgroup containing
+a transposition, since the indicated divisor dominates the $y$-curve.
+The transposition occurs at an $x$ varying nontrivially with $y$.
+It is unramified in the other splitting field, whose branch points
+are algebraic over $k(y')$. Hence the joint group contains the full
+first symmetric group on its own, and similarly the second one.
+This proves the required geometric integrality. Each chosen edge
+needs only the scalar in $z=(1-\lambda)x+\lambda y$ besides the
+inputs. The expanded moments have dimension $2j$ and at most $6j$
+coordinates, so \eq{matrix} applies.
+
+\sub{Weighted four-cycles}
+Suppose $\sum_T h=0$, $|h|\le1$ and $\|h\|_2^2\le N$.
+Expand $\tr(H_h^4)$ around the cycle. The portion discarded in
+constructing $W$ has dimension at most three. In the twelve coordinates
+given by four plane inputs and one scalar per edge there are eight
+equations of degree $O(d)$ for curve membership. They cut out a
+smooth codimension-eight locus on the given open. One more equation
+of degree $O(d)$ suffices for the union of the two excluded conditions.
+B\'ezout bounds the sum of degrees of the relevant components by
+$O(d^9)$, so their contribution is $O(d^9p^3)$. Here we used the
+elementary bound $Ep^b$ for a locus of degree sum $E$ and dimension
+at most $b$. Intersect each positive-dimensional component by the
+$p$ rational fibres of a nonconstant coordinate and apply B\'ezout
+inductively.
+
+On $W$ the weighted count is $\langle h^{\otimes3},(Q-J)h\rangle$.
+By \eq{qh} this yields
+\begin{equation}\label{tr}
+               \tr(H_h^4)\ll d^7p^{3/2}N^2+d^9p^3 .
+\end{equation}
+
+\sub{Conclusion of Theorem \ref{mix}}
+Take $h=\one_B-N/t$ for $B\subset T$ of size $N$.
+First consider two possibly different input sets in $U$.
+Since $N\ll p$ and $d<p^{1/14}$, \eq{tr} gives
+$\|H_h\|_{\op}\ll d^{7/4}p^{7/8}$ by symmetry.
+The error from \eq{one} is also bounded by this. Pairing with
+the two indicators costs at most a further factor $O(p)$.
+Replacing $1/t$ by $1/p$ costs $O(d^2p^{3/2})$ in the count.
+Omitted triples at one of the $O(d^2)$ deleted points cost $O(d^3p)$
+by choosing a second point and intersecting its line with the
+remaining curve. Triples tangent at a chosen point cost $O(d^2p)$
+by choosing the point of tangency first. These errors, as well as
+restoring the deleted points in the main term, fit the stated
+discrepancy.
+
+For the sharper size bound use the same input set $A$ twice and
+write $M=|A|$. We may assume both $M,N$ exceed a sufficiently large
+constant times $d^{7/6}p^{11/12}$. Then \eq{one} gives
+$\langle\one_A,H_{\one}\one_A\rangle\ge M^2/2$.
+The first term in \eq{tr} dominates since $N\ge d p^{3/4}$.
+If the indicated triple is absent,
+$\langle\one_A,H_{\one_B}\one_A\rangle=0$. Thus
+\[
+ M^2 N/p\ll |\langle\one_A,H_h\one_A\rangle|
+       \le M\,\tr(H_h^4)^{1/4}
+       \ll M d^{7/4}p^{3/8} N^{1/2}.
+\]
+This gives $M N^{1/2}\ll d^{7/4}p^{11/8}$, hence
+$\min(M,N)\ll d^{7/6}p^{11/12}$. Restoring the $O(d^2)$
+deleted points preserves the bound.

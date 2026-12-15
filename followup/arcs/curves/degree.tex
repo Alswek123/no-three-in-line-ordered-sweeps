@@ -1,0 +1,50 @@
+\sub{A degree bound for all the moments}
+Suppose each term of the expanded $M_j$ is the point count of a
+smooth locally closed variety of dimension $(s+1)j$ in at most
+$aj$ affine coordinates. Empty terms are allowed. Suppose the number
+of equations and open tests is $O(j)$ and their degrees are $O(d)$,
+with $a,s$ and the implied constants bounded absolutely.
+We claim, for $d\le\sqrt p$, that
+\begin{equation}\label{matrix}
+               \|A_1\|_{\op}\ll d^{(a-s+1)/2}p^{s/2}.
+\end{equation}
+
+Here are the details of the estimates, including their dependence
+on $j$. For a closed locus in $N$ affine variables given by $R$
+equations of degree at most $D$, with $R\ge1$, the sum of compactly
+supported Betti numbers is at most
+\[
+               3^R {N+R-1\choose R-1}(2D+1)^N
+\]
+by Wan and Zhang \cite[Theorem 1.1.2]{wz}. Thus for $N=O(j)$,
+$R=O(j)$ and $D=O(d)$ we obtain $C^j d^N$. Removing $O(j)$ closed
+conditions of the same kind costs at most another exponential factor
+by the closed-open sequence. Here one may take each removed condition
+to be a bounded list of simultaneous equations, as in the applications.
+
+For a smooth such locus of dimension $m$ and $0\le i\le m$, we have
+\begin{equation}\label{betti}
+                 b_c^{2m-i}\le C^j d^{N-m+i}.
+\end{equation}
+Use Poincar\'e duality and restrict ordinary $H^i$ to successive
+general hyperplane sections down to dimension $i$. Each restriction
+is injective by weak Lefschetz \cite[Theorem 2.3.2]{wz}, applied to
+the locally closed immersion into projective space and the constant
+sheaf shifted by the current dimension. The hyperplanes are chosen
+over algebraically closed constants and the sections stay smooth.
+The final affine ambient space has dimension $N-m+i$. Apply the
+total Betti bound there, using duality again.
+
+In our moments $m=(s+1)j$. For $i\le2j$ the exponent of $d$ in
+\eq{betti} is at most $(a-s+1)j$. For $i>2j$ each additional factor
+of $d$ is absorbed by a $p^{-1/2}$ from the weight bound. Thus
+\[
+                   M_j(1)\le C^j d^{(a-s+1)j}p^{sj+1}.
+\]
+In this inequality high weights have first been cancelled by
+Proposition \ref{spectral}. All remaining eigenvalues in degree
+$2m-i$ have absolute value at most
+$\min(p^{sj+1},p^{m-i/2})$. This also takes care of degrees below
+$m$ by the total Betti bound. Absorb the $4^j$ terms and the number
+of cohomology groups in $C^j$. Taking roots yields
+$\|A_1\|_{\op}\ll d^{(a-s+1)/2}p^{s/2}$.

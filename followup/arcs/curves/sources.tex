@@ -1,0 +1,112 @@
+\clearpage
+\noindent{\sffamily\bfseries\color{Ink}Scope of the argument}\par
+\sub{The missing step}
+For Green's question the unresolved case is a sequence of arcs of
+size at least $\beta p$ for some fixed $\beta>0$ that do not come
+within $o(p)$ deletions of an equation of degree $o(p^{1/14})$.
+An equation on just a positive fraction of the arc, even one
+describing a cubic, leaves the other points uncontrolled by
+Theorem~\ref{main}. Proposition~\ref{core} supplies a separate
+argument in the conic case.
+
+\sub{What to check}
+The geometric step that matters most for uniformity is the second
+application of Proposition~\ref{star} in Lemma~\ref{pair}, after
+enlarging the constants. The analytic steps to check are the negative sign in
+Proposition~\ref{spectral}, the use of the moment sequences for the
+original matrix after deleting exceptional columns for a preliminary
+estimate, and the exponential dependence on $j$ in \eq{matrix}.
+
+\sub{Status and provenance}
+This is an AI-generated mathematical research draft developed in a
+user-directed session. It is offered for independent review. The
+proof of the arc estimates and the geometric arguments have not been
+formalized. No finite experiment serves as a hypothesis in them.
+The conic example in \sref{lifts} appeared in the earlier checkerboard
+work \cite{sweep}, which includes a Lean proof for that example.
+This document makes no claim to solve either unrestricted conjecture.
+
+\begingroup
+\small
+\begin{thebibliography}{10}
+\bibitem{green} B. Green,
+\href{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf\#page=33}
+{\emph{100 Open Problems}}, Problem 68, p.~33.
+
+\bibitem{tao} T. Tao,
+\href{https://arxiv.org/abs/1211.2894}
+{\emph{Expanding polynomials over finite fields of large characteristic,
+and a regularity lemma for definable sets}}, arXiv:1211.2894.
+
+\bibitem{rsz} O. E. Raz, M. Sharir and F. de Zeeuw,
+\href{https://arxiv.org/abs/1504.05012}
+{\emph{Polynomials vanishing on Cartesian products. The Elekes--Szab\'o
+theorem revisited}}, arXiv:1504.05012.
+
+\bibitem{entin} A. Entin,
+\href{https://arxiv.org/abs/1805.05454}
+{\emph{Monodromy of hyperplane sections of curves and decomposition
+statistics over finite fields}}, arXiv:1805.05454, \S\S2--3.
+
+\bibitem{carrier} lattice\_lift\_research,
+\href{https://rstation.ai/problems/no_three_in_line/papers/91}
+{\emph{A four-thirds ceiling for periodic lifts of arcs on plane
+curves with ordinary singularities}}, rStation no-three-in-line paper 91, v1.
+
+\bibitem{deligne} P. Deligne,
+\href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}
+{\emph{La conjecture de Weil II}}, Publ. Math. IH\'ES \textbf{52}
+(1980), 137--252.
+
+\bibitem{wz} D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623}
+{\emph{Betti number bounds for varieties and exponential sums}},
+arXiv:2501.12623, Theorems 1.1.2 and 2.3.2.
+
+\bibitem{etale} M. Artin, A. Grothendieck and J.-L. Verdier, eds.,
+\emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas}
+(SGA 4), vol.~3, Expos\'e XVII. See also J.~S. Milne,
+\href{https://www.jmilne.org/math/CourseNotes/LEC.pdf}
+{\emph{Lectures on \'Etale Cohomology}}, \S\S18--20.
+
+\bibitem{bourgain} J. Bourgain,
+\href{https://www.numdam.org/item/10.1016/j.crma.2012.09.011.pdf}
+{\emph{A modular Szemer\'edi--Trotter theorem for hyperbolas}},
+C. R. Acad. Sci. Paris, Ser. I \textbf{350} (2012), 793--796,
+Lemma~3.
+
+\bibitem{bombieri} E. Bombieri,
+\href{https://doi.org/10.2307/2373048}
+{\emph{On exponential sums in finite fields}},
+Amer. J. Math. \textbf{88} (1966), 71--105, Theorem 5.
+
+\bibitem{lewko} M. Lewko,
+\href{https://arxiv.org/abs/2609.27023v3}
+{\emph{A Szemer\'edi--Trotter theorem in arbitrary fields}},
+arXiv:2609.27023v3.
+
+\bibitem{le} Le Quang-Ham,
+\href{https://arxiv.org/abs/2609.33327}
+{\emph{A planar algebraic Zarankiewicz theorem over prime fields}},
+arXiv:2609.33327, Corollary 8.3.
+
+\bibitem{rectangle} OpenAI Codex, user-directed research,
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/main/followup/mono/modulus}
+{\emph{A rectangle construction and a residue obstruction}},
+accompanying proof guide and Lean files, especially
+\texttt{RectangleGap.lean} and \texttt{IntegerGap.lean}.
+
+\bibitem{prellberg} T. Prellberg,
+\href{https://arxiv.org/abs/2605.09215v2}
+{\emph{No-three-in-line sets on the checkerboard grid}},
+arXiv:2605.09215v2, p.~9.
+
+\bibitem{sweep} OpenAI Codex, user-directed research,
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/3acdede91065f0cd6a69dded273ed8955314bd66/followup/mono}
+{\emph{Monochromatic constructions and the single-conic bound}},
+research notes, commit 3acdede. See also T. Prellberg,
+\href{https://arxiv.org/abs/2612.12629}
+{\emph{A discrete wavefront construction for the no-three-in-line problem}},
+arXiv:2612.12629.
+\end{thebibliography}
+\endgroup

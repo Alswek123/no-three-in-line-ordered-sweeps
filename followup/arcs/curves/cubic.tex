@@ -1,0 +1,175 @@
+\parttitle{What a cubic can carry}\label{cubic}
+
+We give a separate argument, independent of the four-cycle theorem.
+For a real function $w$ on $\F_p^2$ put
+\[
+ \widehat w(h)=p^{-2}\sum_v w(v)e_p(-h\cdot v),\qquad
+ L(w)=\sum_h|\widehat w(h)|,\qquad \mu=\widehat w(0),
+ \quad e_p(t)=\exp(2\pi i t/p).
+\]
+
+\begin{prop}[Weighted half-density]\label{half}
+Let $A$ be an arc on the affine smooth part of an absolutely irreducible
+cubic over $\F_p$, $p>7$. One of the following holds.
+\begin{enumerate}
+\item The cubic is the graph of a degree-three polynomial after an
+invertible affine change of coordinates. Then $|A|\le p/3+O(1)$.
+\item For any $0\le w\le1$ with $\mu>0$,
+\[
+              \sum_{P\in A} w(P)\ \le\ \frac{\mu p}{2}
+                    +O\big(p^{3/4} L(w)/\mu\big).
+\]
+\end{enumerate}
+The constants are absolute.
+\end{prop}
+
+\begin{proof}
+Let $E$ be the smooth projective normalization, of genus at most one.
+Identify $A$ with its preimage and set $M=|A|$. For each $P\in A$,
+projection from $P$ has degree two on $E$, with involution $T_P$
+over $\F_p$. These involutions are distinct, since for general $Q$ the
+chord through $Q,T_PQ$ determines a line through $P$. For each $P$,
+\begin{equation}\label{evade}
+ \one_A(Q)+\one_A(T_PQ)\le 1
+ \qquad(Q\in E(\F_p))
+\end{equation}
+with at most six exceptions. Indeed $Q=P$, $T_PQ=P$ and the at most
+four fixed points are the only problems, by the arc condition and
+Riemann--Hurwitz.
+
+\sub{Possible translations}
+Take a nonzero linear form $f=h_1x+h_2y$ on the affine plane and
+regard it as a function of degree $1\le d\le3$ on $E$.
+Suppose $f\circ T_P-f\circ T_{P'}$ is constant $c$.
+Then $f\circ T_PT_{P'}=f+c$. If $d\ge2$ the finite branch values
+of $f$ form a nonempty set of size at most six. Indeed ramification
+is tame, the total ramification is at least $2d-2$ and at most $d-1$
+lies over infinity. Thus this set cannot be invariant under nonzero
+translation. For $c=0$ there are at most $d$ choices of $P'$ for
+fixed $P$, by the bound on the group of deck transformations.
+
+If $d=1$ then $E$ is rational and the plane cubic has a singular
+point $B$. Each $T_P$ preserves the branches over $B$ as a set.
+The line $PB$ uses its two residual intersections at $B$, counted
+on the normalization. A nonzero translation of the coordinate $f$
+can preserve this set of at most two points only if it consists of
+the single pole of $f$. The pencil of $f$ has its centre at $B$,
+since a projection of degree one must remove a base divisor of
+degree two. The divisor of the line at infinity is then this base
+divisor plus the pole, all on one branch. An independent affine
+coordinate has no other pole and has degree three there. This gives
+precisely a cubic graph in the parameter $f$, over $\F_p$.
+
+On such a graph three distinct parameters are collinear just when
+their sum is a fixed $c_0$ (compare the quadratic coefficient).
+Write $p=3k+s$, $s=1,2$. On the cube of the parameter set the
+polynomial
+\[
+ \big((X+Y+Z-c_0)^{p-1}-1\big)(Y-X)(Z-X)(Z-Y)
+\]
+vanishes. Its degree is $p+2$, and the coefficient of
+$X^kY^{k+1}Z^{k+1+s}$ is nonzero. For these three exponents $a_i$
+it is, up to sign, $(p-1)!\prod_{i<j}(a_j-a_i)/\prod_i a_i!$ by
+the Vandermonde determinant. If there were at least $k+4$
+parameters this would contradict interpolation on sets of $a_i+1$
+parameters in each variable. Indeed the product of the three
+univariate leading-coefficient functionals kills every other monomial
+of total degree at most $p+2$. This proves the first alternative.
+
+\sub{Cancellation in a pair of variables}
+Assume henceforth that the graph case does not hold.
+Extend each function of affine points to $E(\F_p)$ by zero at the
+bounded number of points outside the affine smooth locus. Write
+$\phi_h$ for the extension of $e_p(f)$ when $h\ne0$. The additive
+character bound on curves \cite[Theorem 5]{bombieri} gives
+\[
+ \left|\sum_{Q\in E(\F_p)}
+     \phi_h(T_PQ)\overline{\phi_h(T_{P'}Q)}\right|\ll\sqrt p
+\]
+for all but at most three choices of $P'$ for fixed $P$. Indeed the
+nonconstant phase difference has polar divisor of degree at most six,
+so cannot be of Artin--Schreier form even up to a constant. Omitting
+the extra exceptional points costs $O(1)$. Consequently for any
+$|v(Q)|\le1$,
+\[
+ \left|\sum_{P\in A,\, Q\in E(\F_p)} v(Q)\phi_h(T_PQ)\right|^2
+ \ll p(Mp+M^2\sqrt p)
+\]
+by Cauchy--Schwarz in $Q$. If $M<\sqrt p$ the proposition holds
+trivially since $L(w)\ge\mu$. Otherwise, writing $w$ also for its
+extension, Fourier inversion gives
+\[
+ \sum_{P\in A,Q\in E(\F_p)}v(Q)w(T_PQ)
+     = M\mu\sum_Q v(Q)+O\big(Mp^{3/4}L(w)\big).
+\]
+Here the term of frequency zero costs an extra $O(M\mu)$ for
+omitted points. Also $\sum_Qw(Q)=p\mu+O(\sqrt p\, L(w))$ by the
+same curve bound applied directly to $f$ and by Hasse--Weil.
+
+Multiply \eq{evade} by $w(Q)w(T_PQ)$ and sum over $Q$ and $P$.
+The two terms on the left give identical sums by involutivity.
+Apply the last display with $v=\one_Aw$ and $v=w$ respectively.
+This gives
+\[
+ 2M\mu\sum_A w\le M\mu\sum_Q w(Q)+O(Mp^{3/4}L(w)).
+\]
+Division proves the claim.
+\end{proof}
+
+\begin{cor}[Two kinds of squares]\label{ord}
+Suppose $p\le n$ and the distinct residue pairs of an integer set in
+an $n$ by $n$ square form an arc on an absolutely irreducible cubic.
+With at most two sites on each horizontal and vertical line the size is
+\[
+                       \le n+O(np^{-1/4}\log(2p)).
+\]
+On a single checkerboard colour with the two diagonal capacities
+also imposed the size is
+\[
+                  \le \tfrac12\alpha n+O(np^{-1/4}\log^2(2p)),
+             \qquad \alpha=1.5768233968738\ldots .
+\]
+Here $\alpha$ is the middle root of $401z^3-1744z^2+2240z-768$.
+\end{cor}
+
+\begin{proof}
+Translate the square to the origin. Write $n=qp+r$ with
+$0\le r<p$. A residue $(a,b)$ has block dimensions $q+X,q+Y$,
+where $X=[a<r]$, $Y=[b<r]$ using least nonnegative representatives.
+A possible singular residue costs $O(q)$. If the cubic is a graph
+as in Proposition \ref{half}, at least one of the original coordinate
+functions has degree at least two. For the ordinary estimate use the
+argument below with this coordinate alone. All the nonzero frequencies
+needed then have degree at least two, so the proof of the weighted
+inequality applies verbatim. For the checkerboard use the elementary
+$2q$ bound of \sref{lifts}, obtaining at most $2n/3+O(q)$.
+
+For the ordinary estimate assign the block weight $2(q+X)$ or
+$2(q+Y)$ along the chosen axis. This dominates the population
+and has mean $2n/p$. Divide by $4q$ to apply Proposition \ref{half}.
+The normalized mean is at least $1/2$ and the Fourier norm is
+$O(\log(2p))$, by the geometric sum bound for an interval. This
+proves the first estimate.
+
+For the checkerboard use the square and rectangle bounds
+\cite{rectangle}. A valid weight is
+$\alpha(q+(X+Y)/2)$ except for a $5$ by $5$ block. There use eight
+on the odd local colour and seven on the even one. Indeed the local
+colour is $e-a-b\bmod 2$ and the odd square has just four available
+odd sums. On the rectangular region of residues that gives a $5$ by
+$5$ block, the two parities differ in count by at most one. As
+$15/2<5\alpha$, the new mean is at most $\alpha n/p+O(p^{-2})$.
+After division by $4q$ the weights lie in $[0,1]$, the mean is
+bounded away from zero and the Fourier norm is $O(\log^2(2p))$.
+Indeed the parity boxes are products of intervals with step two.
+The second estimate follows.
+\end{proof}
+
+For an ordinary square, Theorem \ref{main} now leaves only one
+type of low-degree component for a coefficient above one when
+$p\le n$, $p\to\infty$, $D=o(p^{1/14})$ and $l=o(p)$. On a conic
+the projection proof of \sref{lifts} works with $x$ or $y$ alone
+unless both axis directions lie on it at infinity. In that last
+case its equation is $(x-a)(y-b)=c$ with $c\ne0$.
+Each exceptional residue costs $O(n/p)$. This classification
+under a carrier hypothesis does not bound arbitrary ordinary sets.

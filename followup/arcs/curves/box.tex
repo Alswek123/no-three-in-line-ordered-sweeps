@@ -1,0 +1,162 @@
+\parttitle{Primes at least as large as the board}\label{box}
+
+The residue map is now injective on the square. We allow the prime
+to be arbitrarily large. Write $[n]=\{0,\ldots,n-1\}$.
+
+\begin{cor}\label{bigp}
+Let $p\ge n$ be prime. Suppose the reductions of $S\subset[n]^2$
+form an arc and all but $l$ points satisfy a nonzero polynomial
+equation of degree $D\ge1$ modulo $p$. Then
+\[
+              |S|\le \frac{n^2}{p}+l+O(D n^{22/23}).
+\]
+On a single checkerboard colour the main term improves to
+$n^2/(2p)$. In particular the asymptotic coefficient on one colour
+is at most $1/2$ for $D=o(n^{1/23})$, $l=o(n)$. This is sharp
+at $n=p$.
+\end{cor}
+
+The large-prime step uses translates of a curve. At fixed degree
+the estimate we need follows from Le Quang-Ham
+\cite[Corollary 8.3]{le}, extending Lewko's method \cite{lewko}.
+We include a proof to quantify the degree dependence in this range.
+
+\begin{lem}[A small square]\label{smallbox}
+Suppose $p\ge n^{3/2}$ and $C$ is an absolutely irreducible affine
+plane curve over $\F_p$ of degree $2\le d\le n^{1/23}$. Then
+\[
+                   |C(\F_p)\cap[n]^2|\ll d^2 n^{2/3}.
+\]
+\end{lem}
+
+\begin{proof}
+We may take $n$ sufficiently large. Work over an algebraic closure
+$k$ of $\F_p$. Put $T=[n]^2$, $P=T+T$ in the field. Count incidences
+of $P$ with the translates $C+t$ for $t\in T$. Their number $I$ is
+at least $n^2|C(\F_p)\cap T|$. No nonzero translation stabilizes $C$,
+since otherwise the line through any point in that direction would
+meet $C$ at least $p>d$ times. Consequently any two distinct points
+have at most $d^2$ common translates through them, by applying
+B\'ezout to two translates of $-C$.
+
+Choose linear coordinates $(x,y)$ over $\F_p$ in which $C$ has
+equation $F(x,y)=0$, monic of degree $d$ in $y$. Use the transformed
+sets throughout. Write a translation as $(a,b)$. Set
+$h=\lfloor n^{4/3}\rfloor$ and $e=\lceil 4dn^2/h\rceil$.
+There is a nonzero $S(x,y,a)$ of degree at most $h$ in $x,y$
+together and at most $e$ in $a$, such that
+$S(x,y,a)$ vanishes identically on $C+(a,b)$ for every selected
+translate. Indeed the condition per translate costs at most
+$\binom{h+2}{2}-\binom{h-d+2}{2}\le d(h+1)$ equations,
+by quotienting by multiples of the defining polynomial. There
+are $(e+1)\binom{h+2}{2}$ unknowns. Replace $S$ by its squarefree
+part, keeping all the restrictions by irreducibility. Over
+$K=\overline{k(a)}$, with $a$ now generic, $S$ is still squarefree
+as a plane polynomial. Indeed after removing factors in $a$ alone
+it is squarefree over $k(a)$, and the degrees in the plane are
+less than $p$, excluding inseparable multiplicities. Equivalently,
+take a generic plane direction and use the nonzero discriminant
+in that direction.
+
+\sub{High contact at a rich point}
+Use variables $(x,y,b)$ over $K$ and put
+\[
+          H=F(x-a,y-b),\qquad
+          L=H_y\partial_x-H_x\partial_y.
+\]
+For $u\in P$ let $r_u$ count the incident translates. The polynomial
+$(L^j S)(u,a,b)$ before passing to $K$ has degree at most $e+jd$
+in the two translation variables and vanishes on all these $r_u$
+parameters. Indeed $L$ differentiates tangentially with the
+parameters held fixed. If $r_u>d(e+jd)$, B\'ezout gives identical
+vanishing on $u-C$. Thus at each of the $d$ points
+$(u,b)$ on $H=0$ above $u$, over $K$, the order of $S$ on the
+translated curve with $b$ fixed is at least
+\[
+                    m_u=\left\lceil (r_u-de)_+/d^2\right\rceil .
+\]
+Those $d$ points are distinct and $H_y=-H_b\ne0$ since $a$ is generic.
+Here $r_u\le dp$ by the vertical-line bound before base change, so
+$m_u<p$. In a local parameter $L$ is a unit times differentiation
+and the indicated ordinary derivatives detect all orders below $m_u$.
+
+\sub{Common components}
+Consider $H=S=LS=0$ in the three variables over $K$.
+Any curve component through one of our marked points $(u,b)$ has
+constant $b$. To see this, the surface $H=0$ is finite over the
+plane and \'etale at the marked point. On such a component it is
+generically \'etale. The intersection with $S=0$ is generically
+reduced there since $S$ is squarefree and the projection of the
+component is a plane curve. At the generic point the nonzero vector
+field $L$ therefore spans the tangent to the component, as it kills
+$H$ and $LS=0$ there. Hence the differential of $b$ on this curve
+is zero. A nonconstant $b$ would have inseparable degree at least
+$p$, impossible since the curve has degree at most $dh<p$ by
+B\'ezout.
+
+Such a component is the entire translate with this fixed $b$,
+by irreducibility. The corresponding plane factor divides $S$,
+so there are at most $h/d$ such components. Each accounts for at
+most one $u\in P$, since parameters for two distinct points form
+a finite set over $k$ and here $a$ is transcendental. For the set
+$E$ of these exceptional $u$,
+\[
+             \sum_{u\in E} r_u
+               \le n^2+d^2 \binom{|E|}{2}\ll n^2+h^2 .
+\]
+This counts at most one incidence per translate before charging
+pairs of points.
+
+\sub{Isolated intersections}
+For $u\notin E$ and $m_u\ge2$ each of its $d$ marked points gives
+an isolated intersection of local length at least $m_u-1$. Indeed
+impose the additional equation fixing $b$ to its value there. In
+the local ring of the smooth translated curve the two remaining
+equations $S$ and $LS$ vanish to orders at least $m_u,m_u-1$.
+Taking this quotient can only decrease length. The sum of lengths
+of isolated intersections is at most $dh(h+d)$ by B\'ezout. One
+can also intersect the complete intersection $H=S=0$ with $LS=0$
+on its components where the latter does not vanish identically.
+It follows that
+\[
+ I\ll n^2+h^2+|P|(de+d^2)+d^2 h(h+d)\ll d^2 n^{8/3}.
+\]
+Division by $n^2$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{bigp}]
+We may suppose $D<n^{1/23}$ since an arc in the square has at
+most $2n$ points by columns. As before, lines and components not
+defined over $\F_p$ cost $O(D^2)$ points. For $p\ge n^{3/2}$ apply
+Lemma \ref{smallbox} and sum the squares of component degrees.
+The resulting $O(D^2 n^{2/3})$ fits the error.
+
+Let $n\le p<n^{3/2}$. For an absolutely irreducible component of
+degree $d\ge2$ the number of its points in the square is
+\[
+             \frac{n^2}{p}+O(d^2\sqrt p\log^2(2p)).
+\]
+For a specified colour the main term is $n^2/(2p)$.
+Indeed the Fourier norm of either indicator is $O(\log^2(2p))$ by
+products of progressions. On the normalization every nonzero
+linear phase has pole degree between one and $d<p$, and the genus is
+$O(d^2)$. Apply \cite[Theorem 5]{bombieri} as in \sref{cubic},
+using Hasse--Weil at frequency zero and allowing $O(d^2)$ omitted
+points. The two colours differ in size by at most one.
+
+Keep one conic or cubic component with the most arc points among
+those of degrees two and three if there is one. Use the square
+estimate on this component. Each remaining component contributes
+at most
+\[
+ \begin{aligned}
+ &O\!\left(\min(d^{7/6}p^{11/12},n^2/p)+d^2\sqrt p\log^2(2p)\right)\\
+ &\hspace{18mm}=\ O\!\left(d^{14/23}n^{22/23}
+                            +d^2 n^{3/4}\log^2(2n)\right)
+ \end{aligned}
+\]
+by Theorem \ref{mix} and taking the geometric mean with exponents
+$12/23,11/23$. Summing proves the bound. At $p=n$ take all
+points of $y=x^2$ on the desired colour. They form an arc and
+the same Fourier estimate gives sharpness.
+\end{proof}

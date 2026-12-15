@@ -11,6 +11,8 @@ The starting point is [Thomas Prellberg's checkerboard paper, Conjectures 1 and 
 
 Here $\alpha=1.5768233968738\ldots$ is the middle root of $401z^3-1744z^2+2240z-768$. The four entries are at different stages of verification. **Conjecture 1 has a Lean proof in this repository. Conjecture 2 remains open here.** The latter asks for a matching lower bound for the bottom right entry, taking the better colour.
 
+**Arcs on curves.** The [separate finite-geometry paper](../arcs/curves/README.md) proposes a sharp asymptotic upper coefficient of one if the distinct residues form an arc modulo a growing prime $p\le n$ and satisfy an equation of degree $o(p^{1/14})$ with $o(p)$ exceptions. Neither the finite-field arc condition nor the equation is part of Conjecture 2. The geometric proof is outside Lean.
+
 **Arbitrary odd moduli.** With $q=\lfloor n/p\rfloor$ and $N$ occupied residue pairs modulo any odd $3\le p\le n$, [the formalized upper bound](lean/Modulus.lean) is $\alpha n-p/(6000\sqrt{2q+2})+q\alpha (N-p)_+$. It requires only the four line capacities on one colour. See the [doubling and counting argument](../mono/modulus/README.md), [replays on two inputs](lean/ModularReplay.txt) and [further estimates outside Lean](../mono/modulus/components.md).
 
 ## The main proof

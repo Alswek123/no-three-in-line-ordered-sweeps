@@ -1,0 +1,96 @@
+\parttitle{A sharp consequence for a checkerboard}\label{lifts}
+
+A monochromatic subset of $\{0,\ldots,n-1\}^2$ has one fixed parity of
+$x+y$. A real line may contain two selected sites. The question in
+\cite[Conjecture 2]{prellberg} forbids three on \emph{every} real line.
+
+\begin{cor}[Polynomially constrained residue arcs]\label{grid}
+Let $p\le n$ be an odd prime. Let $S$ be a monochromatic subset with no
+three collinear over the reals. Suppose its distinct residues modulo
+$p$ form an arc $R$. Suppose at most $l$ residues lie outside the zero
+set of a nonzero polynomial over $\F_p$ of degree $D\ge1$. Then
+\[
+           |S|\le n+O\!\left(n\left(D^{7/6}p^{-1/12}+l/p\right)\right)
+\]
+with an absolute constant. At fixed $D$ the error is
+$O_D(n(p^{-1/12}+l/p))$. In particular the coefficient is at most one
+when $p\to\infty$, $D=o(p^{1/14})$, and $l=o(p)$. The coefficient one
+is sharp. For a fixed absolutely irreducible curve of degree at least
+four, allowing its coefficients to vary, the stronger bound is
+$O_D(n(p^{-1/12}+l/p))$ on the entire size.
+\end{cor}
+
+\begin{proof}
+Put $q=\lfloor n/p\rfloor$. The selected sites over one residue have
+the form $(a+ip,b+jp)$ with $0\le i,j\le q$. Since $p$ is odd, the
+index pairs have one fixed parity of $i+j$. They occupy at most $2q$
+sites. Indeed if the accessible sums $i+j$ avoid $0,2q$ there are at most
+$q$ levels. Otherwise the two extremes have capacity one each, with
+at most $q-1$ other levels of capacity two. Thus the exceptional
+residues from Theorem \ref{main} and the original $l$ exceptions together
+account for the stated error. The assertion for degree at least four
+on an absolutely irreducible curve follows directly from Theorem \ref{mix}.
+
+On an absolutely irreducible cubic, an arc has at most $p/2+O(\sqrt p)$
+points. To see this, take a smooth arc point $P$, unless there are
+only $O(1)$ points to begin with. Each other arc point $Q$ gives a
+distinct line $PQ$. Apart from $O(1)$ exceptional lines, the third
+intersection is rational, distinct, and outside the arc. The
+exceptions are among tangents through $P$ and lines to singular points,
+a bounded set by duality and B\'ezout for $p>3$. The third points
+are distinct. The projective cubic has $p+O(\sqrt p)$ rational
+points, proving the claim. Multiplication by $2q$ gives at most
+$n+O(n/\sqrt p)$ sites.
+
+For a nonsingular conic the following elementary projection argument
+suffices. Choose one of $x,y,x+y,x-y$ such that its fibre direction
+is not on the conic at infinity. At most two directions are excluded.
+Writing this form as $t$ and completing it to coordinates $(t,u)$
+gives a quadratic in $u$ with nonzero constant leading coefficient.
+Its discriminant $Q(t)$ is linear or squarefree quadratic. Indeed
+a constant or a square up to scalar would make the conic geometrically
+reducible by completing the square.
+Possible integer levels of $t$ form a progression of length at most
+$n$ and step one or two. An available level requires $\chi(Q(t))\ge0$
+for the quadratic character $\chi$, extended by zero.
+
+On any interval of a single period, after incorporating the step
+and initial point into $Q$, we have
+\[
+                       \sum_{t\in I}\chi(Q(t))=O(p^{3/4}).
+\]
+For completeness average over shifts $1\le h\le H=\lfloor\sqrt p\rfloor$
+at cost $O(H)$ in the sum. Cauchy--Schwarz bounds the square of the
+averaged sum by
+\[
+ \frac{p}{H^2}\sum_{t\in\F_p}
+        \left|\sum_{h=1}^H\chi(Q(t+h))\right|^2
+       \ll p^2/H+p^{3/2}.
+\]
+For unequal shifts the polynomial product is not a square, since
+the nonempty set of at most two roots is not translation invariant.
+The square-root bound follows from the curve bound for the
+normalization of the resulting double cover, of genus at most one,
+with $O(1)$ exceptional points. There are at most two zero levels
+per period. Splitting into periods gives at most
+$n/2+O(np^{-1/4})$ available levels when $n\ge p$. Each accommodates
+at most two sites.
+
+For sharpness take $n=2p$ and all sites of one colour with
+$(x+y)(x-y)=1\bmod p$. There are $p-1$ residue pairs on the conic,
+each with exactly two lifts of the chosen colour. Distinct residues
+cannot give a collinear triple. Two lifts over one residue have a
+common exact sum or difference, forcing the other form modulo $p$
+for every further point on that diagonal. This leaves no third lift.
+Thus $|S|=2p-2$ on either colour.
+\end{proof}
+
+The modular arc assumption is substantial. Reduction modulo a prime
+can make a nonzero integer determinant zero. The result above does
+not give the coefficient one for general monochromatic sets.
+For instance the separate ordered-sweep construction \cite{sweep}
+proposes a lower coefficient above $1.147$ without a residue condition.
+Here any arc construction exceeding one by a fixed amount for $p\le n$
+would require a linear number of exceptions to every polynomial of
+degree $o(p^{1/14})$. In particular, it would give a negative answer
+to Green's unrestricted question.

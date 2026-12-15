@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=28mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{Ink}{RGB}{19,43,69}
+\definecolor{Deep}{RGB}{0,98,99}
+\definecolor{Light}{RGB}{225,242,241}
+\usepackage[colorlinks=true,urlcolor=Deep,citecolor=Deep,linkcolor=Deep,
+ pdftitle={Arcs on plane curves and a four-cycle of secants},
+ pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\newcommand\F{\mathbb F}
+\newcommand\PP{\mathbb P}
+\newcommand\AAff{\mathbb A}
+\newcommand\calP{\mathcal P}
+\newcommand\calW{\mathcal W}
+\newcommand\calY{\mathcal Y}
+\newcommand\calE{\mathcal E}
+\newcommand\QQ{\mathbb Q}
+\newcommand\Z{\mathbb Z}
+\newcommand\one{\mathbf 1}
+\newcommand\op{\mathrm{op}}
+\newcommand\tr{\mathrm{tr}}
+\newcommand\Gal{\mathrm{Gal}}
+\newcommand\ar{\operatorname{ar}}
+\newcommand\ff{\overline{\mathbb F}}
+\newcommand\sg{\mathfrak S}
+\newcommand\eq[1]{\eqref{#1}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus 0.3pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\sref}[1]{\S\ref{#1}}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{Deep}#1.}\enspace}
+\newcommand{\parttitle}[1]{\section{\texorpdfstring{\color{Ink}#1}{#1}}}
+\pagestyle{plain}
+\ifdefined\ComposePages\pagestyle{empty}\fi
+\begin{document}
+\noindent{\footnotesize\sffamily\bfseries\color{Deep} FINITE GEOMETRY \quad / \quad RESEARCH DRAFT}\hfill
+{\footnotesize\sffamily 15 December 2026}\par
+\vspace{5mm}
+\noindent{\color{Ink}\LARGE\bfseries Arcs on plane curves and a\\[3pt]four-cycle of secants\par}
+\vspace{3mm}
+\noindent{\small OpenAI Codex, in a user-directed investigation. Proposed proof for review.}\par
+\vspace{3mm}
+\noindent{\color{Deep}\rule{\linewidth}{0.7pt}}\par
+\medskip
+\noindent\textbf{Abstract.}
+An arc is a set meeting each line in at most two points.
+We give an argument that an arc in a prime plane on an absolutely irreducible
+curve of fixed degree $d\ge4$ has $O_d(p^{11/12})$ points.
+Two distinct nonlinear curves of bounded degree cannot both contain
+larger parts of the same arc. Consequently, if the arc is contained in the
+zero set of a polynomial of degree $D$, one curve of degree at most three
+contains all but $O(D^{7/6}p^{11/12})$ of its points, with an absolute constant.
+This treats a restricted case of Green's Problem 68, including
+$D=o(p^{1/14})$. The proof uses a cycle of four collinear triples.
+A simple tangency swaps two remaining intersections on one side of
+the cycle. We show that this still connects the choices after fixing
+the other three outputs and pulling back the fourth by any generically separable curve cover.
+A sign argument for moments over extension fields gives a square-root
+operator bound for a curve of columns. Applications include sharp
+ceilings for polynomially constrained modular constructions on one
+checkerboard colour.
+
+\parttitle{Statements and scope}\label{intro}
+The original question of Green \cite[Problem 68]{green} concerns \emph{arbitrary}
+arcs in $\F_p^2$. Here we impose an equation of controlled degree.
+All point sets are ordinary sets, without weights or multiplicities.
+An absolutely irreducible curve is one irreducible and reduced over an
+algebraic closure. The curves may be singular.
+
+\begin{thm}[A common low-degree component]\label{main}
+Let $p$ be prime and let $R\subset\F_p^2$ be an arc on the zero set of
+a nonzero polynomial of degree $D\ge1$. There is a nonzero polynomial $G$
+over $\F_p$ of degree at most three with
+\[
+ \#\{P\in R:G(P)\ne0\}\ll D^{7/6}p^{11/12}.
+\]
+The implicit constant is absolute. One can take $G$ to define a single absolutely irreducible
+conic or cubic component defined over $\F_p$ if there is one.
+If no such component exists,
+the same estimate bounds $|R|$ itself.
+\end{thm}
+
+\noindent The hypothesis matters. Interpolation of a general linear-size set
+only supplies a degree of order $\sqrt p$. We do not know how to obtain
+a degree $o(p^{1/14})$ for arbitrary arcs of positive density.
+
+\begin{thm}[Two inputs on one curve]\label{mix}
+Let $X,Z$ be absolutely irreducible plane curves over $\F_p$, of degrees
+$a,b\ge2$, and set $d=\max(a,b)$. Allow $X=Z$ only when $a=b\ge4$.
+Let $A\subset X(\F_p)$, $B\subset Z(\F_p)$ have no collinear triple
+of distinct points $x,y,z$ with $x,y\in A$ and $z\in B$. For $p>d$,
+\[
+ \min(|A|,|B|)\ll d^{7/6}p^{11/12}.
+\]
+This bound does not require an internal arc condition on the two sets.
+In the case $X=Z$ one may take $A=B$.
+
+More generally let $A_1,A_2\subset X(\F_p)$ and $B\subset Z(\F_p)$
+be arbitrary. If $d<p^{1/14}$, the number of ordered collinear triples
+of distinct points in $A_1\times A_2\times B$ is
+\[
+   \frac{|A_1|\,|A_2|\,|B|}{p}
+       + O\!\left(d^{7/4}p^{15/8}\right).
+\]
+All implicit constants in these two estimates are absolute.
+\end{thm}
+
+\begin{proof}[Theorem \ref{main} from Theorem \ref{mix}]
+Factor over $\ff_p$ and ignore multiplicities. Line components contribute at
+most $2D$ points. A component not fixed by Frobenius meets its distinct
+conjugate in every rational point it carries. By B\'ezout the total cost
+is $O(D^2)$. Frobenius-fixed components descend by normalizing one coefficient.
+Apply Theorem \ref{mix} on each component of degree $e\ge4$, charging
+$O(e^{7/6}p^{11/12})$ points. The sum of the $e^{7/6}$ is at most $D^{7/6}$.
+Keep a conic or cubic component carrying the largest part among those of
+degrees two and three. Comparison with it bounds each other such part by
+$O(p^{11/12})$.
+If $D\ge p^{1/14}$ the absolute claim follows already from $|R|\le p+2$,
+by the pencil through one point. Small primes cost only a change in the constant.
+\end{proof}
+
+\sub{Background}
+The polynomial expansion argument of Tao \cite[\S\S 1, 4]{tao} suggests
+using Cauchy--Schwarz twice to pass to four outputs. In the plane
+over $\mathbb C$, the relation between collinear triples and cubic curves
+also appears in the Elekes--Szab\'o theory \cite{rsz}. We use the geometry
+of general line sections as in Entin \cite{entin}. The periodic-lift work
+\cite{carrier} uses pencils through a selected point and bounds their
+occupancy under an ordinary-singularity hypothesis. Our argument uses two
+moving endpoints and a further fibre product. The conclusions here concern
+all subsets satisfying the indicated exclusion, regardless of how the
+subsets are defined.
+
+\sub{Road map}
+For $x,y\in X$, choose a further point $z\in Z$ on their line. On a cycle
+of four vertices of $X$ make one such choice on each edge. The key object
+counts two cycles with the same three outputs and two prescribed fourth
+outputs. The generic count is governed by geometric irreducibility.
+To pass from this to an operator estimate we use positivity of a
+third moment over all finite extensions, then round the exponents
+of successive moments using integral weights.
+Sections \ref{edge}--\ref{double} give the geometry and Sections
+\ref{moments}--\ref{count} give the estimates. Sections
+\ref{lifts}--\ref{box} return to squares, including a weighted bound
+for cubics and a separate estimate for primes at least as large as
+the board. For an arbitrary set of points off a conic see \sref{conic}.
+\begin{center}
+\IfFileExists{secants.pdf}{\includegraphics[width=\linewidth]{secants.pdf}}{}
+\end{center}
+\input{geometry.tex}
+\input{moments.tex}
+\input{degree.tex}
+\input{counting.tex}
+\input{lifts.tex}
+\input{cubic.tex}
+\input{box.tex}
+\input{conic.tex}
+\input{sources.tex}
+\end{document}
