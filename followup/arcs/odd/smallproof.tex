@@ -86,29 +86,30 @@ Suppose there are three trisecants without a common selected point.
 A single overlap is ruled out by Lemma~\ref{oneclean}. With two
 overlaps on distinct points there are two clean points. Call the
 two trisecants with two simple points each the end lines.
-They have distinct slopes $m,n$, since otherwise every join between
-simple points on opposite ends would have slope $-m$ by
-Lemma~\ref{twoclean}, which is impossible. Take their intersection
-as origin. For two simple points $(x,mx),(y,ny)$ on opposite ends,
-the slope identity gives
+Translate the selected overlap on the first end line to the origin.
+Its two simple points are $(x,mx)$ and $(-x,-mx)$ by
+Lemma~\ref{twoclean}, with $mx\ne0$. Take a simple point $(u,v)$
+on the other end line, of slope $n$. The slope identity gives
 \[
-              (ny-mx)^2=mn(y-x)^2,\qquad mx^2=ny^2 .
+          (v-mx)^2=mn(u-x)^2,\qquad (v+mx)^2=mn(u+x)^2.
 \]
-The two simple points on each end line are thus opposite about the
-origin. By the midpoint assertion the two distinct overlaps must
-both be the origin. This excludes the case.
+Subtraction gives $v=nu$. Thus the other end line also contains the
+origin. This contradicts the assumed two distinct overlaps.
 
 \sub{The exceptional orbit}
 It remains to consider a partition of the nine points into three
 triples. The three supporting lines cannot be concurrent. Otherwise
-put them in parallel columns, so the first two triples have at least
-five possible interpolated ordinates in the third column. Indeed,
-for any three-element sets $A,B\subset\F_7$ we have $|A+B|\ge5$.
-If the sum had size at most four, two distinct translates $A+b$
-would always overlap in at least two elements. At least four distinct
-nonzero differences occur in $B-B$ by inspection of three elements,
-whereas $A$ has just six ordered differences between distinct elements.
-The resulting extra transversal triple is impossible.
+put them in parallel columns. The possible interpolated ordinates in
+the third column form $A+B$, where $A,B$ are the first two sets of
+ordinates scaled by nonzero constants. To avoid a transversal triple,
+$A+B$ must lie in a four-element set $D$. Write $s_X=\sum_{x\in X}x$
+and $t_X=\sum_{x\in X}x^2$. For $b\in B$, the point of $D$ missing
+from $A+b$ is $s_D-s_A-3b$. Hence
+\[
+      t_D=t_A+2bs_A+3b^2+(s_D-s_A-3b)^2 .
+\]
+This quadratic in $b$ has leading coefficient $12\ne0$ in $\F_7$
+and cannot hold at all three values.
 
 Use the three sides of the coordinate triangle. The nine points are
 \[

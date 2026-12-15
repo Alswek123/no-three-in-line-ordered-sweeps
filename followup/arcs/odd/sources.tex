@@ -13,13 +13,14 @@ Hyatt \cite{ch}. The projective statement does not require any
 pair of directions to have this property.
 
 \sub{Formal verification}
-A separate \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/2c00b398b3fd0d384656664bc816333ebcde014b/followup/arcs/odd/lean}{Lean 4 proof}
-covers the exact minimum in Theorem~\ref{main} using Mathlib's
-projective space. It uses affine graphs over a rational function
-field to avoid parallel lines, and a product over the $q+1$ directions
-for the tangent numerator before cancellation. The equality classification
-and the triples corollary are additional arguments given here. Neither
-requires a finite search. Independent review is welcome.
+The \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/b34ed38c0bf358278c5137b4f96b800b305f3466/followup/arcs/odd/lean}{Lean 4 proof and replay instructions}
+cover Theorems~\ref{main} and~\ref{class} and the triples corollary.
+The minimum for lines uses Mathlib's projective space. The point
+classification uses homogeneous coordinates. The proof uses affine
+graphs over a rational function field to separate directions, and
+a product over the $q+1$ directions for the tangent numerator.
+Neither the bound nor the classification needs a finite search.
+Independent review is welcome.
 
 \begin{thebibliography}{9}\small
 \bibitem{bbft}
