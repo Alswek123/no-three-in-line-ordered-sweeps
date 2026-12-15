@@ -6,6 +6,8 @@
 
 [中文导读](followup/mono/modulus/zh.md) · [Updated proof guide](followup/checkerboard/results.md)
 
+**Large prime-field arcs.** A [12-page proposed proof](followup/arcs/envelope/Large-arcs.pdf) gives conic containment for $N$-arcs in $\mathrm{PG}(2,p)$ when $p\ge17$ is prime and $7N>6(p+1)$. This would improve the sufficient threshold in [Voloch's prime-field result](https://arxiv.org/pdf/1908.10772#page=24). The appendix limits checkerboard constructions from residue arcs to $(8/7+o(1))n$ for growing primes $p\le4n/3$. [Proof guide](followup/arcs/envelope/README.md) · [Partial Lean checks](followup/arcs/envelope/lean/README.md) · [中文导读](followup/arcs/envelope/zh.md). The main geometric proof needs independent review.
+
 **Two simultaneous layers.** An [actual set on one checkerboard colour](followup/mono/layers2/README.md) with $(\alpha-o(1))n$ points splits equally into two disjoint no-three-in-line sets. Its union still allows some mixed triples, with no four collinear. Two separate [geometric checks](followup/mono/layers2/intervals.md) use halfspaces and triangle strips. The proof is outside Lean. [中文导读](followup/mono/layers2/zh.md).
 
 **Logarithmic-degree sums of squares.** An [18-page proposed proof](followup/lifts/logsos/Logarithmic-degree.pdf) lifts every fractional solution with site masses at most $C/n$ after a fixed relative loss. At degree $o(\log n)$ the resulting normalized relaxation optima tend to $2$ on the full grid and $\alpha$ on one colour, even with the target constraint. This does not supply integer solutions. [Proof guide and finite identity tests](followup/lifts/logsos/README.md) · [中文说明](followup/lifts/logsos/zh.md).

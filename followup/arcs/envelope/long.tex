@@ -1,0 +1,61 @@
+\sub{At least three periods}
+Let $q\ge3$. Write $s=X+Y$ for a block. We use
+\begin{equation}\label{blocklong}
+              7\ell\le 12q+8\,\mathbf1_{s=2}.
+\end{equation}
+Here are elementary details. In a $u$ by $v$ index rectangle
+use centred sum and difference as before. Each has spacing two
+among distinct values and capacity two. Splitting into two lists
+of distinct levels gives second moment at least
+$(\ell^3-4\ell)/12$ in each projection, by convexity of the cube.
+The axial estimate therefore gives
+\[
+                  \ell^3-4\ell\le 2(u^3-u+v^3-v).
+\]
+For the $q$ by $q+1$ rectangle with $q\ge7$, evaluate the left
+side at $12q/7$. The excess times $343$ is
+$2t(t+7)(178t+1463)$ with $t=q-7$.
+For the square of side $q+1$, $q\ge4$, evaluate at
+$(12q+8)/7$. The excess times $343$ is
+$4t(89t^2+903t+2254)$ with $t=q-4$.
+The cubic is increasing on this range.
+At side four the square admits at most six by the same moment.
+For rectangles $q=3,5,6$ it gives at most $5,8,10$.
+
+For the four by five rectangle reflect to even parity.
+There are ten available sites. To keep seven, three deletions
+would have to remove one site of sum two and two sites of sum
+four. They must also remove two sites of difference zero and
+one of difference $-2$. Thus the only possible deletions are
+$(0,2),(1,1),(1,3),(2,2)$. Axial capacity forces deletion of
+$(0,2),(2,2)$. The third deletion would need both sum four
+and difference zero, impossible. This proves \eqref{blocklong}.
+
+If some axis projection is repeated, group by that axis.
+Charge seven times the group load minus eight for a long value.
+Each singleton pays at most $12q$ by \eqref{blocklong}.
+Each pair pays at most $16q$ by capacity and
+$14(q+1)-8\le16q$. Thus
+\[
+           7M-8r\le 12qt+8q(N-t)=8q(N+t/2)\le8qP_0 .
+\]
+
+If both axes are injective, use a diagonal projection, taken to be
+the sum. Charge each block $7\ell-4s$. The correction totals at
+most $8r$ by axial injectivity. Singles pay at most $12q$.
+A pair on at most $q$ physical levels pays at most $16q$, as
+does a pair with $s\ge1$ on each block since there are at most
+$q+1$ levels. In the remaining case the extreme levels are at most
+$2r-2$ and at least $2qp$, respectively. The block with $s=0$
+lies in $[r,qp-1]^2$ and misses both. The other block contributes
+at most two sites on them combined. Indeed, the lower extreme
+has $i+j\le1$ and the upper extreme has the same property after
+a half-turn. If both occur in this block, their index sums are
+$2q$ apart, forcing opposite corners with one site each.
+The intermediate $q-1$ levels add at most $2(q-1)$ sites.
+Thus the pair again pays at most $16q$. Applying
+\eqref{tangent} gives the same bound.
+
+These estimates give $7M\le 8n+O(q+1)$ in the nonconic case
+below the board side. Since $p$ grows, $(q+1)/n=o(1)$ here.
+Together with the other cases this proves Corollary~\ref{gridcor}.

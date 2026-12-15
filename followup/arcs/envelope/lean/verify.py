@@ -1,0 +1,43 @@
+"""Fresh build of the envelope and grid lemmas and a kernel replay."""
+import os, re
+from pathlib import Path
+from shutil import copyfile
+from subprocess import run
+from tempfile import TemporaryDirectory
+
+root = Path(__file__).resolve().parent
+mods = ('ArcContact', 'ArcValuations', 'ArcGridPrice')
+
+
+def main():
+    with TemporaryDirectory(dir=root, prefix='build-') as d:
+        env = os.environ.copy()
+        env['LEAN_PATH'] = os.pathsep.join([d, *(
+            str(Path(v).resolve()) for v in env.get('LEAN_PATH', '').split(os.pathsep) if v and Path(v).resolve()!=root)])
+        env['LEAN_NUM_THREADS'] = '1'
+
+        def execute(*args):
+            proc = run(['lean', '-s', '65536', *args], cwd=d, env=env,
+                       text=True, encoding='utf-8', capture_output=True)
+            print(proc.stdout, end='', flush=True)
+            if proc.stderr:
+                print(proc.stderr, end='', flush=True)
+            proc.check_returncode()
+            return proc.stdout
+
+        for mod in (*mods, 'KernelReview'):
+            name = mod + '.lean'
+            if mod!='KernelReview' and re.search(r'\b(unsafe|axiom|native_decide|sorry|admit)\b',(root/name).read_text(encoding='utf8')):
+                raise RuntimeError('review proof source '+name)
+            copyfile(root / name, Path(d) / name)
+        execute('--version')
+        for mod in mods:
+            print('Checking', mod, flush=True)
+            execute('-o', mod + '.olean', mod + '.lean')
+        report = execute('--run', 'KernelReview.lean')
+        if report.count('Replayed PrimeArc.') != 26 or 'PASS kernel replay' not in report:
+            raise RuntimeError('incomplete audit')
+
+
+if __name__ == '__main__':
+    main()

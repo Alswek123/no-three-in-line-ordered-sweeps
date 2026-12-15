@@ -1,0 +1,32 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking ArcContact
+Checking ArcValuations
+Checking ArcGridPrice
+Local modules 3, kernel declarations 87, unsafe/partial compiler auxiliaries skipped 15
+Replayed PrimeArc.hessian_chart, axioms #[propext, Quot.sound]
+Replayed PrimeArc.polar_derivative, axioms #[propext, Quot.sound]
+Replayed PrimeArc.restriction_jet, axioms #[propext, Quot.sound]
+Replayed PrimeArc.quotient_jet, axioms #[propext, Quot.sound]
+Replayed PrimeArc.polar_along, axioms #[propext, Quot.sound]
+Replayed PrimeArc.double_contact, axioms #[propext, Classical.choice, Quot.sound]
+Replayed PrimeArc.branch_relation, axioms #[propext, Classical.choice, Quot.sound]
+Replayed PrimeArc.cusp, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PrimeArc.local_estimate, axioms #[propext, Classical.choice, Quot.sound]
+Replayed PrimeArc.combine, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PrimeArc.no_high_degree, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PrimeArc.threshold, axioms #[Classical.choice, propext, Quot.sound]
+Replayed PrimeArc.Grid.above, axioms #[propext, Quot.sound]
+Replayed PrimeArc.Grid.one_big, axioms #[propext, Quot.sound]
+Replayed PrimeArc.Grid.one_repeat, axioms #[propext, Quot.sound]
+Replayed PrimeArc.Grid.one_moment, axioms #[propext, Classical.choice, Quot.sound]
+Replayed PrimeArc.Grid.one_injective, axioms #[propext, Quot.sound]
+Replayed PrimeArc.Grid.price_bound, axioms #[propext, Quot.sound]
+Replayed PrimeArc.Grid.single, axioms #[Classical.choice, propext, Quot.sound]
+Replayed PrimeArc.Grid.pair, axioms #[Classical.choice, propext, Quot.sound]
+Replayed PrimeArc.Grid.two_injective, axioms #[propext, Quot.sound]
+Replayed PrimeArc.Grid.two_big, axioms #[propext, Quot.sound]
+Replayed PrimeArc.Grid.two_small, axioms #[propext, Quot.sound]
+Replayed PrimeArc.Grid.rectangle_identity, axioms #[propext, Quot.sound]
+Replayed PrimeArc.Grid.square_identity, axioms #[propext, Quot.sound]
+Replayed PrimeArc.Grid.long_count, axioms #[propext, Classical.choice, Quot.sound]
+PASS kernel replay of contact algebra, numerical branch implications and grid prices

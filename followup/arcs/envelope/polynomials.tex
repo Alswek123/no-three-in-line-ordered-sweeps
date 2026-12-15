@@ -1,0 +1,170 @@
+\parttitle{The envelope and its normalization}\label{envelope}
+
+The next construction is the classical envelope of an arc.
+We give the details because its normalization affects a later
+coefficient. See \cite[\S5.1]{torres} for the usual envelope
+theorem and its use in bounds for arcs.
+
+Write $v_i$ for fixed nonzero column representatives of the $N$
+arc points. Set $X=(X_0,X_1,X_2)^t$ in the dual plane, and use
+\[
+ L_i=v_i^tX,\qquad F=\prod_iL_i,\qquad H_i=F/L_i,\qquad
+ k=p+2-N,\qquad d=2k.
+\]
+An arc has at most $p+1$ points for odd $p$. The $p+1$ lines
+on one point give $N\le p+2$. At equality every line meeting the
+arc would be a secant. The pencil at an outside point would
+partition an odd number of points into pairs. Thus $k\ge1$.
+Throughout the proof the size assumption gives
+\begin{equation}\label{ranges}
+                N>3d-6,\qquad N>d,\qquad 2d<p .
+\end{equation}
+
+Let $\Phi(X)=(X_0^p,X_1^p,X_2^p)^t$. On $L_i=0$ define $f_i$ by
+\begin{equation}\label{f}
+              H_i f_i v_i=\Phi(X)\times X .
+\end{equation}
+In determinant-one coordinates over $\F_p$ with first coordinate
+$x=L_i$, the remaining binary form on the right is $y^p z-yz^p$.
+Indeed, under $X'=AX$ the cross product transforms by $A^{-t}$
+when $\det A=1$. The form splits into all $p+1$ rational points of
+the line, each simple. The divisor $H_i$ on the line removes
+the $N-1$ distinct crossings with other $L_j$. Thus $f_i$ is a
+form of degree $k$ whose roots are the $k$ tangents at $v_i$
+in the original plane. We call the corresponding dual points
+\emph{contacts}. None is on another $L_j$.
+
+\sub{The signs at crossings}
+At $P=v_i\times v_j$ take a vector $Y$ with $L_i(Y)=0$ and
+$L_j(Y)=1$. The coefficient of $t$ on the right of \eqref{f} at
+$P+tY$ is $P\times Y=-v_i$. The analogous coefficient on the
+other line, keeping the very same $P$ and interchanging the two
+conditions on $Y$, is $v_j$. The other factors of $H_i,H_j$
+agree and are nonzero there. Consequently
+\[
+                        f_i(P)=-f_j(P)\ne0.
+\]
+
+\sub{Gluing}
+Forms of a fixed degree $e\ge0$ on the lines $L_i$, agreeing at
+crossings, extend to a plane form. Add the lines successively.
+On the next line the discrepancy is divisible by the product of
+the previous line equations restricted there, since their zeros
+are distinct. If the degree of this product exceeds $e$, the
+discrepancy vanishes. Otherwise extend the quotient off this line
+and add it times the product to the current form. The extension is
+unique if $N>e$.
+
+We obtain a form $G$ of degree $d$ over $\F_p$ satisfying
+\begin{equation}\label{square}
+                          G|_{L_i}= f_i^2 .
+\end{equation}
+The form is not a square even up to a scalar over $\kbar$. A
+square root would restrict to a constant sign times $f_i$ on
+each line, with those signs opposite for every pair, impossible
+on three lines. Each geometric component has multiplicity at
+most two by \eqref{square}. Hence some absolutely irreducible
+component occurs once. We will use such a component without
+needing irreducibility or smoothness of the whole envelope.
+
+\parttitle{A Frobenius derivative and a Hessian identity}\label{identity}
+
+For homogeneous polynomials in the dual coordinates put
+\[
+              \dd=\Phi(X)^t\grad,\qquad Q=\sum_i L_i^{p-1}.
+\]
+This derivation respects every ideal $(L_i)$ since
+$\dd L_i=L_i^p$. In particular it acts on restrictions to
+rational lines. We also have $\dd F=QF$.
+
+\begin{lem}\label{Blemma}
+There is a form $B$ of degree $3d/2-3$ satisfying
+\begin{equation}\label{B}
+                      \dd G+2QG=F B .
+\end{equation}
+\end{lem}
+\begin{proof}
+On $L_i$, the binary form $y^p z-yz^p$ is killed by
+$y^p\partial_y+z^p\partial_z$. Hence
+$\dd(H_i^2G)|_{L_i}=0$ by \eqref{f} and \eqref{square}.
+But $\dd H_i=H_i(Q-L_i^{p-1})$. Cancelling the nonzero
+restriction of $H_i^2$ proves the numerator vanishes on the
+line. The lines are distinct, so their product divides the
+numerator. The degree is $d+p-1-N=3d/2-3$.
+\end{proof}
+
+Let $\Hess G$ denote the determinant of the three by three
+matrix of homogeneous second derivatives.
+
+\begin{prop}\label{Hlemma}
+Under \eqref{ranges},
+\begin{equation}\label{H}
+                 G\ \mid\ R=\Hess G+2(d-1)^2 B^2 .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Fix any contact on $L_i$. Use determinant-one coordinates
+$(x,y,z)$ over $\F_p$ with $x=L_i$ and the contact $P=(0,0,1)$.
+Such coordinates follow by choosing the other two rows of the
+matrix and scaling one. The derivation commutes with the change
+of coordinates, and the Hessian determinant is unchanged. Use
+lower-case $g$ for the dehomogenization of $G$ in $z=1$. The
+other forms retain their names in this chart. Write
+\[
+       h(y)=H_i(0,y),\qquad a(y)=g_x(0,y),\qquad h(0)\ne0.
+\]
+Then
+\begin{equation}\label{contact}
+          g(0,y)=(y^p-y)^2/h(y)^2,\qquad
+          Q(0,y)=N-1-y\,h'(0)/h(0)+O(y^2).
+\end{equation}
+Here and below $O(y^j)$ means divisibility by $y^j$ in the
+local power series. For the second formula use
+$L_j(P)^{p-1}=1$ for $j\ne i$ and differentiate those powers.
+All numerical coefficients are read in the ground field.
+
+In the affine chart, \eqref{B} is
+\[
+   (d+2Q)g+(x^p-x)g_x+(y^p-y)g_y=x H_i B .
+\]
+Differentiate in $x$ and restrict to $x=0$. The term $2Q_x g$
+is $O(y^2)$ by \eqref{contact}. Since $d+2N-3=1$ in $\F_p$,
+\begin{align*}
+  h(y) B(0,y)
+    &= (d-1+2Q(0,y))a(y)+(y^p-y)a'(y)+O(y^2)\\
+    &= a(0)-2y\,a(0)h'(0)/h(0)+O(y^2).
+\end{align*}
+The linear term involving $a'(0)$ cancels. Suppressing evaluation
+at zero, this gives
+\begin{equation}\label{Bjets}
+               hB=a,\qquad h B_y=-3h' B.
+\end{equation}
+
+Put
+\[
+      W(g)=g_x^2 g_{yy}-2g_xg_y g_{xy}+g_y^2g_{xx}.
+\]
+Using the two coordinate vectors and the homogeneous position
+vector as a determinant-one basis gives, by Euler's identity,
+\begin{equation}\label{Hchart}
+  \Hess G=d(d-1)g(g_{xx}g_{yy}-g_{xy}^2)-(d-1)^2 W(g).
+\end{equation}
+At $P$ we have $g=g_y=0$, $g_{yy}=2/h^2$ and
+$g_{yyy}=-12 h'/h^3$. The terms involving $g_{xy}$ in
+$\partial_y W(g)$ cancel at $P$. Thus \eqref{Bjets} gives
+\[
+       W(g)(P)=2B(P)^2,\qquad
+       \partial_y W(g)(P)=-12a^2 h'/h^3=4B(P)B_y(P).
+\]
+No division by $a$ was made. By \eqref{Hchart}, $R$ restricts
+to a form with a double zero at every contact, including singular
+ones.
+
+It follows that $G|_{L_i}$ divides $R|_{L_i}$ on every line.
+If $d=2$ then $R$ is constant and vanishes. Otherwise the
+quotients have degree $2d-6$, and agree at crossings since
+$G$ is nonzero there. Glue them to a form $T$ as in
+\sref{envelope}. Then $R-GT$ is divisible by $F$ and has degree
+$3d-6<N$. It is zero. This proves \eqref{H}.
+\end{proof}

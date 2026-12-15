@@ -1,0 +1,158 @@
+\parttitle{Orders on a component}\label{branch}
+
+Take a geometric component $C$ of $G$ occurring once, of degree
+$m$. First suppose $m\ge3$. Let $\C$ be its smooth projective
+normalization over $\kbar$, of genus $g_C$, and put $K=2g_C-2$.
+The pullback of a line gives a line bundle $\mathcal L$ of degree
+$m$. We use that a nonzero section has zero divisor of degree
+equal to the degree of its bundle, and that the canonical bundle
+$\omega$ has degree $K$. All orders below are on $\C$.
+In particular two branches with the same plane image are counted
+separately. References for the curve conventions are
+\cite[\S\S1--2]{torres} and \cite[Ch.~IV]{hartshorne}.
+
+\sub{Coordinates}
+Write $P$ for the vector of coordinate sections in a local
+trivialization of $\mathcal L$, with no common zero, and use a
+uniformizer $t$. A prime on $P$ means $d/dt$. At a given branch
+we can use determinant-one coordinates over $\kbar$ and an affine
+chart to write
+\begin{equation}\label{ab}
+      P=(x,y,1)^t,\qquad x=t^a,\qquad y=\lambda t^b+\cdots,
+      \qquad 1\le a<b\le m,\qquad\lambda\ne0.
+\end{equation}
+Indeed $a$ is the order of a general line through the image and
+$b$ the order of the tangent to this branch. The bounds follow by
+intersection with lines. Since $a<p$, extracting an $a$th root
+of a unit in the completed local ring permits the chosen parameter.
+
+The vector $\Phi(P)$ is always computed in the original rational
+coordinates, then transformed by the same linear map as $P$.
+In particular, after a change over $\kbar$, taking $p$th powers
+of the \emph{new} coordinates would in general give a different
+vector. In the chart \eqref{ab} the transformed vector has the form
+\[
+                (c_0,c_1,c_2)^t+O(t^{pa}).
+\]
+If the plane image is rational, then $c_0=c_1=0$ and $c_2\ne0$.
+If it is nonrational, $(c_0,c_1)\ne(0,0)$.
+
+\sub{Three local functions}
+Generically both $P$ and $P'$ are orthogonal to $\grad G(P)$
+by homogeneity and differentiation. Thus
+\[
+ \grad G(P)=h(P\times P'),\qquad
+ w=\det(P,P',P''),\qquad V=\det(P,P',\Phi(P)).
+\]
+Here $h$ is a rational multiplier in the chosen coordinates.
+It is not identically zero since $C$ is simple in $G$ and its
+irreducible equation has a nonzero gradient at the generic point.
+Use the following notation for orders at each branch,
+\[
+           u=\ord F(P),\qquad H=\ord h,\qquad
+           W=\ord w,\qquad v=\ord V .
+\]
+The capital $W$ without argument will only denote the order.
+In \eqref{ab}, $w=x'y''-y'x''$ has leading coefficient
+$ab(b-a)\lambda$, so $W=a+b-3$. All coefficients here are
+nonzero because $m<p$. The orders are independent of choices of
+coordinates, local lift and uniformizer. Equivalently one can keep
+the rational coordinates throughout when defining the sections.
+
+\begin{lem}\label{degrees}
+At every branch $0\le u\le2$, with $u>0$ only above a rational
+contact. We have $H\ge(a-1)(b-1)$. The sums over the normalization are
+\begin{equation}\label{sums}
+ \sum u=Nm,\qquad
+ \sum H=m(d-3)-K,\qquad
+ \sum W=3m+3K .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Only one $L_i$ can vanish at a point of $G$, and its local
+intersection multiplicity with the full curve there is two by
+\eqref{square}. Each branch order is at most this multiplicity.
+Hence $u$ is $0$, $a$ or $b$, and at most two. The product $F$
+has degree $N$ and no common component with $G$.
+
+To check $H$ even at singular points, write $g$ for the local
+affine equation of the \emph{full} envelope. We have $h=g_y/x'$.
+In $\kbar[[t]][Y]$, all $y(\zeta t)$ with $\zeta^a=1$ are roots
+of $g(t^a,Y)$. They are distinct. Otherwise a nonidentity
+substitution $t\mapsto\zeta t$ would fix both $x(t)$ and $y(t)$,
+hence every rational function on $C$. This would fix the dense
+function field in its completion and thus $t$ itself. The product
+of the monic linear factors divides the polynomial over
+$\kbar[[t]]$ by monic division. On differentiation in $Y$ and
+evaluation at $y(t)$ there are $a-1$ root differences, each of
+order at least $b$. Since $x'$ has order $a-1$, this proves the
+claimed lower bound on $H$.
+
+Finally $P\times P'$ is a vector of sections of
+$\mathcal L^2\otimes\omega$. Multiplying the local lift $P$
+by a unit introduces an extra derivative term proportional to
+$P$, which drops out. Likewise $w$ is a section of
+$\mathcal L^3\otimes\omega^3$ by triangularity of the derivative
+transformation. The gradient has degree $d-1$, so $h$ is a
+section of $\mathcal L^{d-3}\otimes\omega^{-1}$. Taking degrees
+gives \eqref{sums}.
+\end{proof}
+
+\begin{lem}\label{rigid}
+We have $W\le H$ on every branch. If $W>0$ and the plane image
+is nonrational, its Frobenius image lies on the branch tangent.
+A branch of orders $(2,3)$ above a contact is impossible.
+\end{lem}
+
+\begin{proof}
+Equations \eqref{B}, \eqref{H} and \eqref{Hchart} hold on $C$.
+There $FB=hV$, and $W(g)=2B^2$ since $d-1$ is nonzero.
+Differentiating $g(x(t),y(t))=0$ twice and using
+$(g_x,g_y)=h(-y',x')$ gives $W(g)=-h^3w$. It follows that
+\begin{equation}\label{branch-id}
+             2 V^2=-h F(P)^2 w,\qquad
+             2v=2u+H+W .
+\end{equation}
+All cancellations are of nonzero rational functions, so zeros of
+$h$ at exceptional branches cause no exception. In particular $V$
+is nonzero as a rational section.
+
+If the image is rational then $v=a+b-1$, since the leading term
+is $c_2(xy'-yx')$. Terms involving $O(t^{pa})$ have strictly higher
+order by $b<p$. Hence $H=a+b+1-2u\ge W$. For a nonrational
+image, $u=0$ and $v=a-1$ when $c_1\ne0$, or $v=b-1$ otherwise.
+The first case gives $H=a-b+1\le0$. By Lemma~\ref{degrees}
+this forces $a=1,b=2$. Thus $W>0$ forces $c_1=0$, precisely
+the tangent condition. In this case $H=b-a+1$, which gives
+$H\ge W$ when $a=1$. For $a\ge2$ use
+$(a-1)(b-1)-W=(a-2)(b-2)\ge0$.
+
+It remains to exclude $(a,b)=(2,3)$ above a contact. The branch
+uses the full local intersection multiplicity two with $L_i$.
+It is the only branch of the full envelope at this point. Its
+tangent is rational, being unique. It differs from $L_i$, which
+has order two. We may take determinant-one coordinates over
+$\F_p$ with $x=L_i$, tangent $y=0$, and contact $(0,0,1)$.
+Write $H_0=H_i(0,0)\ne0$. In the expansion of $g$ with weights
+$2,3$ on $x,y$, \eqref{contact} gives coefficient $H_0^{-2}$
+at $y^2$. Substituting $x=t^2$, $y=\lambda t^3+\cdots$ shows
+that all terms of weight below six vanish, since those weights
+have at most one monomial each. The terms of weight six give
+\[
+                   H_0^{-2}(y^2-\lambda^2 x^3).
+\]
+Consequently
+\[
+ h\sim\lambda t^2/H_0^2,\qquad F(P)\sim H_0t^2,\qquad
+ V\sim\lambda t^4,\qquad w\sim6\lambda t^2,
+\]
+where $\sim$ denotes the initial term. The coefficients of $t^8$
+in \eqref{branch-id} would say $2\lambda^2=-6\lambda^2$, impossible
+in our characteristic.
+\end{proof}
+
+Summing $W\le H$ using \eqref{sums} gives the genus restriction
+\begin{equation}\label{genus}
+                         4K\le m(d-6).
+\end{equation}

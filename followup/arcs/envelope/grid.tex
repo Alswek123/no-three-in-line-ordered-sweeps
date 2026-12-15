@@ -1,0 +1,206 @@
+\parttitle{An application to one colour of an integer square}\label{grid}
+
+For a set $S\subseteq\{0,\ldots,n-1\}^2$ put $M=|S|$. Suppose
+$x+y$ has fixed parity on $S$ and every real line contains at most
+two sites of $S$. We examine constructions in which reduction
+modulo a prime, followed by removal of duplicates, gives an arc.
+
+\begin{cor}\label{gridcor}
+Let $p\le 4n/3$ be an odd prime tending to infinity. If the set
+of \emph{distinct} residues of $S$ is an affine arc over $\F_p$,
+then uniformly
+\[
+                         M\le(8/7+o(1))n .
+\]
+\end{cor}
+
+The constant $8/7=1.142857\ldots$ is smaller than the proposed
+lower coefficient $1.147032711$ in the
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/ab7b02f4ac38369b7f85ba27da43a180c028a1c9/followup/mono}{ordered-sweep draft}.
+Thus the extra field condition restricts a particular construction
+method. The condition is absent from
+\cite[Conjecture 2]{prellberg}. The argument below only needs
+capacity two on the four families of levels $x,y,x+y,x-y$ over
+the integers. We include the block estimates to make the
+application independent of the sweep.
+
+\sub{Residues on a conic}
+If all residues are on a nonsingular conic, then $M\le n+o(n)$
+in our range. Here is a proof. Choose one of the four forms $t$
+whose fibre direction misses the conic at infinity. At least two
+such choices are available. Complete it to linear coordinates
+over $\F_p$. After completing the square, the conic equation is
+$z^2=D(t)$ with nondegenerate homogenized binary quadratic $D$.
+The possible levels have field values with $D(t)$ a square,
+including zero. Integer levels on one colour form a progression
+of length at most $n$ and step one or two. Each occupied level
+carries at most two sites.
+
+For clarity, the count of such field values in a progression of
+length $l$ is
+\begin{equation}\label{conic-est}
+       l/2+O(l/p+p^{3/4}\log p+1).
+\end{equation}
+To see this, let $\chi$ be the quadratic character, extended by
+zero. The indicator is $(1+\chi(D(t))+\mathbf1_{D(t)=0})/2$.
+A complete period has character sum $O(1)$, by linearity of the
+argument when $D$ has degree one, or by counting
+$z^2=t^2-c$ with $c\ne0$ via $(t-z)(t+z)=c$ when $D$ has degree two.
+For a nonzero additive frequency the linear case uses the ordinary
+Gauss sum of magnitude $\sqrt p$. In the quadratic case the
+character sum, up to constants of modulus one, is
+\[
+ K(a,b)=\sum_{u\ne0}\exp(2\pi i(au+b/u)/p),\qquad ab\ne0 .
+\]
+Indeed translate and scale the argument to $\chi(t^2-c)$,
+replace the character by the count of $z$ minus one and
+use $2t=u+c/u$. Here $a,b,u$ are read in the prime field.
+
+By orthogonality $\sum_{a,b}|K(a,b)|^4$ is $p^2$ times the number
+of quadruples with both sums and reciprocal sums equal. A
+nonzero sum and the reciprocal sum determine the product, hence
+at most two ordered representations. The zero-sum pairs contribute
+$(p-1)^2$ quadruples. Thus this moment is $O(p^4)$. Scaling $u$
+gives $p-1$ equal terms in absolute value when $ab\ne0$, proving
+$K(a,b)=O(p^{3/4})$. For an incomplete period the geometric sum
+bound gives $O(\log p)$ for the sum of absolute normalized Fourier
+coefficients of the progression indicator. This proves
+\eqref{conic-est}. Since $p\le4n/3$ the error is $o(n)$ uniformly.
+
+\sub{Notation for the other case}
+Write $R$ for the residue arc, $N=|R|$, $P_0=p+2$. By
+Theorem~\ref{main} we may now assume
+\begin{equation}\label{newN}
+                       N\le6(p+1)/7\le 6P_0/7.
+\end{equation}
+For $p\ge n$, reduction is injective, giving the corollary at once.
+Otherwise put $n=qp+r$, $q\ge1$, $0\le r<p$. The sites above
+$(a,b)\in R$, represented in $[0,p)^2$, lie in a \emph{block}
+\[
+            (a+ip,b+jp),\qquad
+            0\le i<q+X,\quad 0\le j<q+Y ,
+\]
+where $X=\mathbf1_{a<r}$ and $Y=\mathbf1_{b<r}$. The load of this
+block is denoted by $\ell$. Its used index pairs have fixed
+parity of $i+j$ since $p$ is odd. They have the four line capacities
+in the index coordinates.
+
+Each of the four projections groups the blocks into singles
+and pairs according to their field value. For a projection with
+a pair, the number $t$ of singles satisfies
+\begin{equation}\label{tangent}
+                         t\le 2(P_0-N).
+\end{equation}
+Indeed an outside point of the projective plane on a secant has
+at most this many tangents through it. Restrict the envelope to
+the dual line corresponding to the point. A secant gives a nonzero
+value and every tangent a root. For this use of the envelope, only
+existence in \eqref{square} is needed, valid for every arc of
+size at least three. Smaller sets satisfy the bound directly.
+Apply this to the point at infinity of the fibre direction.
+
+If two projections are injective, the two corresponding points
+at infinity can be added to the arc. Each other point at infinity
+then lies on a secant, so \eqref{tangent} holds for the other
+projections even if they are injective. Reflection $y\mapsto n-1-y$
+interchanges the diagonal families and preserves the problem,
+including the sizes of the residue blocks.
+
+\sub{One period}
+Let $q=1$. Each load is one or two. Put $D=M-N$. A double block
+has $a,b<r$ and uses the two sites of either equal sum or equal
+difference. Each of these types has at most $r$ blocks, since its
+saturated integer levels are distinct, have one parity and range
+over at most $2r-1$ consecutive integers if $r>0$.
+If $2r\ge p$ use $M\le2N\le12P_0/7$.
+
+For $2r<p$, suppose first that there is a repeated field diagonal,
+say the difference. Each double block sharing an exact difference
+saturates its level $a-b$. No other integer level for that field
+difference and parity is possible, since it would be at distance
+at least $2p$ and $|a-b|\le r-1$. Such a block is a singleton.
+By \eqref{tangent},
+\[
+             M\le \min\{N+2r,\ 2P_0-N+r,\ 2N\}.
+\]
+Take the average with weights $2/7,4/7,1/7$, respectively.
+
+If both field diagonals are injective, the $D$ double residues
+in the $r$ by $r$ square have axial capacities two and diagonal
+capacities one. Set $U=a+b+1-r$ and $V=a-b$. Over these residues,
+\[
+          (D^3-D)/6 \le \sum(U^2+V^2) \le 2r(r^2-1)/3.
+\]
+Indeed the minimum second moment of $D$ real numbers spaced by
+at least one is $(D^3-D)/12$ by centring and pairwise differences.
+For the upper bound use
+$U^2+V^2=2(a-(r-1)/2)^2+2(b-(r-1)/2)^2$.
+Since $D\le2r$, this gives $D\le 8r/5$.
+Use $M\le N+8r/5$ with weight $30/43$ and $M\le2N$ with weight
+$13/43$. By \eqref{newN} their average is at most
+$48(P_0+r)/43$.
+
+\sub{Two periods}
+Let $q=2$. Pad each index block to a three by three square.
+Even parity allows the four corners and the centre. Taking the
+centre excludes taking any two opposite corners together.
+Odd parity allows the four edge midpoints. Thus $\ell\le4$.
+
+First suppose both field diagonals are injective. Charge each
+axis of a block $w=\max(2\ell-5,-1)$. Then $4\ell\le10+2w$.
+On an axis a short group has two physical levels and a long group
+has three. A short pair has load at most four and pays at most
+zero, a long pair has load at most six and pays at most two.
+A short single has load at most three by parity and pays at
+most one. A long single pays at most three. By \eqref{tangent}
+for the axes and \eqref{newN} we get
+\[
+           4M\le10N+4r+4(P_0-N)\le64P_0/7+4r .
+\]
+
+Now choose a repeated diagonal, again taken to be the difference.
+For a field value the physical levels of the correct parity are
+spaced by $2p$ in $[-n+1,n-1]$. There are at most three, so
+pair loads are at most six. Thus
+\[
+              M\le 3N+t\le N+2P_0\le20P_0/7 ,
+\]
+which suffices for $2r\ge p$.
+
+For $2r<p$, we give a separate price. On each axis record the
+three occupancies in order, padding with zero. The price $T$
+is unchanged by reversal, and unlisted profiles cost zero.
+\[
+\begin{array}{c|ccccc}
+ \text{profile}&101&102&111&121&202\\ \hline
+ T&2&4&2&3&5
+\end{array}
+\]
+Two profiles belonging to the same axis value have coordinatewise
+sum at most two. The table gives combined price at most five.
+Short values have zero price. Thus the two axes together cost
+at most $10r$.
+
+For each block in a field difference group with at most two
+levels set $J=5(\ell-2)$. If there are three, they have the form
+$c-2p,c,c+2p$ with $|c|<r$. Put $J=6(e-1)$ where $e$ is the load
+on the middle level in this block. A pair pays at most zero by
+capacity, a single at most ten. We check
+\begin{equation}\label{block}
+                     9\ell\le20+T_x+T_y+J .
+\end{equation}
+At load three at least one profile is $111$ or the sites are
+three corners, giving $T_x+T_y\ge2$. Load four gives at least
+six. This proves \eqref{block} when $J=5(\ell-2)$, and also in
+the three-level case when $\ell\le e+1$ since $e\le2$.
+
+For three levels a block has at most one site on either outer
+level. On such a level the possible $x$ values lie in an interval
+of at most $r+|c|<2r<p$ integers. Hence if $\ell>e+1$, both outer
+levels occur and the two index differences are four apart. The
+corners $(0,2),(2,0)$ are forced and the centre excluded. The
+price sums at loads $2,3,4$ are $4,8,10$, respectively, as needed.
+Summing \eqref{block} gives
+$9M\le20N+10r+10t\le20P_0+10r$.
+
+\input{long.tex}

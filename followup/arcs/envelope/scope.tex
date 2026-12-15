@@ -1,0 +1,59 @@
+\parttitle{Scope and reproducible checks}\label{scope}
+
+\sub{Why the field matters}
+For a general finite field of odd order $q$ the envelope calculation
+through Proposition~\ref{Hlemma} still works with $p$ replaced by $q$
+in the powers and degrees. The scalars are read in the given
+characteristic. Cancelling $(d-1)^2$, computing derivative orders,
+and making the conic determinant nonzero are separate steps.
+The condition $2m<p$ in Lemma~\ref{nonzero} is a bound by the
+\emph{characteristic}.
+
+For example, take the classical cyclic arc of size $43$ over
+$\F_{49}$, of the type described in \cite[\S5]{torres}. Here
+$7\cdot43>6\cdot50$ and $d=16$. This arc is not on a conic.
+The accompanying \texttt{extension.py} constructs a Singer
+subgroup orbit over $\F_7[i]$, $i^2=-1$, using a cubic extension.
+It checks every triple determinant and verifies rank six for the
+quadratic evaluation matrix. It also verifies the quotient
+and Hessian identities with $q=49$. This tests a case where the
+algebraic identities hold but the prime-field conclusion fails.
+
+\sub{Finite checks}
+The script \texttt{check.py} constructs $G$ by polynomial
+interpolation, computes $B$ by division and checks exact
+divisibility of each restriction $R|_{L_i}$ by $f_i^2$.
+It then constructs $T$ and checks the residual equation
+\[
+                        R=GT+FJ .
+\]
+The degree restriction forces $J=0$ in the proof. The examples
+also include smaller nonconic arcs outside the restriction, where
+$J$ can be nonzero. These calculations test normalization and
+signs. They do not establish an assertion for every prime.
+
+\sub{A numerical cross-check of the threshold}
+As a check on the constants, the only two estimates needed after
+the contact calculation and the conic determinant bound are
+\[
+           4K\le m(d-6),\qquad 5Nm\le 4mp+2m+2K .
+\]
+The first saves a factor in the genus term. The second uses the
+additional $3W$ in \eqref{lower} at exceptional branches. Combining
+them excludes a component of degree at least three already when
+$6N>5p+1$, provided the curvature identity is available. It is
+the polynomial gluing in Proposition~\ref{Hlemma} that requires
+$7N>6(p+1)$. At equality that argument could leave a constant
+multiple of $F$ in $R-GT$.
+
+\sub{Formal scope}
+The accompanying Lean files check algebraic implications of the
+contact and branch calculations and the passage from branch
+inequalities and degree sums to the final numerical contradiction.
+The geometric construction of the envelope, the realization of
+these quantities on a normalization, and the properties of the
+determinants are mathematical inputs to these checks.
+Theorem~\ref{main} has not been fully formalized.
+Independent review is requested, particularly of the derivative
+in Proposition~\ref{Hlemma}, the orders at exceptional branches
+in Lemma~\ref{rigid}, and the use of the first row of \eqref{det}.

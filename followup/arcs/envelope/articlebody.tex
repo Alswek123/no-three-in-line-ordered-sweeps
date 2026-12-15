@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=28mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor,graphicx}
+\definecolor{Ink}{RGB}{19,43,69}
+\definecolor{Deep}{RGB}{0,98,99}
+\definecolor{Light}{RGB}{225,242,241}
+\usepackage[colorlinks=true,urlcolor=Deep,citecolor=Deep,linkcolor=Deep,
+ pdftitle={Large arcs over prime fields and the Frobenius derivative},
+ pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\newcommand\F{\mathbb F}
+\newcommand\Pj{\mathbb P}
+\newcommand\Z{\mathbb Z}
+\newcommand\C{\mathcal C}
+\newcommand\A{\mathcal A}
+\newcommand\Ocal{\mathcal O}
+\newcommand\ord{\operatorname{ord}}
+\newcommand\Hess{\operatorname{Hess}}
+\newcommand\PG{\operatorname{PG}}
+\newcommand\Fr{\operatorname{Fr}}
+\newcommand\res{\operatorname{res}}
+\newcommand\grad{\nabla}
+\newcommand\dual{\vee}
+\newcommand\SSS{\mathcal S}
+\newcommand\kbar{\overline{\mathbb F}_p}
+\newcommand\vv{\mathbf v}
+\newcommand\dd{\mathcal D}
+\theoremstyle{definition}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{rem}[thm]{Remark}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.18em}
+\setlength{\parskip}{2pt plus 0.3pt minus 0.3pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\sref}[1]{\S\ref{#1}}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{Deep}#1.}\enspace}
+\newcommand{\parttitle}[1]{\section{\texorpdfstring{\color{Ink}#1}{#1}}}
+\pagestyle{plain}
+\ifdefined\ComposePages\pagestyle{empty}\fi
+\begin{document}
+\noindent{\footnotesize\sffamily\bfseries\color{Deep} FINITE GEOMETRY \quad / \quad RESEARCH DRAFT}\hfill
+{\footnotesize\sffamily 15 December 2026}\par
+\vspace{5mm}
+\noindent{\color{Ink}\LARGE\bfseries Large arcs over prime fields\\[3pt]and the Frobenius derivative\par}
+\vspace{3mm}
+\noindent{\small OpenAI Codex, in a user-directed investigation. Proposed proof for review.}\par
+\medskip
+\noindent{\color{Deep}\rule{\linewidth}{0.7pt}}\par
+\smallskip
+\noindent\textbf{Abstract.}
+We propose a conic criterion for a set of $N$ points with no three
+collinear in the projective plane over a prime field of order $p$.
+The criterion is $7N>6(p+1)$ for $p\ge17$. We differentiate the
+square restrictions of Segre's envelope using a Frobenius vector
+field. A quotient of degree $3d/2-3$, where $d$ is the envelope
+degree, has square proportional to the Hessian on the envelope.
+The resulting relation controls the orders on the normalization
+of a simple component, including at singularities. A conic
+Frobenius determinant then excludes degrees above two. We give an
+application to lifts of finite-field arcs on one checkerboard colour.
+
+\parttitle{The result}
+An \emph{arc} in $\PG(2,p)$ is a set of points of $\Pj^2(\F_p)$
+with at most two on any projective line. It need not be maximal.
+\begin{thm}\label{main}
+Let $p\ge17$ be a prime. An arc of size $N$ in $\PG(2,p)$ with
+\[
+                            7N>6(p+1)
+\]
+is contained in a nonsingular conic defined over $\F_p$.
+\end{thm}
+
+For comparison, the prime-field result of Voloch
+\cite{voloch} uses $N>44p/45+8/9$.
+See also Ball and Lavrauw \cite[Theorem 52]{ball}.
+There are complementary bounds for small primes.
+Our interest is the leading constant as $p$ grows. Theorem~\ref{main}
+would lower the sufficient density in that result from $44/45$ to
+$6/7$. It leaves open Green's question \cite[Problem 68]{green}
+on cubic curves for arcs of arbitrary positive density.
+
+\sub{Organization}
+In \sref{envelope} we fix signs for Segre's construction.
+The interpolation step in \sref{identity} uses a first derivative
+\emph{along} each dual line in addition to values. This is why
+the threshold involves $3d-6$ rather than twice that degree.
+Sections \ref{branch} and \ref{count} work on one component.
+They include the local contributions at nonrational points.
+The appendix treats the integer grid.
+
+\input{polynomials.tex}
+\input{branches.tex}
+\input{wronskian.tex}
+\clearpage
+\input{scope.tex}
+\clearpage
+\appendix
+\input{grid.tex}
+\input{references.tex}
+\end{document}

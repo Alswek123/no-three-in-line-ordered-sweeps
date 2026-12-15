@@ -12,6 +12,8 @@ The [reverse elimination construction](peeling/README.md) reaches the LP coeffic
 
 A [Lean-verified residue bound](modulus/README.md) treats any odd modulus up to the board size. It forces a linear loss from the LP bound for a modulus comparable to the board size when the number of occupied pairs is at most the modulus plus a sublinear error. The note includes [a Chinese guide](modulus/zh.md).
 
+A [proposed conic criterion for large arcs](../arcs/envelope/README.md) extends the $8/7+o(1)$ ceiling to every growing prime $p\le4n/3$ for which the distinct residues form a field arc. Its geometric proof is outside Lean. [中文导读](../arcs/envelope/zh.md).
+
 A [general prime-field arc bound](../arcs/mono.md) places a ceiling on a common family of constructions. For growing primes $p\le n$ it gives a coefficient at most $1.207064$. For $n\ge3p$ this falls to $8/7$, below the sweep bound in this note. A [new short-window proof](../arcs/repeated/README.md) extends that obstruction to every $n\ge p$ if either diagonal projection of the distinct residues has a pair. [中文导读](../arcs/repeated/zh.md).
 
 The [four-cycle argument](../arcs/curves/README.md) proposes a sharp coefficient of one when $p\le n$ grows and the residue arc lies, with $o(p)$ exceptions, on a polynomial of degree $o(p^{1/14})$. This geometric extension is outside Lean.

@@ -15,6 +15,8 @@ Take an $n$ by $n$ square grid. A legal set $S$ contains no three collinear site
 | One checkerboard colour, $n\ge p$ | $(1.207064+o(1))n$ | [Block argument](mono.md) |
 | One checkerboard colour, $n\ge3p$ | $(8/7+O(1/p))n$ | [Block argument](mono.md) |
 
+**New proposed theorem, 15 December.** A [Frobenius derivative of Segre's envelope](envelope/README.md) gives a conic criterion for $7N>6(p+1)$ with $p\ge17$ prime. The [12-page paper](envelope/Large-arcs.pdf) includes a checkerboard consequence extending the $8/7+o(1)$ bound to all growing primes $p\le4n/3$. The table above records the earlier results independent of this refinement. [Partial Lean checks](envelope/lean/README.md) · [中文导读](envelope/zh.md).
+
 [One repeated diagonal](repeated/README.md) is now sufficient for the $8/7+o(1)$ ceiling in **all** windows $p\le n$ on one colour. The two short windows improve further to $9/8$ and $17/15$. The [replay](lean/replay.txt) covers the energy bounds, small price tables and count implications, with the reduction to those hypotheses in the accompanying proof. [中文导读](repeated/zh.md)
 
 The asymptotic statements take $p\to\infty$ uniformly in the indicated windows. The last three rows have paper arguments and arithmetic checks outside Lean. None of these bounds applies to all no-three-in-line sets. For example, a legal set may reduce to three distinct collinear residues.

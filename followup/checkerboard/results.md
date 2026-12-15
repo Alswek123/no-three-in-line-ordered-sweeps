@@ -17,6 +17,8 @@ Here $\alpha=1.5768233968738\ldots$ is the middle root of $401z^3-1744z^2+2240z-
 
 **Sums of squares.** The [logarithmic-degree draft](../lifts/logsos/README.md) constructs pseudoexpectations for the all-direction problem on either colour. With fixed slack in the target $\alpha n$, the degree can grow proportionally to $\log n$. For $o(\log n)$ degrees, the normalized optimum tends to $\alpha$. The argument uses the bounded density for the checkerboard application. The new asymptotic argument is outside Lean.
 
+**All residue arcs up to four thirds of the side.** The appendix to a [new proposed conic criterion](../arcs/envelope/README.md) gives $(8/7+o(1))n$ on one colour for growing primes $p\le4n/3$ with distinct residues forming a field arc. The [12-page paper](../arcs/envelope/Large-arcs.pdf) and [partial formal checks](../arcs/envelope/lean/README.md) distinguish geometry on paper from checked algebra.
+
 **One repeated diagonal.** For growing primes $p\le n$ with the distinct residues forming an arc, the [short-window argument](../arcs/repeated/README.md) shows that matching the known sweep requires $n<3p$ and both diagonal projections of the residue arc injective. The [Lean replay](../arcs/lean/replay.txt) includes the price tables, cubic moments and numerical implications. The geometric reduction is on paper.
 
 **Arcs on curves.** The [separate finite-geometry paper](../arcs/curves/README.md) proposes a sharp asymptotic upper coefficient of one if the distinct residues form an arc modulo a growing prime $p\le n$ and satisfy an equation of degree $o(p^{1/14})$ with $o(p)$ exceptions. Neither the finite-field arc condition nor the equation is part of Conjecture 2. The geometric proof is outside Lean.
