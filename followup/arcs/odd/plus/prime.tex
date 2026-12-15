@@ -1,0 +1,108 @@
+\parttitle{Orders seventeen and nineteen}\label{primes}
+We give a short alternative to enumerating arcs in these two
+orders. The only finite table needed below concerns nonnegative
+integers with small explicit bounds. It can be checked with the
+accompanying \texttt{profiles.py}.
+
+\sub{Starting degree}
+Again $M=q+3$, so $M=20$ or $22$. The argument in
+Lemma~\ref{deg} actually saves
+$\sum_i\min(2h_i,\max(0,i-d))$ further dimensions when $k=1$,
+by taking the positive part of the entire bound $d-i+2h_i$
+on the $i$th loss. Here all $h_i\ge1$. Also $2J\le8(M-5)-2$
+since $M-5$ is odd and an odd contribution to $w$ requires an
+odd multiplicity. For $M=22$ take $d=14$, giving
+$C(14)+15>134\ge2J$. Thus $e\le14$ and
+$e(24-e)\le134$ implies $e\le8$.
+
+For $M=20$, $e\le14$ since $C(14)=120>118\ge2J$.
+Taking $d=13$ gives $C(13)+13=118$ even before exploiting a
+single $h_i\ge2$ placed last. Such an index exists if $2J=118$,
+so $e\le13$. Both $e=9$ and $e=13$ require $2J=118$ by
+\eqref{ineq}, and $10,11,12$ are impossible.
+At $2J=118$ we have $w=15$ and just one multiple point of odd
+multiplicity. The possible multisets of multiplicities are
+\begin{equation}\label{profiles9}
+           (3,4^7)\quad\hbox{or}\quad (3,4^4,6),
+\end{equation}
+where exponents denote repetitions. Indeed the contributions
+for multiplicities $3$ through $9$ are $1,2,4,6,9,12,16$ and
+at least twenty lines must be covered. For example the pattern
+$(3,4,6,6)$ covers at most nineteen. At least seventeen of the
+$h_i$ are at least two, and some $h_i\ge3$. Put eight such
+indices last, ending with the largest. For $d=12$ the saving
+is at least $1+2+3+4+4+4+4+6=28$, giving
+$C(12)+28>118$. Thus $e\le9$, with \eqref{profiles9} required
+at nine.
+
+\sub{Removing lines}
+For any inactive line $L$ we have $h_L\ge7$ by the first
+argument of Lemma~\ref{strip}. The original $G$ vanishes along
+$L$, so $U$ has multiplicity at least $s$ at each multiple
+point on $L$, by the order $2s-3$ on the $s$ incident lines.
+If $L$ occurs only once in $U$ then restriction of $U/L$
+gives $e-1\ge h_L$ plus the number of multiple points on $L$.
+This is impossible, since for $e=9$ at least two such points
+are needed. If it occurs exactly twice then $e-2\ge h_L$,
+leaving only $e=9$, $h_L=7$. But a point of multiplicity
+$s\ge4$ on $L$ then contributes at least $s-1$ to $U/L^2$
+instead of $s-2$. Indeed $2s-3>s$ so a nonzero leading term
+of degree $s$ would have to vanish in all $s$ directions,
+inconsistent with a doubled factor. Such a point exists by
+\eqref{profiles9}. Hence each inactive line occurs at least
+three times, and the same reduction as in Lemma~\ref{strip}
+applies.
+
+Three deletions would leave $d=0$, $k=-2$, hence an arc
+of size $q$. This possibility is excluded directly by
+\eqref{profiles9}. Each fourfold point
+must be on at least two inactive lines and
+each sixfold point on at least four. The latter is impossible,
+and three pairs of inactive lines cannot account for seven
+fourfold points.
+
+After two deletions $n=q+1$, $k=-1$, $d\le3$. The proof of
+\eqref{core} works unchanged for $k=-1$, taking degree $n-3$
+in the determinant step. There are only triple points, disjoint
+on the arrangement lines. Thus $2J=6t\le2n$, excluding $d=3$
+since $3(n-5)>2n$. Any arc is excluded by the conic argument
+of Section~\ref{local}. If $d=2$ there are at least two triple
+points by \eqref{core}. Then $U$ is a line squared and
+\eqref{lead} forces characteristic three at a triple point
+as in Section~\ref{smalld}.
+
+After one deletion $n=q+2$, $k=0$, $d\le6$. The estimate
+\eqref{onedel} still gives $6w\le4q-16+2d$ for the active
+arrangement, taking $r$ to count every odd line of size at
+least three through the point being restored. If $d=6$ we
+have $q=17$ and \eqref{profiles9}. Thus $w$ dropped from
+fifteen to at most ten. Decreasing $s=3,4,6$ by one drops
+$w$ by $1,1,2$ and $J$ by $3,5,9$, respectively. There is
+at most one occurrence each of $3$ and $6$, so $J$ drops by
+at least $5\cdot5-2-1=22$. Then $J\le37$, contrary to
+$2J\ge6(19-6)$.
+
+\sub{All remaining cases with $d\le5$}
+Here $k=0,1$, $n\ge19$. The cases $d\le1$ are excluded as
+before. At $d=5$, $k=1$ we have $5(n-3)\le2J\le4n$,
+impossible. With $k=0$, two fourfold points would force a
+tripled connector and hence multiplicity five at both,
+so $U=L^5$. Then $G|_L$ has degree five. Groups of size
+at most three cost their full size and fourfold groups cost
+at least one. Thus $n\le5+3b$ and $4b\le n$. Both $n=19,21$
+are impossible. Hence $b\le1$, and
+$5(q-3)\le2J=6w+4b\le4q-2$, also impossible.
+
+At $2\le d\le4$ there is at most one fourfold point by
+Lemma~\ref{cone}. The proof of Lemma~\ref{square} works
+for these degrees with $n\ge19$. In the $\rho=1$ case
+$d=3$ and $b=0$, and for the $d=4$ row the lower bound
+is at least $22/3$, while the upper bound at $n=19$ is
+$22/3$ at most. Resolve this tie by integrality.
+The square argument for $g\le2$ still works since $n\ge19$.
+For $g=d=4$ we have $t\ge8$. A smooth point of the quadratic
+$H$ carrying a triple point forces characteristic three by
+\eqref{lead}. But a reduced quadratic has at most one singularity,
+and $H$ cannot be a doubled line, since $U=L^4$ would give
+at least two zeros of $G|_L$ per triple point. This excludes
+the last case with a deletion.

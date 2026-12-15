@@ -1,0 +1,116 @@
+\parttitle{Collinear triples}
+\begin{proof}[Proof of the minimum in Theorem~\ref{triples}]
+Write $\tau(S)$ for the number of unordered collinear triples.
+Then $\tau(S)\ge w$, since
+$\binom{s}{3}\ge(s(s-2)+(s\bmod2))/4$ for $s\ge3$,
+with a difference of at least two for $s\ge4$.
+For $q\ne7,9$, Theorem~\ref{main} gives $w\ge q-1$, as required.
+
+For $q=7,9$ it gives $w\ge(q+3)/2$. Thus $\tau(S)\le q-2$
+would require that every rich line contain exactly three points.
+Indeed $(q+3)/2+2>q-2$ for both orders. The at least $(q+3)/2$
+trisecants have more incidences than there are selected points,
+so two meet at a selected point. Map this point to $[0:0:1]$
+and the four others on these two lines to
+$[1:0:0],[1:0:1],[0:1:0],[0:1:1]$. This is possible since the
+four others form a projective frame, and the intersection is
+determined by their two pairs.
+
+The short program \texttt{tiny\_triples.py} now tries the remaining
+$q-2$ points in increasing index order. It maintains three sets
+of lines containing at least one, two, three selected points.
+Adding a point inserts its pencil into the first set, those pencil
+lines already in the first into the second, and those already in
+the second into the third. A branch is stopped only if four points
+are collinear or the third set exceeds $q-2$, or if too few indices
+remain. The enumeration has no successful leaf. For $q=9$ the
+field used is $\F_3[u]/(u^2+1)$.
+
+To attain the bound, take an exterior line of a nonsingular conic,
+that is, a line missing it. Its points include $(q+1)/2$ external
+points, by pairing the tangents where they meet the line.
+Adjoin two of these points to the conic. Their tangent pairs
+are disjoint. The two added points each see $(q-1)/2$ secants of
+the conic and no triple contains both, giving exactly $q-1$ triples.
+There are $q(q-1)/2$ lines disjoint from the conic, by counting
+tangents and secants. Each added point lies on $(q-1)/2$ of these.
+Since $q(q-1)/2>q-1$, there is a line missing the whole set.
+Taking this line as infinity gives an affine example. Conversely
+an affine set has exactly the same triples in the projective plane.
+\end{proof}
+
+\sub{Simultaneous minima}
+For $q\ne7,9$ every minimizer of the triple count also minimizes
+the number of odd lines by \eqref{count}. At orders seven and
+nine no point set minimizes both. Indeed their values of
+$\tau-w$ would have to be one and two, respectively.
+A four-point line contributes two to this difference, and a
+larger one contributes at least six. This settles order seven.
+In order nine the only possible profile is one four-point line
+and four trisecants. These have sixteen selected incidences on
+twelve points, so the same five-point frame applies. The last run
+of \texttt{tiny\_triples.py} keeps a fourth bit vector for lines
+with at least four points. It rejects five collinear points, two
+four-point lines, or a sum of the last two vector sizes exceeding
+six. This sum is precisely $w$ when no line has five points.
+Again there are no successful leaves.
+
+\parttitle{Reproducing the finite parts}
+Use Python 3.10 or later with the standard library in this directory.
+\begin{quote}\small\ttfamily
+python -B -S parity.py \qquad python -B -S tiny\_triples.py\\
+python -B -S profiles.py \quad python -B -S examples.py
+\end{quote}
+The first two commands check the four small planes. The third
+enumerates the integer table. The last tests the constructions
+using the field routines of the companion paper. For the second
+arc search, compile \texttt{maxarc.cpp} in C++17 with assertions
+enabled and pass the order as the only argument. Orders 17
+and 19 provide optional longer tests.
+
+\sub{Some values}
+Here the second row gives the smallest number of odd lines.
+The last row gives the smallest number of collinear triples
+among the same number of points.
+\[
+\begin{array}{c|rrrrrrrrrr}
+q&3&5&7&9&11&13&17&19&23&27\\\hline
+f(q+3)&2&8&10&12&26&32&44&50&62&74\\
+\min\tau &2&4&6&8&10&12&16&18&22&26
+\end{array}
+\]
+
+\sub{Scope}
+This is a proposed proof for review. The calculation at
+orders eleven and thirteen uses a maximum of 434 arc classes
+at one order, including the initial frame. Source files and
+output are included. The
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/df369077a185b340d30d1b712bc70894932404df/followup/arcs/odd/lean}{existing Lean proof}
+of the $q+3$ statement gives the minimum and triple count for
+$q\ge261$. The smaller orders in the present paper use the
+additional arguments above. Computational checks are distinct
+from a kernel verification of these arguments.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{bbft} P.~Balister, B.~Bollob\'as, Z.~F\"uredi and J.~Thompson,
+\href{https://doi.org/10.1002/jcd.21390}{Minimal symmetric differences
+of lines in projective planes},
+\emph{J. Combin. Des.} \textbf{22} (2014), 435--451.
+See \href{https://arxiv.org/pdf/1303.4117#page=15}{arXiv:1303.4117}.
+\bibitem{odd}
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/dea12b41891d385dfeeb544cd3d5643f55184b4f/followup/arcs/odd/Odd-secants.pdf}{Odd secants of $q+2$ points in a finite projective plane}.
+Companion research draft, 2026.
+\bibitem{growing}
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/df369077a185b340d30d1b712bc70894932404df/followup/arcs/odd/larger/Larger-sets.pdf}{Minimum symmetric differences beyond $q+2$ lines}.
+Companion research draft, 2026.
+\bibitem{segre}
+B.~Segre,
+\href{https://doi.org/10.4153/CJM-1955-045-x}{Ovals in a finite projective plane},
+\emph{Canad. J. Math.} \textbf{7} (1955), 414--416.
+\bibitem{fulton}
+W.~Fulton, \href{https://www.math.lsa.umich.edu/~wfulton/CurveBook.pdf}{Algebraic curves. An introduction to algebraic geometry},
+2008 edition, Chapters 3 and 5.
+\bibitem{sticker}
+H.~Sticker, \href{https://cage.ugent.be/geometry/Theses/57/PhDHeideSticker.pdf#page=130}{Classification of arcs in small Desarguesian projective planes},
+PhD thesis, Ghent University, 2012, Section 5.3.
+\end{thebibliography}

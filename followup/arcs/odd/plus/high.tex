@@ -1,0 +1,123 @@
+\parttitle{Degree seven}\label{seven}
+Only the cases with no deletions remain. Here $n=M=q+3$.
+Suppose $d=7$. We have $g=5$, $h_i\le3$, $f=0$ and
+\[
+ 7(n-5)\le2J=8w-2(t+c)\le8(n-5)-2(t+c).
+\]
+Thus $t+c\le(n-5)/2$. Since $J=3(t+c)+8b+12c$,
+\begin{equation}\label{b7}
+                  2b+3c\ge(n-5)/2 .
+\end{equation}
+
+Suppose $c=0$. Then $b\ge6$. Every two fourfold points force a
+line factor. If three lie on a line $L$ then \eqref{linecounts}
+gives exponent $j\ge3$, so each has multiplicity at least five
+by Lemma~\ref{cone}. This forces $j\ge4$. For $j=4$ there are
+at most three fourfold points on $L$, while the other groups
+cost at least two thirds of their size in zeros of $G|_L$.
+This gives $n\le12+3g/2$. For $j\ge5$ every group costs at
+least one zero, so $n\le4g$. Both are impossible.
+With no three collinear there would be at least $\binom62=15$
+distinct linear factors.
+
+Now $c>0$ and there is another point on at least four lines by
+\eqref{b7}. All fivefold points have multiplicity at least six
+by Lemma~\ref{cone}, since their joins to these other points
+are factors. Joining one of them to a fourfold point would force
+exponent at least three, hence multiplicity at least five at
+that fourfold point and exponent at least four. Thus there
+is always a factor $L$ with exponent $j\ge4$. All fourfold
+and fivefold points lie on it by degree.
+
+If $j=4$, then $b+2c\le3$ by \eqref{linecounts}, contrary
+to \eqref{b7}. If $j=7$ every group has size at most five and
+costs at least one zero of $G|_L$, so $n\le25$. If $j=6$ the
+remaining linear factor meets $L$ at just one point and contains
+no other multiple point, giving $n\le5+2g$.
+
+Suppose $j=5$. Let $r=n-4b-5c$. Now $b+r\le5$ since groups
+of size at most three contribute their full size to the zeros
+of $G|_L$. Also $c\le2$ by restricting $U/L^5$. Thus
+$n\le3b+5c+5$ forces $c=2$, $b\ge4$, $r\le1$.
+The quadratic $U/L^5$ has two distinct zeros on $L$ and so has
+at most one double point elsewhere. There are no triple points
+on $L$ since $r\le1$, and hence $t\le1$. We obtain
+\[
+             14b+35/2\le7(n-5)/2\le J\le8b+33 ,
+\]
+contrary to $b\ge4$.
+
+\parttitle{Degree eight}\label{eight}
+Here $g=6$, $h_i\le4$. We have
+\begin{equation}\label{eightcost}
+ 8(n-6)\le2J=8w-2(t+c),\qquad
+ n-6+(t+c)/4\le w\le n-5,\qquad t+c\le4 .
+\end{equation}
+
+\sub{Sixfold points}
+A sixfold point $P$ must have another point $Q$ on four or
+more lines, since otherwise $w\le10$. Then $m_P\ge6$.
+The value six is excluded by the forced connector and
+Lemma~\ref{cone}. If $m_P=7$ the leading term is divisible
+by all six distinct incident directions by order eight on
+each line. But $PQ$ would have exponent at least three.
+Hence $m_P=8$ and $U$ splits into lines through $P$.
+At $Q$ the multiplicity is exactly the exponent $j$ of
+$L=PQ$. This gives $j\ge5$ by Lemma~\ref{cone}.
+
+Any other line factor $K$ has exponent at most three.
+Away from $P$ it contains only groups of size at most three.
+If its exponent is one, all those groups have size at most
+two and $n\le6+2g$. Otherwise groups of size at most two cost
+their full size on $G|_K$, and $n\le6+g+3t\le24$.
+Thus $U$ is a scalar multiple of $L^8$.
+All multiple points lie on $L$. Since $h_i\ge1$ for all lines,
+every group has size at least three. Then
+\[
+ n-w=2t+2b+c\ge5,\qquad
+                    3t+4b+2c\le g=6
+\]
+by \eqref{mult}. This is impossible.
+
+\sub{No factor has exponent at least three}
+We now have $f=0$. Every fivefold point has multiplicity at
+least six, since there must be another point on four or more
+lines by \eqref{eightcost}, and their connector is forced.
+Suppose $L$ is a factor of exponent $j\ge3$. Let $u,v,x$
+count the triple, fourfold and fivefold points on it. Each
+fourfold point on $L$ has multiplicity at least five by
+Lemma~\ref{cone}.
+For $j=3$, \eqref{linecounts} gives $2v+3x\le5$ and
+$n\le6+2u+3v+5x\le22$, using $u+x\le4$.
+For $j=4$ the corresponding bounds are $v+2x\le4$ and
+$n\le6+u+3v+5x\le22$.
+For $j\ge5$ all fourfold and fivefold points lie on $L$.
+Hence $4b+5c\le n$, so
+\[
+         2w=2t+4b+8c\le n+2t+3c\le n+12<2(n-6).
+\]
+This proves the assertion.
+
+\sub{The last configurations}
+Two fivefold points would force exponent at least four for
+their connector. If there is exactly one, \eqref{eightcost}
+gives $2b\ge n-6-7\ge13$. Its joins to the fourfold points
+are double factors, all distinct since a line through it and
+two fourfold points requires exponent at least three.
+This contradicts $d=8$.
+
+Only triple and fourfold points remain, with
+$2b\ge n-6-3t/4\ge17$. Every collinear triple among the $b$
+fourfold points requires a doubled line, and no four can be
+collinear by \eqref{linecounts}. Thus there are at most
+four collinear triples. Choose five of the $b\ge9$ points
+with no three collinear. This is possible since a random five
+contain at most $4\binom53/\binom b3<1$ such triples in expectation.
+There is a conic through the five, necessarily nonsingular.
+It divides $U$ since $5\cdot4>2\cdot8$ by B\'ezout.
+After removal the same argument with $5\cdot3>2\cdot6$
+applies, and similarly twice more. Hence $U$ is a scalar
+multiple of the fourth power of this conic. Its leading form
+at each of the five points is the fourth power of a linear
+form, contradicting Lemma~\ref{cone}. This proves Theorem~\ref{main}
+for $q\ge23$.\hfill$\square$

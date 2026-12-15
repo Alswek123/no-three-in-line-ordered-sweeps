@@ -12,6 +12,8 @@ $$
 
 Duality gives exactly [Conjecture 11 of Balister, Bollobás, Füredi and Thompson](https://arxiv.org/pdf/1303.4117#page=6) on the minimum symmetric difference of $q+2$ lines. [Ball and Csajbók](https://arxiv.org/pdf/1711.10876#page=1) obtained $2q-c$ for an absolute constant. The paper also gives a minimum of $(q-1)/2$ unordered collinear triples. This problem came out of trying to allow collisions in modular no-three-in-line constructions. It is separate from the unsolved integer checkerboard question in this repository.
 
+**One more line.** The [new draft](plus/Plus-three.pdf) addresses $q+3$ in all odd orders. The answer is $3q-7$ except at seven and nine. The minimum for triples is always $q-1$. The extension to smaller orders uses additional arguments outside Lean. [Details and code](plus/README.md) · [中文导读](plus/zh.md).
+
 **Further results.** The [companion paper](larger/README.md) treats $q+1+a$ points in a growing range. It answers [the separate question on page 15](https://arxiv.org/pdf/1303.4117#page=15) for $q+3$ lines when $q\ge261$. The [Lean proof for collinear triples](lean/TripleLeast.lean) includes the exact projective and affine minima for $q+2$ points in every odd order.
 
 ## Where to check the proof

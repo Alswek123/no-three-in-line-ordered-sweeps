@@ -1,0 +1,142 @@
+\sub{Repeated line factors at $6\le d\le9$}
+We are back at $n=M$, $k=1$, $g=d-2$.
+Suppose $L$ occurs exactly $j\ge2$ times in $U$.
+For a group of size $s$ on $L$, the multiplicity $m_P$ on $U$
+is at least $j$ and also at least the entry in the following table.
+\[
+\begin{array}{c|ccccc}
+s\backslash j&2&3,4&5,6&7&8,9\\\hline
+3&3&3&3&3&3\\
+4&4&5&6&6&6\\
+5&6&6&7&7&7\\
+6&8&8&8&9&9
+\end{array}
+\]
+For $s=3$ the only issue is a pure double leading form,
+excluded by \eqref{lead}. Indeed its linear square root
+at the three directions, divided by the corresponding derivatives,
+would give three nonzero equal-up-to-sign values summing to zero. For $s=4,5$ start
+with Lemma~\ref{cone}. For $s=6$ multiplicity seven
+is impossible because a leading form divisible by the six
+incident directions cannot have a doubled factor in any
+other direction.
+
+Here are details for the stronger entries. Take the direction
+$L$ as infinity among the directions at $P$. At $s=5,6$,
+if $m_P=2s-4$ and $j\ge2s-5$, \eqref{lead} makes the
+values $B'(a_i)^2$ an affine function of $a_i$ when $G(P)\ne0$.
+If $G(P)=0$, the leading form with at least $2s-5$ factors
+of $L$ would vanish at the $s$ finite nodes, impossible.
+For a constant affine function, $B'(a_i)$ are equal up
+to signs. For $s=5$ this contradicts $\sum 1/B'(a_i)=0$.
+For $s=6$ the signs split three against three, and
+$\sum a_i^u/B'(a_i)=0$ for $u=1,2,3$ makes the two triples
+equal by Newton's identities. For a nonconstant affine
+function, set $y_i=B'(a_i)$. The squares $y_i^2$ are distinct.
+Lagrange interpolation gives
+$\sum y_i^{2u-1}=0$ for $u=1,2,3$ since
+$y_i^{2u}$ is a polynomial of degree $u$ in $a_i$.
+Thus the elementary symmetric functions of orders $1,3,5$
+are zero. For five nodes this contradicts their nonzero product.
+For six nodes their monic polynomial is even, contradicting
+distinct squares. These uses of Newton's identities are valid
+in characteristics seventeen and nineteen.
+
+For $s=4$ and $j=5$, multiplicity five would give a pure fifth
+power. With $r_i=1/B'(a_i)$, \eqref{lead} then makes
+$r_i^2$ proportional to the linear Taylor term of $G$ at
+the four nodes. Thus $\sum r_i^3=\sum a_i r_i^3=0$ by
+interpolation, as well as $\sum r_i=\sum a_i r_i=0$.
+The monic polynomial of the $r_i$ is even by Newton's identities,
+so write them as $u,-u,v,-v$. The two identities weighted by
+$a_i$ force $u^2=v^2$ by subtraction and distinctness of the
+nodes. But a linear polynomial constant at the four nodes
+must have zero slope. With $r_i$ equal up to signs,
+$\sum a_i^h r_i=0$ for $h=0,1,2$ would give two equal pairs
+of nodes. This proves the table.
+
+\sub{A short integer check}
+The following specifies all loops needed to check that no
+repeated line factor is possible. First list the quadruples
+$(t,b,c,f)$ of nonnegative integers as in Section~\ref{smalld},
+putting the count for size $s$ equal to zero if $2s-4>d$.
+Keep only
+\[
+ w\le n-5,\qquad 3t+4b+5c+6f\ge n,\qquad
+ d(n+2-d)\le2J\le2n\lfloor d/2\rfloor .
+\]
+For each $2\le j\le d$ take all subcounts $x_s$ on $L$
+and put $r=n-\sum_{s=3}^6 sx_s$. Let $m_s$ be the maximum
+of $j$ and the corresponding table entry. By \eqref{linecounts}
+we must have
+\begin{equation}\label{tests}
+ r\ge0,\quad
+ r+\sum_s x_s\min(s,m_s-2s+4)\le d-2,\qquad
+ \sum_s x_s(m_s-j)\le d-j .
+\end{equation}
+There are three further tests on points off $L$, where
+multiplicities are those of $U/L^j$.
+\begin{enumerate}
+\item A point on $s$ lines requires $d-j\ge\min(s,2s-4)$.
+\item For $s\ge5$ equality $d-j=s$ is impossible, since
+$U/L^j$ would split into the $s$ incident lines by the
+leading term argument of Lemma~\ref{cone}.
+\item When $d-j\le5$, two fourfold points off $L$ would
+force their connector at least three times, hence multiplicity
+at least five at both. The residual form would be a fifth
+power of that connector, excluded by the pure fifth power
+argument above.
+\end{enumerate}
+The first number in each cell below counts the starting quadruples,
+the second the surviving choices including $j$ and the subcounts.
+\[
+\begin{array}{c|rrrr}
+ n\backslash d&6&7&8&9\\\hline
+20&38,0&17,0&13,0&2,2\\
+22&55,0&22,0&15,0&0,0
+\end{array}
+\]
+Both survivors have $j=2$, $(x_3,x_4,x_5,x_6)=(1,3,0,0)$
+and one of the two profiles \eqref{profiles9}. Off $L$ the
+septic residual has either a sixfold and a fourfold point,
+or four fourfold points. The first alternative forces a
+connector of exponent at least three, already excluded for
+all $j\ge3$. In the second alternative no three of the four
+can be collinear, since that would also force exponent at least
+three. All six joins divide the septic. Its remaining linear
+factor must pass through all four points to give multiplicity
+four, impossible.
+
+\sub{Finishing the two primes}
+We now know that $U$ has no repeated line factor.
+For $d=6$, two fourfold points force a repeated line.
+A fivefold point would force a product of six concurrent
+lines by the argument of Section~\ref{smalld}, with at least
+one repetition since another multiple point is required.
+For $d=7$ inequality \eqref{b7} gives at least two points
+on four or more lines. A fivefold point forces a repeated
+connector. Otherwise $b\ge4$. Three collinear fourfold points
+would force a repeated factor. Four such points in general
+position would force all six joins, again leaving a single
+line required to contain all four.
+For $d=8$ there are at least two points on four or more
+lines by \eqref{eightcost}. Either a fivefold or a sixfold
+point would have multiplicity at least six and force a
+repeated connector. Hence $2b\ge n-6-3t/4\ge11$.
+No three fourfold points are collinear, and the conic through
+five gives the contradiction of Section~\ref{eight}.
+
+For $d=9$ use \eqref{profiles9}. A sixfold point has
+multiplicity at least seven by its forced connector,
+which would therefore be repeated. Otherwise there are seven
+fourfold points with no three collinear. The nonsingular conic
+through five divides $U$ at least twice since $20>18$ and
+$15>14$. If exactly five lie on it, the residual quintic
+would have two fourfold points off the conic, impossible by
+the connector argument. If at least six lie on it, it divides
+$U$ a third time since $12>10$. At each of the six points
+$m_P$ must now exceed four by Lemma~\ref{cone}. The residual
+cubic has multiplicity at least two at all six and therefore
+contains the conic. The remaining linear factor would have
+to contain all six points, impossible. This finishes the proof
+of Theorem~\ref{main}.\hfill$\square$

@@ -23,6 +23,8 @@ The minimizers in the point formulation are the full rational points of a nonsin
 | $q+4$ | $4q-14$ | $q\ge483$ |
 | $q+5$ | $5q-23$ | $q\ge773$ |
 
+A [separate draft](../plus/README.md) addresses the line and triple minima for $q+3$ in every odd order. Its treatment of the small orders goes beyond the present Lean proof.
+
 The thresholds are sufficient. This leaves the smaller orders for the new cases and the rest of the longer interval unresolved by this theorem. The equality classification here assumes the displayed quadratic bound even for $a=1$. For $a=1$ and all odd orders see the separate classification argument in the [companion paper](../Odd-secants.pdf).
 
 ## The argument

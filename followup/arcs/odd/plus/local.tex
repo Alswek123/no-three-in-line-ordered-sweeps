@@ -1,0 +1,124 @@
+\parttitle{The active arrangement}\label{local}
+From now on $n=M-z$, $k=1-z$, and we write $G,U$ for the
+coprime pair after deletion, $d=\deg U$, $g=d-2k=\deg G$.
+All incidence counts except where specified refer to the remaining
+lines. If $k=0,1$ this pair is minimal. Indeed a smaller pair would
+have zero determinant with it, since the determinant has degree
+less than $n$ and is divisible by all $n$ lines. Coprimality would
+then force the smaller pair to be a polynomial multiple. Hence
+\begin{equation}\label{core}
+             d(n+2k-d)\le 2J\qquad(k=0,1).
+\end{equation}
+
+\sub{Local multiplicities}
+At a point $P$ on $s\ge3$ lines,
+\begin{equation}\label{mult}
+  m_P:=\operatorname{mult}_P U\ge\min(s,2s-4),\qquad
+  \operatorname{mult}_P G\ge\min(s,\max(0,m_P-2s+4)).
+\end{equation}
+For the first inequality restrict to the $s$ lines and use the
+Taylor argument. On each such line $G$ has order that of $U$
+minus $2s-4$, proving the second inequality.
+Suppose a line $L$ divides $U$ exactly $j$ times. It is not an
+arrangement line. The intersections on $L$ partition the $n$
+arrangement lines into groups of size $s$. A group of size
+$s=1,2$ contributes at least $\min(s,j)$ to the zeros of $G|_L$
+by \eqref{pair}, even at nonrational points. For $s\ge3$ use
+\eqref{mult}. In particular
+\begin{equation}\label{linecounts}
+ \sum_{P\in L,\ s_P>0}\operatorname{mult}_P G\le g,
+ \qquad \sum_{P\in L,\ s_P>0}(m_P-j)\le d-j.
+\end{equation}
+Here $G|_L$ and $(U/L^j)|_L$ are both nonzero.
+For two distinct multiple points $P,Q$ their joining line
+divides $U$ at least $m_P+m_Q-d$ times. This follows by
+restricting after removing its entire power, as in \eqref{linecounts}.
+
+\begin{lem}\label{cone}
+At a triple point with $m_P=2$ we have $G(P)\ne0$.
+At a fourfold point with $m_P=4$
+the degree-four tangent cone of $U$ has no factor of multiplicity
+three or more. If $s_P=s\ge5$ and $m_P=s$, no line through $P$
+can divide $U$.
+\end{lem}
+\begin{proof}
+For the triple assertion, $G(P)=0$ would give order at least three
+on three lines. For the last assertion, $2s-4>s$ when $s\ge5$.
+Thus the degree-$s$ term must be the product of the $s$ distinct
+incident directions up to scale. A line factor through $P$ would
+be an arrangement line, impossible.
+
+We record the leading coefficient calculation, also needed later.
+Centre coordinates at $P=[0:0:1]$, with incident lines
+$c_i(x-a_i y)=0$. Choose the axes so all $a_i$ are finite. Let
+$B(X)=\prod_{i=1}^s(X-a_i)$. On $x=a_i y$, $z=1$, we have
+\begin{equation}\label{lead}
+                (y^{s-2}f_i)(P)=c/B'(a_i)
+\end{equation}
+for a fixed nonzero $c$. In rational determinant-one coordinates,
+the first component of the cross product is $y^q-y$ and the other
+factors of $A$ outside the pencil have common nonzero product at
+$P$. This proves the formula. We may also change the two local
+axes over the algebraic closure. The linear term of the cross
+product is $P\times Y$ for displacement $Y$ from a rational
+representative of $P$. A change of basis on this term and the
+line equations introduces only a common determinant factor.
+
+When $s=m_P=4$ the leading form $U_4$ therefore satisfies
+$U_4(a_i,1)=c^{-2}G(P)B'(a_i)^2$. Choose the four directions
+as $a,-a,b,-b$. Indeed an involution interchanging two pairs
+exists, as seen by sending the first pair to $0,\infty$ and
+interchanging the other pair by $x\mapsto c'/x$. Conjugate this
+involution to $x\mapsto-x$ over the algebraic closure. Neither
+fixed direction is a node. At these nodes
+$B'(a_i)^2=4(a^2-b^2)^2 a_i^2$, so
+\[
+              U_4=c_1 x^2y^2+c_2(x^2-a^2y^2)(x^2-b^2y^2).
+\]
+If $c_2=0$ the claim follows. Otherwise neither axis is a root,
+and a triple root would give its distinct negative as another
+triple root, impossible.
+\end{proof}
+
+\sub{Two deletions}
+Suppose $z=2$. Now $n=q+1$, $d\le2$, $g\le4$. If there are no
+multiple points, the original set was obtained from a $(q+1)$-arc
+by adding two points. Such an arc is a conic by Segre's theorem \cite{segre},
+so the count in Section~1 contradicts \eqref{cost}.
+Otherwise there are only triple points. Write $t$ for their number.
+A quadratic with a double point splits into lines through it over
+the algebraic closure. On any line factor, at most $2g$ arrangement
+lines lie in groups of size at most two, so $3t\ge n-8$ and $t\ge6$.
+The quadratic must then be the square of the line of all these
+double points. In the primal plane, of the two points to be
+restored at most one is dual to this line. Thus the two points
+together see at most $t+1$ trisecants, counted with incidences.
+Each also sees at most $g$ tangents, as we now show.
+
+\sub{Tangents through a deleted point}
+For any inactive line $D$, the original coprime numerator $G_0$,
+which is the present $G$, is not divisible by $D$.
+Indeed $D^2$ divides the original $U_0$ by Lemma~\ref{strip},
+and $G_0,U_0$ are coprime. At an active singleton, \eqref{pair}
+forces $G=0$. Consequently each deleted point sees at most
+$g$ tangents of the active set.
+For $z=2$ the active set has $q+1+4t$ odd lines by \eqref{count}.
+The two changes toggle $2q$ distinct lines in total, so
+\[
+              o(S)\ge q+1+4t+2q-2(8+t+1)=3q-17+2t,
+\]
+contrary to \eqref{cost}.
+
+\sub{One deletion}
+Suppose $z=1$, so $n=q+2$, $g=d\le5$. Let $t,b$ count triple
+and fourfold points of the active arrangement. There are no
+larger multiplicities by $2h_i\le d$. The deleted point sees
+$u\le d$ tangents and $r$ trisecants of the active point set,
+with $3r+u\le q+2$. By \eqref{count} and \eqref{cost},
+$4(t+2b)+q+1-2(r+u)\le3q-11$. Thus
+\begin{equation}\label{onedel}
+                 6(t+2b)\le4q-16+2d .
+\end{equation}
+When $d=0,1$ the active set would be an arc of size $q+2$.
+This is impossible, since the $f_i$ would be nonzero constants,
+pairwise opposite. It remains to treat $k=0,1$ and $d\ge2$.

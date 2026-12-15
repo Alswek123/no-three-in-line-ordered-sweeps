@@ -1,0 +1,178 @@
+\noindent\textbf{Abstract.}
+We study how small the symmetric difference of $q+3$ distinct lines
+can be in a projective plane over a finite field of odd order $q$.
+We obtain $3q-7$ except at orders seven and nine. The minimum
+number of unordered collinear triples among $q+3$ points is $q-1$
+in both the affine and projective planes, without exceptions. A pair of plane forms
+encodes the tangent functions of the dual point set. We remove
+the lines that divide both forms, using multiplicities to show
+that each removal lowers the denominator degree by three.
+For the remaining arrangement we control the tangent cones at
+fourfold points. The last square case is excluded by a linear
+dependence among four collinear points in the quadratic Veronese map.
+The proof uses an exhaustive arc calculation at orders $11$ and $13$
+and a direct small search for triples at orders seven and nine.
+
+\parttitle{The question}
+
+Let $f(r)$ denote the smallest size of the symmetric difference
+of $r$ distinct lines of $\PG(2,q)$. By duality it is also the
+smallest number $o(S)$ of lines meeting an $r$-point set $S$
+in an odd number of points. Such lines include the tangents,
+which contain just one selected point. Balister, Bollob\'as,
+F\"uredi and Thompson \cite[p.~15]{bbft} ask for $f(q+3)$.
+
+\begin{thm}\label{main}
+For every odd prime power $q$,
+\[
+ f(q+3)=
+  \begin{cases}
+   q+3,&q=7,9,\\
+   3q-7,&\text{otherwise}.
+  \end{cases}
+\]
+\end{thm}
+
+\begin{thm}\label{triples}
+For every odd prime power $q$, the smallest number of collinear
+unordered triples among $q+3$ points in $\PG(2,q)$ or $\F_q^2$
+is $q-1$. A configuration simultaneously minimizing both counts
+exists if and only if $q\notin\{7,9\}$.
+\end{thm}
+
+The larger-set argument in \cite{growing} gives $3q-7$
+for $q\ge261$. Here we use local information about the two
+interpolating forms, avoiding an estimate for the degree
+of a dual curve. We use the result $f(q+2)=2q-2$ from
+\cite{odd} only to place this question in context.
+
+\sub{Upper bound}
+For $q\ge5$ take a nonsingular conic with all $q+1$ points. Adding a
+point off it changes the parity of $q+1$ lines, among which
+at most two are tangents to the conic. A second addition
+changes at most three currently odd lines to even. Hence all
+such examples give at least $3(q+1)-2(2+3)=3q-7$ odd lines.
+Equality is attained by adding two points on disjoint pairs
+of tangents. For instance, for the parabola $y=x^2$ with its
+point at infinity, use $(u,u^2-1)$ with $u=0$ and $u=v$,
+where $v\notin\{0,2,-2\}$. The tangent parameters are $u\pm1$.
+
+\sub{The incidence budget}
+Write $M=q+3$. In the dual plane take the $M$ lines corresponding
+to the selected points. Let $s_P$ count these lines through $P$.
+A multiple point has $s_P\ge3$, and an ordinary crossing has
+$s_P=2$. For any arrangement of $n$ lines let
+\[
+ k=n-q-2,\qquad h_i=\sum_{P\in L_i}\max(0,s_P-2),\qquad
+ J=\sum_i h_i=\sum_{s_P\ge3}s_P(s_P-2).
+\]
+Counting rational incidences and ordered pairs gives
+$\sum s_P(s_P-2)=kn$. Thus
+\begin{equation}\label{count}
+ 4w:=\sum_{s_P\ge3}\big(s_P(s_P-2)+(s_P\bmod2)\big)
+ =o(S)+kn.
+\end{equation}
+Each summand is divisible by four. The contributions to $w$ for
+$s_P=3,4,5,6$ are $1,2,4,6$ respectively. Suppose the lower bound
+fails. For the original set, $n=M$, $k=1$, so
+\begin{equation}\label{cost}
+ w\le q-2=M-5,\qquad o(S)\le3q-11,\qquad J\le4(M-5).
+\end{equation}
+The proof below first treats $q\ge23$ under this hypothesis.
+The small orders are handled in Sections~\ref{finite} and~\ref{primes}.
+
+\parttitle{Interpolation and removal}\label{pairs}
+For the arrangement of $n$ lines with column normals $v_i$ in
+$\F_q^3$ put $L_i=v_i^t X$, $A=\prod_i L_i$, and $\Phi(X)=X^{(q)}$
+with Frobenius applied entrywise. On $L_i$ define
+\[
+ v_i(A/L_i) f_i=\Phi(X)\times X,\qquad f_i=T_i/D_i .
+\]
+Indeed the cross product on the right is parallel to $v_i$.
+In a rational basis for the line its scalar factor is proportional
+to $y^qz-yz^q$, with simple zeros at all rational points. Cancel
+the common factors. The poles have order $s_P-2$ at multiple points,
+and the zeros are simple, at points with $s_P=1$.
+Thus $\deg D_i=h_i$, $\deg T_i=h_i-k$.
+At ordinary crossings $f_i=-f_j\ne0$. To check the sign use
+$P=v_i\times v_j$ and $X=P+tY$ on $L_i$ with $v_j^tY=1$.
+The linear term on the right is $tP\times Y=-t v_i$.
+Exchanging the two conditions on $Y$ while keeping $P$ fixed
+gives $t v_j$ instead.
+
+Over the algebraic closure use pairs $(G,U)$ of forms of degrees
+$d-2k,d$ satisfying
+\begin{equation}\label{pair}
+              T_i^2 U|_{L_i}=D_i^2 G|_{L_i}
+              \quad\hbox{on every line.}
+\end{equation}
+We give the needed dimension estimate to specify the hypotheses.
+
+\begin{lem}\label{deg}
+For $k=0,1$ the space of pairs in degree $d\ge2k$ has dimension
+at least $C(d)-2J$, where $C(b)=\binom{b+2}{2}$ for $b\ge0$
+and zero otherwise. If the minimum degree $e$ of a nonzero pair
+is less than $n$, then
+\begin{equation}\label{ineq}
+                        e(n+2k-e)\le2J .
+\end{equation}
+\end{lem}
+\begin{proof}
+On pairs satisfying the first $i-1$ equations, the difference
+of the two sides of equation $i$ is divisible by
+$\prod_{j<i}L_j|_{L_i}$. At ordinary crossings use the sign
+identity. At a point on $s\ge3$ lines, suppose $b$ earlier ones
+pass through it. On each of those lines $U$ has order at least
+$2s-4\ge b$. Thus $U$ has plane multiplicity at least $b$.
+Indeed each Taylor term of degree less than $b$ vanishes in
+$b$ distinct directions. Also $D_i^2$ has order at least $b$.
+This proves the divisibility. The $i$th dimension loss is at most
+$\max(0,d-2k+1-(i-1))+2h_i$, whose sum is bounded by
+$C(d-2k)+2J$, proving the first assertion.
+
+Put $d=n+2k-1$ and fix a minimal pair $(G,U)$. Both entries are
+nonzero since a lone entry would be divisible by $A$. Send each
+pair $(B,V)$ of degree $d$ to $(BU-VG)/A$, a form of degree
+$e-1$ by \eqref{pair}. Its kernel consists of multiples of $(G,U)$.
+Indeed, on cancelling their gcd, every pair with determinant zero
+is a polynomial multiple of the coprime pair. To satisfy the
+equations its multiplier must be divisible by the product of the
+distinct lines where that coprime pair fails. This condition
+suffices as well. By minimality the gcd is just this product up
+to a scalar. Thus $C(d)-2J\le C(d-e)+C(e-1)$, giving \eqref{ineq}.
+\end{proof}
+
+In the original arrangement $C(q-4)=(q-2)(q-3)/2>8(q-2)$.
+Hence $e\le q-4$. If $e\ge9$, then $e(q+5-e)\ge9(q-4)>8(q-2)$,
+contrary to \eqref{ineq}. Therefore $e\le8$.
+
+\begin{lem}\label{strip}
+Write $(G,U)=Z(G_0,U_0)$ for a minimal pair with
+$(G_0,U_0)=1$, and $z=\deg Z$. Then $Z^2$ divides $U_0$,
+so $z\le2$. On deleting the $z$ lines dividing $Z$,
+$(G_0,U_0/Z^2)$ is a coprime pair for the remaining arrangement
+with denominator degree $d=e-3z$. Each remaining line has
+$2h_i\le d$, with $h_i$ recomputed after deletion.
+\end{lem}
+\begin{proof}
+Call the deleted lines inactive and all others active.
+On an inactive line $L$, the residual in \eqref{pair} for the
+coprime pair is nonzero by minimality. It vanishes at the crossings
+with all $M-z$ active lines, with multiplicities. The same argument
+as in Lemma~\ref{deg} applies with the active lines taken first.
+Thus, writing $h_L$ for the original value,
+\[
+       e-z+2h_L-2\ge M-z,\qquad h_L\ge(M+2-e)/2\ge10 .
+\]
+At a multiple point of $L$ with $r$ active and $b$ other inactive
+lines, $s_P=1+r+b$. The restriction of $U_0$ on every active
+direction has order at least $2s_P-4\ge r$, so the plane
+multiplicity is at least $r$. Summing $r-1=s_P-2-b$ over these
+points gives at least $h_L-(z-1)>e-z$. Restriction to $L$ first
+forces $L\mid U_0$, then $L\mid U_0/L$ since the multiplicities
+drop by one at most. This proves the divisibility for all inactive
+lines. The tangent functions on the remaining lines are multiplied
+by $Z$ on deletion, giving the asserted pair. Neither member can
+vanish identically on an active line, by coprimality and
+\eqref{pair}. The denominator on that line is divisible by $D_i^2$.
+\end{proof}

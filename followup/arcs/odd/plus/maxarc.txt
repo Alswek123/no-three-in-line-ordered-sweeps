@@ -1,0 +1,59 @@
+k= 4 frames=0 arcs=1 candidates=0 nodes=0
+k= 5 frames=72 arcs=2 candidates=140 nodes=332
+k= 6 frames=81 arcs=15 candidates=1575 nodes=16403
+k= 7 frames=211 arcs=21 candidates=2511 nodes=4868
+k= 8 frames=97 arcs=21 candidates=2600 nodes=780
+k= 9 frames=16 arcs=5 candidates=616 nodes=31
+k=10 frames=4 arcs=2 candidates=244 nodes=2
+k=11 frames=2 arcs=1 candidates=121 nodes=1
+k=12 frames=1 arcs=1 candidates=121 nodes=1
+COMPLETED q=11 cap=9 arc=5..12 time=0.02s
+
+k= 4 frames=0 arcs=1 candidates=0 nodes=0
+k= 5 frames=110 arcs=3 candidates=270 nodes=831
+k= 6 frames=212 arcs=26 candidates=3510 nodes=89652
+k= 7 frames=810 arcs=80 candidates=12673 nodes=88118
+k= 8 frames=994 arcs=181 candidates=30714 nodes=45400
+k= 9 frames=471 arcs=110 candidates=18991 nodes=3741
+k=10 frames=62 arcs=27 candidates=4653 nodes=140
+k=11 frames=13 arcs=2 candidates=340 nodes=5
+k=12 frames=4 arcs=2 candidates=340 nodes=2
+k=13 frames=2 arcs=1 candidates=169 nodes=1
+k=14 frames=1 arcs=1 candidates=169 nodes=1
+COMPLETED q=13 cap=11 arc=5..14 time=0.25s
+
+k= 4 frames=0 arcs=1 candidates=0 nodes=0
+k= 5 frames=210 arcs=4 candidates=520 nodes=2362
+k= 6 frames=617 arcs=74 candidates=14430 nodes=1427158
+k= 7 frames=5565 arcs=733 candidates=175213 nodes=10840894
+k= 8 frames=25727 arcs=5441 candidates=1464747 nodes=29452121
+k= 9 frames=68109 arcs=17633 candidates=5046266 nodes=18418388
+k=10 frames=66743 arcs=21064 candidates=6181044 nodes=3245985
+k=11 frames=18829 arcs=6814 candidates=2010829 nodes=156807
+k=12 frames=1403 arcs=629 candidates=185406 nodes=3839
+k=13 frames=61 arcs=15 candidates=4387 nodes=60
+k=14 frames=17 arcs=4 candidates=1160 nodes=6
+k=15 frames=9 arcs=1 candidates=289 nodes=1
+k=16 frames=3 arcs=1 candidates=289 nodes=1
+k=17 frames=2 arcs=1 candidates=289 nodes=1
+k=18 frames=1 arcs=1 candidates=289 nodes=1
+COMPLETED q=17 cap=15 arc=5..18 time=112.85s
+
+k= 4 frames=0 arcs=1 candidates=0 nodes=0
+k= 5 frames=272 arcs=5 candidates=750 nodes=4060
+k= 6 frames=1003 arcs=117 candidates=26325 nodes=4797667
+k= 7 frames=12148 arcs=1768 candidates=495013 nodes=75748957
+k= 8 frames=87596 arcs=20361 candidates=6540657 nodes=424163866
+k= 9 frames=404588 arcs=115492 candidates=40164972 nodes=572116879
+k=10 frames=841788 arcs=280104 candidates=101323954 nodes=216352470
+k=11 frames=627804 arcs=235320 candidates=86411893 nodes=24783825
+k=12 frames=130549 arcs=55708 candidates=20521573 nodes=1023526
+k=13 frames=5978 arcs=2733 candidates=1005118 nodes=11361
+k=14 frames=161 arcs=83 candidates=30383 nodes=236
+k=15 frames=44 arcs=5 candidates=1805 nodes=5
+k=16 frames=15 arcs=4 candidates=1444 nodes=4
+k=17 frames=11 arcs=1 candidates=361 nodes=1
+k=18 frames=3 arcs=1 candidates=361 nodes=1
+k=19 frames=2 arcs=1 candidates=361 nodes=1
+k=20 frames=1 arcs=1 candidates=361 nodes=1
+COMPLETED q=19 cap=17 arc=5..20 time=2274.23s

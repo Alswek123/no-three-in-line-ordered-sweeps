@@ -1,0 +1,11 @@
+PASS integer profiles, two survivors addressed in the paper
+PASS construction tests over 13 fields
+PASS order 7 triples nodes 8391
+PASS order 9 triples nodes 1820954
+PASS order 9 joint nodes 1579355
+PASS Python lower bound at order 11 arc classes 69
+PASS Python lower bound at order 13 arc classes 434
+PASS C++ positive control at order 11
+PASS C++ positive control at order 13
+PASS C++ lower bound at order 11
+PASS C++ lower bound at order 13

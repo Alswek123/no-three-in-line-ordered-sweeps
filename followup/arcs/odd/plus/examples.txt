@@ -1,0 +1,15 @@
+q=  3 conic with two points  odd=  2  triples= 2  empty=   2
+q=  5 conic with two points  odd=  8  triples= 4  empty=   7
+q=  7 conic with two points  odd= 14  triples= 6  empty=  16
+q=  7 three sides            odd= 10  triples= 9
+q=  9 conic with two points  odd= 20  triples= 8  empty=  29
+q=  9 three sides            odd= 12  triples=12
+q= 11 conic with two points  odd= 26  triples=10  empty=  46
+q= 13 conic with two points  odd= 32  triples=12  empty=  67
+q= 17 conic with two points  odd= 44  triples=16  empty= 121
+q= 19 conic with two points  odd= 50  triples=18  empty= 154
+q= 23 conic with two points  odd= 62  triples=22  empty= 232
+q= 25 conic with two points  odd= 68  triples=24  empty= 277
+q= 27 conic with two points  odd= 74  triples=26  empty= 326
+q= 49 conic with two points  odd=140  triples=48  empty=1129
+q= 81 conic with two points  odd=236  triples=80  empty=3161

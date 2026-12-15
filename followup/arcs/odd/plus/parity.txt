@@ -1,0 +1,22 @@
+q=11 k=4 arcs=1 visits=0
+q=11 k=5 arcs=2 visits=156132
+q=11 k=6 arcs=15 visits=222214
+q=11 k=7 arcs=21 visits=17520
+q=11 k=8 arcs=21 visits=1305
+q=11 k=9 arcs=5 visits=95
+q=11 k=10 arcs=2 visits=2
+q=11 k=11 arcs=1 visits=1
+q=11 k=12 arcs=1 visits=1
+Exhausted all arc layers for q=11 cost at most 9
+q=13 k=4 arcs=1 visits=0
+q=13 k=5 arcs=3 visits=2115968
+q=13 k=6 arcs=26 visits=4688104
+q=13 k=7 arcs=80 visits=898528
+q=13 k=8 arcs=181 visits=136828
+q=13 k=9 arcs=110 visits=6091
+q=13 k=10 arcs=27 visits=502
+q=13 k=11 arcs=2 visits=5
+q=13 k=12 arcs=2 visits=2
+q=13 k=13 arcs=1 visits=1
+q=13 k=14 arcs=1 visits=1
+Exhausted all arc layers for q=13 cost at most 11

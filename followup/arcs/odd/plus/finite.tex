@@ -1,0 +1,93 @@
+\parttitle{Small orders and the finite calculation}\label{finite}
+\sub{Four explicit values}
+For $q=3$ two lines have symmetric difference of size six.
+For any even point set, passing to its odd lines and taking their
+symmetric difference gives back the point set. Indeed each
+point belongs to an even number of lines and each pair has
+one join. The dual statement holds as well. Hence $f(6)=2$
+for $q=3$, since a nonempty even input cannot give zero and
+the output has even size.
+
+For $q\ge5$, write $v=o(S)$ with $|S|=q+3$. If $v<q+3$,
+then $v$ is even and $v\ne q+1$ by \eqref{count}. Thus
+$2\le v\le q-1$. Applying \eqref{count} in the opposite
+direction gives $q+3\ge v(q+2-v)\ge2q$, impossible. This
+proves the bound $q+3$, sharp at $q=5$ by the initial construction.
+
+For $q=7,9$, take $H$ to be the subgroup of nonzero squares.
+Take the affine points $(t,0)$ and $(0,t)$ for $t\in H$
+and the points at infinity of slopes in $\F_q^\times\setminus(-H)$.
+Include the affine origin just for $q=7$. This gives $q+3$ points.
+Any join from the first to the second group has slope in $-H$.
+Hence only the axes and the line at infinity contain three or
+more selected points. Their sizes are $4,4,3$ and $4,4,4$
+respectively, giving $v=q+3$.
+
+\sub{Finite verification for orders eleven and thirteen}
+Here we describe the entire search used in the proof.
+Take an inclusion-maximal arc $A$ in a putative counterexample
+$S$, where an arc has no three points on a line.
+For any current subset $T$ of $S$ and $p\notin T$,
+write $s_\ell=|T\cap\ell|$. The increment in $w$ on adjoining
+$p$ is
+\begin{equation}\label{delta}
+ \delta_T(p)=\sum_{\ell\ni p}\left\lfloor\frac{s_\ell}{2}\right\rfloor
+   =\frac{|T|-\#\{\ell\ni p:s_\ell\text{ odd}\}}2 .
+\end{equation}
+This follows by differencing the summands in \eqref{count}.
+The increment never decreases as $T$ grows. Every point of
+$S\setminus A$ has positive initial increment by maximality,
+so $|A|\ge(q+3)-(q-2)=5$.
+
+Use the accompanying program \texttt{parity.py} with Python
+3.10 or later. It enumerates arc representatives by increasing
+size. Start with the three coordinate points and $[1:1:1]$.
+All arcs of size four are equivalent to this frame. For each
+representative extend by every possible new point with zero
+increment. Each larger arc arises up to projectivity since one
+can first delete any point. Discard equivalent candidates
+by mapping each ordered frame of a retained arc to the initial
+one. The map consists of taking coordinates in the basis
+of the first three vectors and dividing each coordinate by
+the corresponding coordinate of the fourth. All divisors
+are nonzero. The enumeration stops when no extensions exist.
+
+For each representative $A$ of size at least five, start a
+second recursion with $T=A$, budget $B=q-2$ and all outside
+points having positive initial increment. Maintain the odd
+lines as a bit vector, updated by exclusive-or with the pencil
+at each new point. At a node requiring $h=q+3-|T|$ more points,
+recompute their current costs by \eqref{delta}. Take them in
+nondecreasing order of cost, trying each as the first member
+of the remaining subset and passing only later candidates to
+the child. Subtract its cost $d$ from the budget. Stop a branch
+if there are fewer than $h$ candidates, or the $h$ cheapest
+available costs sum to more than $B$. At the parent an individual
+cost over $B-h+1$ is also impossible. After choosing the first
+point no remaining cost can exceed $B-(h-1)d$ in a feasible
+completion, since the other $h-1$ points including the one just
+chosen cost at least $d$ each. These tests are valid by monotonicity.
+Thus a failure to reach $h=0$ rules out every counterexample.
+
+The calculation gives the following numbers of arc classes
+starting at size five, in increasing order. They agree with
+\cite[\S5.3]{sticker}. Neither run reaches a feasible leaf.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ q\backslash |A| &5&6&7&8&9&10&11&12&13&14\\ \hline
+ 11&2&15&21&21&5&2&1&1&&\\
+ 13&3&26&80&181&110&27&2&2&1&1
+\end{array}
+\]
+A second implementation, \texttt{maxarc.cpp}, uses a
+maximum-cardinality arc. It maintains line sizes directly.
+Each candidate of initial cost one is on just one secant
+of $A$. If two such secants share an arc point and the two
+candidates have a join missing $A$, one cannot choose both.
+Replacing the common arc point by those two candidates would
+give a larger arc. The program uses this additional test.
+It keeps the lexicographically first normalized representative
+of each arc. Its prefix on removing the last point must also
+be first, since any frame giving a smaller prefix would give a
+smaller full set after reinserting that point and sorting.
+This gives a second way to enumerate the arcs.

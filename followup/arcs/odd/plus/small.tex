@@ -1,0 +1,202 @@
+\parttitle{Denominator degree at most six}\label{smalld}
+
+Write $t,b,c,f$ for the numbers of points on $3,4,5,6$
+arrangement lines respectively. The cap $2h_i\le d$ ensures
+there are no other multiple points. Thus
+\[
+ w=t+2b+4c+6f,\qquad J=3t+8b+15c+24f=4w-t-c.
+\]
+In this section $d\le6$, so $f=0$ and $c$ is possible only
+when $d=6$, $k=1$. We have $n\ge25$ for $k=0$ and $n\ge26$
+for $k=1$.
+
+\begin{lem}\label{both}
+The entries $G,U$ cannot both be squares.
+\end{lem}
+\begin{proof}
+Suppose $U=H^2$ and $G=K^2$. On each arrangement
+line $Hf_i=\pm K$ by \eqref{pair}. At an ordinary crossing off
+$H$ the two signs are opposite. On any line there are at most
+$2h_i\le d$ other lines meeting it at multiple points.
+Among the remaining ordinary crossings at most $d/2$ lie on $H$.
+Thus we can choose three lines meeting pairwise at ordinary
+crossings off $H$ since $n>2(1+3d/2)$. This contradicts the signs.
+\end{proof}
+
+\sub{The possible centres}
+If $c>0$, then \eqref{core} gives $J\ge3(n-4)$.
+A fivefold point cannot be the only multiple point. Hence
+its multiplicity on $U$ is six, since multiplicity five would
+force a line factor towards any other multiple point, contrary to
+Lemma~\ref{cone}. Then $U$ is a product of lines through it.
+We first show that $U$ is a square in this case.
+A second fivefold point forces $U=L^6$ up to scale for the
+connector $L$. Otherwise $c=1$.
+A fourfold point would have to be on a line factor of exponent
+$j\ge5$, since at that point the tangent cone is a pure power
+and Lemma~\ref{cone} excludes $j=4$. Each group on this factor
+other than the original fivefold group would cost at least one
+zero of $G$, giving $n\le5+4g=21$. Hence $b=0$ and $t\ge n-9$.
+Every triple point must be on a repeated line through the
+fivefold point. Two such lines can carry at most $2(n-5)/3<n-9$
+triple points, since the original five lines are unavailable.
+Thus at least three distinct lines are repeated, also giving
+a square.
+
+Write $U=H^2$. Then $G$ restricts to a polynomial square
+$(Hf_i)^2$ on each arrangement line. Its value at a fivefold
+point is nonzero by order six on the incident lines. Thus the
+quartic $G$ itself is a square. Indeed take the Taylor expansion
+of a square root there through degree two, possible since two is
+invertible. Its square agrees with $G$ on the five lines, as the
+univariate square roots with the specified constant term have
+degree at most two. The difference has degree at most four and
+vanishes on five lines. This contradicts Lemma~\ref{both}. This eliminates fivefold points.
+
+Suppose now $c=0$. A line factor $L$ of exponent at least five
+would give at least one zero of $G|_L$ per group and
+$n\le4g\le20$. If its exponent is four, at each fourfold point
+on $L$ the multiplicity must be at least five by Lemma~\ref{cone}.
+Thus there are at most $d-4$ such points on $L$.
+Each other group costs at least two thirds of its size
+in zeros by \eqref{mult}. Hence
+$n\le4(d-4)+3g/2<25$. These bounds exclude all exponents
+at least four.
+
+Two fourfold points would force a connector of exponent at
+least $8-d$. If either multiplicity exceeds four, the other
+cannot be four by Lemma~\ref{cone}, and two higher multiplicities
+would require exponent at least four. Thus both are four, and
+the connector exponent is two. This requires $d=6$.
+There cannot be three collinear fourfold points in this case.
+Indeed their connector would have exponent at least three by
+\eqref{linecounts}. It follows that $b\le3$, since every pair
+uses a distinct doubled line. In particular for $d\le5$ we
+have $b\le1$. For $d=6$, $k=1$, \eqref{core} requires
+$3w+2b\ge3(n-4)$, so $w\le n-5$ implies $b\ge2$.
+With $b=2$ we have $t\ge n-9$, and with $b=3$ we have $t\ge n-12$.
+
+\begin{lem}\label{square}
+For $2\le d\le6$ the denominator $U$ is a square over the
+algebraic closure.
+\end{lem}
+\begin{proof}
+Factor $U=H^2R$, with $R$ reduced, and put $a=\deg H$,
+$\rho=\deg R$. A triple point off $H$ is singular on $R$.
+For $\rho>0$ there are at most $\rho(\rho-1)/2$ singularities
+by intersecting $R$ with a general first polar. The two have
+no common component since $R$ is reduced over the algebraic
+closure. Each singular point contributes at least two by
+B\'ezout \cite{fulton}. Each of the $n$ arrangement lines meets $H$ at
+most $a$ times, counting multiplicities, so
+\begin{equation}\label{radical}
+               t\le an/3+\rho(\rho-1)/2.
+\end{equation}
+
+For $d\le5$ first exclude $\rho=1$. If the remaining linear
+factor also divides $H$, its exponent in $U$ is at least three.
+On this line groups of size at most three each give a zero of $G$
+and there is at most one fourfold point. Thus $n\le3g+4$.
+Otherwise the multiple points on this line all lie on $H$,
+so $n\le 4a+2g$. Both are impossible.
+
+For the other nonsquares the following bounds contradict
+\eqref{radical}. The lower column uses \eqref{core}, $b=0$
+for $d\le3$ and $b\le1$ otherwise.
+\[
+\begin{array}{c|c|c}
+ d&\text{lower bound for }t&\text{upper bound if }\rho\ge2\\ \hline
+ 2&(n-2)/3&1\\
+ 3&(n-3)/2&3\\
+ 4&(2n-16)/3&\max(6,n/3+1)\\
+ 5&(5n-41)/6&\max(10,n/3+3)
+\end{array}
+\]
+For $d=6$, three fourfold points force three doubled connectors
+and settle the claim. With two fourfold points their connector
+divides $H$, so the count $an$ in \eqref{radical} must be reduced
+by at least eight when counting triple points. We have $a\ge1$
+and $t\ge n-9$. When $a=1$ this exceeds
+$(n-8)/3+6$, and when $a=2$ it exceeds $(2n-8)/3+1$
+since $n\ge26$. These cover the remaining nonsquares.
+\end{proof}
+
+\sub{The signs at a multiple point}
+Write $U=H^2$. On each arrangement line $A_i=Hf_i$ is a
+polynomial of degree $g/2$ whose square is $G|_{L_i}$.
+At a multiple point $P$ on $s$ lines with $G(P)\ne0$,
+the $A_i(P)$ are equal up to signs. All values are taken at one
+fixed homogeneous representative of $P$. If $H$ has multiplicity
+$s-2$ at $P$, they sum to zero. Indeed \eqref{lead} gives them
+as a common scalar times $H_{s-2}(a_i,1)/B'(a_i)$, where
+$H_{s-2}$ is the leading form. Their sum vanishes by Lagrange
+interpolation.
+
+For $d=4,6$ there is a triple point with $G(P)\ne0$.
+In fact $t>(d/2)g$ by the table for $d=4$, and by
+$t\ge n-12\ge14$ for $d=6$. Use B\'ezout for $H,G$.
+At such a point $H$ has multiplicity one by restriction.
+Three signs can sum to zero only in characteristic three.
+Hence in both cases $q\ge27$.
+
+\sub{The low numerator degrees}
+By Lemma~\ref{both}, $G$ cannot be a square. This excludes $g=0$. If $G$ is a nonsquare quadratic, all its line restrictions
+are nonzero squares. For two distinct linear factors this makes
+every line go through their intersection. For a nonsingular
+conic all the lines are tangents, and at most two pass through
+any point. Both conclusions contradict the incidence bounds
+or the existence of triple points.
+
+\begin{lem}\label{fourrows}
+The remaining possibility $g=4$ is impossible.
+\end{lem}
+\begin{proof}
+Here $(d,k)=(4,0)$ or $(6,1)$. With $(4,0)$ and no fourfold
+point, \eqref{core} gives $6t\ge4(q-2)$ and \eqref{onedel}
+gives the reverse inequality. Equality would imply $q\equiv2$
+modulo three, impossible. In all remaining cases there is a point
+$P$ on $s=4$ lines. Its multiplicity on $U$ is $2s-4$
+and $G(P)\ne0$. For $s=4$ this follows from the multiplicities
+above and the doubled connector when $d=6$. If $G(P)=0$ the
+leading form of $U$ would vanish on all four directions, contrary
+to this doubled factor. For $d=4$ the same argument uses the
+square $H^2$. The signs of $A_i(P)$ are not all the same since
+they sum to zero and $s=4$ in characteristic three.
+
+Choose four of these lines on which the signs are not constant.
+Their primal points $v_i$ lie in a two-dimensional vector space
+$W$. On all vectors $v$ put $B_i(v)=A_i(v_i\times v)$, a quadratic.
+There is a relation with coefficients $\lambda_i$, all nonzero,
+such that $\sum_i\lambda_i Q(v_i)=0$ for every quadratic $Q$
+on $W$. Indeed any three of the points give independent evaluations
+of binary quadratics. Define the plane quadratic
+\[
+                        B(v)=\sum_i\lambda_i B_i(v).
+\]
+It is nonzero on restriction to $W$. To see this write
+$v_i\times v=[v_i,v]P$ there. The four binary quadratics
+$[v_i,v]^2$ have the unique relation $\lambda$ up to scale,
+as follows in a basis of $W$ using odd characteristic.
+Their coefficients in $B$ are $\lambda_i A_i(P)$, which are not
+proportional to $\lambda$.
+
+For any selected point $v_j$ whose dual line meets the chosen
+four lines at ordinary crossings, $B_i(v_j)=-B_j(v_i)$
+by the sign rule and degree two. Hence $B(v_j)=0$.
+Each chosen line has at most one more triple point,
+so $B$ vanishes on at least $n-12$ selected points. In the case $k=0$ it vanishes on at least $n-4$,
+since $h_i\le2$.
+
+Two lines cover at most eight selected points. Hence $B$ is a
+nonsingular conic, defined over $\F_q$ because more than four
+rational points on it make its Frobenius conjugate coincide by
+B\'ezout. Let $a$ be the number of selected points on it. Choose
+a selected point of the original $s$-point line outside this
+conic. At most two tangents pass through it, so at least
+$a-(q+3)/2$ secants through it contain two selected conic points.
+Indeed among the $q+1$ conic points, projection gives at most
+$(q+3)/2$ directions. The $s$-point line itself accounts for at
+most one such secant, and at most one more is possible by
+$h_i\le3$. Thus $a\le(q+3)/2+2$. This is below each of the
+lower bounds just obtained, since $q\ge27$.
+\end{proof}
