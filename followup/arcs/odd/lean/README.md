@@ -34,9 +34,11 @@ lake env lean -s 65536 BBFT11.lean
 
 ## Full proof including equality in all odd orders
 
-[Classification and proof map](equality.md) · [Formal statements](TinyClassification.lean) · [Single-file replay](equality_replay.txt)
+[Classification and proof map](equality.md) · [Formal statements](TinyClassification.lean) · [Single-file replay](equality_replay.txt) · [Modular replay](equality_modules.txt)
 
 [The full driver](verify_equality.py) takes the same setup as the original proof. It joins all 152 local proof sources and builds a fresh single module by default. The optional second command compiles the same sources individually in dependency order. Both execute [KernelEquality](KernelEquality.lean) and check the axiom dependencies of 198 selected statements. The last command only writes the standalone source and requires a new filename.
+
+The modular audit replays seven disjoint groups in order. This avoids a collision of generated private helper names in Lean 4.19.0. Each group may import earlier groups that have already passed replay. Every local module belongs to one group, and the driver requires each target to appear exactly once. The single-file audit needs only library imports as its base. Either audit can keep its fresh output by appending `--out NEW_FOLDER` to the command. The folder must not exist yet.
 
 ~~~sh
 lake env python -B -S verify_equality.py
@@ -44,7 +46,7 @@ lake env python -B -S verify_equality.py --modules
 python -B -S single_equality.py EqualityJoined.lean
 ~~~
 
-The joined replay checks 2,107 declarations from the local proof, skips 251 compiler auxiliaries marked unsafe or partial, and reports the axioms of each selected target. The SHA-256 of the [bundler](single_equality.py) output is `4481ec105a27277c8c909ef9cdcf9a2b945c721584c53db14579c3b1a2581617` with UTF-8 and LF line endings. The 49 new sources comprise 13 Eq modules for the conic argument and the larger orders, and 36 Tiny modules for the remaining cases, the converse and the final equivalences.
+The joined replay checks 2,107 declarations from the local proof, skips 251 compiler auxiliaries marked unsafe or partial, and reports the axioms of each selected target. The build from the 152 separate sources checks 2,125 declarations, skips 258 compiler auxiliaries, and returns identical axiom sets for all 198 targets. The SHA-256 of the [bundler](single_equality.py) output is `4481ec105a27277c8c909ef9cdcf9a2b945c721584c53db14579c3b1a2581617` with UTF-8 and LF line endings. The 49 new sources comprise 13 Eq modules for the conic argument and the larger orders, and 36 Tiny modules for the remaining cases, the converse and the final equivalences.
 
 ## Extension to larger sets and triples
 
@@ -64,7 +66,7 @@ lake env lean -s 65536 LargerTriples.lean
 
 * [LargeStandard](LargeStandard.lean) gives **OddSecants.Larger.growing_projective**, **q_plus_three** and **q_plus_four**, with the same line definition and symmetric difference as the main result. The general hypotheses are $1\le a$ and $34a^2+52a+21\le q$ with $q$ odd.
 * [LargeMinimum](LargeMinimum.lean) proves **equality** in coordinates. The [model](LargeMapped.lean) takes a projective image to the parabola with its point at infinity, together with $a$ points satisfying [Eligible](LargeEligible.lean). This predicate gives the tangent and noncollinearity conditions.
-* [TripleMoments](TripleMoments.lean) defines **triples** as a sum of binomial coefficients over lines. [TripleMinimum](TripleMinimum.lean) gives the doubled lower bound without a further size restriction, and [TripleAffine](TripleAffine.lean) transfers it to the affine plane. [TripleLeast](TripleLeast.lean) includes the matching constructions when $(a-1)2^a<q$, with both minima for $a=1$ in all odd orders. [TripleModels](TripleModels.lean) gives necessary and sufficient conditions for equality under the quadratic range hypothesis.
+* [TripleMoments](TripleMoments.lean) defines **triples** as a sum of binomial coefficients over lines. [TripleMinimum](TripleMinimum.lean) gives the doubled lower bound for $a=1$ and in the quadratic range above, and [TripleAffine](TripleAffine.lean) transfers it to the affine plane. [TripleLeast](TripleLeast.lean) includes the matching constructions when $(a-1)2^a<q$, with both minima for $a=1$ in all odd orders. [TripleModels](TripleModels.lean) gives necessary and sufficient conditions for equality under the quadratic range hypothesis.
 
 ### Proof map
 

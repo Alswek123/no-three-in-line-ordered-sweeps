@@ -9,7 +9,7 @@ open Lean
 
 def main (args : List String) : IO Unit := do
   Lean.initSearchPath (← Lean.findSysroot)
-  let names : List Name := if args == ["joined"] then [`EqualityJoined] else
+  let allNames : List Name :=
     [`OddDegree,
     `OddSpace,
     `OddLines,
@@ -162,7 +162,17 @@ def main (args : List String) : IO Unit := do
     `TinySupports,
     `TinyConic,
     `TinyClassification]
-  unless args.isEmpty || args == ["joined"] do throw <| IO.userError "bad option"
+  -- Distinct modules can have private generated lemmas that normalize
+  -- to the same short name in Lean 4.19. Replay disjoint consecutive
+  -- groups in separate processes, importing only earlier proof modules.
+  let (names, previous) ← match args with
+    | ["joined"] => pure ([`EqualityJoined], [])
+    | ["part", a, b] => do
+        let some lo := a.toNat? | throw <| IO.userError "bad start"
+        let some hi := b.toNat? | throw <| IO.userError "bad end"
+        unless lo < hi && hi ≤ allNames.length do throw <| IO.userError "bad range"
+        pure (((allNames.take hi).drop lo), allNames.take lo)
+    | _ => throw <| IO.userError "run via verify_equality.py"
   let mut deps : Array Import := #[]
   let mut additions : Std.HashMap Name ConstantInfo := {}
   let mut skipped := 0
@@ -171,7 +181,7 @@ def main (args : List String) : IO Unit := do
     let (data, _) ← readModuleData path
     for imp in data.imports do
       unless names.contains imp.module do
-        unless imp.module == `Init || imp.module == `Std || (`Mathlib).isPrefixOf imp.module do
+        unless previous.contains imp.module || imp.module == `Init || imp.module == `Std || (`Mathlib).isPrefixOf imp.module do
           throw <| IO.userError s!"unexpected external dependency {imp.module}"
         unless deps.any (fun i => i.module == imp.module) do
           deps := deps.push imp
@@ -381,6 +391,7 @@ def main (args : List String) : IO Unit := do
     `OddSecants.Small.triple_classification,
     `OddSecants.Small.explicit_seven,
     `OddSecants.Small.equality_all]
+  let targets := if args == ["joined"] then targets else targets.filter fun n => additions.contains n
   for m in targets do
     if env.contains m then throw <| IO.userError s!"already present {m}"
   IO.println s!"Local modules {names.length}, kernel declarations {additions.size}, unsafe/partial compiler auxiliaries skipped {skipped}"
@@ -392,4 +403,7 @@ def main (args : List String) : IO Unit := do
     unless ax.all (fun a => #[`propext, `Classical.choice, `Quot.sound].contains a) do
       throw <| IO.userError s!"unexpected axiom set {ax}"
     IO.println s!"Replayed {name}, axioms {ax}"
-  IO.println "PASS kernel replay of BBFT Conjecture 11, full point equality, the growing range and triples"
+  if args == ["joined"] then
+    IO.println "PASS kernel replay of BBFT Conjecture 11, full point equality, the growing range and triples"
+  else
+    IO.println s!"PASS kernel block {names.head!} through {names.getLast!}"
