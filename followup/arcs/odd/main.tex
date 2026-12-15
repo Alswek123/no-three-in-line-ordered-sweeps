@@ -1,0 +1,106 @@
+\noindent\textbf{Abstract.}
+We propose a proof that, for every odd prime power $q$, a set of
+$q+2$ points of $\PG(2,q)$ has at least $2q-2$ odd secants.
+By duality this is Conjecture 11 of Balister, Bollob\'as, F\"uredi
+and Thompson. We interpolate a pair of plane forms on the lines
+dual to the points. The squares of the tangent functions are allowed
+to have poles. An estimate for the dimension of the space of pairs,
+combined with a determinant of two pairs, reduces the strict
+inequality case to forms of degree at most two. The bound uses no
+computation. We also consider equality and give an exceptional
+configuration in order seven.
+
+\parttitle{The problem}
+
+A line is an \emph{odd secant} of a set $S$ if the number of
+points of $S$ on the line is odd. This includes a line with just
+one point of $S$. Write $o(S)$ for the number of odd secants.
+
+\begin{thm}\label{main}
+Let $q$ be any odd prime power. For $S\subset\PG(2,q)$ of
+size $q+2$ we have
+\[
+                         o(S)\ge 2q-2.
+\]
+The bound is sharp. Equivalently, the minimum size of the
+symmetric difference of $q+2$ distinct lines is $2q-2$.
+\end{thm}
+
+The symmetric difference consists of the points covered an odd
+number of times. Projective duality proves the equivalence.
+Balister, Bollob\'as, F\"uredi and Thompson
+\cite[Conjecture 11]{bbft} proposed this value. Ball and
+Csajb\'ok \cite[Theorem 1]{bc} obtained $2q-c$ for a constant
+$c$. We use the tangent-function idea underlying Segre's
+lemma of tangents and its extensions to multiple secants. Compare
+\cite[\S2]{bc}. The dimension estimate in \sref{dimension} is
+the main step of our argument.
+
+\sub{Sharpness}
+Take the $q$ points $[1:t:t^2]$ for $t\in\F_q$ together
+with $[0:0:1]$, counting the latter as the point at infinity
+of this parametrization. These points form a conic.
+Add $[0:1:0]$. The only lines with at least three points
+of the resulting set join the pairs with parameters $t,-t$
+for $t\ne0$. There are $(q-1)/2$ such lines, each with
+three points. Formula \eqref{weight} below gives $2q-2$.
+
+\parttitle{Tangents and poles}\label{tangent}
+Use column representatives $v_i$ of the $M=q+2$ points,
+over $\F_q$. In the dual plane with coordinates $X$ let
+\[
+ L_i=v_i^tX,\qquad F=\prod_{i=1}^{M} L_i,\qquad H_i=F/L_i.
+\]
+We use $L_i$ for the line as well as its equation.
+For a point $P$ of the dual plane, write $s_P$ for the number
+of these lines through $P$. A \emph{multiple point} will mean
+$s_P\ge3$. A crossing of two lines with $s_P=2$ is
+\emph{ordinary}. Define
+\[
+ h_i=\sum_{\substack{P\in L_i\\ s_P\ge3}}(s_P-2),\qquad
+ J=\sum_i h_i=\sum_{s_P\ge3}s_P(s_P-2).
+\]
+Counting incidences and ordered pairs of lines gives
+$\sum_P s_P=M(q+1)=M(M-1)=\sum_P s_P(s_P-1)$.
+Thus $J$ is also the number of points where $s_P=1$, and
+\begin{equation}\label{weight}
+ o(S)=\sum_{s_P\ge3}\big(s_P(s_P-2)+(s_P\bmod 2)\big).
+\end{equation}
+The weights at $3,4,5,6$ are $4,8,16,24$. All the weights are
+multiples of four.
+
+\sub{Functions on the lines}
+Put $\Phi(X)=(X_0^q,X_1^q,X_2^q)^t$. On $L_i$ define the
+rational function $f_i$ by
+\begin{equation}\label{cross}
+                    v_i\,H_i f_i=\Phi(X)\times X .
+\end{equation}
+Indeed the cross product is a multiple of $v_i$ on this line.
+In determinant-one coordinates over $\F_q$ with $x=L_i$,
+the scalar on the right is $y^qz-yz^q$, because the cross
+product transforms by the inverse transpose. This binary form
+has a simple root at each of the $q+1$ rational points. The
+degree of $H_i$ is also $q+1$, with order $s_P-1$ at $P\in L_i$.
+After cancellation we may write
+\[
+                f_i=T_i/D_i,\qquad
+                  \deg T_i=\deg D_i=h_i .
+\]
+The two binary forms have no common root. At a multiple point of
+multiplicity $s$ on $L_i$, $D_i$ has order $s-2$. The zeros of
+$T_i$ are precisely the points on this line with $s_P=1$.
+
+\sub{Signs}
+At an ordinary crossing use the representative $P=v_i\times v_j$.
+Take $Y$ with $L_i(Y)=0$ and $L_j(Y)=1$. The coefficient of $t$ on
+the right of \eqref{cross} at $P+tY$ is $P\times Y=-v_i$.
+Interchanging the two conditions on $Y$, but keeping $P$ fixed,
+gives $v_j$. The factors other than $L_i,L_j$ have the same
+nonzero product in the two calculations. Consequently
+\begin{equation}\label{sign}
+                   f_i(P)=-f_j(P)\ne0 .
+\end{equation}
+\emph{At most two lines have $h_i=0$.} Otherwise three nonzero
+constant functions would have pairwise opposite values, impossible
+in odd characteristic. In particular at least $q$ of the lines
+pass through multiple points.

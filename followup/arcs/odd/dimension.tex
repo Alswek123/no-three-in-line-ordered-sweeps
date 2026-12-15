@@ -1,0 +1,94 @@
+\parttitle{A dimension estimate for pairs of forms}\label{dimension}
+
+Write $R=\F_q[X_0,X_1,X_2]$ and $R_d$ for its homogeneous
+part of degree $d$, taken to be zero for $d<0$. Set
+$C(d)=\dim R_d=\binom{d+2}{2}$ for $d\ge0$ and $C(d)=0$
+otherwise. Define the linear space
+\begin{equation}\label{space}
+ \mathcal V_d=\{(G,U)\in R_d^2:
+           D_i^2G|_{L_i}=T_i^2 U|_{L_i}\ \text{for every }i\}.
+\end{equation}
+These are polynomial identities on the lines. A pair may vanish
+identically on some of them. If $d<M$, a nonzero pair has both
+entries nonzero, since otherwise the other entry would be
+divisible by $F$.
+
+\begin{lem}\label{dimensionlemma}
+For $0\le d\le M-1$ we have
+\[
+                  \dim\mathcal V_d\ge C(d)-2J .
+\]
+\end{lem}
+\begin{proof}
+Impose the lines in order. On the space of pairs satisfying
+the first $i-1$ equations, consider the map to binary forms
+on $L_i$ given by
+\[
+                 (G,U)\longmapsto
+             E_i=T_i^2 U|_{L_i}-D_i^2 G|_{L_i}.
+\]
+We claim that every form in its image is divisible by
+$\prod_{j<i} L_j|_{L_i}$.
+
+At an ordinary crossing with a preceding line, the assertion
+follows from \eqref{sign}. Consider a multiple point $P$ on
+$L_i$ where $s=s_P$ and $r$ of the preceding lines occur.
+On each of these $r$ lines $U$ vanishes to order at least
+$2s-4$ at $P$, by its equation in \eqref{space}. This order is
+at least $s-1$, hence at least $r$. It follows that $U$ has
+multiplicity at least $r$ in the plane at $P$. In local affine
+coordinates centred at $P$, each homogeneous term of degree
+less than $r$ vanishes in $r$ distinct directions, so is zero.
+Thus $U|_{L_i}$ has order at least $r$, and $D_i^2$ also has
+order at least $r$. This proves the claim, with multiplicities.
+
+The image has dimension at most
+\[
+ \max(0,d+2h_i-(i-1)+1)
+           \le \max(0,d+1-(i-1))+2h_i.
+\]
+Indeed the fixed divisor has degree $i-1$, and binary forms of
+degree $a\ge0$ have dimension $a+1$. Summing the losses of
+dimension over the lines gives at most $C(d)+2J$, from a
+starting dimension of $2C(d)$.
+\end{proof}
+
+Let $e$ be the least nonnegative degree with
+$\mathcal V_e\ne0$. It exists since $(F,0)\in\mathcal V_M$.
+
+\begin{prop}\label{smallroot}
+If $e<M$ then
+\begin{equation}\label{ineq}
+                         e(M-e)\le 2J .
+\end{equation}
+Moreover, if $0\le a<M$ and $C(a)>2J$, then $e\le a$.
+\end{prop}
+\begin{proof}
+The last assertion is immediate from Lemma~\ref{dimensionlemma}.
+Fix a nonzero $(G,U)\in\mathcal V_e$ and set $d=M-1$.
+For every $(A,B)\in\mathcal V_d$, the determinant $AU-BG$
+vanishes identically on every $L_i$ by \eqref{space}.
+We therefore have the linear map
+\begin{equation}\label{map}
+       \mathcal V_d\longrightarrow R_{e-1},\qquad
+                  (A,B)\longmapsto (AU-BG)/F .
+\end{equation}
+
+Its kernel consists exactly of the polynomial multiples of
+$(G,U)$ of degree $d$. To see this, divide $(G,U)$ by its
+homogeneous greatest common divisor $H$, obtaining the coprime
+pair $(G_0,U_0)$. By unique factorization a pair with zero
+determinant is $(A,B)=W(G_0,U_0)$ for a polynomial $W$.
+To be in the space of solutions, the multiplier must vanish
+identically on every line where $(G_0,U_0)$ fails the equation.
+Conversely this is sufficient. The product of these distinct
+line equations divides $H$ and is itself a permissible multiplier.
+By minimality of $e$, $H$ equals this product up to a scalar.
+Thus $H$ divides $W$ as required.
+
+The kernel has dimension $C(d-e)$, and the rank is at most
+$C(e-1)$. Combining this with Lemma~\ref{dimensionlemma} gives
+\[
+    2J\ge C(M-1)-C(M-1-e)-C(e-1)=e(M-e).
+\]
+\end{proof}

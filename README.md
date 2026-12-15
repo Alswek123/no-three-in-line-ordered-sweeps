@@ -6,6 +6,8 @@
 
 [中文导读](followup/mono/modulus/zh.md) · [Updated proof guide](followup/checkerboard/results.md)
 
+**Odd secants.** A [six-page proposed proof](followup/arcs/odd/Odd-secants.pdf) gives the exact value $2q-2$ in [Balister, Bollobás, Füredi and Thompson's Conjecture 11](https://arxiv.org/pdf/1303.4117#page=6), for every odd prime power $q$. It uses pairs of plane forms with prescribed ratios on lines. This is separate from the checkerboard conjecture. The proof needs independent review. [Proof guide and finite checks](followup/arcs/odd/README.md) · [中文导读](followup/arcs/odd/zh.md).
+
 **Large prime-field arcs.** A [12-page proposed proof](followup/arcs/envelope/Large-arcs.pdf) gives conic containment for $N$-arcs in $\mathrm{PG}(2,p)$ when $p\ge17$ is prime and $7N>6(p+1)$. This would improve the sufficient threshold in [Voloch's prime-field result](https://arxiv.org/pdf/1908.10772#page=24). The appendix limits checkerboard constructions from residue arcs to $(8/7+o(1))n$ for growing primes $p\le4n/3$. [Proof guide](followup/arcs/envelope/README.md) · [Partial Lean checks](followup/arcs/envelope/lean/README.md) · [中文导读](followup/arcs/envelope/zh.md). The main geometric proof needs independent review.
 
 **Two simultaneous layers.** An [actual set on one checkerboard colour](followup/mono/layers2/README.md) with $(\alpha-o(1))n$ points splits equally into two disjoint no-three-in-line sets. Its union still allows some mixed triples, with no four collinear. Two separate [geometric checks](followup/mono/layers2/intervals.md) use halfspaces and triangle strips. The proof is outside Lean. [中文导读](followup/mono/layers2/zh.md).

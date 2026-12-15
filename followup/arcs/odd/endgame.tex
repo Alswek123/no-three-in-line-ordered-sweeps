@@ -1,0 +1,52 @@
+\parttitle{Excluding a smaller number of odd secants}\label{end}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose $o(S)<2q-2$. Since $q$ is odd, \eqref{weight} gives
+\[
+                2J\le 2o(S)\le4q-12.
+\]
+Use $a=M-4=q-2$ in Proposition~\ref{smallroot}. We have
+$C(a)=q(q-1)/2>4q-12$. Hence $e\le M-4$. If $e\ge4$ then
+$e(M-e)\ge4(M-4)=4q-8$, a contradiction. Thus $e\le3$.
+
+Fix a nonzero pair $(G,U)$ of degree $e$. At a point of
+multiplicity $s\ge4$ on the arrangement, $U$ would vanish to
+order at least $2s-4\ge4$ on all $s$ lines there. As its
+degree is at most three, all those lines would divide $U$.
+This is impossible. Hence the only multiple points are triple
+points. Write $t$ for their number. Then
+\[
+     4t=o(S)\le 2q-6,\qquad 2J=6t\le3(q-3).
+\]
+The sign argument in \sref{tangent} gives $3t\ge q$.
+Together these imply $q\ge9$ and $t\ge3$. Applying
+\eqref{ineq} once more excludes $e=3$, since $3(M-3)=3(q-1)$.
+
+At each triple point, $U$ vanishes to order at least two on
+the three incident lines, so has multiplicity at least two
+there. A nonzero form of degree at most two with two distinct
+double points must be a scalar times the square of their
+joining line. This follows at once by taking those points as
+two coordinate vertices. Thus $e=2$ and $U=cL^2$, where
+$c\ne0$ and all triple points lie on $L$. If $L$ were one of
+the arrangement lines, at most $1+2t\le q-2$ of them would pass
+through triple points. This contradicts the sign argument, which requires at least $q$ distinct lines to do so.
+
+\sub{The numerator is also a square}
+After rescaling the pair let $U=L^2$. As $L$ is not an
+arrangement line, $G|_{L_i}=(L f_i)^2$, the square of a binary
+linear form. Indeed a rational square root of a polynomial
+is polynomial here by cancellation. At a triple point $P$,
+$G(P)\ne0$, because on an incident line the simple zero of $L$
+cancels the simple pole of $f_i$. Write the affine expansion at
+$P$ as $c_0+\ell+Q$ in degrees $0,1,2$. The quadratic
+$\ell^2-4c_0Q$ vanishes in the three distinct incident
+directions. It is identically zero, and $c_0$ is a nonzero
+square. Homogenizing gives $G=A^2$ for a linear form $A$.
+
+Choose one incident line at each of three different triple
+points. They meet pairwise in ordinary crossings off $L$.
+On each line $A/L$ is $\epsilon_i f_i$ with $\epsilon_i=\pm1$.
+By \eqref{sign} these three signs must be pairwise opposite.
+This is impossible. The example in Section~1 and the lower bound just proved give the asserted minimum.
+\end{proof}

@@ -1,0 +1,44 @@
+\sub{Collinear triples}
+If $\tau(S)$ counts unordered collinear triples, \eqref{weight}
+implies $4\tau(S)\ge o(S)$ because
+$4\binom{s}{3}\ge s(s-2)+(s\bmod 2)$ for $s\ge3$, strictly for
+$s>3$. Thus among all $q+2$ points of the plane the minimum of
+$\tau(S)$ is $(q-1)/2$. The examples attaining the bound for odd
+secants have no four collinear, so the same equality description
+applies. For a permutation graph in the affine plane one can
+adjoin the points at infinity of the horizontal and vertical
+directions without creating any triples. This recovers the same
+lower bound for permutations, a problem discussed by Cooper and
+Hyatt \cite{ch}. The projective statement does not require any
+pair of directions to have this property.
+
+\sub{Scope of the checks}
+Theorem~\ref{main} and the classification for $q\ge11$ use only
+the proof on the preceding pages. The computational part of the
+classification uses the two enumerations described above. A
+separate example check in the accompanying files tests the
+dimension argument by solving linear systems. The calculations
+are for reproducibility. The proposed proof requires independent
+review.
+
+\begin{thebibliography}{9}\small
+\bibitem{bbft}
+P.~Balister, B.~Bollob\'as, Z.~F\"uredi and J.~Thompson,
+\href{https://doi.org/10.1002/jcd.21390}{Minimal symmetric differences
+of lines in projective planes},
+\emph{J. Combin. Des.} \textbf{22} (2014), 435--451.
+See \href{https://arxiv.org/abs/1303.4117}{arXiv:1303.4117}, Conjecture 11.
+\bibitem{bc}
+S.~Ball and B.~Csajb\'ok,
+\href{https://arxiv.org/abs/1711.10876}{On sets of points with few odd secants},
+\emph{Combin. Probab. Comput.}, arXiv:1711.10876.
+\bibitem{ch}
+J.~Cooper and J.~Hyatt,
+\href{https://doi.org/10.1007/s10623-025-01632-w}{Permutations minimizing
+the number of collinear triples},
+\emph{Des. Codes Cryptogr.} \textbf{93} (2025), 3135--3142.
+\bibitem{segre}
+B.~Segre,
+\href{https://doi.org/10.4153/CJM-1955-045-x}{Ovals in a finite projective plane},
+\emph{Canad. J. Math.} \textbf{7} (1955), 414--416.
+\end{thebibliography}

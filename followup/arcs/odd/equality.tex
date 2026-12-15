@@ -1,0 +1,129 @@
+\parttitle{Equality}\label{equality}
+The following refinement is independent of the proof of the
+lower bound. The cases $q\ge11$ are treated by hand. We isolate
+the finite checks for smaller fields.
+
+\begin{thm}\label{class}
+For odd $q\ne7$, every set in Theorem~\ref{main} with equality
+is a nonsingular conic together with an external point, a point
+lying on two tangents. For $q=7$ there is an additional possibility.
+\end{thm}
+
+\sub{A useful criterion}
+If the multiple points in the dual plane are triple points and
+lie on one of the $L_i$, deleting the corresponding point of $S$
+gives a $(q+1)$-arc, a set with no three collinear. By Segre's
+theorem \cite{segre} the arc is a conic. For completeness, apply
+\eqref{cross} to this smaller set. Now the $f_i$ are binary linear
+forms since all crossings are ordinary. Put
+$g_i(v)=f_i(v_i\times v)$. By \eqref{sign} and linearity,
+$g_i(v_j)=g_j(v_i)$ for all $i,j$, including zero on the diagonal.
+Three of the $v_i$ form a basis. On it the corresponding rows define
+a symmetric bilinear form. It is nonsingular since its determinant in
+that basis is twice the product of the three nonzero off-diagonal
+entries. By symmetry its row at every $v_j$ equals $g_j$, so all the
+points lie on its conic. A nonsingular conic with a rational point
+has exactly $q+1$ rational points by projection from that point.
+The removed point sees $(q-1)/2$ pairs on the conic and the remaining
+two points singly. Hence it is external. Conversely, adjoining an
+external point gives equality by \eqref{weight}.
+
+\sub{Excluding fourfold points for $q\ge11$}
+Assume $o(S)=2q-2$. Then $2J\le4q-4$ and
+$C(M-5)=(q-1)(q-2)/2>4q-4$. Thus $e\le M-5$. If $e\ge5$,
+\eqref{ineq} gives $5(q-3)\le4q-4$, impossible except at
+$q=11$. At $11$ equality throughout would require no multiple
+point of odd multiplicity. All even weights in \eqref{weight}
+are multiples of eight, which cannot sum to $20$. Thus $e\le4$.
+
+At a point of multiplicity at least five, all the incident
+lines would divide $U$, an impossibility as before. Suppose
+there are $b>0$ fourfold points and $t$ triple points.
+We must have $e=4$, and
+\[
+ 2b+t=(q-1)/2,\qquad 4(q-2)\le 2J=4q-4-2t .
+\]
+Thus $t\le2$ and $b\ge2$. Each fourfold point is a point
+of multiplicity four for $U$ by restriction to four distinct
+directions. At two such points, taken as coordinate vertices,
+this gives $U=cL^4$ for a line $L$. Every multiple point belongs
+to $L$. If $L$ were an arrangement line, the number of lines
+in multiple points would be at most
+$1+3b+2t=1+3(q-1)/4+t/2<q$, which is impossible.
+
+Take determinant-one coordinates with a fourfold point
+$P=(0,0,1)$ and $L$ given by $y=0$. The four incident
+equations have the form $c_j(x-a_jy)$ for distinct $a_j$,
+$j=1,\ldots,4$. Put $P_4(Z)=\prod_j(Z-a_j)$. In \eqref{cross}
+use $x=a_j y$ and $z=1$. The first coordinate of the cross
+product is $y^q-y$. It follows that
+\[
+  (y^2 f_j)(P)=\frac{-1}{\big(\prod_{i=1}^4 c_i\big)
+                 \big(\prod_{i>4} L_i(P)\big)\,P_4'(a_j)}.
+\]
+By evaluating $G$ at $P$, the four numbers $1/P_4'(a_j)$ must
+be equal up to sign. But Lagrange interpolation of $1,Z,Z^2$
+at the four nodes gives
+$\sum_j a_j^u/P_4'(a_j)=0$ for $u=0,1,2$, by comparing the
+coefficient of $Z^3$. The first sum requires two signs of each
+kind in odd characteristic. The two pairs of nodes would then
+have equal sums and equal sums of squares, hence equal products.
+This contradicts distinctness.
+
+\sub{Only triple points}
+This paragraph works for $q\ge9$. Suppose there are just
+$t=(q-1)/2$ triple points and no higher multiplicities. We have
+$2J=3(q-1)<C(M-5)$, so $e\le M-5$ and \eqref{ineq} gives
+$e\le3$ since $4(q-2)>3(q-1)$. The form $U$ has a double zero
+at each of the $t\ge4$ points. They are collinear. Indeed any
+three noncollinear ones could be taken as coordinate vertices,
+forcing $U$ to be a scalar multiple of $X_0X_1X_2$, which has
+no fourth double point. Their line is one of the arrangement
+lines, since otherwise $3t\le M$, false for $q>7$.
+The criterion above applies.
+
+\sub{Checks in the four smallest odd orders}
+For $q=9$, the only additional possibilities from \eqref{weight}
+are two fourfold points, one fourfold point and two triple points,
+or a single fivefold point. The first and last involve fewer than
+nine arrangement lines, so are excluded by \eqref{sign}. In the
+middle case at least one point of $S$ lies on no line containing
+three or more points of $S$, since $4+3+3<11$. Put the four-secant
+at infinity, normalize its four marked directions to
+$0,1,\infty,a$, and translate such an affine point to the origin.
+The other six affine points are one per remaining direction from
+the origin. A dilation sets the first of their $x$-coordinates
+to one. The script \texttt{nine.py} tests the $7\cdot8^5$
+choices in $\F_3[i]$ with $i^2=-1$. None meets the required bound.
+
+For $q=3,5,7$ put a line with the largest intersection at infinity.
+Its size is three or four by \eqref{weight}. Normalize three of
+its directions to $0,1,\infty$, allowing all choices of a fourth
+when needed. This uses the transitivity of the projective linear
+group of a line on ordered triples, induced by linear changes of
+affine coordinates. Translate one affine point to the origin.
+The script \texttt{small.py} enumerates the remaining affine sets,
+pruning when the maximum size or the target in \eqref{weight} is
+exceeded. The table counts normalized sets, with no claim that they
+are inequivalent.
+\[
+\begin{array}{c|rrr}
+ q&\text{common selected point on all rich lines}
+   &\text{no common one}&\text{with a four-secant}\\ \hline
+ 3&2&0&0\\
+ 5&24&0&0\\
+ 7&54&12&0
+\end{array}
+\]
+Here a rich line contains at least three points of $S$.
+The common-point cases meet the criterion above. In order seven,
+take the directions $0,1,\infty$ and the six affine points
+\[
+       (0,0),\ (1,2),\ (2,5),\ (4,6),\ (5,4),\ (6,3).
+\]
+The affine points have distinct $x,y,y-x$ projections within
+each family, so no further triples use the points at infinity.
+The two other triples are on $y=3x+6$ and $y=5x$.
+They partition the affine points, so there is no other affine
+triple. The three rich lines use disjoint sets of selected points.
+No deletion of one point can remove all three triples.

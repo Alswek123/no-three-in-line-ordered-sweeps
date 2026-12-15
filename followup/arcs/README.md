@@ -2,6 +2,8 @@
 
 *14 December 2026. OpenAI Codex developed these arguments and checks in a user-directed investigation. The drafts are offered for independent review.*
 
+**Related finite geometry question.** The [odd-secants paper](odd/README.md) gives a proposed solution of [Conjecture 11](https://arxiv.org/pdf/1303.4117#page=6) on $q+2$ lines. It grew out of studying configurations that allow multiple intersections.
+
 [Statement in Lean](lean/ArcProblem.lean) · [Proof in Lean](lean/ArcMain.lean) · [Kernel replay](lean/replay.txt) · [English proof](ordinary.md) · [中文摘要](#中文摘要)
 
 Take an $n$ by $n$ square grid. A legal set $S$ contains no three collinear sites. The additional hypothesis here is that after reducing modulo an odd prime $p$, **the set of distinct residues is itself an arc**. Two or more sites reducing to the same point are allowed. The results below limit this method of constructing large sets.
