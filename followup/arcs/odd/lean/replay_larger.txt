@@ -1,0 +1,200 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking OddDegree
+Checking OddSpace
+Checking OddLines
+Checking OddRank
+Checking OddLower
+Checking OddMinimal
+Checking OddUpper
+Checking OddPencil
+Checking OddPole
+Checking OddConcurrent
+Checking OddCompatible
+Checking OddCount
+Checking OddCover
+Checking OddReduction
+Checking OddQuadratic
+Checking OddSquare
+Checking OddShape
+Checking OddContradiction
+Checking OddDirection
+Checking OddAffine
+Checking OddProjective
+Checking OddFrame
+Checking OddIncidence
+Checking OddProjectiveLower
+Checking OddParabola
+Checking OddSharp
+Checking OddDual
+Checking OddSecants
+Checking OddEquivalence
+Checking OddSubspaces
+Checking OddStandard
+Checking LargeJets
+Checking LargeSeparate
+Checking LargeFatDimension
+Checking LargeBezout
+Checking LargeTangent
+Checking LargeSwitch
+Checking LargeDerivatives
+Checking LargePerfect
+Checking LargePolar
+Checking LargeZeros
+Checking LargeAlmost
+Checking LargeGauss
+Checking LargeImage
+Checking LargeDual
+Checking LargeLift
+Checking LargeContact
+Checking LargeSubst
+Checking LargeSimple
+Checking LargeFlat
+Checking LargeBranch
+Checking LargeContactBound
+Checking LargeDrop
+Checking LargeVertical
+Checking LargePoles
+Checking LargePair
+Checking LargeFit
+Checking LargeWitness
+Checking LargeFactors
+Checking LargeSingular
+Checking LargeDen
+Checking LargeDenSquare
+Checking LargeOrdinary
+Checking LargeFlips
+Checking LargeOrdinaryRoot
+Checking LargeRegular
+Checking LargeAbundant
+Checking LargeForced
+Checking LargeAtContact
+Checking LargeDualEquation
+Checking LargeDescend
+Checking LargeCentered
+Checking LargePad
+Checking LargeAffine
+Checking LargeGeometry
+Checking LargeToggle
+Checking LargeEligible
+Checking LargeTight
+Checking LargeConic
+Checking LargeSparse
+Checking LargeOffset
+Checking LargeSpacing
+Checking LargeNear
+Checking LargeProjectivity
+Checking LargeAxes
+Checking LargeRotate
+Checking LargeNormalize
+Checking LargeMapped
+Checking LargeMinimum
+Checking LargeStandard
+Checking TripleMoments
+Checking TripleBound
+Checking TripleConic
+Checking TripleExterior
+Checking TripleGraph
+Checking TriplePick
+Checking TripleGreedy
+Checking TripleFamily
+Checking TripleRealize
+Checking TripleMinimum
+Checking TripleAffine
+Checking TripleLeast
+Checking TripleModels
+Local modules 103, kernel declarations 1489, unsafe/partial compiler auxiliaries skipped 184
+Replayed OddSecants.Larger.thick_one, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.representative, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Thick.zero, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.vanish_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.vanish_upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.bezout, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.thick_fan, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Thick.pieces, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.switch_inv, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.grad_order, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.prime_gradient, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.polar_exists, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.polar_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.infinite_zeros, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.prime_vanish, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.least_almost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.cut_degree, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.eval_num, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.dual_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.dual_exists, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.lift_path, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.chain, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Touch.vanish, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Simple.comp, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Touch.direction, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Contacts.thick, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.contact_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.degree_drop, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.vertical_square, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.D_root, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.pair_exists, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.concurrency, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.orderU, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.hit_common, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.square_or_odd, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.hit_singular, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.u_square, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.g_odd, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.regular_root, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.reg_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.forced, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.contact_form, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.dual_relation, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.descend, axioms #[propext, Classical.choice, Quot.sound]
+Replayed OddSecants.Larger.centered, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.make_pad, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.lift_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.nearly_conic, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.lines_inter, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.toggle_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Eligible.tight, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Tight.eligible, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.odd_conic, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.conic_sparse, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.spacing, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.upper_set, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.finish_near, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Projectivity.invariant, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.to_parabola, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.rigid, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.equality, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.least_odd, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.least_lines, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.growing_projective, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.q_plus_three, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.q_plus_four, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.first_moment, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.second_moment, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_line, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_global, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_low, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.arc_conic, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.ext_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.empty_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.ext_pencil, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.empty_cap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.graph_moment, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.valence_big, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.chord_budget, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pool.step, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.greedy, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.family_exists, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Family.realize, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_min, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_exact, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_gap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.embed_triples, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Projectivity.triple_invariant, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_transfer, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.least_triples, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.affine_min, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.least_aff_triples, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triples_q_plus_two, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_models, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the growing range, rigidity and collinear triples

@@ -1,0 +1,73 @@
+\noindent\textbf{Abstract.}
+For odd $q$ let $f(r)$ be the smallest size of the symmetric
+difference of $r$ distinct lines in $\mathrm{PG}(2,q)$.
+We give an exact value for $r=q+1+a$ when $a$ ranges up to a
+constant times $\sqrt q$, and classify equality. Our proof
+interpolates squared rational functions by a quotient of forms.
+We first prove that the numerator cannot be a square. Its factors
+of odd exponent give a reduced curve with many lines of ordinary
+contact. A count in the dual plane forces this curve to be a conic.
+We also determine the minimum number of collinear triples for
+$q+1+a$ points in both planes if additionally $q>(a-1)2^a$.
+
+\parttitle{Statement and examples}
+Balister, Bollob\'as, F\"uredi and Thompson \cite[pp.~6--7]{bbft}
+ask for the values of $f(r)$ between $q+2$ and $2q-1$. In their closing questions on p.~15, they
+single out $q+3$ alongside $q+2$.
+By projective duality $f(r)$ is also the minimum number $o(S)$
+of lines meeting an $r$-point set $S$ in an odd number of points.
+Ball and Csajb\'ok \cite{bc} obtained $2q-O(1)$ at $q+2$ and
+discussed larger sets in \S3. See also \cite[Remark 6.20]{cs}.
+This paper extends the method of \cite{odd}, which treats $q+2$
+for all odd orders. We give the full argument here.
+
+\begin{thm}\label{main}
+Suppose $a\ge1$ is an integer, $q$ an odd prime power and
+$q\ge34a^2+52a+21$. Then
+\begin{equation}\label{value}
+ f(q+1+a)=W,\qquad W=(a+1)(q+1)-a(a+3).
+\end{equation}
+In the point formulation, the minimizers are precisely the
+rational point sets of nonsingular conics augmented by $a$
+external points, no three of the added points collinear and no
+two on a common tangent to the conic.
+\end{thm}
+
+In particular $f(q+3)=3q-7$ for $q\ge261$ and $f(q+4)=4q-14$
+for $q\ge483$. The thresholds are sufficient. The proof also
+yields a bound on collinear triples in Section~\ref{triples}.
+
+\sub{A construction}
+Use the projective parabola $y=x^2$ with its point at infinity.
+For $t\in\F_q$ the point $(t,t^2-1)$ lies on exactly two tangents,
+at parameters $t-1$ and $t+1$. The added points themselves lie
+on a translated parabola. Avoiding parameter differences $\pm2$
+makes the tangent pairs disjoint. After $j$ choices at most $3j$
+parameters are forbidden, so this works whenever $3a\le q+2$.
+
+\sub{Counting changes}
+A nonsingular conic $\C$ with a rational point has $q+1$ rational
+points by projection from it. Its odd secants are its $q+1$
+tangents. Call a point off $\C$ external if it lies on two tangents.
+No point lies on more than two since the tangents form a dual conic.
+
+Obtain $S$ by removing $m$ points of $\C$ and adding $a+m$ points
+off $\C$. Put $d=a+2m$. After $j$ changes at most $2+j$ currently
+odd lines pass through the next changed point. Indeed this was true
+with bound two before any changes, and each preceding point can
+contribute only its join to the next point. Toggling all lines
+through each changed point gives
+\begin{align}
+ o(S)&\ge(q+1)(1+d)-2\sum_{j=0}^{d-1}(2+j)\notag\\
+     &= W+2m(q-2a-2m-2).\label{toggles}
+\end{align}
+For $m=0$ equality holds precisely under the conditions in
+Theorem~\ref{main}. To see necessity, order the changes arbitrarily.
+One may start with any point, pair or triple. Equality at each step
+requires two initial tangents and distinct additional joins, all
+different from these tangents. Conversely these conditions guarantee
+equality at every step. Thus the construction realizes $W$.
+
+Set $M=q+1+a$. For the lower bound we prove that if $|S|=M$ and
+$o(S)\le W$, all but at most $18a+3$ points of $S$ lie on one
+nonsingular conic. Equation~\eqref{toggles} will then finish the proof.

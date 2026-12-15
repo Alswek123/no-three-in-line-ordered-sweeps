@@ -1,0 +1,112 @@
+\parttitle{A rational interpolation problem}\label{pairs}
+
+Take column representatives $v_i$ of the points of $S$ and use
+$L_i=v_i^t X$ for the dual lines and their equations. Write
+$A=\prod_i L_i$ and $H_i=A/L_i$. At a point $P$ put
+$s_P=\#\{i:P\in L_i\}$. An ordinary crossing has $s_P=2$.
+Set
+\[
+ k=a-1,\qquad h_i=\sum_{P\in L_i}\max(0,s_P-2),\qquad
+ J=\sum_i h_i=\sum_{s_P\ge3}s_P(s_P-2).
+\]
+Here and in the incidence counts we use rational points.
+Subtracting $M(q+1)$ incidences from $M(M-1)$ ordered pairs
+of different lines yields $\sum_P s_P(s_P-2)=kM$.
+Consequently
+\begin{equation}\label{budget}
+ J=kM+\#\{P:s_P=1\}\le kM+W=2a(q-1).
+\end{equation}
+
+\sub{Tangent functions and signs}
+Let $\Phi(X)=(X_0^q,X_1^q,X_2^q)^t$. On $L_i$ define the rational
+homogeneous function $f_i$ of degree $-k$ by
+\begin{equation}\label{cross}
+            v_i H_i f_i=\Phi(X)\times X.
+\end{equation}
+The cross product is parallel to $v_i$ there. In a rational basis
+of the plane $v_i^t X=0$, with coordinates $y,z$, it is a
+nonzero constant vector times $y^qz-yz^q$. Thus it has a simple
+zero at every rational point and no other zero on $L_i$.
+Since $H_i$ has order $s_P-1$ on this line, after cancellation
+$f_i=T_i/D_i$ with relatively prime binary forms of degrees
+$h_i-k,h_i$. Its poles have orders $s_P-2$ at the points with
+$s_P\ge3$. Its zeros are the points with $s_P=1$, all simple.
+
+At an ordinary crossing take $P=v_i\times v_j$. On $L_i$ choose
+$Y$ with $v_j^tY=1$. At $P+tY$ the linear term of the right
+side of \eqref{cross} is $tP\times Y=-t v_i$. Interchanging
+$i,j$ while keeping $P$ fixed changes the corresponding coefficient
+to $v_j$. The remaining factors of $A$ have the same nonzero product
+in both calculations, so
+\begin{equation}\label{sign}
+                    f_i(P)=-f_j(P)\ne0 .
+\end{equation}
+This equality holds for any common choice of representative.
+
+\sub{Pairs of unequal degrees}
+Work over the algebraic closure. Write $V_d$ for the vector space
+of pairs of forms $(G,U)$ of degrees $d-2k,d$ satisfying
+\begin{equation}\label{fit}
+                  T_i^2 U|_{L_i}=D_i^2 G|_{L_i}
+                        \quad(1\le i\le M).
+\end{equation}
+Put $C(t)=\binom{t+2}2$ for $t\ge0$ and $0$ otherwise.
+\begin{lem}\label{degree}
+There is a nonzero pair of least degree $e\le4a$. In any such
+pair both entries are nonzero and every common irreducible
+factor is an arrangement line.
+\end{lem}
+\begin{proof}
+For $d\ge2k$ we first claim
+\begin{equation}\label{dim}
+                         \dim V_d\ge C(d)-2J.
+\end{equation}
+Impose the lines in order. On satisfying the earlier equations,
+the residual $T_i^2 U|_{L_i}-D_i^2 G|_{L_i}$ is divisible by
+$\prod_{j<i}L_j|_{L_i}$. At an ordinary crossing this follows
+from \eqref{sign}. At a point on $s\ge3$ lines let $b$ of the
+preceding lines occur. On each of those, $U$ has order at least
+$2s-4\ge s-1\ge b$ by \eqref{fit}. Each homogeneous Taylor
+part of degree less than $b$ vanishes in $b$ directions and is
+zero. Thus $U$ has order at least $b$ on $L_i$, as does $D_i^2$.
+This proves the divisibility with the required multiplicities.
+
+The residual has degree $d-2k+2h_i$. Hence the dimension lost is
+at most $\max(0,d-2k+1-(i-1))+2h_i$. The sum is at most
+$C(d-2k)+2J$. Subtraction from $C(d-2k)+C(d)$ gives \eqref{dim}.
+At $d=q-a-2$ we have
+\[
+ C(d)=(q-a)(q-a-1)/2>4a(q-1)\ge 2J ,
+\]
+since $q-1\ge10a$. Thus $e\le q-a-2<M$. By \eqref{fit} a zero
+entry would force the other to be divisible by $A$, impossible.
+A common factor other than an arrangement line could be cancelled,
+contradicting minimality.
+
+Fix such a minimal pair and set $n=M+2k-1$. Every $(B,V)\in V_n$
+gives a form $(BU-VG)/A$ of degree $e-1$, by \eqref{fit}.
+The kernel of this linear map consists of the multiples of
+$(G,U)$ by forms of degree $n-e$. Indeed, remove the common
+divisor of $(G,U)$ to get a coprime pair. Every pair with
+zero determinant is a polynomial multiple of the coprime pair.
+The allowed multipliers are precisely the multiples of the product
+of those distinct $L_i$ on which the coprime pair fails \eqref{fit}.
+By minimality this product is the removed divisor up to a scalar.
+Combining the kernel count with \eqref{dim} now gives
+\[
+  e(q+3a-1-e)=C(n)-C(n-e)-C(e-1)\le2J\le4a(q-1).
+\]
+If $4a+1\le e\le q-a-2$, the left side is at least
+$(4a+1)(q-a-2)$, larger than the right since $q>4a^2+5a+2$.
+\end{proof}
+
+The system \eqref{fit} is linear over $\F_q$, so fix such a
+minimal pair over $\F_q$. Write
+\[
+  G=Z G_0,\qquad U=Z U_0,\qquad (G_0,U_0)=1,
+  \qquad z=\deg Z,\qquad g=\deg G=e-2k\le 2a+2 .
+\]
+Call a line $L_i$ active if it does not divide $Z$. There are at
+most $z$ inactive lines. On every active line the equation
+\eqref{fit} holds for $(G_0,U_0)$ and both restrictions are
+nonzero. In particular $D_i^2$ divides $U_0|_{L_i}$.

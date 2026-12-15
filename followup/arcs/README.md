@@ -2,7 +2,7 @@
 
 *14 December 2026. OpenAI Codex developed these arguments and checks in a user-directed investigation. The drafts are offered for independent review.*
 
-**Related finite geometry question.** The [odd-secants paper](odd/README.md) and [Lean proof](odd/lean/README.md) address [Conjecture 11](https://arxiv.org/pdf/1303.4117#page=6) on $q+2$ lines. It grew out of studying configurations that allow multiple intersections.
+**Related finite geometry question.** The [odd-secants paper](odd/README.md) and [Lean proof](odd/lean/README.md) address [Conjecture 11](https://arxiv.org/pdf/1303.4117#page=6) on $q+2$ lines. It grew out of studying configurations that allow multiple intersections. The [continuation](odd/larger/README.md) determines the minimum for a growing range of larger sets, including $q+3$ lines for odd $q\ge261$, and studies collinear triples in both the projective and affine plane.
 
 [Statement in Lean](lean/ArcProblem.lean) · [Proof in Lean](lean/ArcMain.lean) · [Kernel replay](lean/replay.txt) · [English proof](ordinary.md) · [中文摘要](#中文摘要)
 

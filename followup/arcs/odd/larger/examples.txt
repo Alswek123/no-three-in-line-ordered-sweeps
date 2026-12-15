@@ -1,0 +1,11 @@
+q=   3  a=1  odd=   4  triples=   1  empty=     2  parameters=[0]
+q=   5  a=1  odd=   8  triples=   2  empty=     8  parameters=[0]
+q=   7  a=1  odd=  12  triples=   3  empty=    18  parameters=[0]
+q=   9  a=1  odd=  16  triples=   4  empty=    32  parameters=[0]
+q= 263  a=2  odd= 782  triples= 262  empty= 34192  parameters=[0, 1]
+q= 343  a=2  odd=1022  triples= 342  empty= 58312  parameters=[0, 3]
+q= 487  a=3  odd=1934  triples= 729  empty=117615  parameters=[0, 3, 7]
+q= 729  a=3  odd=2902  triples=1092  empty=264267  parameters=[0, 3, 6]
+q= 787  a=4  odd=3912  triples=1572  empty=307725  parameters=[0, 3, 6, 28]
+q=1151  a=5  odd=6872  triples=2875  empty=658960  parameters=[0, 1, 25, 44, 156]
+PASS direct projective and affine line counts

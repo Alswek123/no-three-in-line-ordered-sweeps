@@ -1,0 +1,85 @@
+\sub{Scope}
+The formula treats a growing initial interval of sizes above
+$q+2$. It leaves the rest of the interval below $2q-1$ and the
+optimal order threshold for each $a$ open here. The companion \cite{odd} proves the minimum for
+$a=1$ in every odd order.
+
+\sub{Formalization}
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/LargeStandard.lean}{Lean 4 proof of the minimum}
+and
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/LargeMinimum.lean}{equality classification}
+are available for Theorem~\ref{main}. Here are details for comparing the two proofs. The formal argument chooses
+an affine chart, adds $a-1$ auxiliary directions for the interpolation,
+then cancels their squared factors. Up to $r$ further lines are
+discarded for a possible degree drop. The bound $z+r\le g$ absorbs
+this loss in \eqref{many}. It constructs the tangent equation by
+a dimension count and uses finite-order polynomial lifts for
+Lemma~\ref{touch}.
+
+\sub{Returning to the original field}
+The formal proof can use one smooth contact in place of a Galois
+argument. Take affine coordinates $(s,t)$ with the contact at
+$(0,0)$ and its tangent $t=0$. The conic equation now has the form
+$As^2+t(Bs+D+Ct)=0$ with $AD\ne0$. A tangent $t=ms+\delta$
+satisfies the discriminant equation
+\[
+ D^2m^2-2DBm\delta +(B^2-4AC)\delta^2-4AD\delta=0.
+\]
+The nonzero linear part survives an invertible change of parameters.
+When these parameters are expressed in the original point
+coordinates, translate the first point to zero. Apply a linear
+functional over $\F_q$ to the coefficients, choosing it to preserve
+a nonzero component of the linear part. This leaves a quadratic
+equation over $\F_q$ for the same selected points. A pair of
+lines cannot contain so many points since at most $4a+2$ lie
+on one line. A projective change of coordinates then gives the
+standard parabola.
+
+\sub{Checking the statements}
+The line minimum quantifies over all three-dimensional spaces
+over the given field and uses the symmetric difference of finite
+sets of Mathlib projective points. The
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/TripleLeast.lean}{two triple minima}
+use explicit line sums in homogeneous and affine coordinates.
+The
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/TripleModels.lean}{equality theorem}
+for triples uses the exterior-set condition without the
+extra numerical hypothesis for the greedy construction.
+Independent review of the proofs and scope is welcome.
+
+\begin{thebibliography}{9}\small
+\bibitem{bbft}
+P.~Balister, B.~Bollob\'as, Z.~F\"uredi and J.~Thompson,
+\href{https://doi.org/10.1002/jcd.21390}{Minimal symmetric differences of lines in projective planes},
+\emph{J. Combin. Des.} \textbf{22} (2014), 435--451.
+See \href{https://arxiv.org/pdf/1303.4117#page=6}{arXiv:1303.4117}, pp.~6 and \href{https://arxiv.org/pdf/1303.4117#page=15}{15}.
+
+\bibitem{bc}
+S.~Ball and B.~Csajb\'ok,
+\href{https://arxiv.org/abs/1711.10876}{On sets of points with few odd secants},
+\emph{Combin. Probab. Comput.} \textbf{29} (2020), 31--43,
+\href{https://doi.org/10.1017/S0963548319000245}{doi:10.1017/S0963548319000245}, especially \S3.
+
+\bibitem{countarc}
+K.~Bhowmick and O.~Roche-Newton,
+\href{https://doi.org/10.1007/s00454-023-00622-w}{Counting arcs in $\mathbb{F}_q^2$},
+\emph{Discrete Comput. Geom.} \textbf{72} (2024), 1630--1646.
+
+\bibitem{exterior}
+G.~Van de Voorde,
+\href{https://arxiv.org/abs/1201.0484}{On sets without tangents and exterior sets of a conic},
+arXiv:1201.0484, \S1.1.
+
+\bibitem{cs}
+B.~Csajb\'ok, \href{https://arxiv.org/pdf/1504.06748#page=24}{On bisecants of R\'edei type blocking sets and applications},
+arXiv:1504.06748, Remark 6.20.
+
+\bibitem{fulton}
+W.~Fulton, \href{https://www.math.lsa.umich.edu/~wfulton/CurveBook.pdf}{Algebraic curves. An introduction to algebraic geometry},
+2008 edition, Chapters 3 and 5.
+
+\bibitem{odd}
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/dee3a526ac543fe2db8e985cf7239dee5c976e7b/followup/arcs/odd/Odd-secants.pdf}{Odd secants of $q+2$ points in a finite projective plane}.
+Companion research draft and
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/2c00b398b3fd0d384656664bc816333ebcde014b/followup/arcs/odd/lean}{Lean sources}, 2026.
+\end{thebibliography}

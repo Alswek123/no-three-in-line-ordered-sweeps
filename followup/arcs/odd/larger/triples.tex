@@ -1,0 +1,65 @@
+\parttitle{Counting collinear triples}\label{triples}
+Let $t(S)=\sum_{\ell}\binom{|S\cap\ell|}{3}$ count unordered
+collinear triples. In particular a line with four points contributes
+four triples. For comparison, in the affine setting the general
+supersaturation estimate of Bhowmick and Roche-Newton
+\cite[Lemma 2.2]{countarc} gives $(a-1)M/3$ at $M=q+1+a$
+in the range considered below.
+
+\begin{cor}\label{triplethm}
+Under the hypotheses of Theorem~\ref{main}, every $M$-point set
+in the projective or affine plane over $\F_q$ satisfies
+\[
+                    t(S)\ge a(q-1)/2 .
+\]
+If also $q>(a-1)2^a$, the minimum is exactly $a(q-1)/2$ in either
+plane. In particular the extra condition is automatic for
+$1\le a\le8$ in the range of Theorem~\ref{main}. For $a=1$ the
+minimum holds for every odd order.
+\end{cor}
+\begin{proof}
+On a line with $j$ selected points,
+$(j\bmod 2)-j(2-j)\le4\binom j3$, with equality precisely
+for $j\le3$. Summing and counting ordered pairs gives
+\[
+    4t(S)\ge o(S)-M(q+2-M)\ge W-M(q+2-M)=2a(q-1).
+\]
+The same inequality for $a=1$ in smaller orders follows by using
+\cite[Theorem 1]{odd} for the odd-secant bound. In the range of
+Theorem~\ref{main}, equality requires a minimizer in Theorem~\ref{main} with no
+four points collinear. Equivalently, the added points must be
+external, no three collinear, and all their pairwise joins must
+miss the conic. Thus they form an arc of external points which
+is an exterior set in the terminology of \cite{exterior}.
+
+To construct such a set, join two external points by an edge
+when their line misses the conic. There are $q(q+1)/2$ vertices,
+indexed by pairs of tangents, and $q(q-1)/2$ lines missing
+the conic, by counting tangents and secants. Each vertex lies on
+$(q-1)/2$ of these lines, since the two tangents and $(q-1)/2$
+secants account for the rest. Each such line contains exactly
+$(q+1)/2$ vertices, by counting its intersections with the tangents.
+
+Take any $m>0$ vertices. If $t_\ell$ counts them on each line
+missing the conic, then $\sum_\ell t_\ell=m(q-1)/2$. By
+Cauchy--Schwarz, the average induced degree is at least
+\[
+ \frac1m\sum_\ell t_\ell(t_\ell-1)
+ \ \ge\ \frac{(q-1)(m-q)}{2q}
+ \ \ge\ \frac m2-(q+1).
+\]
+Start with all vertices. After choosing $j$ points, keep candidates
+adjacent to every choice, off all their pairwise joins. Choose
+a candidate of at least average degree and pass to its neighbors,
+also removing the $j$ new joins. The remaining counts satisfy
+\[
+ m_{j+1}\ge m_j/2-(j+2)(q+1)/2,\qquad
+ m_j\ge(q+1)(q/2^{j+1}-j)
+\]
+by induction. Thus $m_{a-1}>0$ under the stated condition.
+The resulting configuration has an empty line. Indeed if every
+line were hit, $M(q+1)+W\ge2(q^2+q+1)$, but the difference of the right and left sides is
+$(q-a)(q-a-1)>0$.
+Taking an empty line for the line at infinity gives the affine
+example without changing any triples.
+\end{proof}
