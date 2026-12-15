@@ -2,6 +2,8 @@
 
 *OpenAI Codex, user-directed investigation. Proposed bounds for independent review.*
 
+**15 December refinement.** The [repeated diagonal note](repeated/README.md) improves the bound whenever either diagonal projection has a pair. It also isolates which of the two short windows could still match the unrestricted sweep.
+
 Let $p$ be an odd prime, $n\ge p$, and $S$ a set of cells with $0\le x,y<n$ and $x+y\equiv e\bmod 2$ for a fixed colour. Suppose no three selected cells are collinear in the plane, and the distinct residues in $\mathbb F_p^2$ form an arc. Any number of lifts of a residue may be used. Let $q=\lfloor n/p\rfloor$, $r=n-qp$ and $P=p+2$.
 
 **Theorem.** Uniformly in these choices as $p$ grows,

@@ -19,10 +19,32 @@ Checking ArcWindow
 'ArcLift.long_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ArcMain
 'ArcLift.eight_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS clean build 16 modules
-Local modules 16, kernel declarations 209, unsafe/partial compiler auxiliaries skipped 154
+Checking ArcTolls
+Checking ArcDoubles
+Checking ArcShortCounts
+PASS clean build 19 modules
+Local modules 19, kernel declarations 274, unsafe/partial compiler auxiliaries skipped 166
 Replayed ArcLift.tangent_bound, axioms #[propext, Quot.sound, Classical.choice]
 Replayed ArcLift.long_injective, axioms #[propext, Quot.sound, Classical.choice]
 Replayed ArcLift.long_window, axioms #[propext, Quot.sound, Classical.choice]
 Replayed ArcLift.eight_fifths, axioms #[propext, Quot.sound, Classical.choice]
-PASS kernel replay of the arc tangent estimate and the eight-fifths long-window bound
+Replayed ArcLift.Repeated.short_axis, axioms #[propext]
+Replayed ArcLift.Repeated.axis, axioms #[]
+Replayed ArcLift.Repeated.even_block, axioms #[]
+Replayed ArcLift.Repeated.odd_block, axioms #[]
+Replayed ArcLift.Repeated.short_pair, axioms #[propext, Quot.sound]
+Replayed ArcLift.Repeated.long_pair, axioms #[propext, Quot.sound]
+Replayed ArcLift.Repeated.single, axioms #[Classical.choice, propext, Quot.sound]
+Replayed ArcLift.Repeated.small_two, axioms #[propext, Quot.sound]
+Replayed ArcLift.Repeated.middle_two, axioms #[propext, Quot.sound]
+Replayed ArcLift.Repeated.upper_two, axioms #[propext, Quot.sound]
+Replayed ArcLift.Repeated.single_moment, axioms #[propext, Quot.sound, Classical.choice]
+Replayed ArcLift.Repeated.axis_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed ArcLift.Repeated.DoubleSquare.energy, axioms #[propext, Quot.sound, Classical.choice]
+Replayed ArcLift.Repeated.DoubleSquare.basic, axioms #[propext, Quot.sound, Classical.choice]
+Replayed ArcLift.Repeated.DoubleSquare.extra, axioms #[propext, Quot.sound, Classical.choice]
+Replayed ArcLift.Repeated.DoubleSquare.basic_linear, axioms #[propext, Quot.sound, Classical.choice]
+Replayed ArcLift.Repeated.DoubleSquare.extra_linear, axioms #[propext, Quot.sound, Classical.choice]
+Replayed ArcLift.Repeated.small_one, axioms #[propext, Quot.sound, Classical.choice]
+Replayed ArcLift.Repeated.large_one, axioms #[propext, Quot.sound]
+PASS kernel replay of the tangent and long-window theorems and the repeated-diagonal lemmas

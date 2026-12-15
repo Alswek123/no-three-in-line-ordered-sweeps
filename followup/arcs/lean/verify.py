@@ -8,7 +8,7 @@ import re
 HERE = Path(__file__).resolve().parent
 NAMES = """ArcProblem ArcNumeric ArcSpacing ArcDescent ArcProducts ArcTangents
 ArcGroups ArcAccounts ArcLevels ArcAxes ArcBoard ArcLong ArcAffine ArcColumn
-ArcWindow ArcMain""".split()
+ArcWindow ArcMain ArcTolls ArcDoubles ArcShortCounts""".split()
 
 
 def check(folder):

@@ -15,6 +15,8 @@ Take an $n$ by $n$ square grid. A legal set $S$ contains no three collinear site
 | One checkerboard colour, $n\ge p$ | $(1.207064+o(1))n$ | [Block argument](mono.md) |
 | One checkerboard colour, $n\ge3p$ | $(8/7+O(1/p))n$ | [Block argument](mono.md) |
 
+[One repeated diagonal](repeated/README.md) is now sufficient for the $8/7+o(1)$ ceiling in **all** windows $p\le n$ on one colour. The two short windows improve further to $9/8$ and $17/15$. The [replay](lean/replay.txt) covers the energy bounds, small price tables and count implications, with the reduction to those hypotheses in the accompanying proof. [中文导读](repeated/zh.md)
+
 The asymptotic statements take $p\to\infty$ uniformly in the indicated windows. The last three rows have paper arguments and arithmetic checks outside Lean. None of these bounds applies to all no-three-in-line sets. For example, a legal set may reduce to three distinct collinear residues.
 
 The [paper on polynomially constrained arcs](curves/README.md) adds a carrier hypothesis and obtains sharper bounds, including coefficient one on one checkerboard colour for $D=o(p^{1/14})$ in the range $p\le n$. It also treats primes above the board size. The proposed geometric proof is independent of the Lean statements here.

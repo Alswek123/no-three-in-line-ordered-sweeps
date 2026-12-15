@@ -33,7 +33,26 @@ def main (args : List String) : IO Unit := do
         | _ => additions := additions.insert c.name c
   let env ← importModules deps {} (trustLevel := 0)
   let targets := [`ArcLift.tangent_bound, `ArcLift.long_injective, `ArcLift.long_window,
-    `ArcLift.eight_fifths]
+    `ArcLift.eight_fifths,
+    `ArcLift.Repeated.short_axis,
+    `ArcLift.Repeated.axis,
+    `ArcLift.Repeated.even_block,
+    `ArcLift.Repeated.odd_block,
+    `ArcLift.Repeated.short_pair,
+    `ArcLift.Repeated.long_pair,
+    `ArcLift.Repeated.single,
+    `ArcLift.Repeated.small_two,
+    `ArcLift.Repeated.middle_two,
+    `ArcLift.Repeated.upper_two,
+    `ArcLift.Repeated.single_moment,
+    `ArcLift.Repeated.axis_bound,
+    `ArcLift.Repeated.DoubleSquare.energy,
+    `ArcLift.Repeated.DoubleSquare.basic,
+    `ArcLift.Repeated.DoubleSquare.extra,
+    `ArcLift.Repeated.DoubleSquare.basic_linear,
+    `ArcLift.Repeated.DoubleSquare.extra_linear,
+    `ArcLift.Repeated.small_one,
+    `ArcLift.Repeated.large_one]
   for m in `ArcLift.eightFifths :: targets do
     if env.contains m then throw <| IO.userError s!"already present {m}"
   IO.println s!"Local modules {names.length}, kernel declarations {additions.size}, unsafe/partial compiler auxiliaries skipped {skipped}"
@@ -46,7 +65,7 @@ def main (args : List String) : IO Unit := do
   for name in targets do
     unless checked.contains name do throw <| IO.userError s!"missing {name}"
     let (ax,_) ← (Lean.collectAxioms name : CoreM (Array Name)).toIO ctx {env := checked}
-    unless ax.size == 3 && ax.contains `propext && ax.contains `Classical.choice && ax.contains `Quot.sound do
+    unless ax.all (fun a => #[`propext, `Classical.choice, `Quot.sound].contains a) do
       throw <| IO.userError s!"unexpected axiom set {ax}"
     IO.println s!"Replayed {name}, axioms {ax}"
-  IO.println "PASS kernel replay of the arc tangent estimate and the eight-fifths long-window bound"
+  IO.println "PASS kernel replay of the tangent and long-window theorems and the repeated-diagonal lemmas"

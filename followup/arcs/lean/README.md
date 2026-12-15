@@ -16,7 +16,11 @@ lake exe cache get
 lake env python -B -S verify.py
 ~~~
 
-With a prepared matching compiler and library on the search paths one can instead run the last command without the two leading words. The script builds all 16 modules afresh in an initially empty temporary folder. [KernelReview.lean](KernelReview.lean) collects safe proof declarations, rejects local safe axioms and replays the declarations in a fresh library environment with Lean's kernel. It also checks the type of the final theorem and the axiom dependencies of the four results in [the log](replay.txt). A second pass in the same kernel tests the build and dependency chain. Mathematical interpretation and external review remain separate.
+With a prepared matching compiler and library on the search paths one can instead run the last command without the two leading words. The script builds all 19 modules afresh in an initially empty temporary folder. [KernelReview.lean](KernelReview.lean) collects safe proof declarations, rejects local safe axioms and replays the declarations in a fresh library environment with Lean's kernel. It also checks the type of the final theorem and the axiom dependencies of the 23 results in [the log](replay.txt). A second pass in the same kernel tests the build and dependency chain. Mathematical interpretation and external review remain separate.
+
+## Repeated diagonal extension
+
+Three additional modules, [ArcTolls](ArcTolls.lean), [ArcDoubles](ArcDoubles.lean) and [ArcShortCounts](ArcShortCounts.lean), verify the finite tables, two moment inequalities and numerical implications used in the [short-window paper proof](../repeated/README.md). These lemmas are separate from the eight-fifths theorem. The geometric partner and saturation counts in the new note are not formalized. The replay checks that each target uses only a subset of the standard three axioms.
 
 ## Proof structure
 
