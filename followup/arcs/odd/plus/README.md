@@ -6,7 +6,7 @@
 
 ## The result in the draft
 
-For $r$ distinct lines of $\mathrm{PG}(2,q)$ let $f(r)$ be the least possible number of points on an odd number of those lines. By duality this is the least number of lines having an odd intersection with an $r$-point set. Balister, Bollobás, Füredi and Thompson ask for $f(q+3)$ in the closing section of their paper. Their Table 5 gives the interval from 14 to 26 for $f(14)$ at order 11. The calculation below selects 26.
+For $r$ distinct lines of $\mathrm{PG}(2,q)$ let $f(r)$ be the least possible number of points on an odd number of those lines. By duality this is the least number of lines having an odd intersection with an $r$-point set. Balister, Bollobás, Füredi and Thompson ask for $f(q+3)$ in the closing section of their paper. Their Table 5 gives the interval from 14 to 26 for $f(14)$ at order 11. The calculation below selects 26. A [separate computation](../eleven/README.md) determines every value in that plane.
 
 For every odd prime power $q$ the draft obtains
 

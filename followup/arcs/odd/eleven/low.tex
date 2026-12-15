@@ -1,0 +1,63 @@
+\parttitle{Few odd lines}
+
+The first search, \texttt{few\_odd.cpp}, gives the following
+results. The last column lists all odd-line counts under the
+weight bound. The budget is inclusive.
+\[
+\begin{array}{c|c|c|c}
+ n&\max w&\text{minimum starting arc size}&o\ \text{attained}\\ \hline
+12&3&9&12\\
+13&4&9&\varnothing\\
+14&9&5&\varnothing\\
+16&17&4&16
+\end{array}
+\]
+
+\sub{Start from an arc}
+An arc is a set with no three points collinear. In a proposed
+example take an arc $C$ of maximum size. When adding $p$ to
+a subset $D$, the increase in $w$ is
+\[
+ c_D(p)=\sum_{\ell\ni p}\left\lfloor|D\cap\ell|/2\right\rfloor .
+\]
+It never decreases as $D$ grows. Every point in the proposed
+set outside $C$ costs at least one at the start. Hence
+$|C|\ge n-w$. For $n=16$ we also use $|C|\ge4$. Indeed a
+noncollinear set containing no four-point arc is contained
+in a line and one other point. To see this, fix a triangle.
+Every other point must be on a side. Extra points on two
+different sides, with the two endpoints away from the common
+vertex, would form a four-point arc.
+
+\sub{Enumerate the arcs}
+Normalize an ordered frame to the three coordinate points
+and $[1:1:1]$. To do this, express every point in the basis
+of the first three and divide its coordinates by those of
+the fourth. The code orders the normalized points with this
+frame first. Extend each arc by one larger index of zero cost.
+Keep a sorted arc only if no ordered frame gives a smaller
+sorted list. This rule is exhaustive since a least list has
+a least prefix on deleting its last point. A smaller equivalent
+prefix would remain smaller after inserting the deleted point
+and sorting. An arc has at most twelve points. Thirteen would
+use every line through each of its points as a bisecant, so
+all lines would meet it evenly, impossible from an outside
+point. The numbers of classes at sizes four through twelve are
+$1,2,15,21,21,5,2,1,1$, agreeing with \cite[\S5.3]{sticker}.
+
+\sub{Complete the arc}
+Keep points of positive initial cost. With $t$ points to add,
+sort the pool by current cost and stop if the $t$ cheapest
+exceed the budget in sum. Try each first choice in order,
+passing only later choices to the child. After choosing a
+point of cost $c$ from budget $B$, each further candidate
+must cost at most $B-(t-1)c$. Only the join with the new
+point changes its cost, and only an odd previous population
+causes an increase of one.
+
+An additional test uses maximal cardinality. Two candidates of
+initial cost one each lie on a unique bisecant of $C$.
+If these bisecants share an arc point and the candidates'
+join misses $C$, the pair is forbidden. Replacing the shared
+point by both would enlarge the arc. The second implementation
+in Section~5 omits this test.

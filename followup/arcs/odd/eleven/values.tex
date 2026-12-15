@@ -1,0 +1,49 @@
+\noindent\textbf{Abstract.}
+For every $0\le r\le133$ we compute the least size $f(r)$ of
+the symmetric difference of $r$ distinct lines in $\PG(2,11)$.
+Six entries in Table~5 of Balister, Bollob\'as, F\"uredi and
+Thompson \cite{bbft} are intervals. We obtain the upper endpoint
+in five cases and an interior value for $r=19$.
+Parity inversion converts each required lower bound into a
+problem about a small point set. The two searches start respectively
+from an arc and from two lines. A bound on the number of even
+lines that can be removed in a completion is useful in the second
+search. We give explicit witnesses and reproducible exhaustive checks.
+
+\parttitle{All the values}
+
+Let $o(S)$ count lines meeting a set $S$ in an odd number of
+points. By duality its minimum for $|S|=r$ is $f(r)$.
+There are 133 points and each line has 12 points, so
+$f(0)=0$ and $f(r)=f(133-r)$. Counting incidences modulo
+two shows that every value is even.
+
+\begin{thm}
+The table gives $f(r)$ in the plane of order eleven.
+The six entries printed in bold were given as intervals in
+\cite[Table~5]{bbft}.
+\end{thm}
+{\setlength{\arraycolsep}{5.1pt}\renewcommand{\arraystretch}{1.16}
+\[
+\begin{array}{rr|rr|rr|rr|rr|rr}
+r&f(r)&r&f(r)&r&f(r)&r&f(r)&r&f(r)&r&f(r)\\ \hline
+\input{matrix.tex}
+\end{array}
+\]}
+\noindent The computation uses no lower bounds from the earlier
+table. In particular it reproduces the other sixty entries in this range.
+
+\sub{Upper bounds}
+For each $r=0,\ldots,66$, the file \texttt{witnesses.txt} contains
+$r$, the proposed value and $r$ point indices. Index $11x+y$
+denotes $[x:y:1]$, $121+y$ denotes $[1:y:0]$ and 132 denotes
+$[0:1:0]$, where $0\le x,y\le10$. For example the 19 indices
+\[
+\begin{gathered}
+8,\ 14,\ 17,\ 22,\ 24,\ 36,\ 49,\ 50,\ 53,\ 54,\ 66,\ 68,\ 81,\\
+86,\ 99,\ 110,\ 114,\ 116,\ 118
+\end{gathered}
+\]
+give 22 odd lines. The check uses the same vector list as line
+normals. It tests every dot product modulo eleven and counts the
+odd intersections of the set and its complement.

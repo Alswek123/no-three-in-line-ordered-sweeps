@@ -1,0 +1,32 @@
+PASS 67 explicit sets and their 67 complements
+DONE few odd lines n=12 budget=3 reached 12
+DONE few odd lines n=13 budget=4 reached
+DONE few odd lines n=14 budget=9 reached
+DONE few odd lines n=16 budget=17 reached 16
+DONE n=10 cap=43 h=3..8 j=2..11 reached
+DONE n=12 cap=33 h=3..10 j=2..11 reached
+DONE n=14 cap=31 h=3..12 j=2..11 reached 23:1 27:5
+DONE n=18 cap=19 h=4..12 j=2..11 reached 15:1
+PASS all 487 smaller even candidates for the first half
+  arc bound -> 182
+  even on 10 -> 1
+  even on 12 -> 1
+  even on 14 -> 2
+  even on 18 -> 1
+  line bounds -> 16
+  odd on 12 -> 3
+  odd on 13 -> 5
+  odd on 14 -> 7
+  odd on 16 -> 1
+  residue -> 12
+  residue or incidence -> 256
+Previously interval-valued entries in Table 5
+  f(14) = 26
+  f(15) = 18
+  f(18) = 18
+  f(19) = 22
+  f(20) = 20
+  f(31) = 18
+r from 0 through 66
+0 12 22 30 36 40 42 42 40 36 30 22 12 20 26 18 16 16 18 22 20 12 2 10 16 16 14 14 12 16 10 18 12 16 10 14 4 12 10 10 4 12 6 14 4 8 6 10 8 12 6 10 8 12 6 10 8 8 6 10 8 8 10 10 8 8 6
+PASS all sizes at order 11

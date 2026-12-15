@@ -1,0 +1,5 @@
+order 11 size 12 budget 3 visits 13 odd counts [12]
+order 11 size 13 budget 4 visits 10 odd counts []
+order 11 size 14 budget 9 visits 397270 odd counts []
+order 11 size 16 budget 17 visits 38173701 odd counts [16]
+PASS alternate check for few odd lines

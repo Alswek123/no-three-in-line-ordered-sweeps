@@ -1,0 +1,105 @@
+h=4 j=4 b=0 roots=16 nodes 16 0
+h=4 j=3 b=0 roots=8 nodes 8 0 0
+h=4 j=3 b=1 roots=4 nodes 4 0 0
+h=3 j=3 b=0 roots=4 nodes 4 54 0 0
+DONE n=10 cap=43 h=3..8 j=2..11 reached
+h=5 j=5 b=0 roots=36 nodes 36 0
+h=5 j=4 b=0 roots=24 nodes 24 0 0
+h=5 j=4 b=1 roots=16 nodes 16 0 0
+h=5 j=3 b=0 roots=12 nodes 12 46 0 0
+h=5 j=3 b=1 roots=8 nodes 8 7 0 0
+h=4 j=4 b=0 roots=16 nodes 16 2 0 0
+h=4 j=3 b=0 roots=8 nodes 8 21 11 0 0
+h=4 j=3 b=1 roots=4 nodes 4 54 7 2 0
+h=3 j=3 b=0 roots=4 nodes 4 66 548 14 0 0
+DONE n=12 cap=33 h=3..10 j=2..11 reached
+REACHED 23
+EXAMPLE n=14 even=23 h=12 j=2 b=1 points 121 122 123 124 125 126 127 128 129 130 131 132 0 1 profile 0 109 22 1 0 0 0 0 0 0 0 0 1
+h=12 j=2 b=1 roots=1 nodes
+h=7 j=7 b=0 roots=16 nodes
+h=7 j=6 b=0 roots=24 nodes 24
+h=7 j=6 b=1 roots=36 nodes 36
+h=7 j=5 b=0 roots=24 nodes 24 0
+h=7 j=5 b=1 roots=36 nodes 36 0
+h=7 j=4 b=0 roots=16 nodes 16 0 0
+h=7 j=4 b=1 roots=24 nodes 24 0 0
+h=7 j=3 b=0 roots=8 nodes 8 0 0 0
+h=7 j=3 b=1 roots=12 nodes 12 122 26 0
+h=7 j=2 b=0 roots=4 nodes 4 152 650 68 0
+h=7 j=2 b=1 roots=6 nodes 6 162 433 56 6
+h=6 j=6 b=0 roots=36 nodes 36 0
+h=6 j=5 b=0 roots=36 nodes 36 0 0
+h=6 j=5 b=1 roots=36 nodes 36 3 0
+h=6 j=4 b=0 roots=24 nodes 24 53 3 0
+h=6 j=4 b=1 roots=24 nodes 24 22 19 4
+h=6 j=3 b=0 roots=12 nodes 12 134 43 14 0
+h=6 j=3 b=1 roots=12 nodes 12 70 506 35 1
+h=6 j=2 b=0 roots=6 nodes 6 168 419 1336 18 0
+h=6 j=2 b=1 roots=6 nodes 6 114 2456 2671 28 0
+REACHED 27
+EXAMPLE n=14 even=27 h=5 j=5 b=0 points 121 122 123 125 128 0 1 2 4 7 26 68 84 89 profile 21 84 5 20 1 2 0 0 0 0 0 0 0
+h=5 j=5 b=0 roots=36 nodes 36 161 9 4
+h=5 j=4 b=0 roots=24 nodes 24 449 77 14 2
+h=5 j=4 b=1 roots=16 nodes 16 137 1234 151 9
+h=5 j=3 b=0 roots=12 nodes 12 520 1743 3559 121 0
+h=5 j=3 b=1 roots=8 nodes 8 230 1057 3045 45 0
+h=4 j=4 b=0 roots=16 nodes 16 748 2568 415 4 0
+h=4 j=3 b=0 roots=8 nodes 8 645 9533 12606 8679 66 0
+h=4 j=3 b=1 roots=4 nodes 4 271 2892 4014 4404 14 0
+h=3 j=3 b=0 roots=4 nodes 4 287 11792 82919 50464 6854 36 0
+DONE n=14 cap=31 h=3..12 j=2..11 reached 23:1 27:5
+h=9 j=9 b=0 roots=1 nodes
+h=9 j=8 b=0 roots=2 nodes 2
+h=9 j=8 b=1 roots=4 nodes 4
+h=9 j=7 b=0 roots=4 nodes 4 0
+h=9 j=7 b=1 roots=8 nodes 8 0
+h=9 j=6 b=0 roots=6 nodes 6 0 0
+h=9 j=6 b=1 roots=12 nodes 12 0 0
+h=9 j=5 b=0 roots=6 nodes 6 0 0 0
+h=9 j=5 b=1 roots=12 nodes 12 0 0 0
+h=9 j=4 b=0 roots=4 nodes 4 0 0 0 0
+h=9 j=4 b=1 roots=8 nodes 8 0 0 0 0
+h=9 j=3 b=0 roots=2 nodes 2 0 0 0 0 0
+h=9 j=3 b=1 roots=4 nodes 4 129 493 43 0 0
+h=9 j=2 b=0 roots=1 nodes 1 66 1009 2482 218 0 0
+h=9 j=2 b=1 roots=2 nodes 2 102 1102 1519 64 0 0
+h=8 j=8 b=0 roots=4 nodes 4 0
+h=8 j=7 b=0 roots=8 nodes 8 0 0
+h=8 j=7 b=1 roots=16 nodes 16 0 0
+h=8 j=6 b=0 roots=12 nodes 12 0 0 0
+h=8 j=6 b=1 roots=24 nodes 24 0 0 0
+h=8 j=5 b=0 roots=12 nodes 12 0 0 0 0
+h=8 j=5 b=1 roots=24 nodes 24 53 3 0 0
+h=8 j=4 b=0 roots=8 nodes 8 147 83 0 0 0
+h=8 j=4 b=1 roots=16 nodes 16 155 68 41 0 0
+h=8 j=3 b=0 roots=4 nodes 4 137 561 131 55 0 0
+h=8 j=3 b=1 roots=8 nodes 8 171 400 2370 105 0 0
+h=8 j=2 b=0 roots=2 nodes 2 106 1066 1583 3136 13 0 0
+h=8 j=2 b=1 roots=4 nodes 4 160 1175 15462 9680 46 0 0
+h=7 j=7 b=0 roots=16 nodes 16 0 0 0
+h=7 j=6 b=0 roots=24 nodes 24 1 0 0 0
+REACHED 15
+EXAMPLE n=18 even=15 h=7 j=6 b=1 points 121 122 123 125 126 128 132 0 1 2 4 5 7 26 68 84 89 110 profile 0 90 15 25 0 0 0 3 0 0 0 0 0
+h=7 j=6 b=1 roots=36 nodes 36 161 12 3 1
+h=7 j=5 b=0 roots=24 nodes 24 121 256 9 0 0
+h=7 j=5 b=1 roots=36 nodes 36 580 251 46 1 1
+h=7 j=4 b=0 roots=16 nodes 16 836 4734 654 28 0 0
+h=7 j=4 b=1 roots=24 nodes 24 847 3092 6843 680 0 0
+h=7 j=3 b=0 roots=8 nodes 8 586 8635 17000 14613 668 0 0
+h=7 j=3 b=1 roots=12 nodes 12 704 7623 13144 28001 404 4 0
+h=6 j=6 b=0 roots=36 nodes 36 197 34 2 1 0
+h=6 j=5 b=0 roots=36 nodes 36 652 8839 2181 22 0 0
+h=6 j=5 b=1 roots=36 nodes 36 1359 5027 1197 115 1 0
+h=6 j=4 b=0 roots=24 nodes 24 895 25984 63798 3794 154 0 0
+h=6 j=4 b=1 roots=24 nodes 24 1577 19584 31032 33148 1342 4 0
+h=6 j=3 b=0 roots=12 nodes 12 740 32824 283803 231533 54793 384 0 0
+h=6 j=3 b=1 roots=12 nodes 12 556 21870 152962 113405 47446 186 0 0
+h=5 j=5 b=0 roots=36 nodes 36 1503 46654 141971 16377 1551 0 0
+h=5 j=4 b=0 roots=24 nodes 24 1625 43528 578387 709436 90934 3840 1 0
+h=5 j=4 b=1 roots=16 nodes 16 828 33902 277856 346447 374092 11136 45 0
+h=5 j=3 b=0 roots=12 nodes 12 1090 27974 772286 4896929 2639915 433489 1456 0 0
+h=5 j=3 b=1 roots=8 nodes 8 661 14721 403387 2005555 999181 203904 471 0 0
+h=4 j=4 b=0 roots=16 nodes 16 1445 38270 626737 4961264 2108916 70904 129 0 0
+h=4 j=3 b=0 roots=8 nodes 8 677 33308 500341 7555972 34680599 9154048 287873 255 0 0
+h=4 j=3 b=1 roots=4 nodes 4 291 14569 204519 3431129 12453678 2661951 81418 53 0 0
+DONE n=18 cap=19 h=4..12 j=2..11 reached 15:1

@@ -1,0 +1,59 @@
+\parttitle{Few even lines}
+
+The search in \texttt{few\_even.cpp} gives the following
+table. Write $e=133-o$. Only cases with $n-h\ge2$ and $3\le h$
+are included. For $n=18$ inequality \eqref{ratio} with its
+equality condition gives $h\ge4$.
+\[
+\begin{array}{c|c|c|c}
+n&\max e&\max K&e\ \text{attained}\\\hline
+10&43&15&\varnothing\\
+12&33&22&\varnothing\\
+14&31&33&23,\ 27\\
+18&19&51&15
+\end{array}
+\]
+
+\sub{Two distinguished lines}
+Place $h$ points on the line at infinity and let $j$ be the
+largest number of affine points on a line. Put such a line
+at $x=0$. Write $b=1$ if its direction is selected at infinity,
+$b=0$ otherwise. Thus $2\le j\le\min(m,11)$ and $j+b\le h$.
+Also $m-1\le12(j-1)$ by looking from an affine selected point.
+When $j=2$ we use a further filter
+\[
+ K\ge \lfloor h/2\rfloor+hm+\binom m2-2h\lfloor m/2\rfloor .
+\]
+In this case each pair in a selected direction saves one
+from $hm$ and each pair in another direction adds one.
+There are at most $h\lfloor m/2\rfloor$ pairs of the first kind.
+
+The nonvertical selected slopes and the selected ordinates
+on $x=0$ are subsets of $\F_{11}$ of sizes $h-b,j$.
+They can be normalized independently under all invertible affine
+maps of one variable. In fact $x'=ax$, $y'=cy+dx+f$ sends
+a slope $u$ to $(cu+d)/a$ and an ordinate $v$ on $x=0$
+to $cv+f$. The two nonzero multipliers and both translations
+are arbitrary. Enumerating the $2^{11}$ subsets and keeping a
+representative from each orbit thus suffices.
+
+\sub{Pruning by the required gain}
+For a current set $D$, let $a(p)$ count its even lines through
+a candidate $p$. For any $t$ new points $R$,
+\begin{equation}\label{profit}
+ e(D)-e(D\cup R)
+ \le\sum_{p\in R}\min\{a(p),\,2a(p)+t-13\}.
+\end{equation}
+Indeed at most $\sum a(p)$ even lines can turn odd.
+Of the $12-a(p)$ odd lines through $p$, at most $t-1$
+can contain another member of $R$. The others turn even
+and are counted just once. Subtracting these unavoidable
+losses gives \eqref{profit}.
+
+Sort candidates by decreasing $a(p)$. If the first $t$ terms
+of \eqref{profit} cannot give the necessary gain, stop.
+Try each first member and retain only the suffix. Adding $p$
+changes $e$ by $12-2a(p)$ and updates the other scores by the
+parity of their join with $p$. Reject a candidate that would
+exceed either of the bounds $h,j$ on line sizes. This exhausts
+the required completions.

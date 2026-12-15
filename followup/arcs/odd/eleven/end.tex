@@ -1,0 +1,67 @@
+\parttitle{Verification and coverage}
+
+The driver \texttt{verify.py} checks both halves of the
+upper-bound table and runs the two compiled programs.
+For $0\le r\le66$ it tests all even integers below the value
+given by the witness. Of these 487 candidates, 182 fail by
+the arc bound, 268 fail by residues or the elementary incidence
+bounds, and 16 fail by the largest-line tests. The two searches
+exclude the remaining 21. For clarity, these 21 are listed below.
+The entries in the middle column are the proposed smaller values of $f(r)$,
+before applying polarity.
+\[
+\begin{array}{c|l|l}
+ r & \text{values to exclude} & \text{search}\\\hline
+13&0,4,8,12,16 & \text{odd on 13}\\
+14&2,6,10,14,18,22 & \text{odd on 14}\\
+16,20,24&12 & \text{odd on 12}\\
+18&14 & \text{odd on 14}\\
+19&14,18 & \text{even on 14 and 18}\\
+20&16 & \text{odd on 16}\\
+31&14 & \text{even on 14}\\
+33&12 & \text{even on 12}\\
+43&10 & \text{even on 10}
+\end{array}
+\]
+Here $r=20$ occurs in two rows. For $r=19$ the two tests
+ask for exactly 19 even lines. Both fail, leaving 22 as the
+minimum. This completes the computation.\hfill$\square$
+
+\sub{Cross-checks}
+The program \texttt{alternate.py} handles the odd-line search
+by removing the full orbit of each retained arc one layer at
+a time. It suffices to take an inclusion-maximal arc containing
+a frame. All chosen points outside it have positive initial cost.
+The code uses exclusive-or of incidence masks to recalculate
+each cost from the current odd lines.
+
+The program \texttt{alternate.cpp} uses dot products, masks
+of lines having at least $j'$ affine points for each $j'\le j$,
+and a different bound for the even-line search. Indeed write
+$E$ for the currently even lines and $O$ for the lines meeting
+$R$ oddly. The gain is $2|E\cap O|-|O|$. By \eqref{weight}
+it is at most $2\sum a(p)-t(13-t)$ and also at most
+$\sum a(p)$. This implementation visits $124\,297\,690$
+nodes in the 18-point test. The two implementations for each
+search share the geometric reductions. The computations have
+not been certified in a proof assistant.
+
+\sub{Reproduction}
+With a C++17 compiler and standard Python 3.10 or later, run
+the following commands in the directory of the source files.
+\begin{quote}\small\ttfamily
+c++ -std=c++17 -O3 -UNDEBUG few\_odd.cpp -o few\_odd\\
+c++ -std=c++17 -O3 -UNDEBUG few\_even.cpp -o few\_even\\
+python -B -S verify.py ./few\_odd ./few\_even
+\end{quote}
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{bbft} P.~Balister, B.~Bollob\'as, Z.~F\"uredi and J.~Thompson,
+\href{https://doi.org/10.1002/jcd.21390}{Minimal symmetric differences
+of lines in projective planes},
+\emph{J. Combin. Des.} \textbf{22} (2014), 435--451.
+See \href{https://arxiv.org/pdf/1303.4117#page=18}{Table~5 in arXiv:1303.4117}.
+\bibitem{sticker}
+H.~Sticker, \href{https://cage.ugent.be/geometry/Theses/57/PhDHeideSticker.pdf#page=130}{Classification of arcs in small Desarguesian projective planes},
+PhD thesis, Ghent University, 2012, Section 5.3.
+\end{thebibliography}

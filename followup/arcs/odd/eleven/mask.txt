@@ -1,0 +1,21 @@
+k 10 h 4 cumulative visits 28
+k 10 h 3 cumulative visits 86
+DONE k=10 bound=43 reached
+k 12 h 5 cumulative visits 158
+k 12 h 4 cumulative visits 310
+k 12 h 3 cumulative visits 1017
+DONE k=12 bound=33 reached
+k 14 h 12 cumulative visits 1
+k 14 h 7 cumulative visits 1936
+k 14 h 6 cumulative visits 10915
+k 14 h 5 cumulative visits 25900
+k 14 h 4 cumulative visits 86934
+k 14 h 3 cumulative visits 290673
+DONE k=14 bound=31 reached 23 27
+k 18 h 9 cumulative visits 7788
+k 18 h 8 cumulative visits 49898
+k 18 h 7 cumulative visits 195923
+k 18 h 6 cumulative visits 1787207
+k 18 h 5 cumulative visits 22564639
+k 18 h 4 cumulative visits 124297690
+DONE k=18 bound=19 reached 15

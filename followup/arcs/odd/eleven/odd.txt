@@ -1,0 +1,42 @@
+REACHED 12
+  k= 4 classes=1 search_nodes=0
+  k= 5 classes=2 search_nodes=0
+  k= 6 classes=15 search_nodes=0
+  k= 7 classes=21 search_nodes=0
+  k= 8 classes=21 search_nodes=0
+  k= 9 classes=5 search_nodes=3
+  k=10 classes=2 search_nodes=0
+  k=11 classes=1 search_nodes=0
+  k=12 classes=1 search_nodes=0
+DONE few odd lines n=12 budget=3 reached 12
+  k= 4 classes=1 search_nodes=0
+  k= 5 classes=2 search_nodes=0
+  k= 6 classes=15 search_nodes=0
+  k= 7 classes=21 search_nodes=0
+  k= 8 classes=21 search_nodes=0
+  k= 9 classes=5 search_nodes=1
+  k=10 classes=2 search_nodes=0
+  k=11 classes=1 search_nodes=0
+  k=12 classes=1 search_nodes=0
+DONE few odd lines n=13 budget=4 reached
+  k= 4 classes=1 search_nodes=0
+  k= 5 classes=2 search_nodes=332
+  k= 6 classes=15 search_nodes=16403
+  k= 7 classes=21 search_nodes=4868
+  k= 8 classes=21 search_nodes=780
+  k= 9 classes=5 search_nodes=31
+  k=10 classes=2 search_nodes=2
+  k=11 classes=1 search_nodes=1
+  k=12 classes=1 search_nodes=1
+DONE few odd lines n=14 budget=9 reached
+REACHED 16
+  k= 4 classes=1 search_nodes=1869
+  k= 5 classes=2 search_nodes=8768
+  k= 6 classes=15 search_nodes=205972
+  k= 7 classes=21 search_nodes=1393951
+  k= 8 classes=21 search_nodes=224713
+  k= 9 classes=5 search_nodes=1627
+  k=10 classes=2 search_nodes=2
+  k=11 classes=1 search_nodes=1
+  k=12 classes=1 search_nodes=1
+DONE few odd lines n=16 budget=17 reached 16

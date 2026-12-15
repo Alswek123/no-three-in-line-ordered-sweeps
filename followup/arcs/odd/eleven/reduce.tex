@@ -1,0 +1,61 @@
+\parttitle{Reduction to eight small searches}
+
+Fix a polarity with symmetric incidence matrix $A$ and work
+modulo two. The diagonal entries of $A^2$ are zero and the
+other entries are one. Thus a set $S$ of size $r$ with $k$
+odd lines maps to a $k$-point set $T$ with
+\[
+ o(T)=\begin{cases}r & r\text{ even},\\133-r & r\text{ odd}.\end{cases}
+\]
+The converse holds when $k$ is even, by applying the same map
+again and taking a complement if needed. For instance a 19-point
+set with 18 odd lines would give an 18-point set with just 19
+even lines, including the disjoint ones.
+
+For an $n$-point set write $s_\ell$ for its intersection size
+with a line $\ell$. Counting incidences and ordered pairs gives
+\begin{align}
+ w&=\sum_\ell\left\lfloor(s_\ell-1)^2/4\right\rfloor,
+ &o&=n(13-n)+4w, \label{weight}\\
+ K&=\sum_\ell\lfloor s_\ell/2\rfloor,
+ &o&=12n-2K. \label{K}
+\end{align}
+The first formula gives all required lower bounds for $r\le12$.
+For $r=13,14$ we search directly for a smaller odd-line count.
+For $r\ge15$ invert each candidate $k<f(r)$, where the proposed
+table is used only to give the cutoffs. Now $n=k$ and the target
+$o$ is the number in the preceding display for $o(T)$.
+Require $o\le12n$ and $o-n(13-n)$ nonnegative and divisible by four.
+
+\sub{Bounding the largest intersection}
+Let a largest line have $h\ge2$ points, leaving $m=n-h$ others.
+Then
+\begin{align}
+ \binom n2&\le K\,(h-\mathbf 1_{h\ {\rm even}}), \label{ratio}\\
+ K&\ge \lfloor h/2\rfloor+\max\{h\lceil m/2\rceil,\ hm-\tbinom m2\}. \label{cross}
+\end{align}
+Indeed $\binom s2/\lfloor s/2\rfloor$ is $s$ or $s-1$
+for $s\ge2$. If $h=3$ and equality holds in \eqref{ratio},
+all secants with at least two points are triples. This is
+impossible for even $n$ since the other $n-1$ points have to
+pair up through any selected point.
+For \eqref{cross} use the largest line as infinity. In each
+selected direction, the parallel lines with $y$ affine points
+contribute $\lceil y/2\rceil$ each to $K$. The sum is at least
+$\lceil m/2\rceil$. Their total saving from $hm$ is at most
+$\binom m2$, since $\lfloor y/2\rfloor\le\binom y2$.
+For $m=0,1$ we have the exact $K=\lfloor h/2\rfloor+hm$.
+
+\sub{The remaining tests}
+Four runs bound $w$ from below for sets of sizes $12,13,14,16$,
+recording every attainable odd-line count up to the cutoff.
+Four more check small even-line counts for $n=10,12,14,18$.
+The tables on the next pages specify the full ranges. In the
+last four runs only $m\ge2$ remains after the elementary tests.
+
+\sub{Example}
+For $r=19$ a smaller value must be one of $2,6,10,14,18$
+since $19(13-19)$ is two modulo four. The inverted point set
+would have 114 odd lines, too many for $n=2$ or $6$.
+For $n=10$ we get $K=3$, so \eqref{ratio} fails even when $h=10$.
+The two surviving sizes require the search of Section~4.
