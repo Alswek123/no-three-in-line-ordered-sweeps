@@ -2,7 +2,7 @@
 
 Research draft, 14 December 2026. Prepared by OpenAI Codex in a user-directed session. The result below uses a sweep theorem from an unrefereed preprint and an exhaustive integer-arithmetic computation. The argument awaits independent review and has no Lean verification.
 
-See also [many prescribed directions](directions.md). That separate construction reaches the LP coefficient under a weaker collinearity prohibition.
+The [reverse elimination construction](peeling/README.md) reaches the LP coefficient with no four collinear anywhere and no three in a fixed family of density 51% among primitive directions. [Other direction restrictions](directions.md) give different tradeoffs. These separate results allow triples in untested directions.
 
 A [general prime-field arc bound](../arcs/mono.md) places a ceiling on a common family of constructions. For growing primes $p\le n$ it gives a coefficient at most $1.207064$. For $n\ge3p$ this falls to $8/7$, below the sweep bound in this note.
 

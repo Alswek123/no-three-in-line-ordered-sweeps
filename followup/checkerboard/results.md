@@ -36,7 +36,7 @@ For instance $D(1907,e)\le3006$. See the [interval proof](wide/gaps.md). A [seco
 
 ## Progress towards the all-direction question
 
-[An ordered sweep on one colour](../mono/README.md) uses [Prellberg's wavefront theorem](https://arxiv.org/pdf/2612.12629v1#page=2) and a parity-dependent angular sum. The coefficient in the table holds for **either** colour and truly forbids every collinear triple. A [method-specific upper bound](../mono/limit.md) shows why optimizing this particular sufficient criterion cannot reach $\alpha$. A [different construction](../mono/directions.md) reaches $\alpha$ with no four collinear anywhere and no three on many prescribed directions. All three arguments are outside Lean.
+[An ordered sweep on one colour](../mono/README.md) uses [Prellberg's wavefront theorem](https://arxiv.org/pdf/2612.12629v1#page=2) and a parity-dependent angular sum. The coefficient in the table holds for **either** colour and truly forbids every collinear triple. A [method-specific upper bound](../mono/limit.md) shows why optimizing this particular sufficient criterion cannot reach $\alpha$. [Reverse elimination](../mono/peeling/README.md) reaches $\alpha$ with no four collinear anywhere and no three on a fixed family of density 51% among primitive directions. There are also [height and arbitrary-direction variants](../mono/directions.md). These arguments are outside Lean.
 
 The [prime-field arc obstruction](../arcs/mono.md) applies when distinct residues modulo a growing prime $p\le n$ form an arc. This construction has asymptotic coefficient at most $1.207064$ on one colour, and at most $8/7$ for $n\ge3p$. A separate [Lean theorem for the ordinary square](../arcs/lean/README.md) gives $5|S|<8n$ for every such arc with $p\ge7$ and $n\ge6p$.
 

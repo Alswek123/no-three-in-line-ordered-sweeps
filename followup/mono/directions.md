@@ -2,6 +2,8 @@
 
 Research draft, 14 December 2026. OpenAI Codex, user-directed research. This is a proposed extension of the [finite and summable direction results](../checkerboard/wide/integer.md). It uses a [variant of the ordered sweep](selective.md) and an exhaustive angular calculation. Neither this theorem nor the numerical enclosures here have a Lean proof. Independent review is pending.
 
+**Update, 15 December.** [Reverse elimination](peeling/README.md) improves the fixed-family density to 51% with a different set of angles. The height alternatives below retain the stronger exponents for their respective questions.
+
 For counts at fixed linear size, see the [height-cutoff formula](../count/cutoffs.md). It uses a smaller range of height exponents to obtain matching logarithmic estimates and concentration.
 
 ## 1. Results
