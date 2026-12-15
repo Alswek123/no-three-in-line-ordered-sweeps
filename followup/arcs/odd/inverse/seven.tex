@@ -1,0 +1,94 @@
+\parttitle{Detecting divisibility by odd covers}\label{char}
+
+\begin{proof}[Proof of Theorem~\ref{divisor}]
+Take $d=2h$, $a=h$. Put $w=(2h+1)q-h^2$.
+By Corollary~\ref{envelope}, $f(w)\ge q+1$. Since $w$ is even
+and $wq\equiv q+1\pmod4$, the next possible value is at least
+$q+5$ by \eqref{mod}. For equality at $q+1$, write a minimizing
+inverse as $S=E\cup B$, where $E=C\setminus A$ and $A,B$ are
+$h$-element sets on and off $C$, respectively. Then
+\[
+ o(E)=(h+1)q+1-h^2,\qquad o(B)\le hq+1,\qquad
+ |O(E)\cap O(B)|\ \text{is odd}.
+\]
+The equation $o(S)=w$ forces $o(B)=hq+1$ and a single common odd
+line. Equality in the upper bound of \eqref{arc} implies that $B$
+is collinear. Indeed, the bound obtained by counting at any point
+of $B$ requires that each line avoiding that point meet $B$ at
+most once. Thus a line of any two points of $B$ contains all of $B$.
+Every line through any point of $B$ meets $B$ oddly, since $h$
+is odd. Every such point is on an odd number of lines of $O(E)$,
+so the common odd line must be the carrier $L$ of $B$.
+
+\sub{The carrier is tangent}
+Choose $P\in A\setminus L$, possible because $C$ is an arc and
+$h\ge3$. The $h$ joins of $P$ to $B$ are distinct and each meets
+$E$ evenly, hence misses $E$ since it already contains $P$.
+At most one of them is tangent. Each of at least $h-1$ secants must
+contain a further point of $A$, necessarily off $L$ since it meets
+$L$ at a point of $B$. Thus all $h$ deleted points are off $L$.
+Since $L$ meets $E$ oddly, $L$ is tangent to $C$ at a point of $E$.
+
+\sub{The group of periods}
+Take coordinates with $C$ the completed parabola $y=x^2$ and $L$
+the line at infinity. For a finite contact parameter $t$, the
+coordinate change
+\[
+        [x:y:z]\longmapsto[x-tz:z:y-2tx+t^2z]
+\]
+preserves $x^2=yz$ and sends the tangent at $t$ to infinity.
+Write $U\subset\F_q$ for the $h$ deleted parameters and $V$
+for the $h$ finite slopes of $B$. For $m\in V$, a line of slope
+$m$ through the parabola point at $u$ has second parameter $m-u$,
+with repetition allowed. No affine line of this slope meets $E$
+oddly. Equivalently,
+\begin{equation}\label{reflect}
+                     m/2\in U,\qquad m-U=U .
+\end{equation}
+Indeed the fixed parameter must be deleted, and each distinct
+pair is retained or deleted together. Conversely these conditions
+for every $m\in V$ ensure that $L$ is the only common odd line.
+
+Let $H=\{z:U+z=U\}$, an additive subgroup of $\F_q$. Fix $m_0\in V$.
+Composing the reflections at slopes $m_0$ and $m$ yields
+$m-m_0\in H$ for all $m\in V$. Hence $|H|\ge h$. For any $x\in U$,
+$x+H\subseteq U$, so $|H|\le h$. It follows that $h=|H|\mid q$.
+In fact $U=x+H$ and $V=2U$ by \eqref{reflect} and cardinality.
+
+Conversely, when $h\mid q$, an additive subgroup $H$ of order $h$
+exists by taking a subspace over the prime field. Take $U=V=H$.
+Division by two preserves $H$ since multiplication by two permutes
+it. Equation~\eqref{reflect} holds, so the common odd line is unique.
+The collinear set $B$ has $o(B)=hq+1$, and $o(S)=w$ follows. Use
+\eqref{invol} since $|S|=q+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{seven}]
+Take $h=3$, for which $Q(8)=8465$. Divisibility holds precisely
+in characteristic three, with $U=V=\{0,1,-1\}$ as one example.
+In all other characteristics the lower bound is $q+5$.
+On a secant of $C$ choose one point of $C$, two external points
+and three internal points as $R$. The five tangents through the
+chosen points are distinct, and $o(R)=6q$. Hence
+\[
+ |C\triangle R|=q+5,\qquad o(C\triangle R)=7q-9
+\]
+by \eqref{exact}. Apply \eqref{invol} to finish.
+\end{proof}
+
+\parttitle{From few odd secants to a low degree}\label{start}
+We now prove Theorem~\ref{stable}. Sections~\ref{pairs}--\ref{finish}
+give the interpolation and contact argument in detail. We adapt
+the homogeneous proof in \cite{larger}, changing the degree estimates
+to allow a varying weight and also sizes below $q+1$.
+
+Assume first $q+3-D\le n\le q+1+D$ and $o(S)\le(D+1)(q+1)$.
+Put $a=\max(1,n-q-1)$ in the rest of the proof. Enlarge $S$
+arbitrarily to a set $S^+$ of $M=q+1+a$ points. We have
+\begin{equation}\label{cost}
+ o(S^+)+(a-1)M\le 2D(q+1)+D^2 .
+\end{equation}
+If $a=1$, at most $D-1$ new points were used, each adding at most
+$q+1$ to the odd count. Otherwise $S^+=S$ and $a\le D$. This
+estimate lets a single parameter $D$ control both the enlargement
+and the interpolation problem.

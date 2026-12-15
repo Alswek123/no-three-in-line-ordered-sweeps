@@ -1,0 +1,401 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking OddDegree
+Checking OddSpace
+Checking OddLines
+Checking OddRank
+Checking OddLower
+Checking OddMinimal
+Checking OddUpper
+Checking OddPencil
+Checking OddPole
+Checking OddConcurrent
+Checking OddCompatible
+Checking OddCount
+Checking OddCover
+Checking OddReduction
+Checking OddQuadratic
+Checking OddSquare
+Checking OddShape
+Checking OddContradiction
+Checking OddDirection
+Checking OddAffine
+Checking OddProjective
+Checking OddFrame
+Checking OddIncidence
+Checking OddProjectiveLower
+Checking OddParabola
+Checking OddSharp
+Checking OddDual
+Checking OddSecants
+Checking OddEquivalence
+Checking OddSubspaces
+Checking OddStandard
+Checking LargeJets
+Checking LargeSeparate
+Checking LargeFatDimension
+Checking LargeBezout
+Checking LargeTangent
+Checking LargeSwitch
+Checking LargeDerivatives
+Checking LargePerfect
+Checking LargePolar
+Checking LargeZeros
+Checking LargeAlmost
+Checking LargeGauss
+Checking LargeImage
+Checking LargeDual
+Checking LargeLift
+Checking LargeContact
+Checking LargeSubst
+Checking LargeSimple
+Checking LargeFlat
+Checking LargeBranch
+Checking LargeContactBound
+Checking LargeDrop
+Checking LargeVertical
+Checking LargePoles
+Checking LargePair
+Checking LargeFit
+Checking LargeWitness
+Checking LargeFactors
+Checking LargeSingular
+Checking LargeDen
+Checking LargeDenSquare
+Checking LargeOrdinary
+Checking LargeFlips
+Checking LargeOrdinaryRoot
+Checking LargeRegular
+Checking LargeAbundant
+Checking LargeForced
+Checking LargeAtContact
+Checking LargeDualEquation
+Checking LargeDescend
+Checking LargeCentered
+Checking LargePad
+Checking LargeAffine
+Checking LargeGeometry
+Checking LargeToggle
+Checking LargeEligible
+Checking LargeTight
+Checking LargeConic
+Checking LargeSparse
+Checking LargeOffset
+Checking LargeSpacing
+Checking LargeNear
+Checking LargeProjectivity
+Checking LargeAxes
+Checking LargeRotate
+Checking LargeNormalize
+Checking LargeMapped
+Checking LargeMinimum
+Checking LargeStandard
+Checking TripleMoments
+Checking TripleBound
+Checking TripleConic
+Checking TripleExterior
+Checking TripleGraph
+Checking TriplePick
+Checking TripleGreedy
+Checking TripleFamily
+Checking TripleRealize
+Checking TripleMinimum
+Checking TripleAffine
+Checking TripleLeast
+Checking TripleModels
+Checking StepBounds
+Checking StepPolarity
+Checking StepContact
+Checking StepDistance
+Checking StepAvoid
+Checking StepExtend
+Checking StepRealize
+Checking StepPair
+Checking StepAffine
+Checking StepMap
+Checking StepProximity
+Checking StepArithmetic
+Checking StepStability
+Checking StepFrontier
+Checking StepLower
+Checking StepLines
+Checking StepStandard
+Checking StepMod
+Checking StepQuadratic
+Checking StepCeiling
+Checking StepRoof
+Checking StepOptimal
+Checking StepLayers
+Checking StepDichotomy
+Checking StepInternal
+Checking StepTopBuild
+Checking StepEdge
+Checking StepTransfer
+Checking StepUnified
+Checking StepExtremal
+Checking StepEdgeStandard
+Checking StepThree
+Checking SplitLine
+Checking SplitLoss
+Checking SplitForce
+Checking SplitChange
+Checking SplitNormalize
+Checking SplitSlope
+Checking SplitCharacteristic
+Checking SplitBuild
+Checking SplitTarget
+Checking SplitOnAxis
+Checking SplitMixed
+Checking SplitStandard
+Checking DivAligned
+Checking DivLoss
+Checking DivGroup
+Checking DivSubspace
+Checking DivBuild
+Checking DivMod
+Checking DivForce
+Checking DivMove
+Checking DivPeriods
+Checking DivNormalize
+Checking DivProjective
+Checking DivStandard
+Local modules 159, kernel declarations 2031, unsafe/partial compiler auxiliaries skipped 201
+Replayed OddSecants.Larger.thick_one, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.representative, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Thick.zero, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.vanish_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.vanish_upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.bezout, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.thick_fan, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Thick.pieces, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.switch_inv, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.grad_order, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.prime_gradient, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.polar_exists, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.polar_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.infinite_zeros, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.prime_vanish, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.least_almost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.cut_degree, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.eval_num, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.dual_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.dual_exists, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.lift_path, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.chain, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Touch.vanish, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Simple.comp, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Touch.direction, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Contacts.thick, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.contact_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.degree_drop, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.vertical_square, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.D_root, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.pair_exists, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.concurrency, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.orderU, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.hit_common, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.square_or_odd, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.hit_singular, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.u_square, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.g_odd, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.regular_root, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.reg_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pair.forced, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.contact_form, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.dual_relation, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.descend, axioms #[propext, Classical.choice, Quot.sound]
+Replayed OddSecants.Larger.centered, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.make_pad, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.lift_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.nearly_conic, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.lines_inter, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.toggle_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Eligible.tight, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Tight.eligible, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.odd_conic, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.conic_sparse, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.spacing, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.upper_set, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.finish_near, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Projectivity.invariant, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.to_parabola, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.rigid, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.equality, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.least_odd, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.least_lines, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.growing_projective, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.q_plus_three, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.q_plus_four, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.first_moment, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.second_moment, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_line, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_global, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_low, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.arc_conic, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.ext_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.empty_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.ext_pencil, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.empty_cap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.graph_moment, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.valence_big, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.chord_budget, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Pool.step, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.greedy, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.family_exists, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Family.realize, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_min, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_exact, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_gap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.embed_triples, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Projectivity.triple_invariant, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_transfer, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.least_triples, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.affine_min, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.least_aff_triples, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triples_q_plus_two, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.triple_models, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.wide_le, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.shifts, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.base_id, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.window, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.length_id, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.budget, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.parity, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.result_even, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.inverse, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.incidence, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.arcs, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.smooth, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.linear, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.tangent_one, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.arc_eq, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.flag_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.flag_upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.exact_delta, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.by_distance, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.heavy_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.used_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.avoid, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.grow_clean, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.clean_source, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.changes, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.identity, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.attain, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.broad_pair, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.broad_affine, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.broad_parabola, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.vacant, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.broad_map, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.enlarge_le, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.near, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.strict_cap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.small_or_large, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.sharp_range, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.reach, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.close_le, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.stability, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.frontier, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.backward, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.minimum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.least_lines, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.staircase_projective, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.mod_four, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.even_mod, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.twice, axioms #[propext, Quot.sound]
+Replayed OddSecants.Larger.Inverse.delta_mod, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.easy_pencil, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.residue, axioms #[propext, Quot.sound]
+Replayed OddSecants.Larger.Inverse.arc_deletion, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.quadratic, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.pencil_line, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.pencil_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.even_le, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.roof, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.at_level, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.pattern, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.optimal, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.separated, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.layer, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.band, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.locate, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.borders, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.inside_off, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.inside_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.secant_exists, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.inside_exists, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.aligned, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.top_build, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.gap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.top, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.lines_of_least, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.projective_of_least, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.decode, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.extract, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.inverse_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.top_projective, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.one_more, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.first_two, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.spectrum_three, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.mult_mono, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.off_axis, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.on_axis, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.lines_at, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.pencil_in, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.axis_three, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.three_disjunction, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.hub_line, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.hub_of_six, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.arc_remove, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.Hub.sign, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.Hub.cross, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.Hub.excludes, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.invert_preserves, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.invert_axis, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.Hub.move, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.Hub.tangent_line, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.Hub.normalize, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.direction_inj, axioms #[]
+Replayed OddSecants.Larger.Inverse.chart_hub, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.sign_iff, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.centre_sum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.Hub.characteristic, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.hub_directions, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.in_three, axioms #[propext, Classical.choice, Quot.sound]
+Replayed OddSecants.Larger.Inverse.Hub.realize, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.upper_three, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.lower_seven, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.sec_ext, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.pick_outside, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.mixed, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.other_case, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.seven, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.seven_projective, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.axis_odd, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.axis_forced, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.outside_odd, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.exchange_line, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.exchange_of_level, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.divisor_order, axioms #[Quot.sound, propext, Classical.choice]
+Replayed OddSecants.Larger.Inverse.additive_centres, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.exchange_directions, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.Exchange.realize, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.additive_realize, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.coincidence, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.order_weight, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.divisor_low, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.Exchange.sign, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.Exchange.cross, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.Exchange.excludes, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.Exchange.move, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.reverse_mem, axioms #[propext, Quot.sound]
+Replayed OddSecants.Larger.Inverse.difference_period, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.divisor_from_centres, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.Exchange.tangent_line, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.Exchange.normalize, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.chart_exchange, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.Exchange.divisor, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.projective_to_points, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.divisor_gap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed OddSecants.Larger.Inverse.divisor_projective, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of divisibility and inverse minima in finite projective planes

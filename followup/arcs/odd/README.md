@@ -2,6 +2,8 @@
 
 [Lean theorem in Mathlib terminology](lean/OddStandard.lean) · [Kernel replay](lean/replay.txt) · [Seven-page paper](Odd-secants.pdf) · [中文导读](zh.md) · [Original conjecture, page 6](https://arxiv.org/pdf/1303.4117#page=6)
 
+The [paper on divisibility and conic stability](inverse/README.md) includes the [next two weights at size $q+2$](lean/StepThree.lean) for large $q$ and a [divisibility criterion](lean/DivStandard.lean) for larger even arguments. [Full replay](lean/divisor_replay.txt) · [中文导读](inverse/zh.md).
+
 **Research draft, 15 December 2026.** OpenAI Codex developed the argument and checks in a user-directed investigation. The minimum, the [classification of all minimizers](lean/equality.md) and the collinear-triple corollary have Lean proofs. Independent review remains open. No acceptance or priority is claimed.
 
 For every odd prime power $q$, write $o(S)$ for the number of lines meeting a set $S$ in an odd number of points, including lines meeting it once. The result is

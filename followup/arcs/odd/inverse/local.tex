@@ -1,0 +1,96 @@
+\parttitle{Changing a conic}\label{local}
+
+An arc is a set with at most two points on every line. We will use
+\begin{equation}\label{arc}
+ n(q+2-n)\le o(S)\le n q+1 .
+\end{equation}
+For the lower bound sum $2m\le m^2+(m\bmod2)$ with $m=m_S(\ell)$.
+The first and second moments are $n(q+1)$ and $n(q+n)$.
+Equality holds precisely for arcs. For the upper bound, if $S$ is
+nonempty, sum $m$ on all lines except those through a point of $S$,
+and allow $q+1$ odd lines through it. The bound improves to $nq$
+for even $n$ and is attained by collinear points, since all lines
+other than the carrier meet such a set at most once.
+
+A conic $C$ is an arc of size $q+1$. Its odd lines are its $q+1$
+tangents. Exactly one goes through each point of $C$. Through an
+off-conic point there are either two or zero, since the tangents
+form a dual conic and the number is even. Call the two kinds of
+points external and internal, respectively. A secant of $C$ has
+$(q-1)/2$ of each kind. Indeed its two points of $C$ account for
+two of its $q+1$ incidences with tangents.
+
+\sub{The exact lower bound at fixed distance}
+Write $S=C\triangle R$, $|R|=d$, $|C\cap R|=a$ and $b=d-a$.
+Then $n=q+1-d+2b$. Linearity gives
+\begin{equation}\label{exact}
+ o(S)=q+1+o(R)-2|O(C)\cap O(R)|.
+\end{equation}
+The last cardinality is bounded by the number of incidences between
+$R$ and the tangents to $C$, at most $a+2b$. Thus
+\begin{equation}\label{distance}
+ o(S)\ge (d+1)(q+1-d)-2b,\qquad
+ o(S)+n\ge(d+2)(q+1-d).
+\end{equation}
+Equality holds precisely when $R$ is an arc, all $b$ added points
+are external, and no tangent to $C$ contains two points of $R$.
+These conditions follow individually from the equalities in
+\eqref{arc} and in the two incidence bounds.
+
+\begin{lem}\label{attain}
+For $q\ge Q(d)$, $d\ge2$, the bound in \eqref{distance} is attained
+for every $b=0,\ldots,d$, including odd $d$.
+\end{lem}
+\begin{proof}
+Take $C$ to be $y=x^2$ with its point at infinity. Start with
+$b$ points $(x,x^2-1)$ with pairwise differences of the abscissae
+outside $\{0,2,-2\}$. Each choice removes at most three parameters.
+They form an arc and use two distinct tangents each, at parameters
+$x-1,x+1$. Now select the $a$ points of $C$ one at a time.
+With $s<d$ points chosen, forbid those already selected, the
+intersections with the at most $\binom s2$ lines of pairs and
+the contacts of the at most $2s$ tangents already used.
+At most $s+2\binom s2+2s<q+1$ choices are forbidden.
+\end{proof}
+
+\begin{prop}\label{layer}
+Let $q\ge Q(d)$, $d\ge2$, $0\le b\le d$, and $n=q+1-d+2b$.
+Among sets of size $n$ with $\delta(S)\ge d$ the minimum of $o(S)$
+is $w=(d+1)(q+1-d)-2b$. In fact
+\[
+                  o(S)< w\quad\Longleftrightarrow\quad\delta(S)<d .
+\]
+For $b>0$ all equality cases come from the conditions following
+\eqref{distance}. For $b=0$ they are exactly the arcs.
+\end{prop}
+\begin{proof}
+We have $d(q+1)<w\le(d+1)(q+1)$. Fewer than $d$ changes to a conic
+give at most $d(q+1)$ by counting incidences. If $b=0$, use
+\eqref{arc} directly. Otherwise $n\ge q+3-d$ so
+Theorem~\ref{stable}(1) with $D=t=d$ puts every set with
+$o(S)\le w$ at distance at most $d$. Apply \eqref{distance} and
+Lemma~\ref{attain}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{three}]
+Set $d=3$, $b=2$. Below $4q-12$ the distance is at most two,
+and by parity it must be one. The extra point is either external or
+internal. Equation~\eqref{exact} gives the two values. Both kinds
+exist and the next value is attained by Lemma~\ref{attain}.
+\end{proof}
+
+\sub{A quadratic upper bound}
+For even $d$, a second constraint depends only on the number $a$
+of deleted points. It will explain the arithmetic condition in
+Theorem~\ref{seven}. We have
+\begin{equation}\label{roof}
+             o(S)+a^2+(a\bmod 2)\le(d+1)q+1 .
+\end{equation}
+Indeed write $S=E\cup B$, where $E=C\setminus R$ and $B=R\setminus C$.
+By \eqref{arc}, $o(E)=(a+1)q+1-a^2$ and $o(B)\le bq+1$.
+The parity of $b$ is that of $a$. If $a$ is even the sharper bound
+$o(B)\le bq$ suffices. If $a$ is odd, $|O(E)\cap O(B)|$ is odd
+by summing the parity at each point of $B$ against the odd set $E$.
+Equivalently, modulo two the intersection size is the number of
+flags between $O(E)$ and $B$. This saves two in $o(E)+o(B)$.
+The Lean proof uses \eqref{mod} for the same rounding step.

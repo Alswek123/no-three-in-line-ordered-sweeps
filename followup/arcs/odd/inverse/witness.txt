@@ -1,0 +1,13 @@
+q=487 size=486 odd-lines=1458 two-way OK
+q=487 size=488 odd-lines=1456 two-way OK
+q=487 size=490 odd-lines=1454 two-way OK
+q=2063 size=2060 odd-lines=10300 two-way OK
+q=2063 size=2062 odd-lines=10298 two-way OK
+q=2063 size=2064 odd-lines=10296 two-way OK
+q=2063 size=2066 odd-lines=10294 two-way OK
+q=2063 size=2068 odd-lines=10292 two-way OK
+q=8467 size=8472 odd-lines=59260 two-way OK
+q=19683 size=19684 odd-lines=137772 two-way OK
+q=78125 size=78126 odd-lines=859350 two-way OK
+q=59049 size=59050 odd-lines=1121850 two-way OK
+PASS direct incidence examples

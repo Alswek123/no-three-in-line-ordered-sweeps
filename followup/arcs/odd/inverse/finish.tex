@@ -1,0 +1,56 @@
+\parttitle{Forcing a conic}\label{finish}
+Write $G_0=R H^2$, now using $R$ for the product of the factors
+of odd exponent in the numerator. Lemma~\ref{square} gives
+\[
+                 1\le r=\deg R\le g-z .
+\]
+Suppose an active $L_i$ meets $R$ at $P$ with $U_0(P)\ne0$.
+Equation~\eqref{fit} gives $T_i(P)=0$. Hence $P$ is rational,
+no other arrangement line goes through it, and $G_0|_{L_i}$
+has order exactly two there. As $R(P)=0$, the order of
+$R|_{L_i}$ is positive and even, so is exactly two.
+
+Discard active lines passing through a common zero of $R,U_0$,
+and those passing through a singular point of $R$ off $U_0$.
+The latter points each cost at most one line by the preceding
+paragraph. There are at most $r(r-1)/2$ such points by intersecting
+$R$ with a general polar. Including \eqref{common}, at least $N$
+lines remain, where
+\begin{align}
+ N&=M-z-2er-r(r-1)/2\notag\\
+  &\ge M-4D-32D^2-2D(4D-1)\notag\\
+  &>4(4D)^2+2.\label{many}
+\end{align}
+The last inequality uses $q\ge136D^2-30D+1$ and $D\ge2$. Each remaining line
+meets $R$ only at smooth points and always with order two.
+In particular $r$ is even, and there is no line component of $R$,
+since such a component would give a simple intersection on one
+of these lines. Lemma~\ref{touch} excludes $r\ge4$.
+
+\begin{proof}[Completion of the stability theorem]
+Thus $R$ is a nonsingular conic. It is defined over $\F_q$ since
+its factors were selected by exponent parity in a form defined
+over $\F_q$. Explicitly, Frobenius permutes the factors up to
+scalars, so normalizing one nonzero coefficient gives an invariant
+equation. Every remaining line is tangent to $R$, so the corresponding
+selected points lie on the nonsingular dual conic over $\F_q$.
+Using $r=2$ again in \eqref{many}, the loss is at most
+$z+4e+1\le20D+1$. For the resulting conic $C$,
+\[
+ u=|S\triangle C|=q+1-n+2|S\setminus C|\le 41D.
+\]
+The weaker $u\le73D$ also suffices. If $o(S)\le(t+1)(q+1)$
+with $t\le D$, \eqref{distance} gives
+$(u-t)(q+1)\le u(u+3)$. For $u=t+1+j$ with $j\ge0$ this fails,
+because
+\[
+ u(u+3)=(t+1)(t+4)+j(u+t+4)<(1+j)(q+1)
+\]
+by $q\ge Q(D)$. Hence $\delta(S)\le t$. The reverse implication
+follows by toggling at most $t$ points, proving part 1.
+
+For part 2, the only remaining sizes to exclude satisfy
+$t+2\le n\le q+2-D\le q-t$. In this interval \eqref{arc} gives
+$o(S)\ge(t+2)(q-t)>(t+1)(q+1)$. Finally, any set of size at most
+$t+1$ meets at most $(t+1)(q+1)$ lines.
+\end{proof}

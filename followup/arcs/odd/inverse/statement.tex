@@ -1,0 +1,112 @@
+\noindent\textbf{Abstract.}
+For an odd prime power $q$, let $f(r)$ be the smallest number of points
+covered an odd number of times by $r$ distinct lines of $\PG(2,q)$.
+For odd $h\ge3$ and $q\ge 136(2h+2)^2-30(2h+2)+1$, we prove
+that $f((2h+1)q-h^2)=q+1$ if and only if $h$ divides $q$.
+For $h=3$ we also determine the value when divisibility fails.
+A further family of exact values reaches arguments of order $q^{3/2}$. A stability theorem identifies
+sets of low odd weight near size $q+1$ with small changes to a conic.
+It yields the first three distinct weights at size $q+2$. The main
+theorems have accompanying Lean proofs.
+
+\parttitle{Results}
+Balister, Bollob\'as, F\"uredi and Thompson \cite[p.~15]{bbft} ask
+for information on $f(r)$ up to $2q^{3/2}$. Their inversion for even
+sizes \cite[Lemma~12]{bbft} suggests searching for sets near a conic.
+We give a range in which every small enough inverse image must
+have this form, and use it to distinguish characteristics.
+
+Throughout, $q$ is an odd prime power. For integers $D\ge2$ put
+$Q(D)=136D^2-30D+1$.
+
+\begin{thm}\label{divisor}
+Let $h\ge3$ be odd and $q\ge Q(2h+2)$. Then
+\[
+ \boxed{\displaystyle f\big((2h+1)q-h^2\big)=q+1\quad\Longleftrightarrow\quad h\mid q .}
+\]
+If $h\nmid q$, the minimum is at least $q+5$.
+\end{thm}
+In particular if $h$ is an odd prime, this minimum detects whether
+the characteristic of the plane is $h$.
+
+\begin{thm}\label{seven}
+If $q$ is an odd prime power and $q\ge8465$, then
+\[
+  f(7q-9)=
+ \begin{cases}
+ q+1 & \operatorname{char}\F_q=3,\\
+ q+5 & \operatorname{char}\F_q\ne3.
+ \end{cases}
+\]
+\end{thm}
+The key is an $h$-element subset of the field invariant under $h$
+reflections. The translations preserving it form a group of order $h$.
+The conic argument shows that any equality case produces such a set.
+All thresholds given here are sufficient conditions.
+
+\begin{thm}\label{main}
+Let $d\ge2$ be even. For $q\ge Q(d)$ and $0\le b\le d$ integral,
+\begin{equation}\label{stair}
+ f\big((d+1)(q+1-d)-2b\big)=q+1-d+2b .
+\end{equation}
+For $q\ge Q(d+2)$ and $j\in\{0,1,2\}$ we also have
+\begin{equation}\label{upperedge}
+ f\big((d+1)q+1-2j\big)=q+1+d-2j .
+\end{equation}
+\end{thm}
+For instance, at $q\ge485$, the arguments $3q-3,3q-5,3q-7$ give
+$q-1,q+1,q+3$, respectively. At $q\ge2057$, the two preceding
+even arguments in descending order, $3q+1,3q-1$, give $q+3,q+1$.
+Varying $d$ in \eqref{stair} alone gives $\Theta(q)$ arguments
+since the intervals are disjoint and the largest $d$ is
+asymptotic to $\sqrt{q/136}$.
+
+\sub{Odd secants and polarity}
+Use the dot product in homogeneous coordinates to identify lines
+with points. Let $O(S)$ be the set of lines meeting $S$ oddly,
+$o(S)=|O(S)|$, and $n=|S|$. The same notation applies to the
+dual operation. Thus $f(n)=\min_{|S|=n}o(S)$. The operator $O$
+is linear for symmetric difference $\triangle$. Each point is on
+$q+1$ lines. Distinct points lie together on just one. It follows
+that $o(S)$ is even and
+\begin{equation}\label{invol}
+ O(O(S))=S \quad\text{if $n$ is even}.
+\end{equation}
+More generally the number of lines of $O(S)$ through a point $P$
+has parity $n+\mathbf1_{P\in S}$. This also gives
+\begin{equation}\label{mod}
+ o(S)\equiv n(q+2-n)\pmod4
+\end{equation}
+by adding points one at a time. Each new point changes $o(S)$ by
+$q+1$ minus twice the previous count through that point.
+
+Call a projective image of the parabola completed by its point at
+infinity a conic. This describes every nonsingular conic with
+a rational point. Let $\delta(S)=\min_C |S\triangle C|$, over
+these conics. Write $m_S(\ell)=|S\cap\ell|$.
+
+\begin{thm}[Stability]\label{stable}
+Suppose $D\ge2$, $q\ge Q(D)$ and $n\le q+1+D$.
+\begin{enumerate}
+\item If $n\ge q+3-D$ and $0\le t\le D$, then
+$o(S)\le(t+1)(q+1)$ if and only if $\delta(S)\le t$.
+\item If $0\le t\le D-2$, then
+\[
+ o(S)\le(t+1)(q+1)\quad\Longleftrightarrow\quad
+ n\le t+1\quad\text{or}\quad\delta(S)\le t .
+\]
+\end{enumerate}
+Here $t$ is an integer.
+\end{thm}
+
+\begin{cor}\label{three}
+For $q\ge1135$, the three smallest distinct values of $o(S)$
+at $n=q+2$ are
+\[
+                 2q-2,\qquad 2q+2,\qquad 4q-12.
+\]
+\end{cor}
+Our investigation of the minimum at $q+2$ for all odd orders
+appears in \cite{odd}. We develop the consequences of
+Theorem~\ref{stable} first, then prove it by extending the
+interpolation method of \cite{larger}.

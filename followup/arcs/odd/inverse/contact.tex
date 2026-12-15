@@ -1,0 +1,126 @@
+\parttitle{Counting lines of ordinary contact}\label{tangency}
+
+The following fact works in all odd characteristics. We use
+B\'ezout's theorem, including the lower bound on local intersection
+number by the product of multiplicities \cite{fulton}. A first
+polar of a form $F$ means a linear combination of its partial
+derivatives. If $F$ is reduced over the algebraic closure, a
+general first polar shares no component with $F$. Indeed, for
+each irreducible factor some partial derivative is nonzero modulo
+that factor. Otherwise all derivatives of the factor would vanish
+and it would be a power in positive characteristic. A finite union
+of proper linear subspaces cannot exhaust the coefficient space.
+
+\begin{lem}\label{touch}
+Let $R$ be a reduced plane curve of even degree $r\ge4$ over an
+algebraically closed field of characteristic different from two.
+Suppose it has no line components. At most $4r^2+2$ lines meet
+$R$ at $r/2$ distinct smooth points with intersection multiplicity
+exactly two at each.
+\end{lem}
+\begin{proof}
+In the dual plane let $B$ be the reduced union of the closures
+of the tangent images of the components of $R$, of total
+degree $b$. A component has nonconstant tangent map, since
+otherwise all its smooth points lie on a fixed line. We have
+$b\le r(r-1)$. Indeed a general line in the dual plane meets
+$B$ at $b$ distinct points in the images of smooth points of $R$.
+One can avoid the finitely many missing points of each image,
+the singular points of $B$ and its tangent lines in choosing
+this line. These $b$ tangents pass through a fixed general point
+of the original plane. Their points of contact lie on the first
+polar of $R$ with respect to that point, proving the bound by
+B\'ezout. This argument allows an inseparable tangent map.
+
+Now take one of the lines in the assertion, denoting its dual
+point by $w$. At each contact the curve has local equation
+$y=c x^2+O(x^3)$ in suitable affine coordinates, with $c\ne0$
+and the contact at the origin. The tangent line at the varying
+point has slope $2cx+O(x^2)$ and intercept $-cx^2+O(x^3)$.
+These expansions are formal power series. Thus the tangent
+image has nonzero first derivative here and its direction at $w$
+is the pencil through the contact point. In particular the lowest
+nonzero homogeneous part of a local equation of $B$ at $w$ vanishes
+on that direction. All $r/2$ directions are distinct, giving
+$\operatorname{mult}_w B\ge r/2$.
+
+Intersect $B$ with a general first polar. At a point of multiplicity
+$u$ the polar vanishes to order at least $u-1$. The number of
+lines in question is at most
+\[
+ \frac{b(b-1)}{(r/2)(r/2-1)}
+ \le \frac{r(r-1)(r(r-1)-1)}{(r/2)(r/2-1)}
+ =4r^2+\frac4{r-2}\le4r^2+2 .\qedhere
+\]
+\end{proof}
+
+\parttitle{Why the numerator cannot be a square}\label{nosquare}
+
+All factorizations and intersection counts in the next two sections
+are geometric, over the algebraic closure. We use two bounds on
+the number of active lines lost by discarding particular points.
+
+\sub{A common zero}
+For any point $P$, let $s$ be the number of active lines through it.
+If $s\ge3$, the order of $U_0$ on each of them is at least $2s-4$,
+by the divisibility by $D_i^2$. The Taylor argument in \sref{pairs}
+then gives
+\begin{equation}\label{active}
+ \operatorname{mult}_P U_0\ge\min(s,2s-4)\ge 2s/3 .
+\end{equation}
+For any nonconstant divisor $H$ of $G_0$, at most
+\begin{equation}\label{common}
+                     2e\deg H
+\end{equation}
+active lines contain a point of $H=U_0=0$. Indeed, at any such
+point $s\le 2\operatorname{mult}_P U_0$ even for $s\le2$, so the
+claim follows by B\'ezout. The bound is also valid for constant $H$
+or $U_0$.
+
+\sub{A singular point}
+Let $\Delta$ be the product of the distinct irreducible factors
+of $U=ZU_0$. For $e>0$, at most $3e(e-1)/2$ active lines pass
+through singular points of $\Delta$. At such a point
+$s\le\frac32\operatorname{mult}_P U$ by \eqref{active} for $s\ge3$
+and by $\operatorname{mult}_P U\ge2$ otherwise. A general first
+polar of $\Delta$ has no common component with $U$ and passes
+through every singularity. Apply B\'ezout to this polar and $U$.
+
+\begin{lem}\label{square}
+The form $G_0$ is not a square.
+\end{lem}
+\begin{proof}
+Suppose $G_0=H^2$. By \eqref{fit} the restriction of $U_0$ to
+any active line is a rational square, hence a polynomial square
+by unique factorization. Write $U_0=R V^2$ with $R$ squarefree.
+On every active line $R$ also restricts to a nonzero square.
+
+If $R$ has positive degree, take an active line $L_i$ avoiding both
+the singularities of $\Delta$ and the common zeros of $H,U_0$.
+There is such a line since
+\[
+ z+2e\deg H+\tfrac32 e(e-1)
+ \le 4D+16D^2+\tfrac32(4D)(4D-1)<M.
+\]
+Let $P$ be any point of $R$ on $L_i$. Then $U_0(P)=0$ and
+$G_0(P)\ne0$, so $D_i(P)=0$ by \eqref{fit}. Thus $P$ is on at
+least three arrangement lines. On each active one through $P$,
+the restriction of $R$ has order at least two there. Since
+$R$ divides $\Delta$, the restriction of $\Delta$ also vanishes
+to order at least two.
+Every inactive line is itself a component of $\Delta$.
+Consequently the linear term of $\Delta$ at $P$ vanishes in
+two distinct directions, contrary to smoothness.
+
+We are left with $U_0=V^2$, absorbing a constant into $V$.
+On each active line $H/V$ is $f_i$ or $-f_i$. Discard active lines
+through common zeros of $G_0,U_0$. This leaves at least
+$M-z-2eg>2(e+1)$ lines. On each, $2h_i\le e$ and at most $2h_i$
+other lines meet it at a crossing of multiplicity at least three,
+since $s_P-1\le2(s_P-2)$ there. We can therefore choose three
+of the remaining lines whose pairwise crossings are ordinary.
+Neither $V$ nor $H$ vanishes at those crossings since $f_i$ is
+finite and nonzero and we avoided common zeros. Equation~\eqref{sign}
+requires each two of the three signs to be opposite, which is
+impossible in odd characteristic.
+\end{proof}

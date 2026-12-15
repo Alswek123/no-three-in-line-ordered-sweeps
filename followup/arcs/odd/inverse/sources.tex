@@ -1,0 +1,56 @@
+\parttitle{Verification and scope}
+The Lean statements for
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/DivStandard.lean}{Theorem~\ref{divisor}},
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/SplitStandard.lean}{Theorem~\ref{seven}},
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/StepStandard.lean}{equation~\eqref{stair}}
+and \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/StepEdgeStandard.lean}{equation~\eqref{upperedge}}
+use Mathlib projective points in an arbitrary three-dimensional
+space. Each minimum uses a least element, including existence. The
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/StepThree.lean}{three weights},
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/StepStability.lean}{stability},
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/StepOptimal.lean}{inverse minimizers}
+and \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/StepQuadratic.lean}{quadratic bound}
+are in coordinates. The
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/verify_divisor.py}{replay script}
+includes all of them.
+
+The formal interpolation proof uses the affine version in
+\cite{larger}. It chooses an empty line for $S^+$, which exists
+since otherwise $2(q^2+q+1)\le M(q+1)+o(S^+)$, contradicting
+\eqref{cost}. It adds $a-1$ unused parameters to the pencil of
+directions so that the entries have matching degrees. Their
+artificial zeros are removed after interpolation. The estimate
+$e\le4D$ allows the previous contact bound with parameter
+$\alpha=2D-1$. In that numerical bound only, write
+$Q'=q+a-\alpha$. Then $M=Q'+1+\alpha$ and
+$Q'\ge34\alpha^2+52\alpha+21$. This substitution in the degree
+inequalities leaves the field unchanged. It bounds
+$|S^+\setminus C|$ by $18\alpha+3$ and gives $u\le73D$.
+
+These results address the range asked about in \cite{bbft}.
+They leave many arguments in that range undetermined.
+The AI-assisted manuscript and the interpretation of its formal
+statements are open to independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{bbft}
+P.~Balister, B.~Bollob\'as, Z.~F\"uredi and J.~Thompson,
+\href{https://doi.org/10.1002/jcd.21390}{Minimal symmetric differences of lines in projective planes},
+\emph{J. Combin. Des.} \textbf{22} (2014), 435--451.
+See \href{https://arxiv.org/pdf/1303.4117#page=6}{arXiv:1303.4117}, pp.~6,
+\href{https://arxiv.org/pdf/1303.4117#page=12}{12} and
+\href{https://arxiv.org/pdf/1303.4117#page=15}{15}.
+
+\bibitem{larger}
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/df369077a185b340d30d1b712bc70894932404df/followup/arcs/odd/larger/Larger-sets.pdf}{Minimum symmetric differences beyond q+2 lines}.
+Companion research draft, 2026. See Sections 2--5 for the
+interpolation and contact method adapted here.
+
+\bibitem{odd}
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/7f3a43bc3c77319e98b924b1a505619bdcc9d863/followup/arcs/odd/Odd-secants.pdf}{Odd secants of q+2 points in a finite projective plane}.
+Companion research draft and Lean proofs, 2026.
+
+\bibitem{fulton}
+W.~Fulton, \href{https://www.math.lsa.umich.edu/~wfulton/CurveBook.pdf}{Algebraic curves. An introduction to algebraic geometry},
+2008 edition, Chapters 3 and 5.
+\end{thebibliography}

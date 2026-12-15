@@ -1,0 +1,72 @@
+\parttitle{Inverting the odd-line operator}\label{bounds}
+
+\begin{proof}[Proof of \eqref{stair}]
+Write $w=(d+1)(q+1-d)-2b$ and $k=q+1-d+2b$. Both are even.
+Lemma~\ref{attain} and \eqref{invol} show $f(w)\le k$. Conversely,
+for any set of size $w$ its odd lines give an even set $S$ with
+$o(S)=w$. Assume $n=|S|\le k$.
+
+The inequality $w>d(q+1)$ forces $n\ge d+2$ by parity and incidence
+counting. On the interval $d+2\le n\le q+1-d$ we have
+\[
+ n(q+2-n)-(d+1)(q+1-d)=(n-d-1)(q+1-d-n).
+\]
+By \eqref{arc} this leaves only $b=0$, $n=q+1-d$, with $S$ an arc.
+In the remaining case, parity gives $n\ge q+3-d$. By
+Theorem~\ref{stable}(1) with $D=t=d$ we have $\delta(S)\le d$.
+The strict lower bound on $w$ excludes a smaller distance.
+The sum bound in \eqref{distance} gives $n\ge k$, as required.
+\end{proof}
+
+Thus the minimizers in \eqref{stair} are exactly $O(S)$ for the
+equality cases of Proposition~\ref{layer}. Here and below a family
+of lines may be identified with its poles using the chosen polarity.
+
+\begin{prop}\label{decode}
+Let $d\ge2$ be even, $D\ge d+2$, $q\ge Q(D)$, and
+\[
+       dq<w\le(d+1)(q+1),\qquad w\ \text{even}.
+\]
+If $f(w)\le q+1+D$, every minimizing inverse $S$ with
+$n=f(w)$ and $o(S)=w$ has distance $d$ from a conic. More generally,
+this holds for every even set $S$ with $o(S)=w$ and $n\le q+1+D$.
+In particular,
+\[
+ (d+1)(q+1)-d(d+3)\le w\le(d+1)q+1,\qquad
+ w+d\le n+dq.
+\]
+\end{prop}
+\begin{proof}
+Theorem~\ref{stable}(2) with $t=d$ leaves the alternatives
+$n\le d+1$ or $\delta(S)\le d$. The former gives $n\le d$ by
+parity and $w\le dq$ by the even version of \eqref{arc}. The distance
+is even, and at most $d-2$ changes would give
+$w\le(d-1)(q+1)\le dq$. Now use \eqref{distance} with $n\le q+1+d$,
+and \eqref{roof} with $a^2+(a\bmod2)\ge2a=q+1+d-n$.
+\end{proof}
+Consequently the even arguments in either gap between these
+bounds and the ends of the interval have $f(w)>q+1+D$.
+This includes $2q+2\sqrt q+2$ for large odd squares with
+$D$ of order $\sqrt q$. The proposed value for that argument in
+\cite[(9)]{bbft} is considerably larger and remains unresolved here.
+
+\begin{proof}[Proof of \eqref{upperedge}]
+Put $w=(d+1)q+1-2j$. Choose all $d$ changed points on a secant of
+$C$, with $j$ on $C$ and the rest internal. Then $o(R)=dq$ and
+exactly $j$ tangents belong to $O(R)$, so $o(C\triangle R)=w$.
+By \eqref{invol}, $f(w)\le q+1+d-2j$. Apply
+Proposition~\ref{decode} with $D=d+2$ for the reverse inequality.
+\end{proof}
+
+\begin{cor}\label{envelope}
+Let $0\le a\le d$, $d$ even and at least two, $q\ge Q(d+2)$. Put
+$w=(d+1)q+1-a^2-(a\bmod 2)$. Then $f(w)\ge q+1+d-2a$.
+Any equality case arises from $d$ changes to a conic with
+exactly $a$ deletions and equality in \eqref{roof}.
+\end{cor}
+\begin{proof}
+Suppose $n=f(w)\le q+1+d-2a$. Apply Proposition~\ref{decode}.
+Writing $a'$ for the deletion count gives $a'\ge a$.
+Since $a'^2+(a'\bmod2)$ is strictly increasing, \eqref{roof}
+gives the reverse inequality.
+\end{proof}
