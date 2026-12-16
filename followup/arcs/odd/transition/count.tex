@@ -1,0 +1,48 @@
+\parttitle{Counting the small minima}\label{sec:count}
+
+\begin{proof}[Proof of Theorem~\ref{count}]
+We may drop $w=0$ at cost one. Group even inputs by their
+first candidate $n=n_0$. At each even $n$, they are precisely
+\[
+        w=nq-2D,\qquad D=0,2,\ldots,2q-2
+\]
+within the positive range. The cutoff at $xq^{3/2}$ permits
+us to sum over $n\le x\sqrt q$ with at most $O(q)$ error from
+boundary groups, uniformly in $x$. Discard also the bounded
+number of groups with $n<4$ or $n>2\sqrt q-4$ at the same
+error scale.
+
+For the remaining groups, $C(n)<2q$ and
+$D+2q>C(n+4)$. If the first candidate fails, then no candidate
+through $q/2$ works, by the lower bound $r(q+2-r)$ used in
+Section~\ref{sec:jump}. So the contribution of $n$ is exactly
+the number of attainable $D$ in $[0,C(n)]$. By
+Lemma~\ref{realize}, all even numbers in this interval except
+possibly those in the gaps are attainable. By \eqref{diff},
+\[
+ \begin{split}
+    |\Gaps_n|
+    &=\sum_{i=1}^{\lfloor\sqrt{n-4}\rfloor}
+       \left(\left\lfloor(n-i^2)/2\right\rfloor-1\right)\\
+    &= n^{3/2}/3+O(n).
+ \end{split}
+\]
+The even-index sums are
+\[
+ \sum_{\substack{4\le n\le x\sqrt q\\ n\ {\rm even}}}
+        (C(n)/2+1)=\frac{x^3}{24}q^{3/2}+O(q),\qquad
+ \sum_{\substack{4\le n\le x\sqrt q\\ n\ {\rm even}}}
+        |\Gaps_n|=\frac{x^{5/2}}{15}q^{5/4}+O(q).
+\]
+This gives the first assertion, irrespective of the behavior
+inside the gaps.
+
+Suppose now $q$ is not a fourth power. For large $n$ an
+attained gap needs a subfield of order $h\asymp\sqrt n$,
+by Corollary~\ref{exception}. Write $q=h^e$. Since
+$n\le2\sqrt q$, we have $h=O(q^{1/4})$ and thus $e\ge4$
+for large $q$. Now $e\ne4$, so $h\le q^{1/5}$ and
+$n=O(q^{2/5})$. All gaps at such sizes together contain
+$O(q)$ values by the same sum. Therefore subtracting the
+entire second sum costs only $O(q)$ error, as claimed.
+\end{proof}

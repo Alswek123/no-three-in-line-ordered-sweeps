@@ -1,0 +1,171 @@
+\parttitle{Concentration in a subplane}\label{sec:subplane}
+
+We use only a coarse inverse incidence statement. Its
+ingredients are the grid and subfield arguments of
+Bourgain, Katz and Tao \cite[Sections~4 and~6]{bkt}, including
+their remark on extension fields. We give a proof to specify
+the strength and uniformity needed here. A subplane of order
+$h$ means a projective image of $\PG(2,h)$ defined using a
+subfield of $\F_q$. We allow the entire plane.
+
+\begin{prop}\label{concentrate}
+Fix $C_0$. Suppose $n$ is sufficiently large, $|R|=n$,
+$M\le C_0n^{3/2}$ and every line has at most $C_0\sqrt n$
+points of $R$. There is a subfield $K$ of order $h\asymp\sqrt n$
+and a subplane of order $h$ containing all but $O(\sqrt n)$
+points of $R$. In particular
+\[
+              n\le h^2+O(h),\qquad M\ge nh/2-O(n).
+\]
+All constants depend only on $C_0$.
+\end{prop}
+
+\begin{proof}
+Write $s=\sqrt n$ and call a line determined if it contains
+at least two points of $R$. The total number of incidences
+of $R$ with determined lines is at most $3M$. At least half
+the points are on at most $6C_0s$ determined lines each.
+Call these points good. The lines through any good point
+cover all the others, so some line contains $\gg s$ good points.
+
+\sub{Many small projections}
+Send that line to infinity. Choose three of its good points
+to be the directions of the fibers of $x$, $y$ and $x+y$.
+This is possible by a projective change of coordinates.
+The remaining affine points form a bipartite graph
+$G\subseteq A_0\times B_0$ with $|A_0|,|B_0|=O(s)$ and
+$|G|\gg s^2$. A set $T$ of $\gg s$ nonzero slopes, including
+one, satisfies
+\[
+          |\{a+t b:(a,b)\in G\}|=O(s)\qquad (t\in T).
+\]
+Indeed each fiber meeting $G$ gives a determined line through
+the chosen point at infinity.
+
+There are $A\subseteq A_0$, $B\subseteq B_0$ with
+$\gg s^2$ edges between them such that
+\begin{equation}\label{projection}
+              |A+tB|=O(s)\qquad (t\in T).
+\end{equation}
+Here is the graph argument. Prune rows of degree less than
+$\delta s$, choosing the constant $\delta>0$ small enough to
+retain $\gg s^2$ edges. Call an ordered pair of remaining
+rows bad if they have fewer than $\eta s$ common neighbors.
+Choose a uniform column in $B_0$. With probability bounded
+below, its neighborhood contains $\gg s$ rows, by the average
+degree. The expected number of bad pairs in the neighborhood
+is $O(\eta s^2)$, by summing codegrees of bad pairs. Thus we
+can choose such a neighborhood with $O(\eta s^2)$ bad pairs.
+Delete from it the rows having more than $\sqrt\eta s$ bad
+partners there. This costs $O(\sqrt\eta s)$ rows.
+
+For $\eta$ sufficiently small the remaining set $A$ still
+has size $\gg s$. Take as $B$ the columns with at least
+$\delta' s$ neighbors in $A$, where $\delta'>0$ is a fixed
+small constant. The constants can be chosen with
+$\sqrt\eta<\delta'/2$, since the lower bound on $|A|/s$ is
+uniform for small $\eta$. We have $\gg s^2$ edges between
+$A$ and $B$. For every $(a,b)\in A\times B$ there are
+$\gg s^2$ paths $a,b',a',b$ in $G$: choose a neighbor $a'$
+of $b$ in $A$ forming a good pair with $a$, then a common
+neighbor $b'$. For $t\ne0$ these yield distinct triples in
+\[
+           a+tb=(a+tb')-(a'+tb')+(a'+tb).
+\]
+For each distinct left side use one fixed pair $(a,b)$.
+There are $O(s^3)$ possible triples overall, proving
+\eqref{projection} simultaneously for all $t\in T$.
+
+\sub{Finding a field}
+We spell out a short arithmetic argument. For nonempty finite
+sets the Ruzsa triangle inequality is
+\[
+ |P-Q||Z|\le |P-Z||Z-Q| .
+\]
+It follows by fixing one representation of each difference
+and inserting each possible intermediate $z\in Z$.
+Using $1\in T$ and \eqref{projection} gives
+$|A-A|,|B-B|,|B-tB|=O(s)$ for $t\in T$.
+The set $B$ has size comparable to $s$.
+
+For each fixed positive integer $j$, every scalar $\lambda$
+obtained from $T\cup\{0,1\}$ in at most $j$ field operations
+satisfies
+\begin{equation}\label{small}
+                   |B-\lambda B|=O_j(s).
+\end{equation}
+Products follow from the triangle inequality with the
+intermediate set a nonzero dilate of $B$, and inversion
+preserves the cardinality after scaling. For addition and
+subtraction use the covering argument: if $|B-\lambda B|=O(s)$,
+a maximal disjoint family of translates $B-y$, $y\in\lambda B$,
+has bounded size. Therefore $\lambda B$ is contained in
+boundedly many translates of $B-B$. The same holds for the
+other scalar. Now $|3B-2B|=O(s)$ by the Pl\"unnecke--Ruzsa
+inequality \cite[Theorem~1.2]{petridis}, applied to $-B,B$.
+Here the integer multiples in $3B-2B$ denote repeated addition.
+This proves \eqref{small} by induction.
+
+For fixed $j$ there are at most $O_j(s)$ such scalars.
+Indeed by Cauchy--Schwarz each gives $\gg_j s^3$ solutions to
+$b_1-b_2=\lambda(b_3-b_4)$ with $b_i\in B$. At most
+$O(s^2)$ have $b_3=b_4$. Each other quadruple determines the
+scalar uniquely.
+
+Set $T_0=T\cup\{0\}$ and let $K=(T_0-T_0)/(T_0-T_0)$,
+omitting zero denominators. It contains $T_0$ and has size
+$\asymp s$. If a sum or product $\lambda$ of two elements
+of $K$ were outside $K$, the map
+$(t,u)\mapsto t+\lambda u$ on $T_0^2$ would be injective.
+This contradicts the bound on the number of scalars with
+boundedly many operations. Negation and nonzero inversion
+are immediate from the definition. Thus $K$ is a field.
+
+\sub{A common direction over $K$}
+Again by Cauchy--Schwarz, \eqref{projection} gives
+$\gg s^3$ solutions to
+$a-a'=t(b'-b)$ for each $t\in T$, after omitting zero
+differences. Over all $t$ these give $\gg s^4$ distinct
+quadruples. For each one-dimensional $K$-subspace
+$\Lambda$ of $\F_q$ let $X_\Lambda,Y_\Lambda$ count ordered
+pairs giving a nonzero difference in $\Lambda$ from $A,B$
+respectively. We have
+\[
+ \sum_\Lambda X_\Lambda Y_\Lambda\gg s^4,\qquad
+ \sum_\Lambda X_\Lambda,\ \sum_\Lambda Y_\Lambda=O(s^2).
+\]
+Some common direction therefore has both counts $\gg s^2$:
+terms with either count below $\epsilon s^2$ contribute
+$O(\epsilon s^4)$ in total. Each set has $\gg s$ elements in
+one coset of this direction, by summing squared fiber sizes.
+The small difference sets force each to meet only boundedly
+many cosets. Indeed representatives in distinct cosets minus
+the large fiber give disjoint translates of the same size.
+
+By the edge count, $\gg n$ points of $R$ lie in a product of
+two cosets of this common direction $\Lambda=cK$.
+Translation and scaling identify this grid with $K^2$.
+It lies in a subplane of order $h=|K|$.
+Any point outside this subplane is on at most one extended
+subplane line, since two such lines meet in the subplane.
+It therefore sees at least $c_1 n-(h+1)$ distinct determined
+lines to the grid points of $R$, for some fixed $c_1>0$. The incidence bound $3M$
+leaves only $O(s)$ outside points. Finally count the incidences
+of the inside points on the $h^2+h+1$ subplane lines and
+use $\lfloor m/2\rfloor\ge(m-1)/2$. This gives
+$2M\ge(n-O(s))(h+1)-(h^2+h+1)$ and proves the proposition.
+\end{proof}
+
+\begin{cor}\label{exception}
+For large $n$, any attained gap requires a subfield of order
+$h\asymp\sqrt n$ satisfying
+\begin{equation}\label{restriction}
+             h^2/4-O(h)\le n\le h^2+O(h).
+\end{equation}
+The set has all but $O(\sqrt n)$ points in a subplane of that
+order.
+\end{cor}
+\begin{proof}
+Apply Lemma~\ref{line} and Proposition~\ref{concentrate}.
+The extra lower bound follows from $nh/2-O(n)\le n^{3/2}+O(n)$.
+\end{proof}

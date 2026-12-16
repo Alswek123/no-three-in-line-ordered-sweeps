@@ -1,0 +1,155 @@
+\parttitle{Locating the last large value}\label{sec:jump}
+
+For an even $w>0$ put
+\[
+ n_0=\min\{n\in\Z:n\ge w/q,\ n\equiv qw\bmod4\},\qquad
+ D_n=(nq-w)/2 .
+\]
+Equations~\eqref{inverse} and~\eqref{weight} give precisely
+the candidates $n=n_0,n_0+4,\ldots$ with $D_n$ attainable.
+In particular $D_{n_0}$ is even and $0\le D_{n_0}<2q$.
+At a step of four $D_n$ increases by $2q$.
+
+\begin{lem}\label{interior}
+For every odd prime power $q\ge 10^9$ and every even $w$ in
+Theorem~\ref{middle}, the first candidate $n$ for which
+$D_n\notin\Gaps_n$ gives $f(w)\le n$. This candidate occurs by
+$n_0+4\lceil\sqrt q/2\rceil$. If $w\le q^2/4$ then $n<q/2$.
+\end{lem}
+\begin{proof}
+For $m\ge4$ every member of $\Gaps_m$ is below $m^{3/2}$.
+By the final candidate indicated in the statement, $D_n$
+has reached at least $q^{3/2}$ while
+$n\le q-3\sqrt q+10$. Hence there is a first candidate outside
+the gaps. At that point $D_n\le n^{3/2}+2q$, using either
+the initial bound or the preceding candidate.
+
+We have $n\ge2\sqrt q+2q^{1/4}$, so
+$n^{3/2}+2q\le n(n-2)/2=C(n)$. Indeed the difference
+$n(n-2)/2-n^{3/2}$ is increasing here, and at $n=2s^2+2s$,
+$s=q^{1/4}$, we have $n(n-2)/2=2s^4+4s^3-2s$ while
+$n^{3/2}\le3s^3$. If $n\le(q+1)/2$ we can apply
+Lemma~\ref{realize} directly.
+
+For $n>(q+1)/2$ take $V=2\lceil\sqrt n\rceil$. Then
+$n+V\le q+4$ and
+\[
+     U_V(n)\ge2n^{3/2}-3n>n^{3/2}+4n\ge D_n .
+\]
+The lemma again applies. The final assertion follows from
+$n\le w/q+4+4\lceil\sqrt q/2\rceil$.
+\end{proof}
+
+\sub{The two first candidates}
+We restrict for now to
+\begin{equation}\label{window}
+        3\sqrt q/2\le n=n_0\le3\sqrt q .
+\end{equation}
+For sufficiently large $q$ we then have the full spectrum
+\[
+ D_n\text{ attainable}\quad\Longleftrightarrow\quad
+ D_n\le C(n),\quad D_n\notin\Gaps_n .
+\]
+In fact an attained gap would require a subfield of order
+$h\asymp q^{1/4}$. As $q=h^e$ for an integer $e$, this
+forces $e=4$ for all sufficiently large $q$. But
+$n\ge3h^2/2$ contradicts \eqref{restriction}. The converse
+uses Lemma~\ref{realize}.
+
+If this first candidate fails, the next one works exactly when
+\[
+    D_n\le T(n):=C(n+4)-2q=\frac{(n+4)(n+2)}2-2q ,
+\]
+since $D_{n+4}=D_n+2q>(n+4)^{3/2}$ in \eqref{window}
+for large $q$. If the next candidate also fails,
+$w<(n+4)(q+2-(n+4))$. Every set of even size $r$ has weight
+at least $r(q+2-r)$ by \eqref{weight}. Thus no
+$r\in[n+4,q+2-(n+4)]$ works, by concavity. In particular
+$f(w)\ge q-n-1>q/2$.
+
+\sub{The exact formula}
+For even $n$ in $[2\sqrt q,3\sqrt q]$, the last gap ends at
+\[
+       H(n)=\max\Gaps_n=L_{b(n)}(n)-2=n^{3/2}+O(n).
+\]
+These are the final gaps since $L_v$ increases up to $b(n)$.
+Put
+\[
+ n_*=\max\{n\in2\Z:2\sqrt q\le n\le3\sqrt q,\ H(n)>T(n)\}.
+\]
+Then for all sufficiently large $q$,
+\begin{equation}\label{last}
+ \boxed{\displaystyle J(q)=n_* q-2\min\{D\in\Gaps_{n_*}:D>T(n_*)\}.}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Here $H(n)=o(q)$ uniformly. For $n$ in this last range,
+$C(n)>H(n)$ and $C(n)>T(n)$ for large $q$.
+When $n\ge 2\sqrt q+2$, $C(n)\ge2q$.
+Consequently a candidate $n$ in that smaller range can give
+a large value precisely when $H(n)>T(n)$, by the two tests
+above. At any such $n$ the largest qualifying input takes the
+least gap member above $T(n)$, since $0\le D<2q$ corresponds
+to the first candidate $n$ for $w=nq-2D$.
+
+To evaluate the cutoff, $H(n)>T(n)$ first implies
+$n-2\sqrt q=O(q^{1/4})$ by factoring $n^2-4q$.
+Writing $n=2\sqrt q+yq^{1/4}$ for bounded $y$ gives
+\[
+ H(n)-T(n)=(2\sqrt2-2y)q^{3/4}+O(q^{1/2})
+\]
+uniformly. Thus the defining set for $n_*$ is nonempty and
+$n_*=2\sqrt q+\sqrt2\,q^{1/4}+O(1)$, by taking even integers
+on either side of this estimate with a sufficiently large
+constant margin.
+
+Every smaller first candidate gives $w\le(n_*-2)q$, strictly
+below the right side of \eqref{last} since $H(n_*)=o(q)$.
+Larger first candidates through $3\sqrt q$ have no qualifying
+input. Above that range Lemma~\ref{interior} gives $f(w)<q/2$
+for $w\le q^2/4$. This proves \eqref{last} and the expansion
+of $J(q)$. The two-candidate test gives $f(J(q))\ge q-n_*-1$.
+For either adjacent even argument the first candidate is
+$n_*+2$, and its decrease is $q+D\mp1$ where $D$ is the
+minimum in \eqref{last}. This is above every gap and below
+$C(n_*+2)$. In particular
+\[
+             f(J(q)-2)=f(J(q)+2)=n_*+2 .
+\]
+It remains to give an upper bound at the intervening input.
+
+\sub{Realizing the large value}
+Write $d=n_*$, $j=(q+1)/2+D$ so that $J(q)=(d+1)q+1-2j$.
+Since $j/d^2=1/8+O(q^{-1/4})$, take the largest integer
+$v\le d/4$ with $L_v(d)+v\le j$. Then
+$v=d/6+O(q^{1/4})$, by the increasing branch of
+$x-3x^2/2$ at $x=1/6$. Choose $c=0$ or $1$ so that
+$e=(j-L_v(d)-v-c)/2$ is integral. Maximality gives
+$0\le2e\le d-3v+1$.
+
+Use the conic $C$ with affine parameter $(t,t^2)$ and the
+secant $x=0$. Construct a $d$-set $R$ from $v$ off-line
+points of $C$ with consecutive exponents as in
+Lemma~\ref{realize}, $c$ endpoints and all projections
+including the tangents. There are $2v-1$ projections.
+Exactly $v$ are external, meaning they are on two tangents:
+$(0,-g^i)$ is external precisely when $i$ is even, by the
+tangent equation. Add $e$ more external points and complete
+the set with internal points of the secant. There is room
+since $3v+e\le d$ for large $q$, and each type occurs
+$(q-1)/2$ times.
+
+Every off-line pair has its projection selected, so
+$M(R)-d/2=L_v(d)$. The $v$ off-line tangents each contain two
+selected points. Counting the remaining odd tangents gives
+$|O(C)\cap O(R)|=c+2(v+e)-v$. By linearity modulo two,
+\[
+ o(C\triangle R)=(d+1)q+1-2(L_v(d)+v+c+2e)=J(q).
+\]
+Thus by \eqref{inverse}
+\[
+ f(J(q))\le q+1+d-2(v+c)
+     =q+\tfrac43\sqrt q+O(q^{1/4}).
+\]
+This completes the proof.
+\end{proof}

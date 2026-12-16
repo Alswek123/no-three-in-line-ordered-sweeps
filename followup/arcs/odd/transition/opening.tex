@@ -1,0 +1,96 @@
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Gaps}{\mathcal G}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\Nset}{\mathcal N}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\noindent\textbf{Abstract.}
+In the Desarguesian projective plane of odd order $q$, let
+$f(w)$ be the least size of the symmetric difference of $w$
+distinct lines. On even arguments up to $q^2/4$ the last
+occurrence of $f(w)>q/2$ is at
+$2q^{3/2}+\sqrt2\,q^{5/4}+O(q)$. We give an exact finite
+formula for this argument for all sufficiently large $q$.
+The main geometric step says that a small sum of rounded line
+multiplicities forces either a long line or concentration in a
+subplane. In prime order we also determine $f$ by an arithmetic
+test on all but $O(q^{3/2})$ of the $q^2+q+2$ arguments.
+
+\parttitle{The transition}
+
+Let $q$ be an odd prime power. Set $N=q^2+q+1$ and work in
+$\PG(2,q)$. Given $w$ lines, mark the points on an odd number
+of them. The minimum possible number of marks is $f(w)$.
+Balister, Bollob\'as, F\"uredi and Thompson \cite[p.~15]{bbft}
+ask about the range $w\le 2q^{3/2}$. Near this scale the minimum
+for even $w$ can change from about $q$ or more to order
+$\sqrt q$ between consecutive even arguments. To locate the
+last such change put
+\[
+  J(q)=\max\{w\in2\Z:0\le w\le q^2/4,\ f(w)>q/2\}.
+\]
+We use the cut at $q^2/4$ to avoid the later growth of $f$.
+
+\begin{thm}\label{main}
+As $q$ tends to infinity through odd prime powers,
+\[
+  \boxed{\displaystyle J(q)=2q^{3/2}+\sqrt{2}\,q^{5/4}+O(q).}
+\]
+Moreover $f(J(q))=q+O(\sqrt q)$ and
+$f(J(q)\pm2)=(2+o(1))\sqrt q$. The exact integer formula
+\eqref{last} holds for all sufficiently large $q$.
+\end{thm}
+
+The term of order $q^{5/4}$ comes from gaps in the possible
+weights of small point sets. A potential obstruction is that
+subplanes give extra weights. We show that, at this transition,
+any subplane capable of producing an extra weight would have
+only about half as many points as required.
+
+\begin{thm}\label{middle}
+If $q$ is prime and $q\ge10^9$, the arithmetic rule in
+Section~\ref{sec:prime} gives $f(w)$ exactly for even $w$ in
+\[
+  2q^{3/2}+2q^{5/4}\le w\le N-5q^{3/2}.
+\]
+For odd inputs use $f(w)=f(N-w)$. Hence the rule covers
+a proportion $1-O(q^{-1/2})$ of all inputs.
+\end{thm}
+
+The estimate in \cite[Corollary~18]{bbft} gives an additive
+approximation for an interior range in all odd orders.
+Theorem~\ref{middle} uses a recent incidence theorem to give a
+decision rule in prime order. Theorem~\ref{main} does not need
+this incidence estimate. We also count small values in the
+range asked about in \cite{bbft}.
+
+\begin{thm}\label{count}
+For $0\le x\le2$, let $B_q(x)$ count the even inputs
+$0\le w\le xq^{3/2}$ with $f(w)\le q/2$. Uniformly in $x$,
+\[
+ B_q(x)=\frac{x^3}{24}q^{3/2}+O(q^{5/4}).
+\]
+If $q$ is not a fourth power the stronger formula is
+\[
+ B_q(x)=\frac{x^3}{24}q^{3/2}
+        -\frac{x^{5/2}}{15}q^{5/4}+O(q).
+\]
+\end{thm}
+
+At $x=2$ this gives a limiting proportion of one third among
+even inputs. Apart from $O(q^{5/4})$ inputs the small cases
+are exhibited by the construction in Section~\ref{sec:weights}.
+
+\sub{Inversion}
+For a point set $R$, write $O(R)$ for the set of lines meeting
+$R$ oddly and $o(R)=|O(R)|$. Use the same notation in the
+dual plane. The two incidence matrices, one in each direction,
+multiply modulo two to the identity plus the all-ones matrix.
+Indeed all points lie on $q+1$ lines and two distinct points
+determine one line. Hence $O(O(R))=R$ if $|R|$ is even.
+Also $o(R)$ is always even by counting incidences. We obtain,
+for even $w$,
+\begin{equation}\label{inverse}
+      f(w)=\min\{|R|: |R|\ \text{even},\ o(R)=w\}.
+\end{equation}
+The complement symmetry in Theorem~\ref{middle} follows because
+$q+1$ is even.

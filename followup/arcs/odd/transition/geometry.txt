@@ -1,0 +1,18 @@
+p 3 constructions 3
+p 5 constructions 12
+p 7 constructions 26
+p 11 constructions 74
+p 13 constructions 110
+p 17 constructions 214
+p 23 constructions 474
+p 31 constructions 1080
+p 37 constructions 1784
+p 43 constructions 2756
+Direct weight checks 6533
+p 3 n 4 sets 715 weights [4, 8, 12]
+p 5 n 4 sets 31465 weights [12, 16, 20]
+p 5 n 5 sets 169911 weights [10, 14, 18, 26]
+p 5 n 6 sets 736281 weights [6, 10, 14, 18, 22, 30]
+p 7 n 4 sets 395010 weights [20, 24, 28]
+p 7 n 5 sets 4187106 weights [20, 24, 28, 36]
+PASS eight subplane examples after deleting one point

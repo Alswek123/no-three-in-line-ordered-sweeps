@@ -1,0 +1,109 @@
+\parttitle{Which weights can a small set have?}\label{sec:weights}
+
+For $n=|R|$ let $m_\ell=|\ell\cap R|$ and put
+\[
+ M=\sum_{\ell}\left\lfloor m_\ell/2\right\rfloor,\qquad
+ D=M-\lfloor n/2\rfloor,\qquad C(n)=\binom n2-\lfloor n/2\rfloor .
+\]
+Then
+\begin{equation}\label{weight}
+              o(R)=nq+(n\bmod2)-2D,\quad
+              0\le D\le C(n),\quad D\equiv0\pmod2 .
+\end{equation}
+For the lower bound on $M$, take the lines through one member
+of $R$ and sum $\lfloor m_\ell/2\rfloor\ge(m_\ell-1)/2$ on
+them. For the upper bound and parity use
+$\lfloor m/2\rfloor\le\binom m2$ and their congruence modulo
+two, then count pairs. We call $D$ attainable at $n$ if
+some $n$-set has this value.
+
+For $0\le v\le n-1$ write $u=n-v$ and define
+\begin{align*}
+ L_v(n)&=\lfloor u/2\rfloor-\lfloor n/2\rfloor
+             +uv-\binom v2,\\
+ U_v(n)&=L_v(n)+v(v-1).
+\end{align*}
+The endpoints are even. For even $n$,
+\[
+        L_v(n)=nv-\lceil 3v^2/2\rceil,\qquad
+        U_v(n)=nv-v-\lceil v^2/2\rceil.
+\]
+Both endpoints are zero at $v=0$. For $n\ge4$, put
+\[
+ b(n)=\lfloor\sqrt{n-4}\rfloor,\qquad
+ \Gaps_n=\bigcup_{i=1}^{b(n)}
+             \{D\in2\Z: U_{i-1}(n)<D<L_i(n)\}.
+\]
+We use the term gap for an interval in this definition. A gap
+need not be empty of actual configurations in every plane.
+
+\begin{lem}\label{line}
+If a line contains $u=n-v$ points of $R$ then
+\begin{equation}\label{bands} L_v(n)\le D\le U_v(n).\end{equation}
+If $u$ is the maximum multiplicity and a gap at $i$ is attained,
+then, for large $n$, $u=O(\sqrt n)$ and $M\le n^{3/2}+O(n)$.
+\end{lem}
+
+\begin{proof}
+The first assertion is the pair count of \cite[eq.~(6)]{bbft}.
+For clarity, on any other line write $a\in\{0,1\}$ for the
+number of selected points on the given line and $r$ for the
+number off it. We have
+\[
+        ar-\binom r2\le \left\lfloor(a+r)/2\right\rfloor
+                       \le ar+\binom r2 .
+\]
+Summing gives \eqref{bands}. Also $2\lfloor(1+r)/2\rfloor
+\ge r$ yields $2M\ge u-1+uv$.
+
+The identities
+\begin{equation}\label{diff}
+ U_i-U_{i-1}=2\left\lfloor(n-i)/2\right\rfloor,\qquad
+ L_i-U_{i-1}=2\left\lfloor(n-i^2)/2\right\rfloor
+\end{equation}
+explain the cutoff at $b(n)$. If $U_{i-1}<D<L_i$, the
+maximum line has $v\ge i$. But $L_v$ is increasing through
+$v=\lfloor n/4\rfloor$ for large $n$, so $v>n/4$.
+Since $D<L_i\le in\le n^{3/2}$, the inequality for $2M$
+gives $u=O(\sqrt n)$.
+\end{proof}
+
+\begin{lem}\label{realize}
+Let $4\le n\le q+1$ and $0\le V\le\min\{n-1,(q+1)/2,q+4-n\}$.
+Every even $D$ in $[0,U_V(n)]$ outside $\Gaps_n$ is attainable.
+In particular for $n\le(q+1)/2$ we can take
+$V=n-1$ and $U_V(n)=C(n)$.
+\end{lem}
+
+\begin{proof}
+Take the least $v\le V$ with $U_v\ge D$. For $v=0$ use a
+line. Otherwise $D>U_{v-1}$ and $D\ge L_v$, by
+\eqref{diff} and the gap condition. With $u=n-v$ set
+\[
+        t=(U_v-D)/2,\qquad 0\le t\le\binom v2,\qquad
+        t<\lfloor u/2\rfloor .
+\]
+We need $v$ points off a line and $u$ on it, with exactly
+$t$ of the pairs off the line projecting to selected points
+on it. This is a version of the conic construction in
+\cite[Lemma~17]{bbft}. We give the details since the choice
+of the least $v$ allows a small $u$.
+
+Fix a generator $g$ of $\F_q^\times$. Take the off-line
+points $(g^i,g^{2i})$, $0\le i<v$, and the line $x=0$.
+No three off-line points are collinear. The chord from $i$
+to $j>i$ projects to $(0,-g^{i+j})$.
+For $v\ge2$ these exponents occupy $1,\ldots,2v-3$ without
+wraparound. The multiplicities include each integer from one
+through $\lfloor v/2\rfloor$ and none is larger. Indeed for
+$1\le s\le v-1$ the number of pairs summing to $s$ is
+$\lceil s/2\rceil$ and reflection gives the remaining counts.
+Their subset sums fill $[0,\binom v2]$, since in increasing
+order each entry is at most one plus the sum of the preceding
+ones. A subset giving $t$ uses at most $t$ positions, so fits
+on the line. Complete the $u$ positions away from all projections.
+There are enough unused positions since $u+2v-3\le q+1$.
+For $v=1$ there are no projections. Each selected chord
+projection lowers the upper endpoint by two as it replaces
+three pair contributions by one. This proves the lemma.
+\end{proof}
