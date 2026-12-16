@@ -1,0 +1,32 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking TorBasic
+Checking TorPrimitive
+Checking TorCounts
+Checking TorTernary
+Checking TorSimple
+Checking TorThree
+Checking TorNine
+Checking TorTen
+Checking TorCertificate
+Checking TorWitness
+Checking TorConjecture
+Checking TorTable
+Checking TorPeriod
+Local modules 13, kernel declarations 169, unsafe/partial compiler auxiliaries skipped 180
+Replayed TorusSix.line_iff, axioms #[propext, Classical.choice, Quot.sound]
+Replayed TorusSix.cap_iff, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusSix.necessary, axioms #[propext, Quot.sound]
+Replayed TorusSix.triples_ok, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusSix.has6, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusSix.has18, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusSix.has36, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusSix.has54, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusSix.planar_four, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusSix.upper_eight, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusSix.upper_ten, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusSix.eight_family, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusSix.skotnica, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusSix.table, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusSix.all_periods, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusSix.least_period, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the width-six statements

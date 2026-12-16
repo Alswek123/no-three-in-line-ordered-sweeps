@@ -2,6 +2,10 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Width six on a discrete torus, 17 December 2026
+
+For every $k\ge1$ we prove $\tau_{6,3\cdot2^k}=8$, answering the conjecture in [Skotnica, p. 4](https://arxiv.org/pdf/1901.09012v2#page=4). The same argument gives [all values and the least period 108](followup/torus/six/Six.pdf) for width six. The [Lean proof](followup/torus/six) covers all positive sizes with the projected primitive line definition. [中文导读](followup/torus/six/zh.md) · [Kernel replay](followup/torus/six/lean/audit.txt)
+
 ## Equivalent boards for checkerboard Conjecture 2, 16 December 2026
 
 The [octagon reduction](followup/checkerboard/octagon/Octagon.pdf) and [sixteen polygons](followup/checkerboard/octagon/Polygons.pdf) turn the conjecture into a question on the ordinary grid. Can one place $2m-o(m)$ points with no three collinear in the indicated 25.43% of the square? Exact filling on the polygons is impossible at every side $m\ge3$, even with fractional weights and just four directions. The asymptotic question remains open. [Lean proofs and replay](followup/checkerboard/octagon) · [中文说明](followup/checkerboard/octagon/zh.md)

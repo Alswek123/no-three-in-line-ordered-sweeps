@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={No three in line on tori of width six},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.4pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} DISCRETE TORI\enspace /\enspace #1}\hfill{\footnotesize\sffamily 17 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\skt}{https://arxiv.org/pdf/1901.09012v2}
+\newcommand{\sx}[2]{\footline{#1}{#2\enspace of\enspace 4}}
+\newcommand{\smallnote}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\sig}{\sigma_6}
+\newcommand{\step}[1]{\par{\color{Rust}\bfseries #1}\enspace}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.075}
+\begin{document}
+\topline{01\enspace Result}{No three in line on tori of width six}
+\smallnote{A proof of the width-six conjecture in M.\ Skotnica, \href{\skt\#page=4}{arXiv:1901.09012v2, p.~4}.\\
+Research directed by Alswek. OpenAI Codex developed the proof, code and text.}
+
+Let $\T_{m,n}=\Z/m\Z\times\Z/n\Z$. A torus line is the projection of a lattice line
+$w+\Z(a,b)$ with $\gcd(a,b)=1$. Write $\tau_{m,n}$ for the largest number
+of distinct sites one can choose so that each line contains at most two of them. Call such a set a \emph{cap}.
+
+\head{Theorem.} For all $n\ge1$, the value $\sig(n)=\tau_{6,n}$ is given below.
+Its positive periods are exactly the multiples of $108$. In particular,
+\[
+ \boxed{\quad \tau_{6,3\cdot 2^k}=8\qquad(k=1,2,\ldots).\quad}
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{rll}
+\hline
+$\sig(n)$ & $\gcd(n,108)$ & Base modulus $d$ for the construction\\
+\hline
+2 & $1$ & $1$\\
+4 & $2,3,4$ & $2$ if even, $3$ if odd\\
+6 & $9,27$ & $9$\\
+8 & $6,12$ & $6$\\
+10 & $18$ & $18$\\
+12 & $36,54,108$ & $36$ or $54$, whichever divides $n$\\
+\hline
+\end{tabular}
+\end{center}
+
+\head{What makes the powers of two harmless?}
+For $3\mid n$ and $9\nmid n$, split the six rows by the parity of $x$.
+On each side, every triple collinear modulo $3$ lifts to a torus line,
+irrespective of the number of factors of $2$ in $n$. There is a limit of four sites on each side. The proof on page 2 retains multiplicities.
+
+\head{Two observations.}
+We may test all translates of cyclic subgroups.
+Dividing a nonzero step by its common factor embeds its progression in
+a primitive one. A zero step gives a singleton. Conversely, every projected
+primitive line already is such a translate.
+
+Under the Chinese remainder theorem (CRT), a product of cyclic
+subgroups in factors of coprime exponents is cyclic. Choose the step in
+each factor, then combine the parameters independently for each point.
+This also works when several points coincide in a factor.
+
+\head{The easy bounds.}
+Six fixed $x$ lines give $12$. For $n$ odd, each $x\bmod 3$
+class is a line of step $(3,1)$, giving $6$. For $3\nmid n$, the two
+$x\bmod 2$ classes are lines of step $(2,1)$, giving $4$. When $\gcd(6,n)=1$,
+step $(1,1)$ traverses the whole torus, giving $2$.
+\sx{Statement and conventions}{1}
+\newpage
+\topline{02\enspace Upper bounds}{Two projections to a plane of nine sites}
+\head{A plane count with repeated points.}
+Consider a multiset in $\F_3^2$ meeting every affine line in at most two
+entries, counted with multiplicity. There are four parallel classes, given
+by the level sets of
+\[
+       Y,\qquad X,\qquad X-Y,\qquad X+Y .
+\]
+Through any entry pass four lines, together covering all the other entries.
+Each has space for at most one of them. Thus the total is at most five.
+At five, all four lines through every entry must contain two entries.
+In particular each nonempty $Y$-row has size two, impossible for an odd
+total. Hence the bound is four.
+
+\step{One factor of three.}
+Write $n=3m$, $3\nmid m$. Fix $x\bmod 2$. The remaining coordinates
+by CRT are $(x,y)\bmod 3$ and $y\bmod m$. A line in the plane of
+order three times the entire cyclic last factor lifts to a line in this
+parity class. Thus even repeated projected points are covered by the
+plane count. Each class contributes at most four sites and the total is
+at most eight. If $m$ is odd, the two leftover coordinates
+$(x\bmod2,y\bmod m)$ form a cyclic group of order $2m$ coprime to three.
+The same argument applies to the entire set, giving four.
+
+\step{Two factors of three and one of two.}
+Write $n=18m$ with $\gcd(m,6)=1$. Fix a value of any one label
+$x,y,x+y$ modulo two. Its sites project to
+\[
+              (X,Y)=(x\bmod3,\ y\bmod9).
+\]
+They obey every line bound on $\T_{3,9}$, with multiplicity.
+Indeed, the chosen binary class is a line in $\F_2^2$. Combine it with
+the desired line in $\T_{3,9}$ and the whole $y\bmod m$ factor by CRT.
+
+In this class, for each $a=0,1,-1$, every level set of $X-aY\bmod3$
+is a line of step $(a,1)$. Hence each binary class contains at most six
+sites. Within any one $Y\bmod3$ row, write $Y=i+3Z$. The plane count
+in $(X,Z)$ gives at most four sites, as a step $(u,v)$ lifts to
+$(u,3v)$.
+
+\head{Why five sites prevent a collision.}
+If two sites of the class coincide in $(X,Y)\bmod3$, any site outside
+their row agrees with both in one of the other three labels. This would
+give three on a line. All sites would therefore be in one row, allowing
+at most four.
+
+Now eleven or more sites force \emph{each} binary class to have at least five,
+since its complement has at most six. Every two sites agree on at least one
+binary label. Thus reduction modulo three is injective on the entire set.
+There are only nine images, a contradiction. This proves the bound ten.
+\sx{The multiplicity argument}{2}
+\newpage
+\topline{03\enspace Lower bounds}{Eight small witnesses}
+If $d\mid n$, reuse the same integer representatives from $\T_{6,d}$ in
+$\T_{6,n}$. A forbidden triple upstairs would reduce to a forbidden triple
+downstairs, since the three representatives remain distinct.
+
+\head{Why eight at $d=6$?} Identify the torus with $\F_2^2\times\F_3^2$.
+Assign the four binary sites bijectively to the four ternary lines through
+the origin. Above each binary site place the two nonzero vectors on its
+assigned line. A collinear triple would have at most two binary images.
+Two entries must therefore lie above the same site. Their ternary line
+has no selected vector from a different site. This construction explains
+the eight without computation.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(338,64)
+\put(18,24){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(18,40){\color{Teal}\makebox(0,0){\scalebox{1.65}{$\bullet$}}}
+\put(18,56){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(34,24){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(34,40){\color{Rust}\makebox(0,0){\scalebox{1.28}{$\circ$}}}
+\put(34,56){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(50,24){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(50,40){\color{Teal}\makebox(0,0){\scalebox{1.65}{$\bullet$}}}
+\put(50,56){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(34,5){\makebox(0,0){\small $(0,0)$}}
+\put(108,24){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(108,40){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(108,56){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(124,24){\color{Teal}\makebox(0,0){\scalebox{1.65}{$\bullet$}}}
+\put(124,40){\color{Rust}\makebox(0,0){\scalebox{1.28}{$\circ$}}}
+\put(124,56){\color{Teal}\makebox(0,0){\scalebox{1.65}{$\bullet$}}}
+\put(140,24){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(140,40){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(140,56){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(124,5){\makebox(0,0){\small $(0,1)$}}
+\put(198,24){\color{Teal}\makebox(0,0){\scalebox{1.65}{$\bullet$}}}
+\put(198,40){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(198,56){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(214,24){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(214,40){\color{Rust}\makebox(0,0){\scalebox{1.28}{$\circ$}}}
+\put(214,56){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(230,24){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(230,40){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(230,56){\color{Teal}\makebox(0,0){\scalebox{1.65}{$\bullet$}}}
+\put(214,5){\makebox(0,0){\small $(1,0)$}}
+\put(288,24){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(288,40){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(288,56){\color{Teal}\makebox(0,0){\scalebox{1.65}{$\bullet$}}}
+\put(304,24){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(304,40){\color{Rust}\makebox(0,0){\scalebox{1.28}{$\circ$}}}
+\put(304,56){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(320,24){\color{Teal}\makebox(0,0){\scalebox{1.65}{$\bullet$}}}
+\put(320,40){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(320,56){\color{Navy!30}\makebox(0,0){\scalebox{0.67}{$\bullet$}}}
+\put(304,5){\makebox(0,0){\small $(1,1)$}}
+\end{picture}
+\par\smallskip
+{\small\color{Navy}The four binary sites and the selected pair in each ternary plane.
+The open circle is the origin.}
+\end{center}
+
+
+\head{Representatives for every base.}
+Each entry lists the $y$ values at the given $x$. A blank cell means
+that no site is chosen at that $x$.
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\small
+\begin{tabular}{r|llllll}
+$d$ & $x=0$ & $x=1$ & $x=2$ & $x=3$ & $x=4$ & $x=5$\\ \hline
+1  & $0$ & $0$ & & & & \\
+2  & $0,1$ & $0,1$ & & & &\\
+3  & $1,2$ & $0$ & $0$ & & &\\
+6  & $1,5$ & $4,5$ & $0$ & & $0$ & $1,2$\\
+9  & $0,1$ & $3,4$ & $3,4$ & & &\\
+18 & $0,1$ & $2,5$ & $12,13$ & & $12,13$ & $2,17$\\
+36 & $30,31$ & $12,13$ & $0,1$ & $6,7$ & $0,1$ & $24,25$\\
+54 & $0,3$ & $10,13$ & $36,39$ & $28,31$ & $36,39$ & $10,13$\\
+\end{tabular}
+\end{center}
+
+\head{A short arithmetic test.}
+For a triple based at $P$, let $(u,v)=Q-P$ and $(w,z)=R-P$.
+Collinearity implies
+\[
+                     \gcd(d,6v,6z)\ \mid\ uz-wv.
+\]
+Indeed, for some integers $a,b,s,t,i,j,k,l$ one has
+$u=as+6i$, $v=bs+dj$, $w=at+6k$, $z=bt+dl$. Therefore
+\[
+      uz-wv=6iz-6kv+da(sl-tj).
+\]
+For all $644$ unordered triples in the eight rows of the
+table, divisibility fails. The Lean file \tx{TorWitness.lean}
+checks all eight lists using this test. Separately, \tx{six.py}
+enumerates cyclic subgroups and their translates through the sites.
+The upper bounds use neither test.
+\sx{Finite checks}{3}
+\newpage
+\topline{04\enspace Period and verification}{Why the least period is 108}
+The upper bounds on pages 1 and 2 and the matching examples on page 3
+give the table. It depends only on $\gcd(n,108)$, so $108$ is a period.
+
+\head{Two test positions suffice.}
+Value $10$ occurs precisely at
+\[
+          n\equiv18,\ 90\pmod {108}.
+\]
+If $d>0$ is a period, translation by $d$ must preserve this pair of
+residues. It cannot swap them, as the two differences $72$ and $-72$
+are distinct modulo $108$. It fixes both. Therefore $108\mid d$.
+
+\head{Formal statement.}
+In the Lean sources the namespace is \tx{TorusSix}. Sites are integer pairs.
+The predicate \tx{Valid} selects the canonical representatives.
+The predicate \tx{NoThree} rules out three distinct sites on a projected
+primitive lattice line. The proposition \tx{Maximum} requires an upper
+bound on all valid caps and a valid cap attaining it.
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\small
+\begin{tabular}{ll}
+\hline
+Theorem & Content\\ \hline
+\tx{line\_iff} & Cyclic and primitive definitions agree on triples\\
+\tx{eight\_family} & $n=3m$, $2\mid m$, $3\nmid m$, $m>0$\\
+\tx{skotnica} & The conjecture for every positive $k$\\
+\tx{table} & Exact value for every positive $n$\\
+\tx{all\_periods} & Positive periods as a divisibility condition\\
+\tx{least\_period} & The minimality assertion\\
+\hline
+\end{tabular}
+\end{center}
+The executable \tx{lean/verify.py} rebuilds the thirteen modules from
+source with Lean and Mathlib 4.19.0, then replays the proof declarations
+against the library imports. The witness tests use kernel reduction.
+Neither a solver nor the Python enumeration is imported by the proof.
+
+\head{Source and scope.}
+See M.\ Skotnica's \href{\skt\#page=3}{arXiv:1901.09012v2, pp.~3--4},
+\emph{No-three-in-line problem on a torus: periodicity}, also published in
+\href{https://doi.org/10.1016/j.disc.2019.111611}{Discrete Mathematics
+342 (2019), 111611}. The preprint gives the initial data, raises the
+positive-$k$ assertion, and explains how that assertion would determine
+the period. Our argument derives the whole table directly. Here
+$k=0$ would give $\tau_{6,3}=4$.
+
+This note concerns projected lines on a torus. It leaves the planar
+checkerboard conjecture open. Formal verification does not establish
+priority or independent human review.
+\sx{Reproduction and reference}{4}
+\end{document}
