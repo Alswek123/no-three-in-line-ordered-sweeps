@@ -1,6 +1,6 @@
 # From dual contact to a two-interval coupling
 
-[Five-page note and diagram](Projections.pdf) · [Original checkerboard certificate](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/exact)
+[Five-page note and diagram](Projections.pdf) · [Lean proof with 21 links](lines) · [General two-interval criterion](pairs) · [Original checkerboard certificate](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/exact)
 
 *16 December 2026. OpenAI Codex developed the argument, software and note during a user-directed investigation. This is a proposed computer-assisted result for independent review.*
 
@@ -46,6 +46,6 @@ For the five lists a coordinate such as `-4+D` means $D-4/n$. The vertices are l
 
 ## Scope
 
-The [original Lean theorem](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/lean) uses the 120 marked triangles and replaces the spherical part with four segments. The rank argument, the 21-segment solution and the two-interval criterion above are separate checks outside that formalization. A segment collapses to an atom under a perpendicular projection. Use these measures for the four given directions only. The all-direction integer conjecture remains open in this work.
+The [original Lean theorem](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/lean) uses the 120 marked triangles and replaces the spherical part with four segments. A [second Lean proof](lines) substitutes the 21 segments for the triangle terms and retains the four central segments. The [replay log](lines/replay.txt) covers both the continuous projection identities and the original fractional limit theorem. The spline rank argument and the general sufficiency proof in the [two-interval criterion](pairs) use separate exact computations. A segment collapses to an atom under a perpendicular projection. Use these measures for the four given directions only. The all-direction integer conjecture remains open in this work.
 
 The PDF combines [TwoBands.tex](TwoBands.tex) and [Profiles.tex](Profiles.tex). To regenerate its figure, run [diagram.py](diagram.py) with ReportLab installed, then compile the two TeX files and concatenate their PDFs in that order.

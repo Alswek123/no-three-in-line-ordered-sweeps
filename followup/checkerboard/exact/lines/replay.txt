@@ -1,0 +1,55 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking Cubics
+Checking Field
+Checking LineTest
+Checking LineData
+Checking LineIntegral
+Checking LineProjection
+'Board.Lines.continuous_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LineMeasure
+'Board.Lines.twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Parameters
+Checking Segments
+Try this: ring_nf
+Try this: ring_nf
+Checking Middle
+Checking LinePrices21
+Checking Lower
+'Board.checkerboard_continuous_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Problem
+Checking Window
+Checking Tickets
+Checking Rounding
+Checking GridSites
+Checking Sampling
+Checking Packing
+Checking Separation
+'Board.Grid.finite_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Dual
+Checking Cover
+Checking Costs
+Checking Optimum
+'Board.continuous_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Square
+Checking Full
+Try this: ring_nf
+'Board.square_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridLower
+'Board.Grid.lower_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceSums
+Checking SampleCover
+Checking GridUpper
+'Board.Grid.upper_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Checkerboard
+'Board.Grid.prellberg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Dictionary
+Checking Prellberg
+'Prellberg.conjecture_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Local modules 33, kernel declarations 773, unsafe/partial compiler auxiliaries skipped 1429
+Replayed Board.Lines.twenty_one, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Board.Lines.continuous_projections, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Board.checkerboard_continuous_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.conjecture_one, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.uniform_bound, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of all listed targets
