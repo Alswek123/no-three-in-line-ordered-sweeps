@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={What the checkerboard dual forces},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} CHECKERBOARD LP\enspace /\enspace #1}\hfill{\footnotesize\sffamily 16 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Un}{\operatorname{Unif}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\tx}[1]{\texttt{#1}}
+\newcommand{\linkbase}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps}
+\newcommand{\Tri}{\mathcal T}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Ui}[1]{U_{#1}}
+\newcommand{\base}{\linkbase/tree/e7e290490619f6f7cfbb5f6041824a7e7baf5e34/followup/checkerboard}
+\newcommand{\xb}{\linkbase/blob/e7e290490619f6f7cfbb5f6041824a7e7baf5e34/followup/checkerboard}
+\newcommand{\price}{https://arxiv.org/pdf/2605.09215v2\#page=10}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\J}{\mathcal J}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\ddm}{D_{\rm mid}}
+\newcommand{\ddo}{D_{\rm out}}
+\newcommand{\ddi}{D_{\rm in}}
+\newcommand{\pp}{P_{\rm mid}}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\capt}[1]{\par{\small\color{Navy}#1}\par}
+\begin{document}
+
+\topline{01 \enspace OVERVIEW}{What the checkerboard dual forces}
+{\small\itshape OpenAI Codex, in a user-directed investigation. A proposed proof for independent review, including a computer-assisted construction.}
+
+The equality regions in \href{\price}{Thomas Prellberg's dual, \S4.2} tell us where to place mass. The prices tell us which projections must be filled. We use these two facts in both directions. We identify the entire set on which an optimal measure can live. One optimizer filling all the regions then determines the prices, even if the four line families are priced independently.
+
+\head{The problem}
+In the diamond $\Delta=\{(R,S):|R|+|S|\le1\}$, maximize the mass of a nonnegative Borel measure whose four projections
+\[
+                 R,\qquad S,\qquad R+S,\qquad R-S
+\]
+are each bounded by length on $[-1,1]$. In the original unit square this is $R=U+V-1,\ S=U-V$. The first pair prices diagonals. The second pair prices the axes since $R+S=2U-1$ and $R-S=2V-1$. A cover assigns four nonnegative functions with sum at least one at each site. Its cost is the sum of their four integrals.
+
+\centerline{\includegraphics[width=.955\linewidth]{Contact.pdf}}
+\capt{The full equality set $\C$ and its folded image. The two teal shades distinguish the two allowed bands for $r+s$. On the right the axes use different scales.}
+
+\head{Theorem}
+The maximum and minimum equal $\alpha=1.5768233968738\ldots$ as in the \href{\base/exact}{earlier solution}. Every maximizing measure is carried by $\C$. There is a maximizing density bounded above and bounded away from zero there. Its construction draws lines through nine corners and assigns positive weight to \emph{every} triangle in the resulting catalogue. Any finite list of extra triangles inside the regions can also be included.
+
+The minimizing cover is unique up to null sets. Even measurability and an almost-everywhere cover inequality suffice for this conclusion. At excess cost $\varepsilon$ the $L^1$ distance to the optimum is $O(\sqrt\varepsilon)$, and the exponent is sharp. For a feasible measure the integral of the distance to $\C$ is at most $10^4$ times its mass deficit.
+
+\head{Guide}
+Pages 2--5 construct the measure. Pages 6--7 prove the cover inequality and identify all contacts. Pages 8--11 give rigidity, stability and extensions. These statements concern fractional packings.
+\footline{Support, construction and uniqueness}{1}
+\newpage
+\topline{02 \enspace NORMALIZATION}{The two pieces and their masses}
+Let $w\in(4,5)$ solve $w^3-24w+14=0$. Define
+\[
+ b=(w-4)/6,\qquad a=2b^2+3b+1/3,\qquad q=2+2b-a,
+ \qquad m=(a+4b+2)^{-1}.
+\]
+Put $h=2bm$, $L=1-am=2(m+h)$, $M=L-m$, and
+\[
+ G=L-qm,\qquad F=L-h/2,\qquad E=L+h/2,\qquad J=[G,F]\cup[E,1].
+\]
+For orientation, $m\simeq .331$, $h\simeq .064$, $M\simeq .458$, $L\simeq .788$, $G\simeq .275$, $F\simeq .757$ and $E\simeq .820$. The answer is $\alpha=2L$. Set
+\[
+ r=\max(|R|,|S|),\qquad s=\min(|R|,|S|),\qquad t=r+s,\qquad d=r-s .
+\]
+Thus $\{t,d\}=\{|R+S|,|R-S|\}$. Prellberg's variables are $x=1-r,\ y=s$. The following regions define $\C$ in the diamond, with all signs and interchanges understood.
+\[
+\begin{array}{rcl}
+ \textcolor{Rust}{\text{Linear}} &\quad& m\le s\le r\le M,\quad F\le t\le E,\\
+ \textcolor{Teal}{\text{Quadratic}} && M\le r\le L,\quad 0\le s\le m,\quad G\le d\le F,\quad t\in J .
+\end{array}
+\]
+We will prove on pages 6--7 that these are exactly the contacts. The linear region has $d\le2h<G$.
+
+\head{How to fill them}
+Use a law in each region. Multiply its mass by $4h$ or $4m$, respectively, then average over the eight symmetries of the diamond. For either of the first pair of projections the density on the positive half-axis is given by pooling $r$ and $s$ with multipliers $h$ or $m$. For the other pair pool $t$ and $d$ the same way. This follows by counting signs and interchanges.
+
+\head{Linear}
+Before sorting, put the two magnitudes equal to $L/2+hX,L/2+hY$. Require $X,Y$ each uniform on $[-1,1]$ and $X+Y$ uniform on $[-1/2,1/2]$. Thus $r,s$ fill $[m,M]$ and $t$ fills $[F,E]$. The remaining term $d=h|X-Y|$ needs only the density cap. Page 3 gives a strict margin.
+
+\head{Quadratic}
+Put $r=L-mT,\ s=mV$, with $T,V$ each uniform on $[0,1]$. Then $d=L-m(T+V)$ and $t=L-m(T-V)$. Filling the two remaining bands asks for
+\[
+ \law(T+V)+\law(T-V)=\Lx[-a,-b]+\Lx[b,q], \tag{1}
+\]
+where $\Lx[u,v]$ is length on $[u,v]$. We prescribe the sum of two measures. They need not separately be uniform. The first three moments of the right side have to be $2,1,4/3$ by expansion. These conditions recover the cubic above, as derived on \href{\xb/exact/Projections.pdf}{page 1 of the projection note}.
+
+Together these requirements fill $|R|,|S|\le L$ in the respective signed marginals and $|R\pm S|\ge G$ in the other two. Each projection has strict slack on the rest of its interval.
+
+\head{Why this is enough}
+The dual inequality will have equality throughout those two regions. After integrating, the only terms that could still cost more than the mass are unused parts of the four projection budgets. The construction leaves unused capacity only on intervals where the corresponding price is zero.
+\footline{The folded budgets}{2}
+\newpage
+\topline{03 \enspace THE HEXAGON}{A sphere or eight triangles}
+On the linear piece the three active prices have cancelling slopes because $t=r+s$. In the original variables $x-y=x+(1-y)-1$ and $x+y$ has zero price. The two lengths to be filled are $2h$ and $h$. This suggests a pair of equal uniforms with a uniform sum of half the width.
+
+\head{The spherical construction}
+Take a common uniform point on the unit sphere in $\RR^3$ and project it onto unit vectors $u,v$. Every projection is uniform on an interval of half-width equal to the length of its vector, by the spherical zone formula. Requiring $\|u+v\|=1/2$ gives $u\cdot v=-7/8$. The density of $|X-Y|$ on its support is $1/\|u-v\|=2/\sqrt{15}<1$.
+
+\head{A planar replacement with full support}
+For the converse argument we want mass everywhere in the hexagon $|X|,|Y|\le1$, $|X+Y|\le1/2$. Number its vertices from 0 to 5 in the order
+\[
+       (1,-1),\quad(1,-1/2),\quad(-1/2,1),\qquad
+       \text{followed by their negatives}.
+\]
+A column below means uniform area probability on the indicated triangle and its opposite, splitting the displayed mass equally. The last three rows are the right endpoint heights for a pair of total mass one, multiplied by the respective interval lengths.
+\[
+\renewcommand{\arraystretch}{1.17}
+\begin{array}{c|cccc}
+ \text{representative}&012&015&024&045\\\hline
+ \text{mass}&1/4&1/6&1/3&1/4\\\hline
+ X & 4/3&4&0&0\\
+ Y & 0&4&0&4/3\\
+ X+Y&2&0&0&2
+\end{array}
+\]
+Indeed the projection of a uniform triangle with sorted levels $l\le u\le v$ is a triangular density with peak $2/(v-l)$ at $u$, by similar triangles. A repeated extreme gives a one-sided peak. For each required projection the density is even and piecewise affine. On either open half it is continuous with at most one interior knot. The central span is constant by symmetry, or of length zero. Since the endpoint height is correct by the table, total mass forces the other height to agree.
+
+The three triangles $012,024,045$ tile the pentagon $01245$. This pentagon and its opposite cover the hexagon. Thus the density is bounded above and away from zero throughout its interior, up to edges.
+
+\head{The spare projection}
+The only vertex levels of $X-Y$ are $\pm 2,\pm 3/2$, with single vertices at the two extremes. The density of $|X-Y|$ is constant on $(0,3/2)$ and decreases linearly to zero on $(3/2,2)$, with a possible jump at $3/2$. Mass one and second moment $2\EE(X^2+Y^2)-\EE(X+Y)^2=5/4$ give the two initial heights $74/147$ and $48/49$. This fits the cap. See the \href{\linkbase/tree/8deea2ddee713fc5ad289d5fe3b1db0335b04ba2/followup/mixability/triangles}{companion construction} for general widths.
+\footline{An area law with slack in the fourth projection}{3}
+\newpage
+\topline{04 \enspace THE TWO POLYGONS}{Draw only the lines through the corners}
+Equation (1) restricts the square to $b\le T+V\le q$ and either $-a\le T-V\le-b$ or $b\le T-V\le q$. Both regions are convex. A triangle can cross many cells. Its three vertices must be in the same region.
+
+\centerline{\includegraphics[width=\linewidth]{Corners.pdf}}
+\capt{Take the horizontal and vertical coordinates of all nine corners. Draw the corresponding lines in both regions. Keep all intersections of the lines and the boundaries, including the corners.}
+
+\head{Construction}
+Take all $N=3553$ noncollinear triples from the two point sets, separately within each. Write $U_i$ for uniform probability on the resulting triangles, and $B$ for area on the two polygons, without normalization. Start with the measure
+\[
+                    \tfrac15 B+\frac{1}{10N}\sum_i U_i .
+\]
+To this we add $\sum_i z_i U_i/(10N)$ for some $z_i\ge0$. The target consists of the two uniform marginals and (1). Use 89 coordinates for their profiles as explained on page 5. Let $A$ have the triangle profiles as columns, and $b_0$ be $10N$ times the profile still to be filled.
+
+\head{A rule for weighting them}
+Start with every column active. At each round let $C$ be the matrix on the active set and compute
+\[
+                        z=C^{\mathsf T}(CC^{\mathsf T})^{-1} b_0 .
+\]
+This is the signed solution of least Euclidean norm. Remove all negative entries from the active set and refit. Removed entries have zero \emph{additional} weight. Here are all active counts, one per round.
+\[
+ 3553,\ 2344,\ 1547,\ 1069,\ 849,\ 733,\ 645,\ 592,\ 577,\ \mathbf{576}.
+\]
+The last fit is strictly positive. Every Gram matrix is invertible. These are verified facts for this geometry. Such a deletion rule can fail for other systems. No preselected list of triangles, linear programming solver or table of coefficients is needed to run it.
+
+\head{Any finite list can be included}
+The result is a piecewise constant probability density $f\ge1/5$ almost everywhere on the two polygons. Give any additional finite collection of nondegenerate triangles there positive probabilities $p_i$ with $\sum_i p_i/\vol(T_i)\le1/5$. Subtract these uniform densities from $f$, cut along all edge lines and triangulate the residual constant pieces. Adding the chosen terms back gives the very same density. For vertex-marked densities $3\beta_i$ relative to uniform area, use the bound $3p_i/\vol(T_i)$ and split each residual affine piece by its nonnegative vertex values.
+\footline{A geometric catalogue with no auxiliary grid size}{4}
+\newpage
+\topline{05 \enspace ARITHMETIC}{Why the finite calculation proves (1)}
+\head{Coordinates}
+For a projected measure $J_0$ with compact support use $R(z)=\int(z-t)^{-3}\,dJ_0(t)$ for large $z$. Its expansion determines all moments, hence the measure by polynomial approximation. For a uniform triangle projected to levels $u,v,w'$ the result is $1/((z-u)(z-v)(z-w'))$. For example, expand in $1/z$ and integrate the barycentric monomials of degrees $i,j,k$, whose expectations are $2i!j!k!/(i+j+k+2)!$. For length on $[l,r]$ the transform is $((z-r)^{-2}-(z-l)^{-2})/2$.
+
+Take partial fractions. The three profiles are $X=\law(T),Y=\law(V)$ and $Z$ as on the left of (1), the last split into $Z_-,Z_+$ on the two disjoint intervals. The catalogue gives 101 coordinates including every target pole. Orders are at most two. The following 12 entries may be omitted.
+\[
+\begin{array}{c|l}
+ X &\text{both orders at }0\\
+ Y &\text{both at }0\text{ and the simple pole at }1\\
+ Z_- &\text{both at }-a\\
+ Z_+ &\text{both at }b,q\text{ and the simple pole at the first interior knot}
+\end{array}
+\]
+Indeed, for any residual, $X$ and $Z_-$ have transforms $O(z^{-3})$. With denominator degree at most two they vanish. With subscript $j$ denoting moment order, every residual satisfies
+\[
+ Y_0=X_0,\quad Z_0=2X_0,\quad Z_1=2X_1,\quad Z_2=2(X_2+Y_2).
+\]
+Thus $Y$ vanishes by decay $O(z^{-4})$ and degree at most three, then $Z_+$ by $O(z^{-6})$ and degree at most five. This proves the reduction.
+
+\head{Checking the signs}
+Run \tx{python -B -S verify.py} with \tx{algebra.py} alongside. All geometry uses $\QQ[w]$. In each round put $B=CC^{\mathsf T}$. The program scales by $S_0=2^{224}$ and encloses $S_0 C,S_0 b_0$ by integers within one, using bisection at the cubic root. If $W$ bounds the absolute integer entries for $C$ and $n$ columns remain, each entry of $S_0^2B$ has rounding error at most $n(2W+1)$ when forming the integer Gram product.
+
+For proposed inverse $V$ and solution $y$, the check bounds $\|I-VB\|_\infty<1/2$ and $\|b_0-By\|_\infty$ by integer arithmetic, with induced row-sum matrix norm. Consequently
+\[
+ \|B^{-1}b_0-y\|_\infty\le 2\|V\|_\infty\,\|b_0-By\|_\infty .
+\]
+After multiplication by $C^{\mathsf T}$ including its rounding error, every scaled weight error is below $10^{-24}$ and the tested magnitudes exceed $10^{-12}$. The final measure uses the exact solution of the system. The optional \tx{--csv weights.csv} exports approximations only.
+\head{Second calculation}
+The separate program \tx{direct.py} uses \tx{python-flint}. It reconstructs the geometry by cutting polygon edges, samples the piecewise affine densities at both trisection points of every knot span, and solves the Gram systems directly in the cubic field. Modular elimination only proposes 89 rows. All 150 final equations are checked by exact substitution. It obtains the same active counts at every round. The programs share the field arithmetic in \tx{algebra.py}.
+\footline{All ten rounds checked with integers}{5}
+\newpage
+\topline{06 \enspace THE PRICES}{Two identities for one cover}
+We give a short proof of the inequality behind \href{\price}{Prellberg's certificate}. It also locates every contact. Set
+\[
+ \gamma=\frac{G^2-15h^2/4}{2G-4h},\quad \delta=2\gamma-G,\quad
+ C_0=h(\gamma-h),\quad \omega=2L^2-3\gamma L+G\delta .
+\]
+For reproducibility, $4.57609234850<w<4.57609234851$ by direct substitution. Interval arithmetic gives
+\[
+ .063<h<.064,\quad .275<G<.276,\quad .204<\gamma<.205,\quad
+ .133<\delta<.134,\quad .796<\omega<.797 .
+\]
+For a nonnegative argument $u$ write $x=u-L/2$ and set
+\begin{align*}
+ \ddm(u)&=3L^2/4-\gamma L+C_0-(L-\gamma)x,\\
+ \ddi(u)&=\ddm(u)-\gamma x-x^2-C_0,\\
+ \ddo(u)&=\ddm(u)+\gamma x-x^2-C_0=(L-u)(L+u-2\gamma),\\
+ P(u)&=(u-G)(u-\delta)/2,\qquad
+ \pp(u)=P(u)+(u-F)(E-u)/2 .
+\end{align*}
+The two middle functions are affine. Define the following \emph{unnormalized} prices, using absolute arguments on the signed line.
+\[
+\begin{array}{c|cccc}
+ u &[0,m]&[m,M]&[M,L]&[L,1]\\\hline
+ D(u)&\ddi&\ddm&\ddo&0
+\end{array}
+\qquad
+\begin{array}{c|cccc}
+ u &[0,G]&[G,F]&[F,E]&[E,1]\\\hline
+ H(u)&0&P&\pp&P
+\end{array}
+\]
+The pieces agree at each break and are nonnegative. $D$ is strictly decreasing until it vanishes, and $H$ strictly increases after $G$. The actual prices divide by $\omega$.
+
+\centerline{\includegraphics[width=.92\linewidth]{Prices.pdf}}
+
+\head{The cancellation}
+For \emph{all} $r,s$, with $t=r+s,\ d=r-s$, the continued polynomials satisfy
+\begin{align*}
+ \ddo(r)+\ddi(s)+P(t)+P(d)&=\omega,\\
+ \ddm(r)+\ddm(s)+\pp(t)&=\omega .
+\end{align*}
+Expand and use $G\delta=4C_0+h^2/4$. The first identity uses $t^2+d^2=2(r^2+s^2)$, the second just $t=r+s$. In particular the claimed cover sum is one throughout $\C$.
+
+At every internal break the derivative jumps \emph{up}. In the first table the jumps are $\gamma-2h,\gamma-2h,2(L-\gamma)$, respectively. In the second they are $G-\gamma,h/2,h/2$. Thus locally across any break the price is the larger of the two polynomials continued through it.
+\footline{The two polynomial identities}{6}
+\newpage
+\topline{07 \enspace THREE CASES}{An error bound and the entire equality set}
+Write $\ell=D(r)+D(s)+H(t)+H(d)-\omega$ and $\tau=t-L$. We prove
+\[
+                 \ell/\omega \ \ge\ 10^{-4}\,\dist((R,S),\C).                  \tag{2}
+\]
+Distances are Euclidean. Sign changes and sorting are isometries on each sector. We may bound distance by constructing a contact in the same sector.
+
+\head{An elementary distance rule}
+For any nonempty polygon given by bounds on $r,s,r+s,r-s$, distance to it is at most twice the sum of the individual bound violations. Indeed the displacement from the nearest point is a nonnegative combination of at most two independent active outward normals. This follows from the normal cone at an edge or a vertex. Each coefficient is at most twice the displacement length by the determinant formula, since the nonzero determinants are integers. Take the inner product with the displacement and cancel its length.
+
+\head{1. $d\ge .136$}
+For $u\in[0,1]$ the excesses $D-\ddo,D-\ddi$ dominate $\gamma-2h$ times the distances to $[M,L]$ and $[0,m]$, respectively. On the middle interval use $(h\mp x)(\gamma-h\mp x)$, on the opposite quadratic interval use $2\gamma |x|$, and beyond $L$ use $-\ddo$. For $u\ge .136$,
+\[
+ H(u)-P(u)\ge .001\,\dist(u,J)
+\]
+by the two factorizations on page 6. Thus $\ell$ dominates $.001$ times the sum of the violations for $r\in[M,L],s\in[0,m],t,d\in J$.
+
+For $t$ choose its nearest component. For $d$ we need the lower component. Since $d\le r$,
+\[
+ \dist(d,[G,F])\le3\big(\dist(d,J)+(r-L)_+\big).
+\]
+Split at $d=L,L+h/4$ to see this. The corrected violation sum is at most four times the previous sum. Both polygons are nonempty and their inequalities already imply $r\ge s$. The distance rule gives (2).
+
+\head{2. $d<.136,\ |\tau|\le.139$}
+Both magnitudes satisfy $|u-L/2|\le .139<\gamma-h$. Here $D-\ddm$ dominates $.001$ times the distance to $[m,M]$ by the factor $(|x|-h)(\gamma-h-|x|)$ outside the interval. Since $t>G$, $H(t)-\pp(t)$ dominates $.001$ times the distance to $[F,E]$. Use the second identity and the distance rule, retaining $r\ge s$.
+
+\head{3. $d<.136,\ |\tau|>.139$}
+Comparing the two quadratic continuations gives $D(r)-\ddo(r)+D(s)-\ddi(s)\ge\gamma(|\tau|-d)_+$. Also $H(u)-P(u)\ge-\gamma(\delta-u)_+$. Thus
+\[
+ \ell\ge\gamma\big[|\tau|-d-(\delta-d)_+-(\delta-t)_+\big]>.0006.
+\]
+For $t\ge\delta$ the bracket exceeds $.003$. For $t<\delta$ use $|\tau|=L-t$. The diameter is two, completing (2). Integration against the law on pages 2--5 now gives cost $2L$, since all positive prices are saturated.
+\footline{No extra contact curves or isolated exceptions}{7}
+\newpage
+\topline{08 \enspace RIGIDITY}{What every optimum must satisfy}
+\head{Packing measures}
+Integrating (2) gives the distance bound on page 1. Each optimum, including a singular one, is supported on $\C$ and saturates the positive price intervals. The mass in the linear region is exactly $4h$, by looking at $m\le |R|\le M$. The remaining mass is $4m$. In the quadratic region the larger and smaller magnitudes belong to disjoint ranges up to endpoints, so their conditional laws are uniform separately by pooling $|R|,|S|$. The pooled $t,d$ identity gives (1). In the linear region a fair random interchange of $r,s$ gives the two uniform marginals of page 2, and $t$ has the required uniform law. These conclusions do not require symmetry of the original measure.
+
+\head{Four independently chosen prices}
+Suppose they have cost $2L$, are nonnegative and integrable, and cover almost everywhere for area. The density on pages 2--5 is bounded below on all of $\C$, up to null sets. The cap is uniformly slack on the inactive intervals. Integration therefore forces the price sum to be one almost everywhere on $\C$, and each price to vanish off its active set. We now derive all prices from these facts and the inequality across the seams.
+
+\head{A local calculation}
+In an open polygon an identity
+\[
+         A(r)+B(s)+U(r+s)+V(r-s)=1
+\]
+gives $U''(t)=V''(d)$ in distributions by the mixed derivative. In every open rectangle of the $(t,d)$ image the two distributions are constant. Test against products, taking one factor of integral one and the other of integral zero. Overlapping rectangles propagate the constant throughout a connected polygon. Thus $U,V$ are polynomials of degree at most two on their projected intervals. Substitution gives the same degree bound on $A,B$. With one of $U,V$ identically zero the degrees are at most one.
+
+\head{Apply this in all signs}
+Label a price branch by its form and sign, and use the magnitude as argument. Before sorting, the linear contact is an open hexagon in the two magnitudes. Only their sum is priced among the two axial terms. The two middle diagonal prices must have the same slope, and every sign pairing occurs. Thus all four diagonal branches have common middle slope $\mu$ and the axial ones have slope $-\mu$ there.
+
+On each quadratic polygon $d$ is in $(G,F)$. With $t$ in $(G,F)$ as well, the projection onto $d$ fills this entire open interval. Each signed axial branch occurs as $d$, and every pairing of a signed $R+S$ branch and a signed $R-S$ branch occurs, by choosing the larger coordinate and the signs. Their curvatures must all equal a single $K$. The polygon with $t$ in $(E,1)$ gives the same curvature there. In a fixed sector the projections of the two polygons on each of $r,s$ overlap on open intervals, as is visible from the vertices on page 4. Hence the diagonal polynomials agree on the overlaps and extend throughout their branches. Subtracting the two continued polynomial identities then shows that the two quadratic pieces of each axial branch are the very same polynomial.
+\footline{The contact equations impose the degrees}{8}
+\newpage
+\topline{09 \enspace RIGIDITY}{Why even nonsymmetric prices agree}
+\head{The traces must match}
+Work with the polynomial representatives on each interval. On every open cell the cover inequality holds everywhere by continuity there. At an internal price break with contact on one side, take an open contact edge segment where the other three forms avoid their breaks. Approaching from the other side gives a price trace at least as large as the contact trace. When both sides have contact edges this proves equality of traces. The two edges may be in different parts of the diamond.
+
+Here are the required edges. Each occurs in all relevant signs and assignments by symmetry.
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{c|l|l}
+ \text{argument}&\text{one contact edge}&\text{other contact edge}\\\hline
+ m\ \text{on a diagonal}&s=m\ \text{on the quadratic side}&\text{a side of the hexagon}\\
+ M\ \text{on a diagonal}&r=M\ \text{on the quadratic side}&\text{a side of the hexagon}\\
+ F\ \text{on an axis}&t=F\ \text{on a quadratic polygon}&t=F\ \text{in the hexagon}\\
+ E\ \text{on an axis}&t=E\ \text{in the hexagon}&t=E\ \text{on a quadratic polygon}
+\end{array}
+\]
+At $r=L$ and $d=G$ the opposite side has zero price, so nonnegativity suffices. At a signed diagonal argument of zero, a small signed coordinate crosses zero with the other three forms staying in the same open branches. Its two expressions therefore agree as polynomials in the signed argument. No condition at a singleton is needed.
+
+\head{The remaining coefficients}
+An axial branch on $J$ has the form
+\[
+            \tfrac K2(u^2-G^2)+l(u-G).
+\]
+Its chord from $F$ to $E$ has slope $KL+l=-\mu$. Hence all branches have the same $l$. The quadratic contact identity now gives diagonal polynomials of the form
+\[
+            -Ku^2+c\quad(0<u<m),\qquad
+            K(L^2-u^2)-2l(u-L)\quad(M<u<L).
+\]
+The second uses the zero at $L$. Its value at $M$ and the middle slope fix the middle line and hence $c$ by continuity at $m$. This also removes all sign and form dependence.
+
+\head{No remaining freedom}
+Set $j=-l$. With $x=u-L/2$ as on page 6, the diagonal middle line is
+\[
+       3KL^2/4-jL+h(j-Kh)-(KL-j)x .
+\]
+The large and small branches differ from it by $\pm jx-Kx^2-h(j-Kh)$, respectively. The axial chord differs from the quadratic by $K(u-F)(E-u)/2$. Therefore the constant sums on the two regions agree only if
+\[
+             (2G-4h)j=K(G^2-15h^2/4) .
+\]
+So $j=K\gamma$ even if $K=0$. The common sum is $K\omega=1$, proving uniqueness. With right side zero throughout, this same argument gives only the zero solution if matching traces and zero outer traces are imposed.
+\footline{Uniqueness up to changes on null sets}{9}
+\newpage
+\topline{10 \enspace STABILITY}{Measuring how close a cover is}
+Let $p_*$ denote the four optimal prices. Use the sum of the four $L^1$ norms. Work on the active intervals $|u|<L$ for the two diagonal forms and $G<|u|<1$ for the two axial forms, extending by zero elsewhere. Let $T$ add the four pulled-back functions on $\C$. Its transpose $T^*$ integrates along the four families of fibres with the factors given by change of variables. Both maps are bounded in $L^1$.
+
+\head{A closed-range estimate}
+The operator $N=T^*T$ is diagonal multiplication by the fibre weights plus a compact operator on $L^1$. The diagonal factors are bounded below by a positive constant. Indeed, on each active interval the fibres contain a segment of positive length in the corresponding contact polygon. The one-sided lengths stay positive up to the ends by the edges on page 9, the edge $t=1$, and the sections through a signed diagonal value of zero. The lengths are piecewise affine. For two distinct forms the cross term has kernel a constant times the indicator of a finite polygon union in the two arguments. Acting on the unit ball of $L^1$, it produces bounded functions with uniformly bounded variation, since each section has boundedly many intervals. Compactness follows by approximating by averages on a uniform mesh, with $L^1$ error bounded by mesh size times variation.
+
+The kernel of $N$ consists of bounded functions by the same decomposition, so equals $\ker T$ by the $L^2$ identity. Consequently
+\[
+           \dist_1(v,\ker T)\le C_1\|Tv\|_1 .                 \tag{3}
+\]
+Otherwise subtract kernel elements to get a sequence of norm at most two at distance one with $Tv\to0$. Compactness of the cross term and invertibility of the diagonal part give a convergent subsequence with limit in the kernel, a contradiction.
+
+\head{From slack to prices}
+Take any cover $p$ of cost $\alpha+\varepsilon$, $0<\varepsilon\le1$. On the inactive intervals $\|p\|_1=O(\varepsilon)$ by the uniform spare margin. On $\C$ the integrated cover slack is $O(\varepsilon)$ by the density lower bound. Hence the active part of $p-p_*$ satisfies (3) with right side $O(\varepsilon)$. We obtain
+\[
+                        \|p-p_*-k\|_1=O(\varepsilon),\qquad k\in\ker T .
+\]
+This kernel consists of piecewise polynomials on fixed intervals by page 8, so its dimension is finite. Since $\|k\|_1$ is bounded, the one-sided derivatives of $p_*+k$ are bounded.
+
+Average the inequalities in page 9 across a strip of width $\eta$ along each fixed interior edge segment, shrinking its length once to avoid all other breaks. The contact polynomial identity continues across the edge. The error in replacing the prices by $p_*+k$ has integral $O(\varepsilon)$ there by bounded fibre lengths. After division by strip area the jump towards the other branch is at least $-O(\eta+\varepsilon/\eta)$. The other edge gives the reverse bound. At a zero outer branch use nonnegativity for the reverse bound. Set $\eta=\sqrt{\varepsilon}$ for sufficiently small $\varepsilon$. The trace map of jumps is injective on the kernel by page 9, so $\|k\|_1=O(\sqrt\varepsilon)$ by finite dimensionality.
+\footline{A quantitative form of dual uniqueness}{10}
+\newpage
+\topline{11 \enspace CONSEQUENCES}{Sharpness, other slopes and the 120 terms}
+\head{Sharpness of the square-root rate}
+For small $v>0$ put $u=10^5v$. In the normalized prices, increase each diagonal price by $v$ on $[m-u,M+u]$ in magnitude. Decrease each axial price by $2v$ on $[F+u,E-u]$ in magnitude. These prices stay nonnegative. If the distance to $\C$ is at least $u/2$, the slack in (2) pays for the decrease. Otherwise both axial magnitudes are within $u$ of their values at some contact. A decrease can only occur near a linear contact, since neither quadratic axial magnitude lies in $(F,E)$. There only one axial term can decrease and both diagonals receive the increase. This proves feasibility.
+
+The cost change is $4v(2h+2u)-8v(h-2u)=24uv$, while the $L^1$ change is at least $8hv$. Thus no exponent greater than $1/2$ holds uniformly.
+
+\head{Additional lattice directions}
+For a primitive integer normal $(i,j)$ the checkerboard projection cap on $iU+jV$ is $1+((i+j)\bmod2)$. The earlier \href{\xb/wide/solid.md}{strict-slack certificate} gives a piecewise affine optimum for the four basic forms staying below $0.999281$ times the cap for every other lattice direction. The inactive axial interval also has a fixed margin. This particular input has its own \href{\xb/wide/solid.py}{exact verification}.
+
+Mix a sufficiently small positive proportion of the full-support density constructed here into that optimum. It has a uniform bound on all extra projection densities, since integrating first in the coordinate with larger absolute coefficient costs at most the planar supremum divided by $\max(|i|,|j|)$. The mixture has a positive lower bound on $\C$, is piecewise affine and retains a uniform strict margin on every extra form and on inactive intervals. The earlier density itself vanishes off $\C$ almost everywhere by (2).
+
+It follows that even a countable cover including all those additional forms at their stated costs must, at optimum, put zero price almost everywhere on each additional form. Integrate the nonnegative slacks against the mixture and apply monotone convergence. Pages 8--9 then apply unchanged.
+
+\head{What explains the original choice?}
+The \href{\base/exact}{original computation} used 120 vertex marks on 107 triangles. For its knots and multiplicities the three spline dimensions are $31,33,60$ and the four moment constraints leave 120 dimensions. Independence and strict positivity explain sufficiency on that support. The \href{\base/exact/rank}{Lean proof of uniqueness on the list} and the \href{\base/lean}{Lean proof of the LP limit} are separate results. The latter replaces the sphere with four segments.
+
+We have no advance rule singling out those particular marks. The corner rule on page 4 gives another solution directly from the geometry. The rule and the rigidity arguments in this note are supplied for independent review. They do not imply the integer all-directions conjecture.
+\footline{Scope and links to the verifications}{11}
+\end{document}

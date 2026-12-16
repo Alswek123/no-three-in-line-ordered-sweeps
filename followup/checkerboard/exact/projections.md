@@ -12,6 +12,10 @@ The original certificate has 120 **marked** probabilities on 107 distinct triang
 
 There is also a shorter solution using **21 uniform segments on 13 vertices**. The projection of each segment has a constant density between its two projected endpoints. Balancing all the density jumps gives a 29 by 21 linear system of rank 21. The diagram and the entire input for this problem fit on page 2 of the note.
 
+## A rule that starts with the corners
+
+The [geometric construction and rigidity theorem](room/Room.pdf) start from just the nine corners of the two polygons. Project them onto each coordinate axis and draw the corresponding lines through both polygons. All 3,553 nondegenerate triangles on the resulting intersections, taken separately within each polygon, receive positive weight. A signed fit followed by deletion of negative residual coefficients succeeds in ten rounds. There are [two separate calculations](room). The density is bounded below on the full polygons, so additional prescribed triangles can occur as well. Pages 6–9 show how the contact equations also recover the unique optimal prices without assuming symmetry.
+
 ## Can triangles replace the sphere?
 
 For the **linear** part, yes. Here is a [direct construction with diagrams](../../mixability/triangles/Triangles.pdf) and [an exact implementation](../../mixability/triangles). To couple three centred uniforms whose half-widths satisfy strict triangle inequalities and whose sum is zero, take at most eight uniform triangles on the vertices of a hexagon. Pairing opposite triangles reduces the calculation to three endpoint heights. In this LP the unpriced fourth projection has peak density $48/49$ after scaling, which fits the cap.

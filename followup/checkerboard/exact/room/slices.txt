@@ -1,0 +1,12 @@
+PASS geometry and 150 sample rows
+PASS active 3553 negative 1209
+PASS active 2344 negative 797
+PASS active 1547 negative 478
+PASS active 1069 negative 220
+PASS active 849 negative 116
+PASS active 733 negative 88
+PASS active 645 negative 53
+PASS active 592 negative 15
+PASS active 577 negative 1
+PASS active 576 negative 0
+PASS all 150 slice identities exactly in the cubic field

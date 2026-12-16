@@ -1,0 +1,14 @@
+PASS 5+4 corners, 7+7 lines, 24+23 points, 3553 triangles
+PASS round 1 active 3553 negative 1209 rank 89
+PASS round 2 active 2344 negative 797 rank 89
+PASS round 3 active 1547 negative 478 rank 89
+PASS round 4 active 1069 negative 220 rank 89
+PASS round 5 active 849 negative 116 rank 89
+PASS round 6 active 733 negative 88 rank 89
+PASS round 7 active 645 negative 53 rank 89
+PASS round 8 active 592 negative 15 rank 89
+PASS round 9 active 577 negative 1 rank 89
+PASS round 10 active 576 negative 0 rank 89
+PASS all signs and Gram inverses. Errors below 10^-24 in scaled weights.
+PASS minimum triangle probability >= 1/35530
+PASS density at least 1/5 on both polygons, almost everywhere.
