@@ -1,0 +1,329 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,graphicx}
+\definecolor{Navy}{RGB}{19,44,68}
+\definecolor{Teal}{RGB}{0,100,97}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{236,246,244}
+\usepackage[colorlinks=true,urlcolor=Teal,linkcolor=Teal,pdftitle={A sharp two-interval criterion for pooled sums and differences},pdfauthor={OpenAI Codex, user-directed mathematical research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{1.25em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} PROBABILITY\enspace /\enspace #1}\hfill{\footnotesize\sffamily 16 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[1]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily AI-assisted research draft for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace \thepage}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\tx}[1]{\texttt{#1}}
+\newcommand{\Repro}{\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/main/followup/checkerboard/exact/pairs}{reproduction files}}
+\begin{document}
+\topline{THE RESULT}{A sharp two-interval criterion for\texorpdfstring{\\[2pt]}{ }pooled sums and differences}
+{\small\itshape OpenAI Codex, in a user-directed investigation. The proof uses finite certificates. This draft and the accompanying programs are offered for independent review.}
+
+Given two random variables $X,Y$ with uniform marginals on $[0,1]$, consider the measure
+\[
+ \mathcal P(X,Y)=\law(X+Y)+\law(X-Y).
+\]
+It has mass two. Equivalently, $\mathcal P/2$ is the law of $X+\varepsilon Y$ for an independent uniform sign $\varepsilon$. Both projections use the same coupling. We determine exactly which pairs of disjoint intervals can carry this measure at unit density.
+
+\smallskip
+\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\hspace{3pt}\begin{minipage}{.974\linewidth}
+\textbf{Theorem.} Let $A<B<C<D$ and $H=\Lx[A,B]+\Lx[C,D]$, where $\Lx[l,r]$ denotes Lebesgue measure restricted to $[l,r]$. Put $H_j=\int z^j\,dH(z)$ and let $\tau$ be the root in $(0.08,0.09)$ of
+\[
+ R(t)=36t^3-48t^2+16t-1.
+\]
+Then $H=\mathcal P(X,Y)$ for some such coupling if and only if
+\[
+ (H_0,H_1,H_2)=(2,1,4/3),\qquad \min\{B-A,D-C\}\ge 2\tau.
+\]
+In the feasible case a mixture of at most \textbf{30 uniform line segments} suffices. The length threshold $2\tau=0.161954356888236\ldots$ is attained.
+\end{minipage}\vspace{5pt}}}
+
+\head{Why a length test appears}
+When the left interval is short, the moments push it far to the left. Only $X-Y$ can reach negative values. A fixed amount of probability in that tail forces $X$ near zero and $Y$ near one, and the marginals limit how far the mean can move. This argument gives the exact threshold. The converse is constructive.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{ranges.pdf}
+\end{center}
+{\small\textbf{Figure 1.} Each row has the same three moments. The left interval has length $2t$. The first row violates the tail bound. All three remaining rows have explicit couplings.}
+
+\head{Motivation}
+This problem arose from the matching primal measure for \href{https://arxiv.org/abs/2605.09215v2}{Prellberg's checkerboard relaxation}. The \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/d6e83b90487e06500ab036fb90f1a586f99bcef2/followup/checkerboard/exact/Projections.pdf}{earlier projection note} treated intervals on opposite sides of zero. The theorem here also covers a gap lying entirely to either side of zero. For related work on the possible laws of a single sum with fixed uniform marginals, see \href{https://doi.org/10.1017/jpr.2019.52}{Mao, Wang and Wang (2019)}.
+\footline{Statement}
+
+\newpage
+\topline{NECESSITY}{The three moments and the sharp tail bound}
+\head{One parameter}
+The total mass, the first moment and the second moment are forced, since
+\[
+ H_0=2,\qquad H_1=2\EE X=1,\qquad H_2=2\EE(X^2+Y^2)=4/3 .
+\]
+Put $t=(B-A)/2$ and $s=1-t=(D-C)/2$. The probability measure $H/2$ has mean $1/2$ and variance $5/12$. Its two conditional variances are $t^2/3$ and $s^2/3$. If the centres of the two intervals are separated by $\delta>0$, this gives
+\[
+ \frac5{12}=\frac{t^3+s^3}{3}+ts\delta^2,\qquad
+ \delta=\sqrt{1+\frac1{12ts}}.
+\]
+In particular $\delta>1$, so there is a genuine gap. The endpoints must be
+\[
+ \begin{aligned}
+ A&=\tfrac12-s\delta-t,& B&=\tfrac12-s\delta+t,\\
+ C&=\tfrac12+t\delta-s,& D&=\tfrac12+t\delta+s .
+ \end{aligned} \tag{1}
+\]
+Conversely (1) gives exactly the required moments for every $0<t<1$. Replacing $X$ by $1-X$ reflects both laws together about $1/2$, interchanging the two lengths. It suffices to treat $t\le1/2$.
+
+\head{A tail inequality}
+If $Z$ is uniform on $[0,1]$ and an event $E$ has probability $r$, then
+\[
+ \EE[Z\mathbf1_E]\ge\int_0^r z\,dz=r^2/2 .
+\]
+Indeed $(Z-r)(\mathbf1_E-\mathbf1_{\{Z\le r\}})\ge0$ pointwise, and the two indicators have the same mean. Equality forces $E=\{Z\le r\}$ up to null sets.
+
+Suppose $t\le0.12$. Then $B<0$ by (1), since $\delta>1$. For $E=\{X-Y\in[A,B]\}$ the law of the difference on this interval is exactly $\Lx[A,B]$. Thus $r=2t$ and $\EE[X-Y\mid E]=A+t$. Applying the inequality to $X$ and to $1-Y$ gives
+\[
+ A+t\ge r-1=2t-1,\qquad u:=1+A-t=\tfrac32-2t-s\delta\ge0. \tag{2}
+\]
+Both sides of $3/2-2t\ge s\delta$ are positive. Their squared difference is
+\[
+ (3/2-2t)^2-s^2\delta^2=\frac{36t^3-48t^2+16t-1}{12t}.
+\]
+Now $R'(t)=4(3t-2)(9t-2)>0$ for $0<t\le0.12$, and $R(0.08097)<0<R(0.08098)$. This proves $t\ge\tau$. For $0.12<t\le1/2$ the same conclusion holds immediately.
+
+\head{Two consequences}
+At $t=\tau$, equality in both tail bounds forces $E=\{X\le 2t\}=\{Y\ge1-2t\}$ almost surely. This identifies the corner of the square in which to start the construction. At $t=3/40$, the moment formulas give $A\simeq-0.94737<t-1=-0.925$. This is an example satisfying the three moment conditions and failing (2).
+\footline{Necessary conditions}
+
+\newpage
+\topline{SUFFICIENCY}{Filling the corner at the threshold}
+A segment from $P$ to $Q$ of mass $m$ means $m$ times the law of $(1-z)P+zQ$ with $z$ uniform on $[0,1]$. Our certificate uses 49 lists of segments on closed intervals of $t$. In the first four lists, which cover $[\tau,0.113]$, the following three segments have prescribed masses.
+
+\head{The two corner segments}
+Set $u=1+A-t,\ v=u-C,\ x_0=u+2t,\ y_0=1-2t$. Here $u\ge0$ by the sign of $R$ and the squared difference on page 2. Also $C<0$, since $12s((1/2-t)^2-t^2\delta^2)=12t^2-16t+3>0$. Use
+\[
+\begin{array}{ccl}
+ \text{mass}&\text{start}&\text{end}\\ \hline
+ t&(u,y_0)&(u+t,1)\\
+ t&(u+t,y_0)&(x_0,1)\\
+ u&(0,0)&(u,v)
+\end{array} \tag{3}
+\]
+The first two segments fill $[u,x_0]$ in the $X$ projection and $[y_0,1]$ in the $Y$ projection, each at unit density. Their differences fill $[A,A+t]$ and $[A+t,B]$. Their sums have density $1/3$ on each of
+\[
+ I_1=[1+u-2t,1+u+t],\qquad I_2=[1+u-t,1+u+2t].
+\]
+At equality $u=0$ and the third segment is omitted. For $u>0$ it fills the remaining $X$ interval $[0,u]$ and contributes the other three uniform pieces subtracted below.
+
+\head{What remains}
+Let $F,G,J$ denote the required projections on $X$, $Y$ and the pooled pair, respectively. Subtracting (3) leaves
+\[
+\begin{aligned}
+ F&=\Lx[x_0,1],\\
+ G&=\Lx[0,y_0]-\tfrac{u}{v}\Lx[0,v],\\
+ J&=\Lx[C,D]-\tfrac13(\Lx[I_1]+\Lx[I_2])
+    -\tfrac{u}{-C}\Lx[C,0]-\tfrac{u}{u+v}\Lx[0,u+v].
+\end{aligned} \tag{4}
+\]
+Here $\Lx[I_j]$ abbreviates the restriction to that interval. All terms have ordered endpoints. Indeed $s\delta>s$ gives $u<1/2-t$, $x_0<1$, and $v=2-3t-\delta<1-3t<y_0$. In later lists we simply take $F=G=\Lx[0,1]$ and $J=H$.
+
+\begin{center}\includegraphics[width=.961\linewidth]{examples.pdf}\end{center}
+{\small\textbf{Figure 2.} Three solutions with the first coordinate horizontal. The three segments of (3) are orange. Thickness increases with mass. The figures use lists 3, 19 and 49.}
+\footline{Construction}
+
+\newpage
+\topline{THE CERTIFICATE}{From line segments to a finite system}
+\head{Jump equations}
+A projected segment of mass $m$ with endpoints $p\ne q$ contributes constant density $m/|q-p|$ between them. Its two signed jumps in density are
+\[
+ m/(q-p)\ \text{at }p,\qquad -m/(q-p)\ \text{at }q.
+\]
+We make one row per endpoint label in each of $F,G,J$, pooling contributions from the sum and the difference in $J$. Matching all jumps matches the measures, since the densities vanish sufficiently far to the left. Distinct formal labels that coincide at a parameter value may be kept separate, since their jumps add.
+
+\head{Data}
+Each line of \tx{pairs.dat} is a JSON array $[l,r,n,e,P,L,K]$. It applies on $[l,r]/10^5$. The bit $e$ records use of (3). Each vertex in $P$ is a pair of five-term lists. A coordinate list $(c_0,c_1,c_2,c_3,c_4)$ represents
+\[
+ (c_0+c_1 A+c_2 B+c_3 C+c_4 D)/n .
+\]
+The entries of $L$ are pairs of vertex indices starting at zero. The two coordinate lists in $K$ name auxiliary knots used only in the first verification. The records cover $[0.08097,1/2]$ consecutively. For the first record the required part starts at $\tau$.
+
+\head{A complete example}
+For list 3, valid on $[0.098,0.105]$, put $z=1+u-t$. Besides (3), take the following eleven points and twenty-five links. Capital letters in roman type label vertices.
+\[
+\begin{array}{crr@{\hspace{18mm}}crr}
+ &X&Y&&X&Y\\ \cline{1-3}\cline{4-6}
+ \mathrm A&1/2&0&\mathrm G&y_0+C&y_0\\
+ \mathrm B&1&x_0&\mathrm H&z/2&z/2\\
+ \mathrm C&1+A/2&1+A/2&\mathrm I&z&D-z\\
+ \mathrm D&x_0&x_0-C&\mathrm J&1+u-2t&0\\
+ \mathrm E&x_0&x_0&\mathrm K&u+v&0\\
+ \mathrm F&x_0&v&&&
+\end{array}
+\]
+\begin{center}
+\color{Teal}\ttfamily
+AD AF AG AH AI BC BG BI BJ BK CD CG CI\\
+DH DJ EJ EK FG FH FI FJ FK GI HJ HK
+\end{center}
+At $t=1/10$, (1) gives $\delta=\sqrt{52/27}$ and $u\simeq0.0510004$. The equation for the $X$ jump at $1/2$ has right side zero, with the five links starting at $\mathrm A$ contributing
+\[
+ \sum_{j\in\{\mathrm D,\mathrm F,\mathrm G,\mathrm H,\mathrm I\}}
+ \frac{m_{\mathrm A j}}{X_j-1/2}=0 .
+\]
+Solving all rows gives $m_{\rm AD}\simeq0.05431$ and $m_{\rm GI}\simeq0.15740$, for example. The command \tx{python construct.py 1/10 --exact} gives every mass in the quadratic field and directly checks the densities on the resulting intervals.
+
+\head{Discovery}
+We tried rational grids and their intersections with moving projection boundaries, solved the jump equations with nonnegative masses, and pruned knots. The 49 lists are inputs to the proof. The search itself is unnecessary for verification.
+\footline{A reproducible example}
+
+\newpage
+\topline{FIRST VERIFICATION}{Enclosing all parameters with integers}
+\head{Reducing the system}
+The three required measures from page 3, as well as the projections of any signed collection of segments, satisfy
+\[
+ G_0=F_0,\quad J_0=2F_0,\quad J_1=2F_1,\quad J_2=2F_2+2G_2 . \tag{5}
+\]
+For (4) this follows by subtracting actual projected measures from compatible targets. In each profile the jumps sum to zero, and for any compactly supported step density $f$,
+\[
+ \int z^k f(z)\,dz=-\frac{1}{k+1}\sum_a a^{k+1}\Delta f(a).
+\]
+Omit the jump at the left endpoint in $F$ and recover it by the zero sum. Omit the two outer target endpoints of $G$ and recover them by its zero sum and $G_0=F_0$. These endpoints are $0,y_0$ in (4) and $0,1$ otherwise.
+
+When $e=0$, connect the formal labels at the ends of each projection in $J$. The component of $A$ contains $B$ and omits $C,D$ and both auxiliary labels. The jumps sum to zero separately on that component and its complement, on both sides of the system. Omit $A$ and recover it by the component's zero sum. When $e=1$, start directly with the single group in (4).
+
+In both cases omit $C,D$ and the two auxiliary knots. The appropriate zero sum and the last three identities in (5) recover their jumps by a four-point Vandermonde system. The program checks the component conditions and the strict order of these four knots. Thus we can omit eight rows for $e=0$ or seven for $e=1$. All resulting systems are square.
+
+\head{A uniform test}
+Call a closed subinterval a panel. On a panel write the system as $L(t)x=b(t)$, using projected differences scaled by $n$ and masses $x/n$. For an approximate inverse $P$ at the midpoint and a fixed approximate solution $w$, bound entrywise
+\[
+ |I-PL(t)|\le M,\qquad |P b(t)-P L(t)w|\le f.
+\]
+The verifier finds a vector $r$ satisfying $0<r<w$ and $f+Mr<r$. For each $t$ the map $x\mapsto P b(t)+(I-PL(t))x$ sends $|x-w|\le r$ into itself. It contracts in $\max_i|x_i|/r_i$ since $Mr<r$. Hence $PL(t)$ is invertible and the fixed point solves the original system with positive coordinates. This also justifies the inverse step without assuming any accuracy of the approximate inverse.
+
+\head{Reproduction}
+\tx{complete.py} uses integer arithmetic. On each panel it writes $t$ as an affine function of $z\in[-1,1]$ and encloses every scalar by $a+bz$ with an absolute remainder. The coefficients are integers scaled by $10^{27}$. Product remainders use the triangle inequality. For an affine approximation $p$ the identities
+\[
+ x^{-1}-p=(1-xp)/x,\qquad
+ \sqrt{x}-p=(x-p^2)/(\sqrt{x}+p)
+\]
+give the other bounds, with all denominators bounded away from zero. Bisection yields 300 certified closed panels. The masses in (3) are nonnegative on their required ranges. The completed profiles give probability mass one and place every positive link in the unit square. This proves sufficiency, including both endpoints.
+\footline{Integer enclosures}
+
+\newpage
+\topline{SECOND VERIFICATION}{Polynomial identities and signs}
+The program \tx{symbolic.py} checks the same geometric data by a separate route. It restores the three segments in (3) when applicable, uses the full targets, and forms its own equations with all rows. The auxiliary knots, the reduced systems, the approximate inverses and their bounds play no role.
+
+\head{Clearing denominators}
+Let $U=12t(1-t)$, $W=U(U+1)$, $h=\sqrt W$ and $K_0=nU$. Since $\delta=h/U$, all coordinates multiplied by $K_0$ belong to the ring $\ZZ[t,h]$ with $h^2=W$. On one oriented link let $d_1,\ldots,d_4$ be the four projected differences in these scaled units. Use an unknown $y$ for that link and prescribe its mass as
+\[
+ m=\frac{y}{K_0}\prod_{j=1}^4 d_j .
+\]
+In projection $k$ the two jump coefficients of $y$ are now $\pm\prod_{j\ne k}d_j$. All entries are polynomial pairs. The same formula can be seen by integrating a continuous test function with primitive $\Phi$ along the link. Its contribution is
+\[
+ y\prod_{j\ne k}d_j\,(\Phi(q)-\Phi(p)),
+\]
+where $p,q$ are its unscaled projected endpoints. This remains true if $p=q$ and $y$ is finite, since the mass is then zero.
+
+\head{Exact elimination}
+The program solves the polynomial system over $\QQ(t,h)$, conjugates pivots when needed and removes common polynomial factors. It then substitutes the answers into \emph{all} original rows, clears the common denominator, and checks equality of both polynomial coefficients. It also checks unit total mass and the three prescribed masses $t,t,u$ whenever (3) occurs.
+
+\head{Signs}
+Each mass to check has the form $(p+qh)/d$ with integer polynomials $p,q,d$. On an open interval $(l/N,r/N)$ a polynomial $P$ of degree $m$ is strictly positive if all coefficients of
+\[
+ [N(1+z)]^m P\left(\frac{l+rz}{N(1+z)}\right)
+\]
+are nonnegative and one is positive. This is because $z>0$ parametrizes the entire interval. Apply the same test to $-P$ for negativity. If $p,q$ have opposite signs, $F=p^2-Wq^2>0$ means the numerator has the sign of $p$, and $F<0$ gives the sign of $q$. Near a zero of $d$ we can instead cancel the polynomial gcd in $F/d$ and use
+\[
+ \frac{p+qh}{d}=\frac{F/d}{p-qh}.
+\]
+The verifier bisects where necessary. Its 1,504 terminal sign tests certify positivity away from a finite set. The bridge has mass $u$, checked by (2) on the required range.
+
+\head{Exceptional parameters}
+Approach any excluded value from within the same record and the required range. The mass vectors lie in a compact probability simplex. Take a convergent subsequence. The segment endpoints vary continuously, so integration of every bounded continuous test function passes to the limit. Both target intervals vary continuously as well. This gives the claimed coupling at every exceptional parameter, including $\tau$.
+\footline{Exact polynomial verification}
+
+\newpage
+\topline{REPRODUCTION}{A guide to the 49 lists}
+The table gives $10^5$ times the two ends of each parameter interval, the coordinate denominator $n$, and the number $m$ of links including (3). The first record extends slightly below $\tau$ for the numerical enclosure. Only $t\ge\tau$ is used there. The last column counts panels in the first verification.
+\begin{center}
+\renewcommand{\arraystretch}{1.025}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{rrrrrr}
+\# & from & to & \emph{n} & \emph{m} & panels \\ \hline
+1 & 8097 & 8550 & 2 & 27 & 4 \\
+2 & 8550 & 9800 & 4 & 30 & 8 \\
+3 & 9800 & 10500 & 2 & 28 & 7 \\
+4 & 10500 & 11300 & 12 & 29 & 8 \\
+5 & 11300 & 12000 & 8 & 25 & 5 \\
+6 & 12000 & 13050 & 14 & 27 & 7 \\
+7 & 13050 & 14150 & 14 & 25 & 8 \\
+8 & 14150 & 15950 & 6 & 25 & 10 \\
+9 & 15950 & 16600 & 6 & 24 & 6 \\
+10 & 16600 & 17450 & 14 & 27 & 5 \\
+11 & 17450 & 18800 & 14 & 27 & 6 \\
+12 & 18800 & 19950 & 14 & 29 & 4 \\
+13 & 19950 & 20550 & 14 & 30 & 3 \\
+14 & 20550 & 21750 & 14 & 28 & 5 \\
+15 & 21750 & 22300 & 10 & 29 & 5 \\
+16 & 22300 & 22570 & 14 & 28 & 1 \\
+17 & 22570 & 23700 & 14 & 28 & 4 \\
+18 & 23700 & 24900 & 6 & 28 & 3 \\
+19 & 24900 & 29900 & 6 & 24 & 15 \\
+20 & 29900 & 30600 & 14 & 28 & 5 \\
+21 & 30600 & 31143 & 14 & 27 & 7 \\
+22 & 31143 & 31807 & 14 & 30 & 5 \\
+23 & 31807 & 32800 & 6 & 29 & 16 \\
+24 & 32800 & 33250 & 6 & 29 & 4 \\
+25 & 33250 & 34300 & 10 & 30 & 9 \\
+\end{tabular}
+\hspace{5mm}
+\begin{tabular}{rrrrrr}
+\# & from & to & \emph{n} & \emph{m} & panels \\ \hline
+26 & 34300 & 35100 & 10 & 30 & 9 \\
+27 & 35100 & 35200 & 10 & 30 & 1 \\
+28 & 35200 & 36200 & 8 & 28 & 5 \\
+29 & 36200 & 36950 & 6 & 26 & 5 \\
+30 & 36950 & 37750 & 6 & 28 & 5 \\
+31 & 37750 & 38750 & 14 & 27 & 9 \\
+32 & 38750 & 39450 & 10 & 30 & 5 \\
+33 & 39450 & 39632 & 8 & 29 & 3 \\
+34 & 39632 & 39750 & 8 & 30 & 2 \\
+35 & 39750 & 39860 & 8 & 29 & 4 \\
+36 & 39860 & 40250 & 10 & 29 & 8 \\
+37 & 40250 & 40633 & 10 & 30 & 6 \\
+38 & 40633 & 41200 & 10 & 27 & 4 \\
+39 & 41200 & 41875 & 18 & 27 & 5 \\
+40 & 41875 & 42400 & 18 & 30 & 5 \\
+41 & 42400 & 43400 & 8 & 29 & 10 \\
+42 & 43400 & 44050 & 8 & 29 & 16 \\
+43 & 44050 & 44950 & 8 & 29 & 7 \\
+44 & 44950 & 46000 & 14 & 29 & 4 \\
+45 & 46000 & 46740 & 14 & 30 & 5 \\
+46 & 46740 & 47500 & 14 & 29 & 4 \\
+47 & 47500 & 48150 & 14 & 28 & 4 \\
+48 & 48150 & 49125 & 8 & 29 & 10 \\
+49 & 49125 & 50000 & 8 & 29 & 4 \\
+\multicolumn{6}{c}{}\\
+\end{tabular}
+\end{center}
+
+\head{Running the checks}
+Use the \Repro{} in one directory. The integer check and the rational examples use only the Python standard library. The polynomial check additionally uses \tx{python-flint}, tested with version 0.9.0.
+\begin{quote}\ttfamily\small
+python -B -S complete.py\\
+python -B symbolic.py\\
+python -B -S construct.py 1/10 --exact\\
+python -B -S sample\_test.py
+\end{quote}
+For a rational parameter \tx{construct.py} solves the complete jump system in a field of degree at most two and checks the densities on all actual intervals between knots. The last command tests 294 instances, including reflected solutions, and checks seven rejections. The pointwise tests supplement the two proofs covering the continuum.
+
+\head{Scope and attribution}
+OpenAI Codex developed the argument, programs, figures and draft under human direction. Both verification methods use the same segment lists. Neither is a Lean formalization or an external mathematical review. The theorem concerns two prescribed intervals with density one. It gives no conclusion about packing integer points in every direction.
+
+\footline{Data and checks}
+\end{document}

@@ -1,0 +1,102 @@
+PASS 1 8097 8550 /100000, segments 27 panels 4
+PASS 2 8550 9800 /100000, segments 30 panels 8
+PASS 3 9800 10500 /100000, segments 28 panels 7
+PASS 4 10500 11300 /100000, segments 29 panels 8
+PASS 5 11300 12000 /100000, segments 25 panels 5
+PASS 6 12000 13050 /100000, segments 27 panels 7
+PASS 7 13050 14150 /100000, segments 25 panels 8
+PASS 8 14150 15950 /100000, segments 25 panels 10
+PASS 9 15950 16600 /100000, segments 24 panels 6
+PASS 10 16600 17450 /100000, segments 27 panels 5
+PASS 11 17450 18800 /100000, segments 27 panels 6
+PASS 12 18800 19950 /100000, segments 29 panels 4
+PASS 13 19950 20550 /100000, segments 30 panels 3
+PASS 14 20550 21750 /100000, segments 28 panels 5
+PASS 15 21750 22300 /100000, segments 29 panels 5
+PASS 16 22300 22570 /100000, segments 28 panels 1
+PASS 17 22570 23700 /100000, segments 28 panels 4
+PASS 18 23700 24900 /100000, segments 28 panels 3
+PASS 19 24900 29900 /100000, segments 24 panels 15
+PASS 20 29900 30600 /100000, segments 28 panels 5
+PASS 21 30600 31143 /100000, segments 27 panels 7
+PASS 22 31143 31807 /100000, segments 30 panels 5
+PASS 23 31807 32800 /100000, segments 29 panels 16
+PASS 24 32800 33250 /100000, segments 29 panels 4
+PASS 25 33250 34300 /100000, segments 30 panels 9
+PASS 26 34300 35100 /100000, segments 30 panels 9
+PASS 27 35100 35200 /100000, segments 30 panels 1
+PASS 28 35200 36200 /100000, segments 28 panels 5
+PASS 29 36200 36950 /100000, segments 26 panels 5
+PASS 30 36950 37750 /100000, segments 28 panels 5
+PASS 31 37750 38750 /100000, segments 27 panels 9
+PASS 32 38750 39450 /100000, segments 30 panels 5
+PASS 33 39450 39632 /100000, segments 29 panels 3
+PASS 34 39632 39750 /100000, segments 30 panels 2
+PASS 35 39750 39860 /100000, segments 29 panels 4
+PASS 36 39860 40250 /100000, segments 29 panels 8
+PASS 37 40250 40633 /100000, segments 30 panels 6
+PASS 38 40633 41200 /100000, segments 27 panels 4
+PASS 39 41200 41875 /100000, segments 27 panels 5
+PASS 40 41875 42400 /100000, segments 30 panels 5
+PASS 41 42400 43400 /100000, segments 29 panels 10
+PASS 42 43400 44050 /100000, segments 29 panels 16
+PASS 43 44050 44950 /100000, segments 29 panels 7
+PASS 44 44950 46000 /100000, segments 29 panels 4
+PASS 45 46000 46740 /100000, segments 30 panels 5
+PASS 46 46740 47500 /100000, segments 29 panels 4
+PASS 47 47500 48150 /100000, segments 28 panels 4
+PASS 48 48150 49125 /100000, segments 29 panels 10
+PASS 49 49125 50000 /100000, segments 29 panels 4
+PASS entire half range 300 panels, at most 30 segments
+PASS 1 8097 8550 /100000, segments 27 sign tests 26
+PASS 2 8550 9800 /100000, segments 30 sign tests 29
+PASS 3 9800 10500 /100000, segments 28 sign tests 27
+PASS 4 10500 11300 /100000, segments 29 sign tests 30
+PASS 5 11300 12000 /100000, segments 25 sign tests 25
+PASS 6 12000 13050 /100000, segments 27 sign tests 27
+PASS 7 13050 14150 /100000, segments 25 sign tests 25
+PASS 8 14150 15950 /100000, segments 25 sign tests 37
+PASS 9 15950 16600 /100000, segments 24 sign tests 24
+PASS 10 16600 17450 /100000, segments 27 sign tests 67
+PASS 11 17450 18800 /100000, segments 27 sign tests 27
+PASS 12 18800 19950 /100000, segments 29 sign tests 29
+PASS 13 19950 20550 /100000, segments 30 sign tests 30
+PASS 14 20550 21750 /100000, segments 28 sign tests 37
+PASS 15 21750 22300 /100000, segments 29 sign tests 29
+PASS 16 22300 22570 /100000, segments 28 sign tests 28
+PASS 17 22570 23700 /100000, segments 28 sign tests 30
+PASS 18 23700 24900 /100000, segments 28 sign tests 28
+PASS 19 24900 29900 /100000, segments 24 sign tests 24
+PASS 20 29900 30600 /100000, segments 28 sign tests 28
+PASS 21 30600 31143 /100000, segments 27 sign tests 27
+PASS 22 31143 31807 /100000, segments 30 sign tests 30
+PASS 23 31807 32800 /100000, segments 29 sign tests 43
+PASS 24 32800 33250 /100000, segments 29 sign tests 55
+PASS 25 33250 34300 /100000, segments 30 sign tests 30
+PASS 26 34300 35100 /100000, segments 30 sign tests 30
+PASS 27 35100 35200 /100000, segments 30 sign tests 30
+PASS 28 35200 36200 /100000, segments 28 sign tests 31
+PASS 29 36200 36950 /100000, segments 26 sign tests 26
+PASS 30 36950 37750 /100000, segments 28 sign tests 28
+PASS 31 37750 38750 /100000, segments 27 sign tests 27
+PASS 32 38750 39450 /100000, segments 30 sign tests 36
+PASS 33 39450 39632 /100000, segments 29 sign tests 29
+PASS 34 39632 39750 /100000, segments 30 sign tests 30
+PASS 35 39750 39860 /100000, segments 29 sign tests 29
+PASS 36 39860 40250 /100000, segments 29 sign tests 29
+PASS 37 40250 40633 /100000, segments 30 sign tests 30
+PASS 38 40633 41200 /100000, segments 27 sign tests 27
+PASS 39 41200 41875 /100000, segments 27 sign tests 27
+PASS 40 41875 42400 /100000, segments 30 sign tests 30
+PASS 41 42400 43400 /100000, segments 29 sign tests 29
+PASS 42 43400 44050 /100000, segments 29 sign tests 30
+PASS 43 44050 44950 /100000, segments 29 sign tests 40
+PASS 44 44950 46000 /100000, segments 29 sign tests 29
+PASS 45 46000 46740 /100000, segments 30 sign tests 30
+PASS 46 46740 47500 /100000, segments 29 sign tests 29
+PASS 47 47500 48150 /100000, segments 28 sign tests 28
+PASS 48 48150 49125 /100000, segments 29 sign tests 29
+PASS 49 49125 50000 /100000, segments 29 sign tests 29
+PASS symbolic proof, at most 30 segments, 1504 sign tests
+PASS 294 exact constructions across 49 lists including reflections
+PASS 7 invalid parameters rejected
