@@ -12,6 +12,8 @@ Choose one colour $i+j\equiv e\pmod2$ of an $n\times n$ board. Give the sites no
 
 For all sufficiently large sides the common value is given by the formula on page 3. Its dimension is eight on even sides, six on odd sides with $e=0$, and seven on odd sides with $e=1$. On each of the latter boards a small price difference between odd and even rows can cancel with its counterpart on columns. Dropping that variable would miss a compatibility condition.
 
+The [phase calculation](waves/Waves.pdf) uses this formula for the next term. See the [finite upper bounds](waves/Peaks.pdf) and [crossing certificates through side 1000](waves).
+
 ## Why an exact equality is possible
 
 The continuum [contact set and positive density](../exact/room) and [strict margin for extra slopes](../wide/solid.md) are inputs. Sampling alone leaves line errors. There are three steps.

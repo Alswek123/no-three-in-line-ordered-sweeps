@@ -2,6 +2,10 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## The error in the fractional checkerboard optima, 16 December 2026
+
+The [limiting error law](followup/checkerboard/eventual/waves/Waves.pdf) gives the oscillation around $\alpha n$ in each symmetry type. The smaller colour has the higher fractional optimum on about 46.6023% of odd sides. [Sharp finite bounds](followup/checkerboard/eventual/waves/Peaks.pdf) identify two exceptional boards. The [certificates](followup/checkerboard/eventual/waves) include all crossings above $\alpha n$ through side 1000 and exact values for the four sizes in [Prellberg's Table 2](https://arxiv.org/pdf/2605.09215v2#page=10). [中文导读](followup/checkerboard/eventual/waves/zh.md).
+
 ## Exact equality on large fractional boards, 16 December 2026
 
 The [new proof](followup/checkerboard/eventual/Exact.pdf) answers the eventual-equality question in our [finite table](followup/checkerboard/boards/fractional). On either colour of every sufficiently large board, one four-direction optimum has $O(1/n)$ weight per site and uniform slack on every additional slope. Hence the two fractional optima agree exactly. A formula with six to eight parameters gives the common value. [Solver and checks](followup/checkerboard/eventual) · [中文导读](followup/checkerboard/eventual/zh.md). The argument gives no numerical threshold. The integer problem remains open here.

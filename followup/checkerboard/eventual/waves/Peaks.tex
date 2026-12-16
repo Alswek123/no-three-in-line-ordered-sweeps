@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Sharp finite bounds for fractional checkerboard optima},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} CHECKERBOARD LP\enspace /\enspace #1}\hfill{\footnotesize\sffamily 16 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Un}{\operatorname{Unif}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\tx}[1]{\texttt{#1}}
+\newcommand{\linkbase}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps}
+\newcommand{\Tri}{\mathcal T}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Ui}[1]{U_{#1}}
+\newcommand{\base}{\linkbase/tree/75abb80667e498039b786c0b6803cdc1b091f290/followup/checkerboard}
+\newcommand{\xb}{\linkbase/blob/75abb80667e498039b786c0b6803cdc1b091f290/followup/checkerboard}
+\newcommand{\room}{\xb/exact/room/Room.pdf}
+\newcommand{\price}{https://arxiv.org/pdf/2605.09215v2\#page=10}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Lc}{L_4}
+\newcommand{\Pc}{L_\infty}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\capt}[1]{\par{\small\color{Navy}#1}\par}
+\newcommand{\exact}{\xb/eventual/Exact.pdf}
+\newcommand{\fit}{\base/eventual}
+\newcommand{\W}{\mathcal W}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\kk}{\kappa}
+\newcommand{\dl}{\delta}
+\newcommand{\ol}{\overline}
+\newcommand{\ph}{\varphi}
+\newcommand{\hin}{\operatorname{ht}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cst}{\mathfrak c}
+\newcommand{\T}{\mathcal T}
+\newcommand{\xx}{\xi}
+\newcommand{\fract}[1]{\{#1\}}
+\newcommand{\nn}[1]{\left\|#1\right\|_{\Z}}
+\newcommand{\Boxed}[1]{\par\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\hspace{3pt}\begin{minipage}{.97\linewidth}#1\end{minipage}\vspace{3pt}}}\par}
+\begin{document}
+\topline{01 \enspace UPPER BOUNDS}{Sharp finite bounds for checkerboard optima}
+{\small\itshape OpenAI Codex, in a user-directed investigation. A mathematical proof with finite arithmetic certificates, supplied for independent review.}
+
+Use one colour $e$ of an $n\times n$ checkerboard with $n\ge2$, numbered from zero. Maximize the sum of nonnegative real weights with line capacity two. Use $L_4$ for rows, columns and diagonals of slope $\pm1$ and $L_\infty$ for all lines. Either may also have a unit site cap. Write
+\[
+                 Z=n(V-\alpha n),\qquad V=L_4\text{ or } L_\infty,
+\]
+where $\alpha=1.5768233968738\ldots$ is the middle root of $401t^3-1744t^2+2240t-768$. On odd boards call the colour $e=0$ fat and $e=1$ thin.
+
+\Boxed{\textbf{Theorem.} Apart from the two exceptions in the table, $Z$ is strictly less than the indicated number $P$. Each number is the supremum after removing the listed exception, also for $L_\infty$. Take $w\in(4,5)$ with $w^3-24w+14=0$.
+\[
+\renewcommand{\arraystretch}{1.28}
+\begin{array}{lrrl}
+ & P & \text{rounded}&\text{exception}\\\hline
+\text{Even}&(6544+1552w-872w^2)/4167 &-1.107302& L_4(14,e)=22\\
+\text{Fat}&(-6617+2789w-252w^2)/5556&0.156351&\text{none}\\
+\text{Thin}&(-3272-776w+436w^2)/4167&0.553651& V(5,1)=8
+\end{array}
+\]
+Thus the best constant $C$ valid for every side $n\ge2$ and colour in $V\le\alpha n+C/n$ is $40-25\alpha=0.57941507815\ldots$, uniquely attained at $(5,1)$.}
+
+\centerline{\includegraphics[width=.973\linewidth]{Eight.pdf}}
+\capt{All cases with $V>\alpha n$ for $2\le n\le1000$. The two fractional problems have precisely the same list, including with a unit site cap. The coordinates of every lower witness can be checked in this folder.}
+
+\head{Dependencies}
+The upper bounds use direct prices and the arithmetic in this note. Sharpness of the three suprema follows from the limiting ranges in the companion \textbf{Waves}, which use \href{\exact}{the preceding finite reduction}. The upper proof does not require a threshold for that reduction. The \href{\xb/wide/finite-rate.md}{earlier bounds} used constants $-1/3,9/20,3/5$.
+\footline{Two exceptional boards and a universal best constant}{1}
+\newpage
+\topline{02 \enspace APPROACH}{Reducing an infinite check to 35 further boards}
+We use pages 2--6 of \textbf{Waves} for notation, a linear map and a quadrature identity. Every approximation in this upper bound has an explicit error estimate. Set $\dl=2/n$ and use
+\[
+           d=-nh/2,\qquad y=nL/2=n\alpha/4,\qquad j=n\bmod4 .
+\]
+The function $\W_{j,e}(d,y)$ is given on page 2 of Waves. Let $P$ be the constant in the corresponding row on page 1 here.
+
+\head{Even and odd fat sides}
+For $n>1000$ we construct a particular cover proving
+\[
+                         Z\le\W_{j,0}(d,y)+300/n.                          \tag{1}
+\]
+The price maxima use a slightly different window from \href{\exact}{Exact}. The cover is constructed directly, with no assumption about the true minimizing coefficients. We prove on page 6 that
+\[
+              P-\W_{j,0}(d,y)\ge\max\{\nn{4y},\,\nn{4d}/13\} ,             \tag{2}
+\]
+where $\nn{x}$ denotes distance to the nearest integer. Consequently a possible failure of $Z<P$ needs both
+\[
+                           n\nn{n\alpha}\le300,\qquad n\nn{2nh}\le3900.
+\]
+After testing both inequalities we are left with 1,845 sides. Applying (1) leaves 34.
+
+\head{Odd thin sides}
+For these sides the original continuous prices suffice, sampled on the correct grid. A possible failure needs
+\[
+                            n\nn{n\alpha}\le10,\qquad n\nn{2nh}\le40 .
+\]
+There is just one such odd side above 1000, namely 1165.
+
+\head{Completeness and final checks}
+A cubic determinant bounds the possible sizes in each case. A rational approximation on each interval $[N,2N)$ then leaves a short list of congruences to check. For all 35 remaining pairs of side and colour we supply direct, rational four-direction prices and verify their sum at \emph{every} site up to symmetry. The largest side on this list is 25077.
+
+We also give price certificates for every side from 2 to 1000. The value on the even board of side 14 requires separate treatment. Its four-direction optimum exceeds the limiting peak after scaling, but a cover using additional lines reduces the price sufficiently.
+\footline{All upper bounds are effective}{2}
+\newpage
+\topline{03 \enspace PRICES}{A feasible cover with perturbed coefficients}
+Use $u=(2i+1-n)/n,\ v=(2k+1-n)/n$, $R=(u+v)/2,\ S=(u-v)/2$. At an argument with magnitude $z$ on diagonal family $i=1,2$, write $i'=3-i$. Put
+\[
+ I_i=d_i-Kz^2,\qquad O_i=1-2a-d_{i'}-Kz^2-2lz,\qquad M_i=b_i+\mu z.
+\]
+On the axes put $Q=a+lz+Kz^2/2,\ H=1-b_1-b_2-\mu z$. Take
+\[
+ T=.1367,\qquad A=.1375,\qquad B=(1-2a-d_1-d_2)/l .
+\]
+Use the following nonnegative prices.
+\[
+\begin{array}{c|l|l}
+ &\text{available everywhere}&\text{additional option}\\\hline
+ \text{Diagonal }i & 0,I_i,O_i & M_i\text{ if }|z-L/2|\le A\\
+ \text{Either axis}&0,H& Q\text{ if }z\ge T
+\end{array}
+\]
+The price is the maximum of its available options. The following conditions suffice for feasibility.
+\[
+           K>0,\quad l<0,\quad Q(T)\le0,\quad |B/2-L/2|\le A-T .             \tag{3}
+\]
+
+\head{Proof}
+Write $r\ge s$ for the sorted magnitudes of $R,S$, with $t=r+s$ and $b=r-s$. The two axial magnitudes are $t,b$. Whenever $b\ge T$ we may take the outer quadratic at $r$, the inner at $s$ and both axial quadratics. Their sum is identically one by $t^2+b^2=2(r^2+s^2)$ and $t+b=2r$.
+
+If $b<T$ and $|t-B|\le T$, both $r,s$ are within $T$ of $B/2$. Thus both middle options are available. Their sum with $H(t)$ and zero at $b$ is one.
+
+Otherwise $b<T$ and $|t-B|>T$. Use the first identity again. On each diagonal $O_i-I_i=-2l(z-B/2)$. Switching to the better quadratic increases the diagonal sum by at least
+\[
+                             (-l)(|t-B|-b).
+\]
+Indeed if $t>B$ use the gain at the smaller argument and if $t<B$ at the larger. The total possible loss from missing axial quadratics is at most
+\[
+                          (-l)\big(T-b+(T-t)_+\big),
+\]
+since $Q(T)\le0$ and $Q'\ge l$ on the positive half-line. The gain pays for the loss. For $t<T$ use $B>2T$, immediate from (3) and $L>.788$. This proves the cover.
+\footline{The cover argument is independent of optimization}{3}
+\newpage
+\topline{04 \enspace SIZE OF THE PERTURBATION}{Choosing the nine price jumps}
+Use the vector $\theta_*$ on page 3 of \textbf{Waves}, with $\tau=0$. On even and odd fat boards perturb the eight entries by $\dl v$. We now describe $v$ for every $n>1000$. For each positive knot $X$ let $r_i$ be a signed distance from its position on the corresponding grid to a chosen integer. Use the nearest integers with the possible one-step correction for even sides in Waves, pp.\ 5--6. These distances are associated to the nine rows of the jump map on p.\ 5, counting the diagonal triples separately. The axial triple is used on both axes.
+\[
+       |r_i|\le R_i,\qquad R_i=3/4\text{ at }m,M,\quad R_i=1/2\text{ elsewhere}.
+\]
+The two absolute distances at each of $m,M$ sum to at most one. Set $J_i=\lambda_i r_i$. These jumps obey the sole relation in that map, so there is a unique $v$ producing them.
+
+\head{Bounds}
+Let $\Lambda$ be the nine-row map in Waves, p.\ 5, and let $\Lambda'$ differentiate each row with respect to its knot argument. The code \tx{peaks.py} computes
+\[
+ U=(\Lambda^{\mathsf T}\Lambda)^{-1}\Lambda^{\mathsf T}
+                    \operatorname{diag}(\lambda_i),\qquad v=U r .
+\]
+For each linear form $a\cdot r$, use $\frac12\sum|a_i|$ plus one quarter the absolute difference of the two coefficient magnitudes within each of the pairs at $m,M$. This bound follows by allocating $3/4$ to the larger and $1/4$ to the smaller. Exact arithmetic gives
+\[
+ |v| < (5,2,1,3,2,2,2,2),\quad |v_K+v_l|<2.5,\quad
+ |{-2v_a-v_{d_1}-v_{d_2}-L v_l}|<.177
+\]
+componentwise in the order $K,l,a,\mu,d_1,b_1,d_2,b_2$. For each of the two diagonal triples and the axial triple, $|(\Lambda' v)_i|$ is at most the corresponding $Z_i$.
+\[
+\begin{array}{c|ccc|ccc}
+ X &m&M&L&G&F&E\\\hline
+ Z_i&2&2&3.1&1.1&.8&.8\\
+ C_i&2.54&2.54&2.54&1.27&1.27&1.27
+\end{array}
+\]
+Here $C_i$ bounds the absolute second derivative jump after perturbation. Indeed $1.24<K<1.27$ and $l<-.252$, giving $|B/2-L/2|<.0008$.
+
+\head{Availability}
+Before perturbation $Q(T)<-.00024$ and its change is less than $.113\dl$ in magnitude. Thus (3) holds. At the left and right ends of the middle window the respective margins $I_i-M_i$ and $O_i-M_i$ start above $.00032$ and change by less than $.144\dl$. All statements follow using $\dl<.002$ and the same row bounds.
+\footline{Dimension eight, with a symmetric specialization for odd fat boards}{4}
+\newpage
+\topline{05 \enspace EFFECTIVE ERROR}{Allowing for the last change of branch}
+On every grid use the old winning branches with the perturbed coefficients before taking their maximum. Fix a positive knot $X$ and let $t$ be its position in grid units, accounting for the shift. Its chosen node is $X-\dl r_i$. In a neighbourhood of $X$, right branch minus left branch, evaluated at $X+u$, is exactly
+\[
+        \dl\lambda_i r_i +(\lambda_i+\dl z_i)u+\kk_i u^2/2,\qquad
+                 |z_i|\le Z_i,\quad|\kk_i|\le C_i .
+\]
+At $u=\pm2\dl$ and at the two neighbouring nodes $u=\dl(-r_i\pm1)$ the signs are the indicated signs. Indeed the principal term has magnitude at least $\dl\lambda_i$, and $\dl(2Z_i+2C_i)<.039<\lambda_i$.
+
+\head{Excluding other switches}
+On either side of $B/2$ take the larger of $I_i,O_i$. The middle option is positive throughout its window by the parameter bounds on page 4. On the left half up to $B/2$, $M_i-I_i$ is convex, negative at the left endpoint and crossing upwards near $m$. On the right half, $O_i-M_i$ is concave, crossing upwards near $M$ and positive at the right endpoint. The earlier $I_i$ stays positive by monotonicity. The later $O_i$ decreases to its zero near $L$. On the axes $Q$ is convex, starts negative at $T$ and crosses zero near $G$. The concave $H-Q$ has its two zeros near $F,E$, and $H$ is increasing with $H(T)<0$. The indicated neighbourhoods of radius $2\dl$ are disjoint. These checks give just the stated changes of branch.
+
+\head{Summing}
+Thus only the chosen node and its negative can improve over the continuation at a given break. The improvement at either node is at most
+$\dl^2(Z_i R_i+C_i R_i^2/2)$ by cancellation of the principal term. The original knots are irrational, so the old winners are unambiguous.
+
+Use (4) of Waves on the continued prices, whose integrals still sum to $\alpha$. In the notation of that formula, $[p]=\dl\lambda_i r_i$. With $\rho=\fract{t}$ we have $r_i=\rho$ or $\rho-1$. Consequently
+\[
+            (2\rho-1)r_i-B_2(\rho)=r_i^2-1/6 .
+\]
+Including the original endpoint terms gives exactly $\W_{j,0}$ after multiplication by four. Use $|B_2|\le1/6,\ |B_3|<1/20$ and the derivative bounds on page 4 for the remaining terms. The upper error in $n(Z-\W_{j,0})$ is at most
+\[
+       8\left[ 2\sum_{i=m,M,L,G,F,E}
+        \left(\frac{Z_i}{6}+\frac{C_i}{60}+2Z_i R_i+C_i R_i^2\right)
+                         +\frac{2.5}{6}\right]<300 .
+\]
+This proves (1) for every side under consideration.
+\footline{A numerical bound on the entire remainder}{5}
+\newpage
+\topline{06 \enspace TWO DISTANCES}{How close must the phases be?}
+For even and odd fat sides, return to the phase polygons of \textbf{Waves}, p.\ 10. On each of them $\W_{j,0}$ is convex. For each coordinate $z=d$ or $y$ separately split the polygons on every line $8z\in\Z$ through their interiors. The distance $\nn{4z}$ is now affine on each piece. Thus to prove
+\[
+                  \W_{j,0}+\nn{4y}\le P,\qquad
+                  \W_{j,0}+\nn{4d}/13\le P
+\]
+it suffices to test the new vertices. There are, respectively, 365 and 257 on even sides and 165 and 183 on odd fat sides. All checks in the cubic field pass. This proves (2).
+
+\head{Odd thin sides}
+Use the unperturbed cover $\theta_*$, feasible by (3). Let $t_i$ here be the shifted positive phases on these boards, with shift $1/2$ on the diagonals and zero on the axes. Put $q_i=\fract{t_i}-1/2$. By the midpoint identity (4) of Waves,
+\[
+ Z\le 8\left[\sum_i\left(\lambda_i(1/12-q_i^2)
+           +\dl\kk_i B_3(t_i)/3\right)-c/12\right].
+\]
+Here $\kk_i$ denotes the jump of the second derivative. We have $|\kk_i|\le C_i$ with the bounds on page 4, and $|B_3(t_i)|\le |q_i|/4$. The value with all $q_i=0$ is exactly the thin constant $P$ on page 1. Therefore $Z\ge P$ would imply
+\[
+  \sum_i\lambda_i q_i^2\le\frac{1}{6n}\sum_i C_i|q_i|,\qquad
+  \left(\sum_i\lambda_i q_i^2\right)^{1/2}
+           \le\frac1{6n}\left(\sum_i C_i^2/\lambda_i\right)^{1/2}<\frac{16}{6n}.
+\]
+The second step uses Cauchy--Schwarz. The finite sum under the radical is less than 237. With $x=nm/2,\ y=nL/2$, the diagonal phase distances in this case are $|q_m|=\nn{x}$ and $|q_L|=\nn{y}$. Hence
+\begin{align*}
+  \nn{n\alpha}&=\nn{4y}\le4|q_L|<10/n,\\
+  \nn{2nh}&=\nn{4x-2y}\le4|q_m|+2|q_L|<40/n .
+\end{align*}
+For the numerical inequalities one may use $\lambda_m>.097$ and $\lambda_L>1.46$.
+
+The remaining task in all three cases is to test two inequalities of the form $\nn{n\alpha}\le X/n,\ \nn{2nh}\le Y/n$ without omitting any large solutions.
+\footline{Convex interpolation and a direct thin-board bound}{6}
+\newpage
+\topline{07 \enspace ARITHMETIC}{Bounding and enumerating all remaining sizes}
+We include the number-theoretic argument so the check is self-contained. It is related to the earlier \href{\xb/wide/signed.md}{cubic norm bound} for integer packings.
+
+\head{A spacing estimate}
+Use
+\[
+ A=\begin{pmatrix}13&-5&-17/8\\24&-10&-4\\24&-14&-3\end{pmatrix},
+       \qquad v=(1,\alpha,4h)^{\mathsf T}.
+\]
+Then $Av=wv$ and the characteristic polynomial of $A$ is the irreducible $X^3-24X+14$. For a nonzero rational vector $z$, the vectors $z,Az,A^2z$ are independent. A polynomial of degree at most two annihilating $z$ would be coprime to the characteristic polynomial, an impossibility by the Euclidean algorithm.
+
+For integers $n>0,k,j$ take $z=(n,k,2j)^{\mathsf T}=nv+(0,x,y)^{\mathsf T}$. The value $D=8\det(z,Az,A^2z)$ is an integer. In fact in the last two rows all entries are integers and only the first row has denominators, dividing eight. By the eigenvector identity the terms of degree at least two in $n$ in this expansion vanish. The rest is
+\[
+       D=n(a x^2+bxy+c y^2)+828x^3+1140x^2y-12xy^2-57y^3
+\]
+with $|a|<3954,\ |b|<107,\ |c|<202$ by direct substitution. If $|x|\le1/(100\sqrt n)$ and $|y|\le2/(100\sqrt n)$ these bounds give $|D|<1$, a contradiction. Choosing nearest integers proves
+\[
+                \max\{\nn{n\alpha},\nn{2nh}\}>1/(100\sqrt n).              \tag{4}
+\]
+
+\head{Short congruence lists}
+By (4) a candidate must have $n\le(100\max(X,Y))^2$. Cover this range above 1000 by $[N,2N)$ with $N=1001\cdot2^i$. Take a reduced fraction $p/q$ with $1\le q\le N$ and $|q\alpha-p|<1/N$. The last ordinary continued fraction convergent of denominator at most $N$ works. For a nearest integer $k$ to $n\alpha$,
+\[
+         |np-qk|\le n|p-q\alpha|+q|n\alpha-k|<2+Xq/N .
+\]
+Enumerate all integers $t$ of magnitude at most $2+\lfloor Xq/N\rfloor$ and all $n$ in the block with $n\equiv p^{-1}t\bmod q$. The two original distance tests are then checked exactly. A preliminary rejection uses $2h$ rounded down to 45 decimal places, allowing error $n^2\,10^{-45}$ in $n\nn{2nh}$. Thus it cannot reject an eligible size.
+\footline{An integer determinant precludes untested large pairs}{7}
+\newpage
+\topline{08 \enspace FINITE CERTIFICATES}{The upper prices and the complete crossing list}
+Use \tx{census.py} for the tests on sides 2 through 1000. It reads \tx{early.txt} with basic line tables for sides 2 through 35 taken from the \href{\base/boards/fractional}{archived data}, and \tx{coefficients.txt} thereafter. For the 35 additional pairs use \tx{peaks.py} and \tx{late.txt}.
+
+\head{Meaning of a coefficient row}
+The initial entries are $n,e$ and the common positive denominator. The remaining integers represent
+\[
+               K/(2n^2),\quad l/n,\quad a,\quad\mu/n,\quad d_1,\quad b_1 ,
+\]
+after division by that denominator. On even boards append $d_2,b_2$. On odd boards put $d_2=d_1,b_2=b_1$ and append $\tau$ only for the thin colour. Use the price options on \textbf{Waves}, p.\ 3. These finite tests use the original availability intervals there. They simply evaluate the prices, verify nonnegativity and that every site is covered, then sum the prices and multiply by two. Reflection gives the other colour at even sizes.
+
+The coverage check uses the sector $k\le i,\ i+k\le n-1$ in zero-based board coordinates. Swapping coordinates and reversing both preserve the price sum. On odd boards one may also reverse either coordinate alone, since diagonal prices are identical across the two families and physical index parity is preserved. In this case use $k\le i\le(n-1)/2$.
+
+\head{All crossings on this finite interval}
+At each price value above $\alpha n$ the following table gives the matching all-lines packing value. The last two columns give the number of sites with positive weight and a bound on each site weight.
+\[
+\renewcommand{\arraystretch}{1.14}
+\begin{array}{rrrrr}
+ n&e& V&\text{sites}&\text{cap}\\\hline
+ 5&1&8&8&1\\
+ 189&0&3770844/12653&1484&1/2\\
+ 293&0&10464975/22651&2612&1/3\\
+ 397&0&97357252/155523&4596&1/5\\
+ 501&0&161324364/204211&6520&1/6\\
+ 709&0&5893871588/5271951&11324&1/8\\
+ 865&1&63502891/46558&16624&1/10\\
+ 931&1&4304992552/2932511&19332&1/11
+\end{array}
+\]
+On the other boards of this interval the upper prices alone prove the required comparisons. The test for the exceptional four-direction side 14 is completed on the next page. Since every price sum tested is rational, it cannot equal $\alpha n$.
+\footline{Finite tests independent of the eventual formula}{8}
+\newpage
+\topline{09 \enspace LOWER CERTIFICATES}{Checking every slope in the lower examples}
+For the odd boards use integer coordinates centred at the middle site. On side 5 take all eight sign changes and interchanges of $(2,1)$ with weight one. The other files \tx{board}$n$\tx{.txt} start with $n,e,k,D$. A line $i,j,t$ gives every sign change and interchange of $(i,j)$ the same weight $t/(kD)$. An asterisk means $t=D$. Within an orbit count each distinct site once. The code checks membership, each weight and the exact sum. In particular all weights are at most $1/k$.
+
+\head{Two slope checks}
+For an integer primitive normal $(a,b)$ the lattice step along a line has direction $(b,-a)$. On one colour the step must be doubled if $a+b$ is odd. By symmetry use $a\ge b\ge0$ and let $s=1+((a+b)\bmod2)$. The number of sites on any such line is at most
+\[
+                            1+\left\lfloor\frac{n-1}{sa}\right\rfloor.
+\]
+Thus the weight bound suffices whenever $2ksa>n-1$. The program tests the basic axes and diagonals, and enumerates the remaining primitive directions with $2ksa\le n-1$. It sums each line by its exact offset. A line through just one occupied point satisfies the bound directly.
+
+The optional second verifier \tx{rays.py} instead scans the full square and groups every later point by primitive difference from the current one, in lexicographic order. Every line through two occupied points is fully counted from its first point. This test uses no slope cutoff. Both tests read the same weights.
+
+\head{Exceptional even board}
+For $n=14$ use the \href{\xb/boards/fractional/14-0.json}{archived data}, also supplied in \tx{side14.json}. A basic-direction packing with site cap one has mass 22, matching the four-direction cover. With all directions a cover of price $373/17$ gives $14(373/17-14\alpha)<P_{\rm even}$. This verifies both required comparisons at 14.
+
+\head{Reproduction}
+In a clean copy run \tx{python -B -S verify.py} with Python 3.10 or later. Run \tx{python -B -S rays.py} for the longer second check. All arithmetic in these checks is rational or in the ordered cubic field. The programs used to search for the certificates are optional. The root, sign and comparison tests use no floating point tolerances.
+
+\head{Scope}
+The new mathematical arguments and checks here and in Waves have not been formalized in Lean. The \href{\base/lean}{earlier Lean proof} concerns the four-direction limiting slope. \href{https://arxiv.org/pdf/2605.09215v2\#page=9}{Prellberg's integer conjecture} asks for a matching lower bound with selected sites and every slope constrained. The present results leave that question open.
+\footline{Two exceptions to the limiting peaks}{9}
+\end{document}

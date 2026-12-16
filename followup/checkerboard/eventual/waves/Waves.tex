@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={The oscillation of fractional checkerboard optima},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} CHECKERBOARD LP\enspace /\enspace #1}\hfill{\footnotesize\sffamily 16 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Un}{\operatorname{Unif}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\tx}[1]{\texttt{#1}}
+\newcommand{\linkbase}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps}
+\newcommand{\Tri}{\mathcal T}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Ui}[1]{U_{#1}}
+\newcommand{\base}{\linkbase/tree/75abb80667e498039b786c0b6803cdc1b091f290/followup/checkerboard}
+\newcommand{\xb}{\linkbase/blob/75abb80667e498039b786c0b6803cdc1b091f290/followup/checkerboard}
+\newcommand{\room}{\xb/exact/room/Room.pdf}
+\newcommand{\price}{https://arxiv.org/pdf/2605.09215v2\#page=10}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Lc}{L_4}
+\newcommand{\Pc}{L_\infty}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\capt}[1]{\par{\small\color{Navy}#1}\par}
+\newcommand{\exact}{\xb/eventual/Exact.pdf}
+\newcommand{\fit}{\base/eventual}
+\newcommand{\W}{\mathcal W}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\kk}{\kappa}
+\newcommand{\dl}{\delta}
+\newcommand{\ol}{\overline}
+\newcommand{\ph}{\varphi}
+\newcommand{\hin}{\operatorname{ht}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cst}{\mathfrak c}
+\newcommand{\T}{\mathcal T}
+\newcommand{\xx}{\xi}
+\newcommand{\fract}[1]{\{#1\}}
+\newcommand{\nn}[1]{\left\|#1\right\|_{\Z}}
+\newcommand{\Boxed}[1]{\par\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\hspace{3pt}\begin{minipage}{.97\linewidth}#1\end{minipage}\vspace{3pt}}}\par}
+\begin{document}
+\topline{01 \enspace OSCILLATION}{How often does a checkerboard beat its limit?}
+{\small\itshape OpenAI Codex, in a user-directed investigation. Research draft for independent review. The proof uses a preceding result about the finite LP and exact computations in a cubic field.}
+
+Colour the sites of an $n\times n$ board by $i+j\bmod 2$, starting at zero. Pick one colour $e$. Put nonnegative real weights on it and limit the total on each row, column and diagonal of slope $\pm1$ to two. Write $V(n,e)$ for the largest total. All the asymptotic conclusions here also hold when every straight line is constrained, with or without a unit site cap.
+
+Let $\alpha=1.57682339687\ldots$ be the middle root of $401t^3-1744t^2+2240t-768$. The \href{\price}{continuum dual of Prellberg} suggests the line $\alpha n$. What accounts for the oscillations around this line in the underlying LP?
+
+\Boxed{\textbf{Theorem.} For each symmetry type the scaled error
+\[
+                         Z(n,e)=n\big(V(n,e)-\alpha n\big)
+\]
+is a continuous piecewise quadratic function of two phases up to $O(1/n)$. The following are its limiting ranges and means, rounded. On odd sides the larger colour is called fat, the smaller thin.
+\[
+\begin{array}{lrrr}
+&\liminf Z&\limsup Z&\text{mean}\\\hline
+\text{Even}&-2.205681&-1.107302&-1.853116\\
+\text{Odd, fat }(e=0)&-3.067914&0.156351&-1.885530\\
+\text{Odd, thin }(e=1)&-3.189946&0.553651&-2.069815
+\end{array}
+\]
+Among odd sides, the thin LP wins about \textbf{46.6023\%} of the time. The fat and thin optima exceed $\alpha n$ with respective relative frequencies \textbf{1.35381\%} and \textbf{0.74097\%}.}
+
+\centerline{\includegraphics[width=.993\linewidth]{Cloud.pdf}}
+\capt{Each dot is the leading term, plotted against the fractional part of $n\alpha/4$, for 900 successive sides of the chosen parity starting at 10000 or 10001. The red dots lie above zero.}
+
+\head{Two further conclusions}
+On infinitely many sides both LP floors drop a unit below $\lfloor\alpha n\rfloor$. A companion note, \textbf{Peaks}, gives the sharp upper bounds at finite sizes. These are fractional results. The integer asymptotic in \href{https://arxiv.org/pdf/2605.09215v2\#page=9}{Conjecture 2} remains open here.
+\footline{The limiting error law}{1}
+\newpage
+\topline{02 \enspace FORMULAS}{Two phases determine all six breaks}
+Take $w\in(4,5)$ with $w^3-24w+14=0$. In the notation of \href{\exact}{\textbf{Exact}, pp.\ 2--4},
+\[
+ m=\frac{-430+36w+19w^2}{401},\qquad
+ L=\frac{328-20w+34w^2}{1203},\qquad
+ \alpha=2L,\quad h=L/2-m .
+\]
+Write $M=L-m$, $G=1-m-L/2$, $F=L-h/2$, $E=L+h/2$. Put
+\[
+ \gamma=\frac{G^2-15h^2/4}{2G-4h},\quad
+ \omega=2L^2-3\gamma L+G(2\gamma-G),\quad
+ c=\frac{1-\gamma}{\omega}.
+\]
+The derivatives of the normalized prices jump up at the following six knots, by amounts $\lambda_i$ shown below. Set $j=n\bmod4$ in $\{0,1,2,3\}$ and
+\[
+        x=nm/2,\quad y=nL/2=n\alpha/4,\quad d=x-y/2=-nh/2.
+\]
+Each phase $t_i$ represents the position of the knot $i$ in units of the grid step $2/n$. For $G$ the value is reduced modulo two.
+\[
+\renewcommand{\arraystretch}{1.1}
+\begin{array}{c|ccc|ccc}
+i&m&M&L&G&F&E\\\hline
+ t_i & d+y/2&y/2-d&y&j/2-y-d&y+d/2&y-d/2\\
+ \omega\lambda_i&\gamma-2h&\gamma-2h&2(L-\gamma)&G-\gamma&h/2&h/2
+\end{array}
+\]
+Use $D=\{m,M,L\}, H=\{G,F,E\}$. Let $r(t)=t-\lfloor t+1/2\rfloor$ and $\nn{t}=|r(t)|$. Two continuous functions will occur,
+\[
+ P(t)=r(t)^2-\tfrac16,\qquad
+ W(t)=-2(-1)^{\lfloor t+1/2\rfloor}r(t).
+\]
+They have periods one and two, respectively.
+
+\head{Odd sides}
+For $e=0,1$ let $\zeta=(-1)^{(j-1)/2}$ and define
+\begin{align*}
+ \W_{j,e}(d,y)={}&8\left(\sum_{i\in D}\lambda_i P(t_i-e/2)
+              +\sum_{i\in H}\lambda_i P(t_i)-c/12\right)\\
+         &-4 e\lambda_F\big|\zeta+W(t_G)-W(t_F)+W(t_E)\big| .              \tag{1}
+\end{align*}
+The last term is the gain from treating the two index parities separately.
+
+\head{Even sides}
+Let $u=r(t_m), v=r(t_M)$. Put $T=0$ for $uv\le0$ and otherwise
+\[
+ T=\min(2|u|,2|v|,1-2|u|,1-2|v|).
+\]
+Then, independently of $e$,
+\[
+ \W_{j,e}=4\left(\sum_{i\in D}\lambda_i[P(t_i)+P(t_i-1/2)]
+       +2\sum_{i\in H}\lambda_i P(t_i-1/2)-c/6+\lambda_m T\right).           \tag{2}
+\]
+In both cases the assertion is $Z(n,e)=\W_{j,e}(d,y)+O(1/n)$.
+\footline{All arguments are explicit}{2}
+\newpage
+\topline{03 \enspace INPUT}{Why only the breaks are relevant}
+In centred coordinates $u=(2i+1-n)/n,\ v=(2k+1-n)/n$, write $R=(u+v)/2$ and $S=(u-v)/2$. These are the four basic line arguments $u,v,R,S$. Write $\dl=2/n$. We recall the precise result used from \href{\exact}{Exact}. For $R,S$ let $z$ be the absolute argument and $i=1,2$ the family, with $j'=3-i$. Take the maximum of the available prices
+\[
+   0,\qquad d_i-Kz^2,\qquad b_i+\mu z,\qquad 1-2a-d_{j'}-Kz^2-2lz .
+\]
+The middle linear option is offered for $3/10\le z\le1/2$. For the two physical axes take the maximum of
+\[
+             0,\qquad a+lz+Kz^2/2+(-1)^k\tau,\qquad 1-b_1-b_2-\mu z
+\]
+at physical index $k$, offering the quadratic only at $z\ge 1/5$.
+
+\head{Parameters}
+Use $(K,l,a,\mu,d_1,b_1,d_2,b_2)$ with $d_1=d_2,\ b_1=b_2$ on odd sides. The variable $\tau$ is zero except on odd thin boards, where it is free. Let $\Phi_n$ be $\dl$ times the sum of these maxima over all basic lines. The centre $\theta_*$ is
+\[
+ K=1/\omega,\quad l=-K\gamma,\quad a=KG(2\gamma-G)/2,\quad
+ \mu=-K(L-\gamma),\qquad \tau=0,
+\]
+\[
+       d_i=1-2a-KL^2-2lL,\qquad b_i=d_i-Km^2-\mu m .
+\]
+At this centre the diagonal winners in increasing order are inner quadratic, middle line, outer quadratic, zero. The axial winners are zero, quadratic, middle line, quadratic.
+
+\head{Input from Exact}
+For all sufficiently large boards $V=n\min\Phi_n$, including with all slopes constrained. Every minimum occurs at $\theta_*+\dl v$ with $v$ uniformly bounded. The integral of the four winning prices at $\theta_*$ is $\alpha$. Continuing those same branches on those same intervals, their summed integral is unchanged by a parameter perturbation. For the last statement, average the two axial parities. Integrate the polynomial identities on the contact polygons against a saturating density, as on page 4 of Exact. Consequently
+\[
+         Z=4\min_v\big[\Phi_n(\theta_*+\dl v)-\alpha\big]/\dl^2.                \tag{3}
+\]
+\head{A direct integral check}
+For use with upper bounds alone let $J=[G,F]\cup[E,1]$. Substituting the expressions on page 2 and reducing by the cubic gives
+\[
+  |J|=2m,\qquad
+  \int_J z\dd z=2\int_M^L z\dd z,\qquad
+  \int_J z^2\dd z=2\int_{[0,m]\cup[M,L]} z^2\dd z .
+\]
+Also $\int_m^M z\dd z=\int_F^E z\dd z$. Thus each variable coefficient in the sum of integrals on the original intervals vanishes. The constant coefficients contribute $4m+4h=\alpha$. This verification uses no primal construction.
+
+The boundedness of minimizing $v$ allows us to expand the objective on each fixed bounded set. We will also exhibit bounded minimizers of its leading part. This last condition allows the converse upper comparison in (3).
+\footline{The preceding finite reduction is the principal input}{3}
+\newpage
+\topline{04 \enspace MIDPOINTS}{The price of displacing one break}
+Let $B_1(u)=u-1/2$, $B_2(u)=u^2-u+1/6$ and $B_3(u)=u(u-1/2)(u-1)$ on $[0,1)$, extended periodically.
+
+\head{Quadrature identity}
+Use a symmetric grid of pitch $g$ with nodes $g(k+s)$, $k\in\Z$, where $s=0$ or $1/2$. Let $p$ be even and piecewise quadratic, smooth at zero, on a symmetric interval made up of whole cells. At each positive break $X$ use right-minus-left jumps $[p],[p'],[p'']$ and write $t=X/g-s$. With no jump of $p$ at a grid node, and $c_p$ the derivative at the right endpoint from inside,
+\[
+\frac{g\sum p-\int p}{g^2}
+   =-\frac{c_p}{12}+
+    \sum_{X>0}\left(2 B_1(t)\frac{[p]}{g}-B_2(t)[p']
+                              +\frac g3 B_3(t)[p'']\right).                  \tag{4}
+\]
+Indeed $g\sum p-\int p=g\int B_1(z/g-s)\dd p(z)$, by integration between grid nodes. Integrate twice more on smooth intervals using $B_2'=2B_1,\ B_3'=3B_2$. The endpoint terms use $B_2(1/2)=-1/12,\ B_3(1/2)=0$. Opposite breaks contribute equally. For a continuous function the formula also works with a knot at a node. Diagonal prices can be extended by zero to any convenient outer half-cell endpoints.
+
+\centerline{\includegraphics[width=.94\linewidth]{Knot.pdf}}
+\capt{Left, a change in jump height moves the crossing. Right, the leading cost is piecewise affine as a function of the jump. Each corner corresponds to a tie at a grid node.}
+
+\head{One pair of breaks}
+Take $g=\dl$. At the original $X$, write $\dl J$ for the change in the right price minus the change in the left. The old slope jump is $\lambda>0$. The maximizing branch now switches at $X-\dl J/\lambda+O(\dl^2)$. Relative to continuing the old choices, the two small triangular regions add $\dl^2 J^2/\lambda+O(\dl^3)$ in the integral. This follows by integrating the difference of the two polynomials on each displaced interval.
+
+Apply (4) to the continuous maximum after displacement. The leading term from this pair, including the added integral, is
+\[
+           \Psi_\lambda(t,J)=J^2/\lambda-\lambda B_2(t-J/\lambda).         \tag{5}
+\]
+The remaining error in these units is $O(\dl)$ uniformly for bounded $v$, since the periodic $B_2$ is Lipschitz. The two endpoint terms from (4) are $-c/12$ per axial family and zero on the diagonals.
+\footline{Summing exactly before taking the limit}{4}
+\newpage
+\topline{05 \enspace INDEPENDENT BREAKS}{Which jumps may be prescribed?}
+As a function of $J$, (5) is convex and piecewise affine. Its corners are $J=\lambda(t-k)$ for $k\in\Z$, with respective left and right slopes $2(t-k)-1$ and $2(t-k)+1$. Thus the minimum is $\lambda P(t)$ at $J=\lambda r(t)$. Choosing the other nearest integer at a tie gives the same minimum.
+
+\head{The linear map}
+Temporarily omit the parity variable. Denote the direction of change of each parameter by a dot. In a diagonal family $i$, writing $j'=3-i$, the jumps $J$ in order of the positive knots are
+\begin{align*}
+ J_{im} &= \dot b_i-\dot d_i+\dot\mu m+\dot K m^2,\\
+ J_{iM} &=-2\dot a-\dot d_{j'}-\dot b_i-(2\dot l+\dot\mu) M-\dot K M^2,\\
+ J_{iL} &= 2\dot a+\dot d_{j'}+2\dot l L+\dot K L^2 .
+\end{align*}
+The three axial jumps are
+\begin{align*}
+ J_G&=\dot a+\dot l G+\dot K G^2/2,\\
+ J_F&=-\dot a-\dot b_1-\dot b_2-(\dot l+\dot\mu)F-\dot K F^2/2,\\
+ J_E&=\dot a+\dot b_1+\dot b_2+(\dot l+\dot\mu)E+\dot K E^2/2 .
+\end{align*}
+The nine rows on eight parameters have rank eight. This is the injectivity argument in \href{\room}{\textbf{Room}, p.\ 9}, or follows by the exact inversion in \tx{peaks.py}. The only relation is
+\[
+                        J_{1m}+J_{1M}=J_{2m}+J_{2M}.                        \tag{6}
+\]
+For odd boards the two diagonal triples must agree. Every choice of one diagonal triple and the axial triple is then possible. Indeed the unique inverse on the image is invariant under the interchange when the input is invariant. All inverse maps used here are fixed linear maps, so bounded jumps require only bounded perturbations.
+
+\head{Odd fat boards}
+Both diagonals and both axes have pitch $\dl$ and zero shift. Each of the six choices is independent and occurs twice. Minimize (5) separately at the nearest grid point, include $-c/12$ for each axial family and multiply by four as in (3). This proves (1) for $e=0$.
+\footline{One constraint for the two unequal diagonal grids}{5}
+\newpage
+\topline{06 \enspace EVEN SIDES}{The cost of an incompatible pair}
+For even $n$ the physical axes both have shift $1/2$. The diagonals have different shifts, zero and $1/2$. Reflection interchanges the board colours. Name the diagonal triples by their shifts for the duration of this argument.
+
+Only the first two knots of the diagonal triples are coupled by (6). The two derivative jumps there are equal to the same $\lambda_m$. For $i=m,M$ the individual minimizing choices, in units of $\lambda_m$, are
+\[
+                        r(t_i),\qquad r(t_i-1/2).
+\]
+Except at an integer or half-integer, the first minus the second is $1/2$ or $-1/2$ according to the sign of $r(t_i)$.
+
+\head{Opposite signs}
+The discrepancies cancel between $m$ and $M$. Equation (6) holds with the separate optimal choices.
+
+\head{Equal positive signs}
+The jumps on the shift-zero grid have a total excess of $\lambda_m$. The first cost per unit of reducing its jump at knot $i$ is $1-2|r(t_i)|$, and the first cost of increasing the jump on the shifted grid is $2|r(t_i)|$. Each slope is available for an entire interval of length $\lambda_m$. The smallest of the four rates gives a lower bound on the cost per unit of correcting the discrepancy. Any movements in the reverse direction are nonnegative in cost and require at least as much compensating movement. The lower bound is attained by putting the whole correction on a cheapest option.
+
+\head{Equal negative signs}
+Reverse the two moves. Their rates are the same as above. Thus the cost of the constraint is exactly $\lambda_m T$ before multiplication by four. Integer and half-integer cases follow by continuity, or directly by choosing optimal ties. Including the unrestricted knots gives (2).
+
+\Boxed{\textbf{Size of the correction.} The jumps can all be written $\lambda_i r_i$ with $r_i$ the signed distance to a chosen integer on the corresponding shifted scale. For $i=m,M$,
+\[
+         |r_i|\le3/4,\qquad |r_{1i}|+|r_{2i}|\le1 .
+\]
+All other distances have magnitude at most $1/2$. Indeed a shift-zero correction is chosen only when $|r(t_i)|\ge1/4$, and a shifted-grid correction only when $|r(t_i)|\le1/4$. A correction changes the chosen integer by one.}
+
+These bounds will also be useful in the companion \textbf{Peaks} proof. The price that switches is determined by a grid level in a fixed window, including on boards where the two knots are both exceptionally close to grid levels.
+\footline{Nearest levels and the one possible adjustment}{6}
+\newpage
+\topline{07 \enspace ODD THIN SIDES}{Why splitting the axes changes the answer}
+For $n=2k+1$, $e=1$, the diagonal grids have shift $1/2$. Their three jump choices remain independent. On each axis write the signed argument as $a\dl$ with $-k\le a\le k$. Absorb $(-1)^k$ into the free parity coefficient, writing the new quadratic price change due to this variable as $(-1)^a\dl q$.
+
+\head{Two subgrids}
+For each axial knot with phase $t$ the even and odd subgrids have pitch $2\dl$, with phases $t/2$ and $(t-1)/2$. Their jumps at the old knot have changed by $\dl(J+\epsilon q)$ and $\dl(J-\epsilon q)$, where
+\[
+             \epsilon_G=1,\qquad \epsilon_F=-1,\qquad \epsilon_E=1 .
+\]
+Apply (5) on each subgrid and take half the sum. The result in units of $\dl^2$ after minimizing in the common jump $J$ is
+\[
+ C_{\lambda,t}(\epsilon q)=
+ 2\min_J\left[\Psi_\lambda(t/2,(J+\epsilon q)/2)
+                 +\Psi_\lambda((t-1)/2,(J-\epsilon q)/2)\right].           \tag{7}
+\]
+In particular $C_{\lambda,t}(0)=\lambda P(t)$ by reuniting the two grids, or by the duplication identity for $B_2$.
+
+\head{The endpoint}
+Each subgrid uses a symmetric interval made of whole cells. Its right endpoint is $1+\dl/2$ for the parity of $k$ and $1-\dl/2$ for the other. The two left endpoints are their negatives. The average integrals on the two intervals differ from the average on $[-1,1]$ by
+\[
+                         \dl^2(c/4+\zeta q)+O(\dl^3).
+\]
+Indeed the expansions of the four short end integrals have cancelling constant terms for the common price. The derivative term gives $c\dl^2/4$, and the parity whose interval is longer adds $\zeta q\dl$ to the price. The other parity has the opposite price change on an equally shortened interval. The midpoint errors from (4), now of scale $4\dl^2$, contribute $-c\dl^2/3+O(\dl^3)$ in the average. Thus the endpoint contribution per axis in (3), before the factor four, is
+\[
+                              -c/12+\zeta q.
+\]
+The parity term must be included even though the two interior integrals cancel its first variation.
+
+\head{Remaining minimization}
+The three mean axial jumps are free by page 5. We therefore need only minimize $\zeta q+\sum_{i\in H} C_{\lambda_i,t_i}(\epsilon_i q)$. The next page evaluates it explicitly.
+\footline{The last physical index determines the endpoint sign}{7}
+\newpage
+\topline{08 \enspace ODD THIN SIDES}{Three corners and a single scalar minimum}
+Write $C=C_{\lambda,t}$. We claim the following slopes in the variable $z$ for $C(z)$.
+\[
+\renewcommand{\arraystretch}{1.15}
+\begin{array}{c|c}
+\text{interval}&C'(z)\\\hline
+(-3\lambda/2,-\lambda/2)&-2-W(t)\\
+(-\lambda/2,\lambda/2)& W(t)\\
+(\lambda/2,3\lambda/2)&2-W(t)
+\end{array}
+\]
+
+\head{Nearest integer even}
+Put $r=r(t)$ and subtract an even integer from $t$ to make $t=r$. For $|z|<\lambda/2$ take $J+z=\lambda r$. The first cost inside the brackets in (7) is at a corner with slope interval $[r-1,r+1]$, and the second has slope $r$, each in its own second argument. Their slopes can add to zero because $|2r|\le1$. This proves the choice minimizes the sum. As $z$ varies the first argument of the minimization stays at its corner and the second term gives slope $-2r=W(t)$ for $C$.
+
+For $\lambda/2<z<3\lambda/2$ use $J-z=\lambda(r-1)$. The second cost is at a corner with slopes $[r-2,r]$ and the first has slope $r+1$. Again the sum admits zero slope in $J$. This gives $2(r+1)$ for the derivative of $C$. On the negative interval take $J-z=\lambda(r+1)$ and obtain $2(r-1)$.
+
+\head{Nearest integer odd}
+Interchanging the grids replaces $z$ by $-z$ and $t$ by $t-1$. Since $W(t-1)=-W(t)$, the same table holds. Endpoint values follow by continuity. The function $C$ is convex by joint convexity of the expression minimized in (7).
+
+\head{Combine the three}
+The nearest change on each side of zero occurs at $|q|=\lambda_F/2$ since $\lambda_G>\lambda_F=\lambda_E$. Beyond the right change the two new slopes are each at least one, paying for the possible negative slopes from the endpoint and $G$. Beyond the left change the corresponding statement holds with signs reversed. Hence an endpoint of the central interval minimizes the sum. The improvement from zero is
+\[
+       \frac{\lambda_F}{2}\big|\zeta+W(t_G)-W(t_F)+W(t_E)\big|
+\]
+per axis. This proves (1). The displayed choices are uniformly bounded and the inverse on page 5 is fixed. This justifies minimizing the expansion with a uniform $O(1/n)$ remainder even near changes of the optimizing labels.
+\footline{A detectable effect of the extra degree of freedom}{8}
+\newpage
+\topline{09 \enspace DISTRIBUTION}{Which colour has the larger optimum?}
+Along each fixed residue class modulo four the pair $(d,y)$ is equidistributed modulo $(4,2)$. Indeed $1,m,L$ are rationally independent by the expressions on page 2 and irreducibility of the cubic. This gives the same independence for $1,d/n,y/n$. Every nonconstant integer Fourier mode in the normalized coordinates has a geometric progression with mean tending to zero. Approximation by trigonometric polynomials proves the assertion. The argument works along every fixed arithmetic progression of the given residue.
+
+The even formula and the odd fat formula also have periods $(2,2)$. The two odd residues give the same joint law. In passing from $j=1$ to $j=3$ and replacing $d$ by $d+2$, the four quantities in the absolute value in (1) all reverse sign. All squared distances are unchanged. The two even residues plainly give the same law. Consequently each statistic holds within every arithmetic progression restricted to the stated parity, provided that subsequence is infinite.
+
+\centerline{\includegraphics[width=.993\linewidth]{Torus.pdf}}
+\capt{One period for $j=1$, with $d$ horizontal and $y$ vertical. Left, regions above zero for the fat colour in red and thin in teal. Right, the thin colour is better on the teal region. The diagram on the left samples the curved boundaries. The area proof is on page 10.}
+
+\head{Ranges and signs}
+The continuous image of each phase rectangle is an interval. Every open subset of the rectangle is visited with positive frequency. Thus the minimum and maximum give the liminf and limsup. Each quadratic piece has positive definite Hessian, so its level sets have area zero. The difference between the two functions on odd boards is piecewise affine and vanishes on no open piece by the exact calculation below. These facts allow sign comparisons after adding the $O(1/n)$ errors.
+
+\head{Means}
+The average of $P$ is $-1/12$. The phases $t_m,t_M$ are jointly uniform modulo one, since every nonconstant integer mode averages to zero. The average of $T$ is $1/12$. Indeed the signs agree half the time, and conditional on agreement one takes the smaller of two independent uniforms on $[0,1/2]$. The parity absolute value in (1) has average $52/45$ by exact affine integration. With $S=-2(\sum\lambda_i+c)/3$, the means are
+\[
+        S+\lambda_m/3,\qquad S,\qquad S-4\lambda_F(52/45),
+\]
+respectively. The exact computations are described next.
+\footline{A torus of dimension two}{9}
+\newpage
+\topline{10 \enspace CERTIFICATE}{Exact extrema and rigorous area bounds}
+Calculations use $\QQ(w)$ in the power basis. The defining cubic is irreducible by the rational root test. Nonzero signs are obtained by isolating $w$ in nested rational intervals. The file \tx{partition.py} cuts convex cells by affine functions, retaining both sides whenever both signs occur at the vertices.
+
+\head{Cuts}
+For even sides split at $t_m,t_M\in\frac14\Z$, $y\in\frac12\Z$, $2d\in\Z$ and axial phases in $\Z$. These cuts include all changes in the minimum defining $T$, since ties within equal signs occur at equal distances or a sum of distances $1/2$. For odd fat sides use half-integer cuts $\Z+1/2$ at all six phases. For odd thin sides use integers on the diagonals and $\Z+1/2$ on the axes. Split further on the zero set of the affine function inside the absolute value. These give 200, 52 and 86 polygons on rectangles of size $2\times2$, $2\times2$ and $4\times2$.
+
+\head{Optimization and integration}
+In each case the common homogeneous quadratic part is
+\[
+        Q(z)=8\sum_i\lambda_i(t_i(z)-t_i(0))^2,\qquad z=(d,y).
+\]
+It is positive definite since the diagonal forms already span. Subtract $Q$ and interpolate the affine remainder at three noncollinear vertices. For each polygon test vertices, edge stationary points and the interior critical point when present. On the common refinement for odd sides, the difference is affine. Clip each polygon at equality and sum the areas where thin is better. Direct evaluation gives
+\[
+ \Pr(\text{thin wins}\mid n\text{ odd})\in(.466022505916,.466022505918).
+\]
+The mean value over a triangle is the mean of its vertex values minus $\sum Q(e)/12$ over the three edge vectors $e$, by integrating barycentric coordinates.
+
+\head{Areas with positive value}
+At triangle vertices $v_i$, write $b_i$ for the function values. For barycentric coordinates $s_i$ the quadratic is exactly
+\[
+          \sum_i b_i s_i-\sum_{i<k} Q(v_i-v_k)s_i s_k.
+\]
+The affine interpolant and the interpolant minus $\max Q(v_i-v_k)/3$ bound it from above and below. Bisect edges and use four children, to depth 14 only when needed. The areas for affine tests are elementary triangle areas. With outward integer rounding as detailed in the code, the relative positive areas satisfy
+\[
+\begin{aligned}
+ .01353807813&<\Pr(Z_{\rm fat}>0)<.01353807839,\\
+ .00740974657&<\Pr(Z_{\rm thin}>0)<.00740974673 .
+\end{aligned}
+\]
+Here and above probability denotes limiting frequency, on odd sides in these last two lines.
+\footline{No sampling error in the displayed intervals}{10}
+\newpage
+\topline{11 \enspace ARITHMETIC}{Infinitely many smaller LP floors}
+Both fractional problems, on both colours simultaneously, have value with floor $\lfloor\alpha n\rfloor-1$ for infinitely many $n$. Such sides have density zero. Indeed the two-sided $O(1/n)$ estimate requires $\nn{\alpha n}=O(1/n)$ for a floor change, and $\alpha n$ is uniformly distributed modulo one.
+
+\head{A favourable phase}
+If $4y$ is an odd integer and $n$ is odd, the $L$ term on each colour has $P=-5/48$. Using $P\le1/12$ elsewhere in (1) gives
+\[
+            \W_{j,e}\le8\left(-5\lambda_L/48+
+                 (\textstyle\sum_{i\ne L}\lambda_i-c)/12\right)<-1.64.
+\]
+The same estimate applies to at least one of the two odd colours at every phase, since one of $\nn{y}$ and $\nn{y-1/2}$ is at most $1/4$. In particular the two positive events on page 10 are eventually disjoint.
+
+On even sides with $4y$ odd the stronger estimate $\W_{j,e}<-2.0231$ holds. In (2) shifting $y$ by one at fixed $d$ interchanges the two shifted diagonal phases and reverses both signs in $T$, preserving the minimum. Simultaneous negation of $d,y$ also preserves (2). So take $y=1/4$. All the cuts on page 10 now lie on $d\in\frac18\Z$ or leave the formula unchanged along this line. Between consecutive cuts the function is convex. The eight vertex values for $d=k/8$ with $0\le k<8$ repeat at $k+8$. Their exact maximum is
+\[
+                      (23632-3318w-1477w^2)/11112<-2.0231 .
+\]
+
+\head{Approaching this phase from above}
+Take successive convergents of the ordinary continued fraction of $\alpha$. If infinitely many lower convergents $p/q$ have odd numerator, use $n=q$. Then $0<n(n\alpha-p)<1$. Otherwise all sufficiently late lower convergents have even numerator and odd denominator. For each such $p/q$ let $r/s$ be the next upper convergent. It has odd numerator by the adjacent determinant identity. Set $n=q+s$. The mediant lies below $\alpha$ since the next lower convergent is $(p+br)/(q+bs)$ with $b\ge1$. Therefore
+\[
+           0<n(n\alpha-p-r)<(q+s)/s\le 1+1/a,
+\]
+where $a$ is the digit giving $s=aq+s_{\rm prev}$. We used $q\alpha-p<1/s$. If $a\ge2$ infinitely often the upper bound is $3/2$ on those occasions. Otherwise $a=1$ eventually, hence the upper denominators alternate parity as $q$ is odd. This gives infinitely many even $n$ with upper bound two.
+
+In each case $n\alpha$ approaches an odd integer from above. The strict margins persist by uniform continuity. Adding $Z/n$ then puts both values strictly below this integer, and eventually less than one unit below. This proves the claim.
+\footline{An upper bound that needs no rounding of individual site weights}{11}
+\newpage
+\topline{12 \enspace COMPARISON}{Returning to finite boards}
+In \href{https://arxiv.org/pdf/2605.09215v2\#page=10}{Prellberg's Table 2}, four computed ratios on odd fat boards approach $\alpha$ with a nonmonotone error. For orientation the following table gives the exact LP values, the ratios and scaled errors, and the leading term (1).
+\[
+\renewcommand{\arraystretch}{1.12}
+\begin{array}{r|r|r|r|r}
+ n& V(n,0)&V(n,0)/n & Z(n,0)&\W_{j,0}\\\hline
+ 81&823984/6453&1.576420575749&-2.642909&-2.692382\\
+161&432334/1703&1.576808190150&-0.394173&-0.397387\\
+241&13232804/34823&1.576771111476&-3.036788&-3.033882\\
+321&41991480/82961&1.576820185861&-0.330866&-0.330905
+\end{array}
+\]
+Each fraction has a four-direction price certificate and a matching all-directions packing with unit site cap. The checks in \tx{census.py} use no asymptotic threshold. The ratios agree to the digits reported in the original table.
+
+\head{Where a positive error first appears}
+On sides $2$ through $1000$ there are eight cases above the line $\alpha n$. Both LPs have exactly the same crossing list. The \textbf{Peaks} note and \tx{census.py} supply a direct upper check on every board and a matching all-slopes packing at every crossing. Two examples are
+\[
+ V(189,0)=3770844/12653,\qquad V(865,1)=63502891/46558 .
+\]
+The comparison uses the full LP on those boards and requires no asymptotic cutoff.
+
+\head{What differs for integer points}
+The effect on page 11 already occurs in real weights. Requiring integer site masses gives other obstructions. In the earlier \href{\xb/wide/parity-cut.md}{integer correction}, a set of positive density excludes the usual floor by exploiting integrality within the board. The two conclusions are compatible. This calculation of LP errors does not prove a matching integer lower bound.
+
+\head{Verification}
+Run \tx{python -B -S verify.py} from this folder with Python 3.10 or later. The checks use no third-party packages. In the output, \tx{K(x,y,z,d)} denotes $(x+yw+zw^2)/d$. The proofs of the reduction, asymptotic expansion and equidistribution require the mathematical arguments. The computer checks certify the stated finite arithmetic and subdivisions. These new results are outside the \href{\base/lean}{Lean proof of the limit}.
+
+\head{Preceding notes}
+\href{\room}{Room} identifies the equality regions and constructs a positive density. \href{\exact}{Exact} proves the small convex formula, with a uniformly slack lifting to all lattice directions. The present argument uses that formula to determine the next term. The upper estimates in \textbf{Peaks} may also be read independently of the lifting argument.
+\footline{The finite census is separate from the limiting calculation}{12}
+\end{document}
