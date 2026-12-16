@@ -12,6 +12,8 @@ The [new proof](followup/checkerboard/eventual/Exact.pdf) answers the eventual-e
 
 ## What the checkerboard dual forces, 16 December 2026
 
+The [31-triangle construction](followup/checkerboard/exact/room/small/Small.pdf) replaces the original 120 marked terms by uniform area on 31 triangles, with a [Lean check](followup/checkerboard/exact/room/small/lean/audit.txt). Each of its 17 points is necessary even if every remaining triangle is allowed. [Two calculations](followup/checkerboard/exact/room/small) give the 17 sharp minimum incident weights. [中文说明](followup/checkerboard/exact/room/small/zh.md).
+
 The [illustrated proof](followup/checkerboard/exact/room/Room.pdf) identifies the complete equality set and proves uniqueness of the four optimal continuum price functions up to null sets, without assuming symmetry. A geometric construction gives an optimal density bounded away from zero throughout the equality regions. The two polygons need only cuts through their nine corners. All 3,553 resulting triangles can be used simultaneously. [Construction and two checks](followup/checkerboard/exact/room) · [中文导读](followup/checkerboard/exact/room/zh.md).
 
 A [Lean theorem](followup/checkerboard/exact/room/lean/ForcedSplit.lean) now proves existence of an optimal continuum packing and the five projection identities forced on every optimizer. It bounds the integrated one-norm distance to the equality set by 1000 times the mass deficit. [Scope and reproduction](followup/checkerboard/exact/room/lean) · [中文说明](followup/checkerboard/exact/room/lean/zh.md). The nine-corner construction and price uniqueness above are separate from this formalization.

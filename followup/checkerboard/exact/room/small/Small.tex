@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Thirty-one triangles on seventeen points},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} CHECKERBOARD LP\enspace /\enspace #1}\hfill{\footnotesize\sffamily 16 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Un}{\operatorname{Unif}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\tx}[1]{\texttt{#1}}
+\newcommand{\linkbase}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps}
+\newcommand{\Tri}{\mathcal T}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Ui}[1]{U_{#1}}
+\newcommand{\base}{\linkbase/tree/4533cbcb99a5f4ac5e89378ec1dbd7205b36a34d/followup/checkerboard}
+\newcommand{\xb}{\linkbase/blob/4533cbcb99a5f4ac5e89378ec1dbd7205b36a34d/followup/checkerboard}
+\newcommand{\price}{https://arxiv.org/pdf/2605.09215v2\#page=10}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\J}{\mathcal J}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\ddm}{D_{\rm mid}}
+\newcommand{\ddo}{D_{\rm out}}
+\newcommand{\ddi}{D_{\rm in}}
+\newcommand{\pp}{P_{\rm mid}}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\capt}[1]{\par{\small\color{Navy}#1}\par}
+\begin{document}
+
+\topline{01 \enspace CONSTRUCTION}{Thirty-one triangles on seventeen points}
+The quadratic part of the \href{\price}{checkerboard problem} asks for a probability law on the unit square. Write $F,G$ for the laws of the coordinates $X,Y$ and $H$ for the \emph{sum} of the laws of $X+Y$ and $X-Y$. With $\lambda_I$ denoting unnormalized length on $I$, we need
+\[
+ F=G=\lambda_{[0,1]},\qquad H=\lambda_{[-a,-b]}+\lambda_{[b,q]}.
+\]
+Here $4<w<5$, $w^3-24w+14=0$, $b=(w-4)/6$, $a=2b^2+3b+1/3$ and $q=2+2b-a$. Numerically $(a,b,q)\simeq(0.63982,0.09602,1.55221)$. See the \href{\xb/exact/room/Room.pdf}{contact calculation} and \href{\base/exact/room/lean}{forced projection laws} for this normalization.
+
+\head{Result}
+There is a solution using 31 uniform area probabilities on triangles. They have just 17 distinct vertices. All 130 available triangles on these points can also be used with positive weights at once. \textbf{Deleting any one point makes the problem infeasible}, even after allowing every remaining triangle. Here and throughout, a triangle is nondegenerate and its three vertices must belong to the same polygon.
+\par\smallskip
+\includegraphics[width=\linewidth]{Points.pdf}
+\capt{Filled dots are corners. Open dots are additional points. The dashed line meets two selected points. The right panels show the two contributions to the $X$ density near this line.}
+
+\head{One point can be forced by sight}
+Neither polygon has more than one selected point at $X+Y=b$. For a uniform triangle, a single lowest vertex gives zero limiting density there. The right limit $H(b+)=1$ must therefore come from an entire edge at $X-Y=b$, forcing the orange pair $0,1$. Since orange point 0 is the unique orange point with smallest $X$, its triangles have a strictly positive jump of slope at $X=b$. The total density has constant slope zero. Only green point 7 can supply the opposite change. In fact some green triangle has to use it as its \emph{middle} $X$ level.
+
+\head{Scope}
+This gives a checkable local rule for adding points. The 17-point set was found with computational help. It does not explain how to choose in advance the 120 vertex marks in the original solution. We make no global minimum claim.
+\footline{Proposed construction for independent review}{1}
+\newpage
+\topline{02 \enspace RECIPE}{The points and the 31 triangles}
+Let $m=(q-b)/2$, $n=(q+b)/2$, $r=1-n$ and $c=q-1$. The two polygons are the parts of $[0,1]^2$ with $b\le X+Y\le q$ and, respectively, $-a\le X-Y\le-b$ or $b\le X-Y\le q$. The first five green points and first four orange points go round their boundaries in order. Use the labels on page 1.
+\[
+\renewcommand{\arraystretch}{1.08}
+\begin{array}{c|ccccc|cccc}
+  P_-&0&1&2&3&4&5&6&7&8\\ \hline
+  X&0&0&1-a&c&m&0&0&b&r\\
+  Y&b&a&1&1&n&r&c&m&r+b
+\end{array}
+\qquad
+\begin{array}{c|cccc|cccc}
+ P_+&0&1&2&3&4&5&6&7\\ \hline
+ X&b&n&1&1&r&c&m&1\\
+ Y&0&m&c&0&0&0&r&b
+\end{array}
+\]
+Each three-digit string below names one uniform triangle in that polygon.
+\[
+\begin{array}{cl}
+ P_- & 012\quad018\quad024\quad025\quad026\quad058\quad127\quad146\quad147\\
+ &178\quad234\quad237\quad258\quad346\quad348\quad467\quad568\\[2pt]
+ P_+ &012\quad013\quad014\quad047\quad057\quad123\quad125\\
+ &126\quad136\quad137\quad156\quad347\quad367\quad567
+\end{array}
+\]
+
+\head{How to get the weights}
+For three sorted projected heights $l\le u\le h$, a triangle of probability one gives density
+\[
+ f(t)=\frac{2}{h-l}
+ \begin{cases}
+ (t-l)/(u-l),&l<t<u,\\
+ (h-t)/(h-u),&u<t<h,\\
+ 0,& t<l\ \text{or}\ t>h.
+ \end{cases}
+\]
+Omit any empty branch. Indeed the chord length is affine between consecutive heights, with the constant fixed by unit area under the graph. Values at individual knots do not affect the law. Repeated heights allow a jump.
+
+Sort all the projected levels of the 17 points for each of $F,G,H$, pooling both diagonals for $H$. Take the two trisection points of each consecutive interval, omitting the gap $(-b,b)$ for $H$. The counts are $7,8,15$ intervals. For each triangle, record the 60 densities, adding both for $H$. This gives a matrix $A$ with 130 columns. Every column vanishes off the required bands. Since the profiles are piecewise affine,
+\[
+ \text{the desired laws hold}\quad\Longleftrightarrow\quad
+ A z=\mathbf1\quad\text{for triangle probabilities }z\ge0.
+\]
+The $F$ equations already imply $\sum z_j=1$. Solve this system on the displayed 31 columns. Exact elimination gives a unique solution there, each weight greater than $17/10\,000$. The raw weights and ordered vertices are in \tx{lean/triangles31.txt}. Each line contains seven groups of four integers, giving the weight and three coordinate pairs. A group $(i,j,k,d)$ encodes $(i+jw+kw^2)/d$.
+
+\head{Coverage}
+The triangles $012,024,234$ triangulate $P_-$ and $013,123$ triangulate $P_+$. The individual weights divided by their areas all exceed $1/150$. Consequently the mixture has density greater than $1/150$ almost everywhere on both polygons.
+\footline{All coordinates and masses belong to the same cubic field}{2}
+\newpage
+\topline{03 \enspace NECESSITY}{How much weight must touch each point?}
+For each specified point $p$, write $c_p(T)=1$ if $p$ is a vertex of triangle $T$ and $0$ otherwise. The quantity below concerns the \emph{choice of a triangle}. The random location inside that triangle has zero probability of hitting any specified point.
+\[
+ \beta_p=\min\bigg\{\sum_T c_p(T)z_T:\quad Az=\mathbf1,\ z\ge0\bigg\}.
+\]
+Here $A$ includes all 130 triangles. Each entry below is truncated downward, with an error strictly between zero and $10^{-10}$. The corresponding exact algebraic numbers are in \tx{bounds17.txt}. Each row of the optimization is solved separately.
+\[
+\renewcommand{\arraystretch}{1.16}
+\begin{array}{c|r|r}
+\text{Point}&P_-&P_+\\\hline
+0&0.0559415051&0.1271987888\\
+1&\mathbf{0.0056175339}&0.2821176395\\
+2&0.2190391010&0.1612190366\\
+3&0.2637361302&0.0511003930\\
+4&0.2504792681&0.0126805785\\
+5&0.0680607695&0.1189555811\\
+6&0.1443943994&0.0664736844\\
+7&0.1234428407&0.0997621437\\
+8&0.0943817023&\text{---}
+\end{array}
+\]
+The smallest entry, at green point 1, is exactly
+\[
+  \frac{9678-45524w+9491w^2}{18408}>\frac{1}{180}.
+\]
+It follows that \emph{every} representation on the indicated points spends more than $1/180$ on triangles incident to each point. Adding the 17 incidence weights counts each chosen triangle three times.
+
+\head{Proof using small certificates}
+Let $B$ be a maximal independent row selection of $A$ in natural order. There are 31 such rows. For $p$, take the 31 column labels $J$ on its line of \tx{extreme.txt}. The checker verifies invertibility of $B_J$ and computes
+\[
+ z_J=B_J^{-1}\mathbf1,\quad z_{J^c}=0,\qquad
+ y^\top=c_p(J)^\top B_J^{-1}.
+\]
+All 31 weights on $J$ are positive. Direct substitution checks all 60 original equations and all 130 inequalities $y^\top B\le c_p^\top$. Every feasible vector $z'$ therefore satisfies
+\[
+ c_p^\top z'\ \ge\ y^\top Bz'=y^\top\mathbf1=c_p^\top z.
+\]
+This proves sharpness without making an assumption about the solver's choice of basis. All comparisons take place in $\QQ(w)$, with signs decided by rational bracketing. The cubic is irreducible by the rational root test.
+
+\head{A shorter deletion test}
+The file \tx{prices17.txt} gives 17 integer row combinations $v^\top$. Each has $v^\top\mathbf1<0$ and $v^\top A_T\ge0$ for every triangle missing that point. These tests alone rule out all 17 deletions.
+\footline{One sharp minimum for each of the 17 deletion problems}{3}
+\newpage
+\topline{04 \enspace CHECKS}{Why 31 columns can span the profiles}
+The density of $F$ is piecewise linear. At an interior knot the left and right values must agree unless two vertices of an allowed triangle have the same projected height there. The 17 points yield eight $X$ levels and nine $Y$ levels, with repetitions \emph{within a polygon} only at the outer ends. For $H$ there are seventeen levels in two bands. The only interior level where a jump is possible is $c=q-1$ (orange points 5 and 6 have $X-Y=c$). Thus the three dimensions are at most $8,9,18$, with two separate traces at $c$.
+
+For the $j$th moments of these densities we have
+\[
+ G_0=F_0,\qquad H_0=2F_0,\qquad H_1=2F_1,\qquad H_2=2F_2+2G_2.
+\]
+The four constraints are independent on the indicated product of piecewise linear spaces. Indeed the three moments of $H$ can be varied independently. On its positive band take three nonnegative hat functions on disjoint, ordered subintervals. Their moment determinant is the integral of a positive Vandermonde determinant against the product of the three hats. Then vary the total of $G$. This leaves dimension at most $8+9+18-4=31$. The exact rank check attains it. This count explains the size of a basis. Positivity of its coordinates requires a separate check.
+
+\head{All 130 at once}
+Give each triangle weight $1/20000$ and solve once on the displayed 31 columns for the remaining target. All additions are nonnegative. An alternative uses no list of 31 triangles. Reserve $1/10000$ per triangle. Among corrections $v$ achieving the residual, minimize $\sum_T v_T^2/d_T$, with $d_T$ the smallest width of $T$ in the four projections. Exclude the negative \emph{corrections} and repeat, preserving the reserve on those triangles. The active sizes are $130,101,75,62,54,42,41$. The last answer has strictly positive corrections. This is an exact computation for this example. We have no general success theorem for this deletion procedure.
+
+\head{What was checked}
+Run \tx{python -B -S verify.py}. The first implementation uses two samples per interval. A second implementation in \tx{jumps.py} uses all jumps in values and slopes including band endpoints, and computes in the basis $1,u,u^2$ for $u=1/b$. It checks the 31-term solution and recovers the same 17 exact optima. Both programs use the proposed extremal column lists.
+
+The separate \tx{lean/verify.py} checks the 31 uniform area terms by divided differences, all moments and continuous test functions. It also checks the LP bound with four segments in the linear part. The 17 minima, 130-term fits and rank calculation are outside that Lean proof.
+
+\head{Provenance}
+OpenAI Codex developed the construction, searches, proofs, programs and text in a user-directed investigation. We formed candidate points from the corner levels and their reflections, added $(b,m)$ and pruned the list using linear programming. The result addresses the fractional construction. The integer version, \href{\price}{Prellberg's Conjecture 2}, remains open in this work.
+\footline{Reproducible computations and scope of the Lean proof}{4}
+\end{document}
