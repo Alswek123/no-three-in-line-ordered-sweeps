@@ -11,7 +11,7 @@
 namespace {
 constexpr int N=23;
 using U=std::uint32_t;
-int n,limit,divis,third;
+int n,limit,divis,third,fourth;
 int at[N],inv[N],quest[N];
 int gcds[N];
 std::vector<int> mult[N][N];
@@ -120,13 +120,15 @@ bool dfs(int depth,U left,U avail,int cash){
         if(!possible)return false;
         possibilities[i]=possible;
         int score=(n-__builtin_popcount(possible))*500+total;
-        // Fix input 2 next so the optional subproblems are disjoint.
+        // Fix inputs 2 and 3 in order so the optional subproblems are disjoint.
         if(i<4)score+=100000-i*10000;
         if(score>worst){worst=score;row=i;}
     }
     for(U t=possibilities[row];t;t&=t-1){
         int j=idx(t);
         if(depth==2&&third>=0&&third!=j)continue;
+        if(depth==3&&fourth>=0&&fourth!=j)continue;
+        if((depth==2&&row!=2)||(depth==3&&row!=3))throw std::logic_error("prefix order");
         at[row]=j;inv[j]=row;quest[depth]=row;
         if(canonical(depth+1)){
             U nl=left^bit(row);
@@ -141,10 +143,13 @@ bool dfs(int depth,U left,U avail,int cash){
 }
 
 int main(int argc,char**argv){
-    if(argc<3)throw std::invalid_argument("n limit [second [third]]");
+    if(argc<3)throw std::invalid_argument("n limit [second [third [fourth]]]");
     n=std::atoi(argv[1]);limit=std::atoi(argv[2]);
     int second=argc>=4?std::atoi(argv[3]):-1;
     third=argc>=5?std::atoi(argv[4]):-1;
+    fourth=argc>=6?std::atoi(argv[5]):-1;
+    if(fourth!=-1 && (third<1||second<1||fourth<1||fourth>=n||fourth==second||fourth==third))
+        throw std::invalid_argument("invalid fourth value");
     if(n<6||n>=N||limit<0||limit>80)throw std::invalid_argument("range");
     if(second!=-1 && (second<1||second>=n||n%second!=0))
         throw std::invalid_argument("invalid second value");

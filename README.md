@@ -4,7 +4,7 @@
 
 ## Cyclic permutations, 16 December 2026
 
-**Permutations modulo composite integers.** This [eight-page draft](followup/arcs/cyclic/Cyclic.pdf) addresses the positivity part of [Cooper and Hyatt's Question 2](https://arxiv.org/pdf/2501.02331#page=7), using the [A379299 determinant](https://oeis.org/A379299). The proposed zero set is $1,2,4,6,8,12$. At every other composite modulus any function has at least $n/48$ bad triples. Separate exhaustive searches give $\Psi(18)=16$ and $\Psi(20)=12$. The general exact minimum remains open in this work. [Proof guide and finite checks](followup/arcs/cyclic/README.md) · [中文说明](followup/arcs/cyclic/zh.md).
+**Permutations modulo composite integers.** This [eight-page draft](followup/arcs/cyclic/Cyclic.pdf) addresses the positivity part of [Cooper and Hyatt's Question 2](https://arxiv.org/pdf/2501.02331#page=7), using the [A379299 determinant](https://oeis.org/A379299). The proposed zero set is $1,2,4,6,8,12$. At every other composite modulus any function has at least $n/48$ bad triples. Separate exhaustive searches give $\Psi(18)=\Psi(21)=16$ and $\Psi(20)=12$. The general exact minimum remains open in this work. [Proof guide and finite checks](followup/arcs/cyclic/README.md) · [中文说明](followup/arcs/cyclic/zh.md).
 
 ## Checkerboard research, 15 December 2026
 

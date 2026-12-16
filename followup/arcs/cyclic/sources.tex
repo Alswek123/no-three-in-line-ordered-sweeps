@@ -11,12 +11,13 @@ c++ -std=c++17 -O3 direct.cpp -o direct
 c++ -std=c++17 -O3 exact.cpp -o exact
 ./exact 18 15
 ./exact 20 11
+./exact 21 15
+python3 prefixcheck.py
 \end{verbatim}
 The two programs testing arbitrary functions use only the zero
-threshold. The last two commands exclude permutations at their
-respective budgets. No floating point arithmetic is used in these
-decisions. A witness with fewer triples or an omitted admissible
-branch would require revising the corresponding exact count.
+threshold. The three \texttt{exact} commands test the permutation budgets.
+The last script compares the stored partitions for 21. Use
+\texttt{--executable ./exact} to rerun them. All decisions use integers.
 \begin{thebibliography}{9}
 \bibitem{bl}
 S. Ball and M. Lavrauw.
