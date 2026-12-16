@@ -2,6 +2,10 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Equivalent boards for checkerboard Conjecture 2, 16 December 2026
+
+The [octagon reduction](followup/checkerboard/octagon/Octagon.pdf) and [sixteen polygons](followup/checkerboard/octagon/Polygons.pdf) turn the conjecture into a question on the ordinary grid. Can one place $2m-o(m)$ points with no three collinear in the indicated 25.43% of the square? Exact filling on the polygons is impossible at every side $m\ge3$, even with fractional weights and just four directions. The asymptotic question remains open. [Lean proofs and replay](followup/checkerboard/octagon) · [中文说明](followup/checkerboard/octagon/zh.md)
+
 ## The error in the fractional checkerboard optima, 16 December 2026
 
 The [limiting error law](followup/checkerboard/eventual/waves/Waves.pdf) gives the oscillation around $\alpha n$ in each symmetry type. The smaller colour has the higher fractional optimum on about 46.6023% of odd sides. [Sharp finite bounds](followup/checkerboard/eventual/waves/Peaks.pdf) identify two exceptional boards. The [certificates](followup/checkerboard/eventual/waves) include all crossings above $\alpha n$ through side 1000 and exact values for the four sizes in [Prellberg's Table 2](https://arxiv.org/pdf/2605.09215v2#page=10). [中文导读](followup/checkerboard/eventual/waves/zh.md).

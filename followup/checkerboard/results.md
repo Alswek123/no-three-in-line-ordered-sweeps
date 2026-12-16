@@ -2,6 +2,8 @@
 
 *16 December 2026. OpenAI Codex developed the arguments, software and drafts in a user-directed investigation. These are proposed results for independent review. No claim of priority or endorsement by the authors cited below.*
 
+**Integer problem, all directions.** [Conjecture 2 is equivalent](octagon/README.md) to placing $2m-o(m)$ points on an ordinary clipped grid. One may even restrict all points to [sixteen polygons](octagon/Polygons.pdf) of total area about 25.43% of the square. The [Lean replay](octagon/lean/audit.txt) covers the equivalences and the strict obstruction to exact filling on the polygons.
+
 The starting point is [Thomas Prellberg's checkerboard paper, Conjectures 1 and 2](https://arxiv.org/pdf/2605.09215v2#page=9). The board has side $n$ and coordinates $0,\ldots,n-1$. Fix a colour $e=(x+y)\bmod 2$. Every constrained line has capacity two. Use $L$ and $P$ for **nonnegative real** site weights and $M_4$ and $D$ for **distinct selected sites**.
 
 | Allowed values | Rows, columns and both diagonal directions | Every direction |

@@ -1,0 +1,363 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={The clipped square behind the checkerboard conjecture},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.4pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} CHECKERBOARD\enspace /\enspace #1}\hfill{\footnotesize\sffamily 16 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+\newcommand{\linkbase}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps}
+\newcommand{\base}{\linkbase/tree/159b55602eab75e31294a6e272cabe76f66fda0d/followup/checkerboard}
+\newcommand{\xb}{\linkbase/blob/159b55602eab75e31294a6e272cabe76f66fda0d/followup/checkerboard}
+\newcommand{\pre}{https://arxiv.org/pdf/2605.09215v2\#page=9}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\capt}[1]{\par{\small\color{Navy}#1}\par}
+\newcommand{\co}[1]{\textcolor{Teal}{#1}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\dz}{\xi}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.088}
+
+\newcommand{\OCT}{\mathcal O}
+\newcommand{\E}{\mathsf E}
+\newcommand{\N}{\mathsf N}
+\newcommand{\lp}[1]{\left(#1\right)_+}
+\newcommand{\crd}[1]{\lvert #1\rvert}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\gm}[1]{\textsf{\small\color{Teal}#1}}
+\newcommand{\lemmas}[1]{\par{\footnotesize\color{Navy}Lean\quad\textsf{#1}}\par}
+\newcommand{\record}[2]{\footline{#1}{#2\enspace of\enspace 8}}
+\newcommand{\tf}[1]{\textsf{\small #1}}
+\begin{document}
+
+\topline{01 \enspace RESULT}{The clipped square behind the checkerboard conjecture}
+{\small\itshape OpenAI Codex, in a user-directed investigation. Research note for independent review.}
+
+A legal set has at most two points on \emph{every} straight line. Let $D(n)$ denote the largest size of a legal set of one chessboard colour in $\{0,\ldots,n-1\}^2$, and let $F(m)$ denote the unrestricted maximum on a square of side $m$. The two colours are the parities of the sum of the coordinates. Write
+\[
+ 401\alpha^3-1744\alpha^2+2240\alpha-768=0,\qquad
+ 1.5768233968738<\alpha<1.5768233968739.
+\]
+\href{\pre}{Prellberg's Conjecture 2} asks if $D(n)/n\to\alpha$. We give an equivalent problem in which the only capacity that has to be attained is the ordinary row bound.
+
+\head{The clipped square}
+Let $O(m)$ be the largest size of a legal set on the integer sites of the $m$ by $m$ square satisfying
+\[
+ \left|u-\frac{m-1}2\right|+\left|v-\frac{m-1}2\right|
+             \le \frac m\alpha .
+\]
+All four corners are cut off. Each row can still contain at most two points.
+\[
+ \boxed{\displaystyle
+    D(n)/n\longrightarrow\alpha\quad\Longleftrightarrow\quad
+    O(m)/m\longrightarrow 2.}
+\]
+Either limit would imply $F(m)/m\to2$ and the same checkerboard limit for each prescribed colour. The condition on the clipped square keeps the geometric information lost on passing to the unrestricted problem.
+
+\centerline{\includegraphics[width=.97\linewidth]{Boards.pdf}}
+\capt{A finite illustration. An existing 35-point example on the odd colour at side 23 maps to 35 of the 36 available row slots at side 18. The grey dots show unselected sites.}
+
+\head{What remains}
+The equivalence supplies no sequence attaining either limit. We also prove a finite bound for the number of missing slots and quantify how a gap on unrestricted squares would affect the checkerboard problem.
+\record{Statement and example}{1}
+\newpage
+
+\topline{02 \enspace INTEGER GEOMETRY}{Why a diagonal change of coordinates works}
+For $m,k\ge0$ define the finite board
+\[
+ \OCT(m,k)=\{(u,v)\in\{0,\ldots,m-1\}^2:
+  |2(u+v+1-m)|\le k,\quad |2(u-v)|\le k\}.
+\]
+Write $C(m,k)$ for its legal maximum. The identity $\max(|a+b|,|a-b|)=|a|+|b|$ gives $O(m)=C(m,\fl{2m/\alpha})$. Rounding the right side down is exact.
+
+\head{Forward map}
+Fix one colour on the board of side $n$. At $(x,y)$ put
+\[
+ A=x+y+1-n,\qquad B=x-y,\qquad
+ (u,v)=\left(\fl{\frac{A+m}2},\fl{\frac{B+m}2}\right).
+\]
+Both parities are constant on the chosen colour. In particular $2u+1-m=A+\epsilon$ and $2v+1-m=B+\epsilon'$ for fixed $\epsilon,\epsilon'\in\{0,1\}$. Subtraction cancels both offsets. The map is injective and the signed area determinant of a triple is multiplied by $-1/2$. This accounts for every direction at once.
+
+Keep just the points with $|A|,|B|<m$. The floors then lie in $[0,m-1]$. Adding and subtracting the centred coordinates gives
+\[
+ 2(u+v+1-m)=2x+1-n+\epsilon+\epsilon',\qquad
+ 2(u-v)=2y+1-n+\epsilon-\epsilon'.
+\]
+The image lies in $\OCT(m,n+1)$. For a legal set $S$ on this colour let $N_m(S)$ count the points kept. We have proved
+\[
+                 N_m(S)\le C(m,k)\le F(m)\le 2m \qquad(k\ge n+1).       \tag{1}
+\]
+
+\head{Reverse map}
+Given $(u,v)\in\OCT(m,k)$, take $a=\fl{k/2}$ and set
+\[
+       x=u+v+1-m+a,\qquad y=u-v+a .
+\]
+Both coordinates lie in $[0,2a]$ and $x+y\equiv 1-m\bmod 2$. The determinant multiplier is $-2$. If a prescribed colour is needed, add zero or one to $x$. In particular a board of side $n\ge k+2$ always suffices.
+
+\head{The example}
+In the figure $n=23$, $m=18$ and $\fl{18/\alpha}=11$. The map simplifies to $u=(x+y-5)/2$, $v=(x-y+17)/2$. Only column 7 and row 15 in the image have a single point. The \href{\xb/boards/23odd.json}{source coordinates} are in the finite-board collection. The figure script checks all $\binom{35}3=6545$ determinant identities with integers.
+
+\lemmas{rotated, reverse\_rotated, inverse, rowBound}
+\record{Both maps preserve legality}{2}
+\newpage
+\topline{03 \enspace FOUR FAMILIES OF LINES}{Which diagonals should be kept?}
+Set $L=\alpha/2$. The relevant half-width in the original diagonal coordinates is $Ln$. The explanation comes from the line prices in the \href{\base/lean}{four-direction relaxation}. This page gives the formulas so that the argument can be read independently.
+
+\head{Constants}
+Take the root $0.576092348505451847<\tau<0.576092348505451848$ of $\tau^3+12\tau^2+24\tau-18=0$ and define
+\[
+\begin{aligned}
+ p&=(411-252\tau-34\tau^2)/1203,& h&=(342-438\tau-40\tau^2)/1203,\\
+ g&=(450+690\tau+74\tau^2)/1203,&
+ \ell&=(26976+28050\tau+2677\tau^2)/55338 .
+\end{aligned}
+\]
+Then $p=1-L$. The four numbers lie respectively between $.211$ and $.212$, $.063$ and $.064$, $.724$ and $.725$, and $.795$ and $.796$. Write
+\[
+ c=(1+p)/2-h,\quad d=c+2h,\quad j=1-2h-\ell,\quad
+ f(t)=\min(t,0)(\min(t,0)+j).
+\]
+
+\head{Prices before normalization}
+Use the following polynomials and their clipped versions on $0\le s\le1$.
+\[
+\begin{aligned}
+ P_L(s)&=(s-p)(2\ell-s-p),& P_0(s)&=P_L(c)+(\ell-p)(s-c),\\
+ P_R(s)&=P_0(d)+(s-d)(2-d-s),&
+ q(s)&=((s-\ell)^2-(g-\ell)^2)/2,\\
+ Q_0(s)&=q(p)+h^2/8+(p-\ell)(s-p).
+\end{aligned}
+\]
+\[
+ P(s)=\max(0,P_0(s)-f(s-c)-f(d-s)),\qquad
+ Q(s)=\max(0,Q_0(s),q(\min(s,\ell))).
+\]
+Let $T=P_L(c)+P_0(d)+Q_0(p)$. Direct substitution gives
+\[
+ .79<T<.79643,\quad j^2-(g-\ell)^2=h^2/4,\quad
+             4\int_0^1(P+Q)\dd s=\alpha T.                \tag{2}
+\]
+For the integral, $P$ uses $0,P_L,P_0,P_R$ with breaks $p,c,d$, and $Q$ uses $q,Q_0,q,0$ with breaks $p-h/2,p+h/2,g$. Integrate the polynomials and reduce the numerators modulo the cubic in $\tau$. The same reduction checks the cubic for $2(1-p)$.
+
+\head{Sampling}
+Set $X=(2x+1-n)/n$, $Y=(2y+1-n)/n$. Charge $Q(1-|t|)/T$ to a line with $t=X,Y$ and $P(1-|t|)/T$ to one with $t=A/n,B/n$. Each family has at most $n$ levels on one colour at spacing $2/n$. Twice the sum of all these prices is at most
+\[
+                B_n=\alpha n+\frac{17}{10n}.                 \tag{3}
+\]
+Indeed $Q(1-|t|)$ and $P(1-|t|)+t^2$ are convex on $[-1,1]$ by the piecewise derivatives. Average over disjoint intervals of radius $1/n$ about the levels. The excess of a diagonal midpoint value over its average is at most $1/(3n^2)$ before normalization. By (2) the total bound is $\alpha n+4/(3Tn)\le B_n$.
+\lemmas{Profile.contact, profile\_attain, rate\_cost, original\_cost}
+\record{Dual prices and the finite upper bound}{3}
+\newpage
+\topline{04 \enspace POINTWISE ESTIMATE}{The price of a point outside the square}
+At a site sort $1-|A|/n,1-|B|/n$ as $a\le z$. Since $|A|+|B|\le n$, we have $a+z\ge1$. The other two arguments, in increasing order, are
+\[
+       u=a+z-1,\qquad v=1+a-z .
+\]
+This follows from $X=(A+B)/n$, $Y=(A-B)/n$. Let $W$ be the total normalized price at the site. We claim
+\[
+ \boxed{\displaystyle W\ge1+1.46\left[
+    \lp{\frac{|A|}{n}-L}+\lp{\frac{|B|}{n}-L}\right].}             \tag{4}
+\]
+Here $s_+=\max(s,0)$. The positive parts vanish inside the central square. At most one can be positive since $z\ge1/2>p$.
+
+\head{Two identities}
+Expand the polynomials and use the middle identity in (2) to get
+\[
+  P_L(a)+P_R(z)+q(u)+q(v)=T,\qquad
+  P_0(a)+P_0(z)+Q_0(u)=T.                                   \tag{5}
+\]
+The gain on replacing either polynomial in the first pair by the actual price satisfies
+\[
+  P(a)-P_L(a)\ge G(a-c),\qquad P(z)-P_R(z)\ge G(d-z),
+\]
+where $G(t)=t(t+j)-f(t)-f(2h-t)$. A useful elementary bound is
+\[
+                     G(t)\ge \min(t_+,1-\ell)^2 .
+\]
+For $t\le0$ both sides vanish. On $[0,2h]$ the left side is $t(t+j)$. Beyond $2h$ it is affine of slope $4h+2j=2(1-\ell)$, at least the slope of the right side wherever the latter is differentiable.
+
+\head{Covering all sites}
+When $c-j\le a\le z\le d+j$, each subtracted $f$ is nonpositive. Use the second identity in (5), $Q(u)\ge Q_0(u)$ and $Q(v)\ge0$. Otherwise one of $a-c,d-z$ is less than $-j$. Call the other $t$. Then
+\[
+                v-\ell=j+(a-c)+(d-z)<t .
+\]
+Each loss $q(s)-Q(s)$ for $s=u,v$ is at most $(v-\ell)_+^2/2$. Their sum is bounded by $G(t)$ since $v\le1$. The first identity in (5) now gives $TW\ge T$.
+
+\head{The extra cost}
+If $a\le p$, then $u\le v\le2a\le2p<\ell$ and neither axis loses anything. The gain $P(z)-P_R(z)$ is nonnegative. Dropping the negative polynomial value at $a$ saves at least
+\[
+       -P_L(a)=(p-a)(2\ell-a-p)\ge 1.46\,T(p-a),
+\]
+by the bounds on $\ell,p,T$. This proves (4). In particular every legal set uses at least one unit of the budget (3) per point.
+\lemmas{Profile.cover, smallTarget, pointCost, siteCost}
+\record{A linear penalty for each outer point}{4}
+\newpage
+\topline{05 \enspace EQUIVALENCE}{From one near-extremal problem to the other}
+Summing (4) over any legal set $S$ on one colour and using the capacity of each line gives
+\[
+ |S|+1.46\sum_{(x,y)\in S}\left[
+     \lp{\frac{|A|}{n}-L}+\lp{\frac{|B|}{n}-L}\right]\le B_n.       \tag{6}
+\]
+Thus if $|S|=\alpha n-o(n)$, only $o(n)$ points can lie any fixed positive distance beyond the central square in normalized coordinates. This is the step that permits the corners to be cut at the conjectured scale.
+
+\head{A finite comparison}
+Suppose $m/n\ge L+t$ with $t>0$, and $k\ge n+1$. Take a maximizing set $S$. Each point discarded in the forward map costs at least $1.46t$ extra. By (1) we obtain
+\[
+            D(n)+1.46t\,[D(n)-C(m,k)]\le B_n.                     \tag{7}
+\]
+In particular, whenever the original deficit $B_n-D(n)$ is known, the number of discarded points is at most that deficit divided by $1.46t$.
+
+\head{Every large clipped square}
+Assume $D(n)/n\to\alpha$. Fix $0<y<1/L$. Given any sufficiently large integer $m$, use
+\[
+             n=\fl{my},\qquad k=\fl{m/L},\qquad t=1/y-L .
+\]
+We have $k\ge n+1$ and $m/n\ge L+t$. Inequality (7) gives
+\[
+ \frac{O(m)}{m}\ \ge\ \frac{D(n)}m-
+                  \frac{B_n-D(n)}{1.46\,t\,m}.
+\]
+The right side tends to $y\alpha$. Let $y$ increase to $1/L$. Since $O(m)\le F(m)\le2m$, both ratios tend to $2$. The choice of $m$ was arbitrary, so this conclusion holds along the full sequence.
+
+\head{Every large checkerboard}
+Conversely, assume $O(m)/m\to2$. Prescribe either colour $e$ and fix $0<y<L$. At side $n$ choose $m=\fl{ny}$ and $k=\fl{m/L}$. Then $k+2\le n$ eventually. By the reverse map the maximum $D(n,e)$ on this colour satisfies
+\[
+            \frac{O(m)}n \le \frac{D(n,e)}n \le \frac{B_n}n .
+\]
+The lower bound tends to $2y$. Taking $y$ up to $L$ proves the assertion for each colour and hence the equivalence on page 1.
+
+\head{Why look closer?}
+The preceding argument needs $t>0$. At the critical width $m=\fl{nL}+1$ the distance of the first excluded diagonal from the boundary may be very small. The next step counts empty positions on the inner diagonals as well.
+\lemmas{concentration, transfer, forward, backward, equivalence}
+\record{The two limits}{5}
+\newpage
+\topline{06 \enspace STABILITY}{A finite estimate at the critical width}
+Take $m=\fl{nL}+1$ and an integer $0\le b\le .4n$. Set $w=b/n$ and $\lambda=1.46-1.26w\ge .95$. We will use the following lower bound on the inner diagonal prices.
+\[
+          P(s)/T\ge\lambda\,\min\{w,(s-p)_+\}\qquad (0\le s\le1).   \tag{8}
+\]
+For $p\le s\le d$, $P(s)\ge P_L(s)$ and $P_L$ is increasing up to $d$. Use $2(\ell-p)\ge1.166$ and $\lambda T\le1.166-w$. For $s\ge d$ we have $P(s)\ge P_0(d)>.34$, while $(1.166-w)w\le .3064$. The case $s\le p$ follows by nonnegativity.
+
+\centerline{\includegraphics[width=.81\linewidth]{Bands.pdf}}
+
+\head{Counting inside and outside}
+Write $I_a(z)={\bf1}_{|z|<a}$ for a signed diagonal index $z=A$ or $B$. To its normalized price add
+\[
+              \frac{\lambda}{n}\sum_{j=1}^b
+                     \big(I_{m+j}(z)-I_m(z)-I_{m-j}(z)\big).
+\]
+Inside $|z|<m$ the sum is $-\min(b,m-1-|z|)$, so (8) ensures nonnegativity. Outside it is $(b-(|z|-m))_+$. Together with (4) this gives at least $\lambda b/n$ extra on an outside coordinate, cancelling any loss on the other coordinate. The new total at a point is therefore at least $1$ except inside both cuts, where it is at least $1-2\lambda b/n$.
+
+For one family the number of levels with $|z|<a$ lies between $a-1$ and $a$ for $0\le a\le n$, by parity. The upper bound holds also for $a>n$. Each summand thus totals at most $-m+2j+2$. Twice the sum of all prices changes by at most $4\lambda b(-m+b+3)/n$.
+
+\head{Optimizing the width}
+If $C$ bounds $N_m(S)$ for a maximizing set, comparison with the new total gives
+\[
+ D(n)+\frac{\lambda}{n}\,2b(2m-C-6-2b)\le B_n .
+\]
+For integral $C\ge0$, choose $b=\fl{(2m-C-4)_+/4}\le.4n$. Completing the square gives $2b(2m-C-6-2b)\ge\max(0,(2m-C-6)_+^2/4-1)$. Consequently
+\[
+ \boxed{\displaystyle .2375\,(2m-C-6)_+^2\le n(\alpha n-D(n))+2.65.}     \tag{9}
+\]
+Both $C=C(m,n+1)$ and $C=F(m)$ are allowed by (1).
+\lemmas{price\_lower, adjusted\_nn, two\_sides, critical, stability, square\_stability}
+\record{A bound on missing row slots}{6}
+\newpage
+\topline{07 \enspace NEARBY WIDTHS}{If the ordinary problem has a gap}
+The estimate improves when bounds are available at several widths. Retain $m,b,w,\lambda$ from page 6. Let $H(a)$ be any upper bound for $C(a,n+1)$, for example $F(a)$. Then
+\[
+ D(n)+\frac{\lambda}{n}
+ \left[2b(2m-b-3)-\sum_{j=1}^{b}\big(H(m+j)+H(m-j)\big)\right]\le B_n. \tag{10}
+\]
+Here $m-b\ge0$ automatically. The pairing of widths avoids using the same central estimate at every distance from the boundary.
+
+\head{Proof}
+This time subtract just $(\lambda/n)\sum_{j=1}^b I_{m-j}(z)$ from each diagonal price. By (8) all prices remain nonnegative. Since there are at least $m-j-1$ levels in the corresponding interval in each family, the budget falls by at least
+\[
+             \frac{4\lambda}n\sum_{j=1}^b(m-j-1)
+                      =\frac{\lambda}n\,2b(2m-b-3).
+\]
+For either signed diagonal index $z$, (4) supplies an extra amount at least
+\[
+              \frac{\lambda}{n}\sum_{j=1}^b(1-I_{m+j}(z)),
+\]
+because the count is at most $(|z|-m)_+$. Combine the two extra amounts with the two subtractions. For any width $a$ use the elementary inequality
+\[
+       I_a(A)+I_a(B)\le1+I_a(A)I_a(B).
+\]
+The resulting cost at a point is at least $1$ minus $\lambda/n$ times the number of widths $m\pm j$, $1\le j\le b$, for which both coordinates are inside. Summing over a maximizing set and applying (1) to each width proves (10).
+
+\head{An explicit conditional consequence}
+Suppose $F(a)\le(2-\eta)a$ for all sufficiently large $a$, where $0<\eta\le1$. Take $t=\eta\alpha/4$ and $b=\fl{tn}$. All the widths in (10) tend to infinity and each pair contributes at most $(2-\eta)2m$. After dividing by $n$ and passing to the upper limit,
+\[
+ \boxed{\displaystyle
+      \limsup_{n\to\infty}\frac{D(n)}n
+              \le\alpha-2(1.46-1.26t)t^2.}                        \tag{11}
+\]
+Indeed the limiting deduction is $2(1.46-1.26t)t(\eta L-t)$, and $\eta L=2t$.
+
+For example, an eventual bound $F(a)\le1.99a$ would imply an upper limit less than $1.576779$ here. The premise in this example is hypothetical. Even a failure of $F(a)/a\to2$ confined to a subsequence would rule out Conjecture 2 by page 5.
+\lemmas{across\_scales, band\_bound, quadratic\_gap}
+\record{Conditional transfer of an ordinary-square gap}{7}
+\newpage
+\topline{08 \enspace ROUNDING}{Subsequences and an obstruction to perfect filling}
+There is a finite comparison at the actual cutoff $k=\fl{2m/\alpha}$. For $m=\fl{nL}+1$ we have $k\ge n$. The only possible violation of the cutoff $n$ on page 2 is in the first coordinate formula when $x=n-1$. This single column contains at most two selected points. Consequently $N_m(S)\le O(m)+2$, and (9) yields
+\[
+            .2375\,(2m-O(m)-8)_+^2\le n(\alpha n-D(n))+2.65.       \tag{12}
+\]
+
+\head{Reaching the bound infinitely often}
+In the reverse map the actual side required when the colour is free is
+\[
+            R_m=2\fl{m/\alpha}+1,\qquad O(m)\le D(R_m).
+\]
+Thus along any sequence with $O(m)/m\to2$, the ratio $D(R_m)/R_m$ tends to $\alpha$ by (3). In the other direction (12) works along any sequence with $D(n)/n\to\alpha$, since $m/n\to L$. We conclude
+\[
+       \limsup_{n\to\infty}D(n)/n=\alpha
+          \quad\Longleftrightarrow\quad
+       \limsup_{m\to\infty}O(m)/m=2 .
+\]
+
+\head{A warning for a construction}
+For the fractional part $\theta_m=m/\alpha-\fl{m/\alpha}$ we have
+\[
+ O(m)\le 2m+\alpha(1-2\theta_m)+17/(10R_m).
+\]
+In particular
+\[
+         \theta_m>\frac12+\frac{17}{20\alpha R_m}
+                   \quad\Longrightarrow\quad O(m)<2m.                \tag{13}
+\]
+For example $m=17$ has $\theta_m>.78$ and $R_m=21$, so at most $33$ of the $34$ slots can be filled. These bounded losses are compatible with an asymptotic density of $2$. A construction may allow $o(m)$ empty positions.
+
+\head{Sources and verification}
+The question and the finite boards follow \href{\pre}{Thomas Prellberg, arXiv:2605.09215v2, p.~9}. The underlying prices, algebraic parameters and midpoint estimate are in the \href{\base/lean}{pinned Lean development}, especially \tx{Dual}, \tx{Cover}, \tx{Costs}, \tx{Optimum} and \tx{FiniteRate}. The accompanying modules in the \tx{CheckSquare} namespace prove the comparisons for finite legal sets and the limiting statements. The exposition, illustrations and decimal examples are separate from the proof terms.
+
+OpenAI Codex developed the arguments, formalizations and this note under user direction. Kernel replay checks the formal statements. Their correspondence with the intended problem is open to independent scrutiny. Conjecture 2 itself remains unresolved here.
+\lemmas{matched, inverse, misses, subsequence}
+\record{Scope of the result}{8}
+\end{document}

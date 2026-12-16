@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Sixteen polygons for the checkerboard problem},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.4pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} CHECKERBOARD\enspace /\enspace #1}\hfill{\footnotesize\sffamily 16 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+\newcommand{\linkbase}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps}
+\newcommand{\base}{\linkbase/tree/159b55602eab75e31294a6e272cabe76f66fda0d/followup/checkerboard}
+\newcommand{\xb}{\linkbase/blob/159b55602eab75e31294a6e272cabe76f66fda0d/followup/checkerboard}
+\newcommand{\pre}{https://arxiv.org/pdf/2605.09215v2\#page=9}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\capt}[1]{\par{\small\color{Navy}#1}\par}
+\newcommand{\co}[1]{\textcolor{Teal}{#1}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\dz}{\xi}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.088}
+
+\newcommand{\OCT}{\mathcal O}
+\newcommand{\E}{\mathsf E}
+\newcommand{\N}{\mathsf N}
+\newcommand{\lp}[1]{\left(#1\right)_+}
+\newcommand{\crd}[1]{\lvert #1\rvert}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\gm}[1]{\textsf{\small\color{Teal}#1}}
+\newcommand{\lemmas}[1]{\par{\footnotesize\color{Navy}Lean\quad\textsf{#1}}\par}
+\newcommand{\record}[2]{\footline{#1}{#2\enspace of\enspace 7}}
+\newcommand{\tf}[1]{\textsf{\small #1}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\ax}{\mathsf X}
+\newcommand{\ay}{\mathsf Y}
+\newcommand{\g}{\gamma}
+\begin{document}
+
+\topline{01 \enspace RESULTS}{Sixteen polygons for the checkerboard problem}
+{\small\itshape OpenAI Codex, in a user-directed investigation. Research note for independent review.}
+
+Let $D(n)$ be the largest number of points of one colour on an $n\times n$ chessboard with no three on a line. Either colour may be chosen. \href{\pre}{Prellberg's Conjecture 2} asks whether $D(n)/n$ tends to $\alpha=1.576823396873808\ldots$, the middle root of
+\[
+                  401x^3-1744x^2+2240x-768=0.
+\]
+On a different board of side $m$, allow \emph{both} colours and keep only the cells whose centres lie in the fixed polygons below. Let $M(m)$ be the largest number of retained cells one can select with no three collinear in any direction.
+
+\begin{center}\includegraphics[width=.99\linewidth]{Atlas.pdf}\end{center}
+\capt{Left, the dotted corners mark the earlier octagon. Right, the tinted cells are available and the dots give a largest legal set on this restricted board. Page 4 proves optimality.}
+
+\head{Theorem 1. A smaller equivalent problem}
+For the regions specified on page 2,
+\[
+  \boxed{\displaystyle \lim_{n\to\infty}\frac{D(n)}n=\alpha
+     \quad\Longleftrightarrow\quad
+       \lim_{m\to\infty}\frac{M(m)}m=2.}
+\]
+This remains true with both limits replaced by upper limits. There is also a quantitative estimate for deleting the points outside the polygons.
+
+\head{Theorem 2. A finite obstruction}
+If $m\ge3$, any nonnegative real weights in these polygons with total at most two on each row, column and each diagonal of slopes $\pm1$ have total weight strictly below $2m$. In particular $M(m)\le 2m-1$.
+
+The two results are compatible. A loss of $o(m)$ slots would suffice for the conjecture. We have neither such a construction in all directions nor a proof of a linear loss.
+\record{Main statements}{1}
+\newpage
+\topline{02 \enspace GEOMETRY}{Which cells are available?}
+Write $L=\alpha/2$. For the unique positive root $\tau$ of $\tau^3+12\tau^2+24\tau-18=0$, define
+\[
+ L=\frac{792+252\tau+34\tau^2}{1203},\qquad
+ h=\frac{342-438\tau-40\tau^2}{1203},\qquad \g=\frac{h}{L}.
+\]
+The two expressions for $L$ agree by substitution. Here $L\simeq .788412$, $h\simeq .063505$ and $\g\simeq .080548$. Put
+\[
+ a=L/2-h,\quad b=L/2+h,\quad F=L-h/2,\quad E=L+h/2,\quad G=1-L+h.
+\]
+For $0\le i,j<m$ set
+\[
+ x=i-(m-1)/2,\quad y=j-(m-1)/2,\qquad (R,S)=\frac{\alpha}{m}(x,y).
+\]
+Write $r=\max(\abs R,\abs S)$, $s=\min(\abs R,\abs S)$. The set $\MM_m$ consists of all cells satisfying either of these tests.
+\[
+\begin{array}{rcl}
+\co{\mathrm A}&:& a\le s\le r\le b,\qquad F\le r+s\le E,\\[2pt]
+\co{\mathrm Q}&:& b\le r\le L,\quad 0\le s\le a,\quad G\le r-s\le F,\qquad
+     r+s\in[G,F]\cup[E,1].
+\end{array}
+\]
+All lie in the octagon $r+s\le1$. These inequalities are the equality conditions for the \href{\base/exact/room}{four-direction price cover}. In its folded coordinates substitute $(1-r,1-s)$ into the two conditions called \tx{middle} and \tx{outer}.
+
+\head{Area}
+There are four A hexagons, one per quadrant. In a square of side $2h$, remove two triangles of leg $3h/2$. Each remaining hexagon has area $A_0=7h^2/4$. For Q, first consider $r+s\le F$. Reflecting across the long axis joins two halves of an arm. The whole arm has section length $2\min(r-G,F-r)$ for $b\le r\le F$, giving
+\[
+                    B_0=(F-G)^2/2-(b-G)^2.
+\]
+For the portion $r+s\ge E$ put $r_0=(E+G)/2$, $u=a+G$, $v=1-a$. The section has lower end $E-r$ and upper end successively $r-G,a,1-r$, on intervals with endpoints $r_0,u,v,L$. Its area is
+\[
+ C_0=(u-r_0)^2+(v-u)\big(2(a-E)+u+v\big)/2+(L-v)(1-E).
+\]
+The full area fraction is $(4A_0+4B_0+8C_0)/\alpha^2=0.25431003250519\ldots$.
+The script \tx{shape.py} checks the break order and encloses this ratio by rational intervals. Since the boundaries contain finitely many segments, the number of available cells is the fraction times $m^2$, up to $O(m)$.
+\lemmas{Board.Profile.Locus, ContactBoard.atCell, ContactBoard.mask, ContactBoard.M}
+\record{The three colours in the diagram correspond to A, B and C}{2}
+\newpage
+\topline{03 \enspace STABILITY}{How many points can lie outside?}
+Use $B_n=\alpha n+17/(10n)$. For a legal single-colour set $P$ on the original board set
+\[
+ R'=(i+j+1-n)/n,\qquad S'=(i-j)/n .
+\]
+Write $K_s$ for the subset in the polygons, evaluated at $(R',S')$, after also removing points within $s\ge0$ of any of the following thresholds in the indicated absolute values.
+\[
+\begin{array}{ll}
+ |R'|,\ |S'| &: \ a,b,L,\\
+ |R'+S'|,\ |R'-S'| &: \ G,F,E .
+\end{array}
+\]
+We use two inputs proved in the companion note \emph{The clipped square} and the earlier \href{\base/exact/room/lean}{contact analysis}. The price at a site is at least one, and the total on $P$ is at most $B_n$. If the price is $1+\epsilon$, a folded contact lies at $\ell^1$ distance at most $1000\epsilon$. Indeed the distance estimate before normalization is $1200T\epsilon$ with $T<.797$.
+
+\head{A deletion bound}
+For one threshold in one absolute value, a strip of radius $t$ contains at most $2(2nt+1)$ signed levels since the mesh is at least $1/n$. Each level contains at most two points. The twelve choices thus cost at most $96nt+48$ points. An outside point farther than $w$ from all thresholds has price at least $1+w/1000$. Otherwise moving to a contact could cross none of the defining inequalities. The original and folded points already lie in the ambient diamond.
+
+Use $t=s+w$ and $Z=(|P|-|K_s|-96ns-48)_+$. If $Z>0$, at least $Z-96nw$ removed points pay the extra $w/1000$. Choosing $w=Z/(192n)$ gives
+\[
+                     Z^2\le384000\,n(B_n-|P|).                         \tag{1}
+\]
+In particular, at mass $(\alpha-o(1))n$ one may discard all these points for \emph{any} prescribed $s=o(1)$.
+
+\head{Return to the same $m$-board}
+Take a legal subset $T'$ of the unrestricted-colour octagon on page 2 and let $n=2\fl{m/\alpha}+1$. With $d=(n-1)/2$, map $(i,j)$ to $(i+j+1-m+d,i-j+d)$. This gives a legal single-colour set with $R'=2x/n,\ S'=2y/n$. Since $|Ln-m|\le1$, the two coordinates differ from $(R,S)$ by at most $1/m$ each. A retained site with $s=2/m$ in (1) stays in the polygons. Using $n\le2m$ and $B_n\le2m+4$ gives
+\[
+ \big(|T'|-|T'\cap\MM_m|-432\big)_+^2\le768000\,m(2m-|T'|+4).       \tag{2}
+\]
+The previous octagon equivalence reduces both limit statements to approaching two per row there. Inequality (2) transfers either assertion to $\MM_m$. Inclusion gives the converse.
+\lemmas{ContactBoard.discard, mask\_discard, polygon\_equivalence, polygon\_peaks}
+\record{Proof of Theorem 1}{3}
+\newpage
+\topline{04 \enspace PROJECTIONS}{The first obstruction is parity}
+Return to the coordinates $x,y$ in grid units on page 2. The signed diagonal numbers
+\[
+              \ax=x+y=i+j+1-m,\qquad \ay=x-y=i-j
+\]
+are integers. Their magnitudes in some order are $\abs x+\abs y$ and $\big|\abs x-\abs y\big|$.
+With $c=\g m/2$, call a coordinate magnitude \emph{inner} below $m/4-c$, \emph{outer} above $m/4+c$, and \emph{middle} between them. The endpoints are irrational, as proved on page 7.
+
+Both coordinates in A are middle. Every Q site has one inner and one outer coordinate. A middle coordinate can therefore occur only with another middle one. These facts use both strict separations at the cuts.
+
+\head{Odd $m$}
+If the total weight is $2m$, each of the $m$ rows and each of the $m$ columns carries exactly two. Give an inner level score $1$, a middle level $0$ and an outer level $-1$. At every site the scores of its two levels add to zero. The sum of level scores on one axis must vanish. For odd $m$ the centre contributes $1$ and all other levels occur in symmetric pairs. This is impossible. In fact the total mass is at most $2m-2$ in this case, since the two families together have missing mass twice the deficit and the total score to cancel has absolute value at least four.
+
+\head{A sharp even example}
+At $m=18$, the four A cells use columns $4,13$. On Q each of $|\ax|,|\ay|$ belongs to $\{4,5,6,7,8,10,11\}$. Exactly one is odd since $\ax+\ay=2i-17$. Hence the other 72 cells are covered by the twelve lines given by $\ax$ or $\ay$ equal to $\pm5,\pm7,\pm11$.
+\begin{center}\includegraphics[width=.92\linewidth]{Fourteen.pdf}\end{center}
+\capt{Each of these 14 lines holds at most two. The dots give 28 legal sites. The file \tx{eighteen.txt} contains their coordinates. Run \tx{python mask.py --example} to check the cover and every determinant.}
+
+The octagon itself admits 35 sites at $m=18$ as shown in the companion note. The asymptotic equivalence can coexist with a sizeable difference at a given width.
+\lemmas{NoFill.site\_of, sign\_sum, odd\_impossible}
+\record{The exact example is a separate finite check}{4}
+\newpage
+\topline{05 \enspace EVEN SIDES}{Fill the central interval artificially}
+Assume full weight $2m$ and $m=2B$, $B\ge2$. Now $c=\g B$. The positive coordinate magnitudes are $i+1/2$, $0\le i<B$. Write $a_0$ for the number of inner positive magnitudes and $k$ for the number of middle ones. Reflection about $B/2$ exchanges the inner and outer lists. Since $\g<1/10$, the first magnitude $1/2$ is inner. Thus
+\[
+      a_0\ge1,\qquad B=k+2a_0,\qquad
+      \text{mass in A}=4k,\qquad \text{mass in Q}=8a_0 .
+\]
+
+\head{Two integer intervals}
+In units of $\ax,\ay$ let
+\[
+ I=[B-c/2,B+c/2]\cap\ZZ,\qquad
+ J=[mG/\alpha,m/\alpha]\cap\ZZ,\qquad e=|I|=2\fl{c/2}+1.
+\]
+Here $I\subset J$, the real interval defining $J$ has length $B-c$, and $c>e-1$. Every site in A uses at least one level in $I$ among $|\ax|,|\ay|$. At each positive level the two signs and the two projections permit at most eight units in total. Hence $4k\le8e$. For Q, both magnitudes belong to $J\setminus I$ by the inequalities on page 2. Irrational endpoints rule out equality at the two central cuts.
+
+\head{A one-dimensional distribution}
+Set $q_j=1$ on $I$. At other $j\in J$ let $8q_j$ be the total Q weight at $|\ax|=j$ plus that at $|\ay|=j$. Thus $0\le q_j\le1$. This fills the removed interval without assuming that the real A mass uses all its capacity. Its mass $W$, first moment $C$ and second moment $D_2$ obey
+\[
+\begin{aligned}
+ W&=\sum q_j=2a_0+e=B-k+e,\\
+ C&=\sum j q_j=2a_0B-a_0^2+Be,\\
+ 12D_2&=12\sum j^2q_j\\
+   &=e(12B^2+e^2-1)+2B(4B^2-1)-2k(3B^2+k^2-1).
+\end{aligned}                                                    \tag{3}
+\]
+
+\head{Why both moments are fixed}
+On Q, $|\ax|+|\ay|=2\max(|x|,|y|)$ counts twice the unique outer magnitude. Its contribution to $C$ is twice the sum of the $a_0$ outer positive magnitudes because both signs of each level in both coordinates carry two. Also $\ax^2+\ay^2=2(x^2+y^2)$, giving twice the sum of squares of the positive nonmiddle magnitudes for the Q contribution to $D_2$. Subtract the $k$ middle values centred at $B/2$ from the full list. The added block $I$ has centre $B$. A block of $d$ consecutive values centred at $t$ has second moment $d(t^2+(d^2-1)/12)$.
+\lemmas{NoFill.Full.bound\_k, aug\_sum, Full.first\_sum, Full.second\_sum}
+\record{The first absolute moment supplies the extra equation}{5}
+\newpage
+\topline{06 \enspace DISCRETE VARIANCE}{Why the only possible weights would be rigid}
+Since $W\le|J|\le B-c+1<B-e+2$ and $k\le2e$, the integer $\delta=2e-k$ is either zero or one. Write $\beta=B+\delta=W+e$. In particular $W$ is odd, $W\ge3$, and $W>e$.
+
+\head{Variance on a lattice}
+For mass $W$ at capacity one on integer levels,
+\[
+                    W D_2\ge C^2+\frac{W^2(W^2-1)}{12}.             \tag{4}
+\]
+To see this, take $\mu=C/W$ and the $W$ consecutive integers starting at $\lceil\mu-W/2\rceil$. The function $(j-\mu)^2-W^2/4$ is nonpositive on this block and nonnegative elsewhere. Its sum against $q$ is at least its sum against unit weights on the block. The constant terms cancel. The block's sum of squared distances from $\mu$ is at least its sum about its own centre, which is $W(W^2-1)/12$. This gives (4).
+
+\head{The cubic appears}
+Define
+\[
+\begin{aligned}
+ H&=-\beta^3+14\beta^2 e-20\beta e^2+4e^3+4(\beta-e)\\
+  &=-W^3+11W^2e+5We^2-3e^3+4W .
+\end{aligned}
+\]
+Substituting (3), using $k=2e-\delta$ and $\delta^2=\delta$, gives the two identities
+\[
+\begin{aligned}
+ 48\big(C^2+W^2(W^2-1)/12-WD_2\big)&=2a_0 H,\\
+ 4C&=3\beta^2-4e^2-4\delta W .
+\end{aligned}                                                     \tag{5}
+\]
+It follows that $H\le0$. Let $P(t)=-1+14t-20t^2+4t^3$. As verified on page 7, $P(\g)=0$. For $x=e/\beta\in(0,1/2)$,
+\[
+ P(x)-P(\g)=(x-\g)\big(14-20(x+\g)+4(x^2+x\g+\g^2)\big).
+\]
+The second factor is positive since $\g<1/10$. Since $H=\beta^3P(x)+4W$, we get $x<\g$. Consequently
+\[
+               W=\beta-e>\beta(1-\g)\ge B-c.                     \tag{6}
+\]
+
+\head{No free choice remains}
+The interval defining $J$ is shorter than $W$. It contains at most $W$ integers. The total $W$ at capacity one forces exactly $W$ consecutive unit weights. Since $W$ is odd their centre $z$ is integral, $C=Wz$, and there is equality in (4). In particular $H=0$.
+\lemmas{NoFill.variance, rigid, factor, short\_band}
+\record{From a convex inequality to consecutive integer levels}{6}
+\newpage
+\topline{07 \enspace ARITHMETIC}{The last divisibility test}
+Using $\beta=W+e$ and $C=Wz$ in the second identity in (5) gives
+\[
+       e^2=W(3W+6e-4\delta-4z)=Wb_0,\qquad b_0\in\ZZ.
+\]
+Substitute this into $H=0$ and divide by $W$. The result is
+\[
+             4=W(W-11e-5b_0)+3eb_0 .
+\]
+Squaring modulo $W$ gives $16\equiv9e^2 b_0^2\equiv0\pmod W$. No odd integer $W\ge3$ divides $16$. This proves Theorem 2. The exception $m=2$ is genuine. All four sites lie in A and the set of all four has no collinear triple.
+
+\head{The parameter}
+Write $p=1-L$. Direct expansion of the formulas on page 2 gives
+\[
+ L^3P(h/L)=
+ -\frac{8(211\tau^3+3480\tau^2+12798\tau+4698)}{1203^2}
+    (\tau^3+12\tau^2+24\tau-18).
+\]
+The isolating interval $.576092348505451847<\tau<.576092348505451848$ implies $0<\g<1/10$. To see irrationality, write a hypothetical rational root of $P$ as $a'/b'$ in lowest terms. The reduced cubic modulo five has no root, by checking the five residues. Thus $5\mid b'$, which forces $5\mid a'$ by the leading coefficient $4$. This also shows why none of the half-integer or integer tests at the central cuts can meet an endpoint.
+
+\head{Checking the statements}
+The Lean files give direct finite definitions using the cell centres, a determinant test on arbitrary triples, and real finite sums of weights. The main entry points are
+\begin{center}\small\begin{tabular}{@{}ll@{}}
+ \tx{ContactPolygons.lean} & \tx{ContactBoard.polygons}\\
+ \tx{NoFill.lean} & \tx{NoFill.fractional\_strict},\quad\tx{NoFill.mask\_strict}.
+\end{tabular}\end{center}
+The supplied script builds 101 local modules and replays their safe declarations in a fresh Lean environment. The recorded run checked 1,826 declarations and inspected the axiom sets of 22 target theorems. The replay uses the same Lean kernel. The area evaluation, the 18-board example and the strengthened odd-side estimate on page 4 are separate calculations.
+
+\head{Scope}
+The result addresses one route to \href{\pre}{Conjecture 2}. Exact filling on this smaller region fails, even with fractional weights. Its asymptotic status under the all-direction rule is still open. A construction losing a sublinear number of slots would settle the conjecture.
+\record{Research draft, prepared for review}{7}
+\end{document}

@@ -2,6 +2,8 @@
 
 **Research draft, 13 December 2026.** Prepared by OpenAI Codex in a user-directed research session. The proofs are proposed for independent scrutiny. No priority or peer review is claimed.
 
+**16 December.** [Two equivalent boards for Conjecture 2](octagon/README.md) · [16 polygons and the obstruction to exact filling](octagon/Polygons.pdf) · [中文说明](octagon/zh.md). The required asymptotic construction with all directions remains open.
+
 [中文证明](proof-zh.md) · [Numerical certificates](certificate.md) · [All slopes and fixed finite lists](all.md)
 
 **Update, 14 December.** See the [Lean proof of Prellberg’s Conjecture 1, from the finite LP through all three limits](lean/README.md), the [direct transfer via prices](lean/bridge.md), the [all-slope witness](wide/README.md), and [higher line capacities for actual points](wide/integer.md). The new witness gives $\lambda_\infty=\lambda=\alpha$ and $P(n,\varepsilon)=\alpha n+O(1)$. A further [bounded construction](wide/solid.md) leads to $P(n,\varepsilon)=\alpha n+O(1/n)$ in the [refined paper argument](wide/finite-rate.md). The one-sided estimate $L\le n\alpha+17/(10n)$ is also [formalized](lean/FiniteRate.lean). The older numerical bounds below remain useful independent checks.
