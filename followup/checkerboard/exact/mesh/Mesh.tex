@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={When do uniform triangles suffice? Two grid thresholds for the checkerboard LP},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{{\footnotesize\sffamily\bfseries\color{Teal} CHECKERBOARD LP\enspace /\enspace #1}\hfill{\footnotesize\sffamily 16 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Computer-assisted proof for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Un}{\operatorname{Unif}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\tx}[1]{\texttt{#1}}
+\newcommand{\linkbase}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps}
+\begin{document}
+
+\topline{01 \enspace TWO THRESHOLDS}{When do uniform triangles suffice?}
+The \href{\linkbase/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/exact}{original primal certificate} used 120 terms on 107 triangles, chosen by a search on a grid of fifths. Why fifths? Why allow the density to vary? We answer both questions for the original search space. The choice of the individual 120 terms remains a computational one.
+
+\head{The projection problem}
+Let $w\in(4,5)$ solve $w^3-24w+14=0$. Put
+\[
+ b=(w-4)/6,\qquad a=2b^2+3b+1/3,\qquad q=2+2b-a .
+\]
+Write $\Lx[I]$ for length on $I$. We seek a probability on the unit square with
+\begin{align*}
+ F=\law(T)=\Lx[0,1],&\qquad G=\law(V)=\Lx[0,1],\\
+ H=\law(T+V)+\law(T-V)&=\Lx[-a,-b]+\Lx[b,q]. \tag{1}
+\end{align*}
+These are the remaining requirements in the quadratic part of \href{https://arxiv.org/pdf/2605.09215v2#page=10}{Prellberg's folded dual}. Since $T+V\ge0$, the two relevant polygons in the square have $b\le T+V\le q$ and, respectively, \textcolor{Teal}{$-a\le T-V\le-b$} or \textcolor{Rust}{$b\le T-V\le q$}.
+
+\head{Exactly which triangles?}
+For $n\ge1$ draw $T=i/n$ and $V=i/n$ for $0\le i\le n$. In each polygon take all intersections of two nonparallel grid or boundary lines inside or on that polygon. Use any noncollinear triple in the same polygon. Overlap and crossing grid cells are allowed. Here $n$ measures grid resolution, independently of checkerboard size.
+
+\medskip
+\centerline{\includegraphics[width=\linewidth]{grids.pdf}}
+{\small The axes are $T$ to the right and $V$ upwards. Crosses are forced deletions. The right panel shows only the vertices used in our sixths construction. The dashed grid lines can be left out.}
+
+\head{Theorem}
+A nonnegative mixture with an affine density on each triangle solves (1) exactly when $n\ge5$. A mixture of uniform area probabilities solves it exactly when $n\ge6$. In the second case at most \textbf{50 triangles} suffice, using just four interior cuts per axis.
+
+On fifths the affine solution has considerable freedom. Of the 12,120 marked terms, 3,888 can never occur. All 8,232 others can have positive mass simultaneously. Only about $2.766\%$ of the mass needs the additional freedom of marked terms. Pages 3--5 give the sharp interpretation and both matching bounds.
+
+\head{Scope}
+This is a statement about representations of (1). The \href{\linkbase/blob/3d7856e581478c4f4489dcb8ce41d274a7ce1129/followup/checkerboard/exact/projections.md}{companion construction} uses 21 segments if one allows singular measures. These results leave the integer all-slopes question open.
+\footline{The statement}{1}
+
+\newpage
+\topline{02 \enspace GEOMETRY}{From dual contact to a finite test}
+For the folded cover write $z=1-y$. Integration of the nonnegative slacks shows that a matching measure must live where $P(x)+P(z)+Q(x+y)+Q(x-y)=1$, and must saturate the positively priced intervals.
+
+\head{Why two parts appear}
+On the linear piece the slopes cancel through $x-y=x+z-1$. The projection $x+y$ has zero price there. The interval to be filled by $x,z$ together is twice as long as the one for $x-y$. After centering and rescaling, take two uniforms on $[-1,1]$ whose sum is uniform on $[-1/2,1/2]$. Project the same uniform point of the unit sphere in $\mathbb R^3$ onto unit vectors $u,v$ with $u\cdot v=-7/8$. A spherical zone has area proportional to its height, and $\|u+v\|=1/2$.
+
+On the quadratic pieces, $(x+y)^2+(x-y)^2=2(x^2+y^2)$ supplies the cancellation. Rescaling the remaining strips gives (1). We can now choose building blocks by the shapes of their projections. The dual alone leaves that choice open. The \href{\linkbase/blob/3d7856e581478c4f4489dcb8ce41d274a7ce1129/followup/checkerboard/exact/Projections.pdf}{scaling calculation} also checks that the spare projection stays within budget.
+
+\centerline{\includegraphics[width=\linewidth]{profiles.pdf}}
+{\small Projected densities. The triangle has projected vertices $0,1/3,1$. Marking the first one weights points near that vertex more heavily.}
+
+\head{A single recipe}
+On a triangle with vertices $p_i$ let $\beta_i$ be the barycentric coordinates. Each $3\beta_i$ integrates to one against uniform area probability. Call this a mark at $p_i$. Every nonnegative affine density is a nonnegative combination of the three marks, since its values at the vertices determine it. Their equal average gives the uniform triangle.
+
+For a projection with sorted vertex values $l\le m\le r$, $l<r$, the uniform density on $l<s<m$ is $2u/(r-l)$ where $u=(s-l)/(m-l)$. The sublevel area fraction there is $(s-l)^2/((m-l)(r-l))$. To mark a vertex, average $3\beta_i$ on the slice. With $v=(s-l)/(r-l)$ this multiplies the uniform density by
+\[
+ \tfrac32(2-u-v),\qquad \tfrac32 u,\qquad \tfrac32 v
+\]
+for a mark at $l,m,r$ respectively. Reflect for $m<s<r$. An empty span contributes nothing. A repeated endpoint may produce a jump.
+
+\head{A test at the knots}
+A segment with nonconstant projection gives a step density. Uniform triangles give piecewise affine densities and marked triangles give piecewise quadratics. In each case record the jumps of the density and its successive ordinary derivatives up to its degree, using the polynomials on the two sides. Matching these finitely many jumps is sufficient. The difference starts at zero to the left, and matching every derivative propagates the zero polynomial across every knot.
+
+This gives a way to test and construct supports. In particular it can decide whether a given finite family works by a nonnegative linear system. It does not predict a preferred basis.
+\footline{Projection densities}{2}
+
+\newpage
+\topline{03 \enspace OBSTRUCTIONS}{A knot with only one side}
+\head{Deletion rule}
+Consider the surviving points of one polygon. Take a maximum or minimum level $s$ of $T$ or $V$ strictly inside $(0,1)$ which is absent from the other polygon's surviving point set in that coordinate. Delete all points at that level in the first polygon.
+
+Indeed, triangles incident with this level in that polygon project to one side. Every other term has a single polynomial density in a neighborhood of $s$, as does the target. The sum of the incident densities must therefore agree almost everywhere with one polynomial there. It vanishes on one side and hence on both. This is impossible for even one positive incident term. Each nonzero nonnegative affine density is positive in the interior of its triangle, so its projection gives positive mass arbitrarily near either endpoint. The rule can be repeated.
+\[
+\begin{array}{c|rr|r|rr|r}
+&\multicolumn{3}{c|}{\text{initial}}&\multicolumn{3}{c}{\text{after deletions}}\\
+ n&\#P_-&\#P_+&\text{marks}&\#P_-&\#P_+&\text{marks}\\\hline
+ 3&14&13&1782&12&11&1101\\
+ 4&18&17&4137&14&13&1842\\
+ 5&25&24&12120&22&21&8232
+\end{array}
+\]
+Here $P_\pm$ are the two finite point sets. For fifths the first round removes $(0,b)$ and $((q-b)/2,(q+b)/2)$ and their reflections in $T=V$. The second removes $(4/5-b,4/5)$ and its reflection. For quarters the final maximum of $T+V$ is $3/2<q$, while $T-V\le1$. Thus part of the upper band cannot be reached. The grids of orders one and two are contained in the grid of quarters.
+
+\head{A price for thirds}
+For each row below add $c\,J((j/30,\infty))$ for each pair $(j,c)$, with $J$ the indicated projection. The two diagonal projections receive the same price.
+\[
+\begin{array}{c|l}
+ F &(9,5),\ (20,-16)\\
+ G &(2,5),\ (9,4),\ (10,17)\\
+ H &(-19,-4),\ (-3,16),\ (13,27),\ (16,-9),\ (34,-6)
+\end{array}
+\]
+The target price and the least price among the 1,101 remaining marks are respectively
+\[
+ \frac{999+40w-20w^2}{15}
+ \quad\text{and}\quad
+ \frac{272167802+114269w+204353w^2}{5440500}.
+\]
+The second exceeds the first by more than $1/40$. Every convex combination inherits this separation. The check in \tx{catalogue.py} enumerates triples and the three choices of mark. It evaluates all 16,515 tails twice, in $\QQ(w)$.
+
+For the first evaluation, split the tail at the knots. On each open span the average density is $(2f_{1/4}-f_{1/2}+2f_{3/4})/3$, by integration of quadratics. For the second, write $[f]_u=f(u+)-f(u-)$ and similarly for derivatives. Reconstruct from the right where $f$ vanishes, and integrate. For $v=u-s$ the tail at $s$ is
+\[
+ \sum_{u>s}\big(-v[f]_u+\tfrac12v^2[f']_u-\tfrac16v^3[f'']_u\big).
+\]
+The second evaluation obtains the jumps independently from the four factors on page 4.
+\footline{Excluding all smaller grids}{3}
+
+\newpage
+\topline{04 \enspace THE ORIGINAL SUPPORT}{Why the 120 terms work together}
+\head{An encoding of the jumps}
+For a marked triangle take the three projected vertices with the marked one listed twice, giving four values $x_i$. If $f$ is the projected density, then for $z$ above its support
+\[
+ \int\frac{f(t)}{(z-t)^4}\,dt=\prod_{i=1}^4(z-x_i)^{-1}. \tag{2}
+\]
+Indeed the barycentric distribution has parameters $(2,1,1)$ with the mark first. Direct simplex integration gives
+$\mathbb E[\beta_1^i\beta_2^j\beta_3^k]=6(i+1)!\,j!\,k!/(i+j+k+3)!$.
+Expanding at infinity gives the product. Integrating by parts on the polynomial spans identifies the coefficients of $(z-u)^{-1},(z-u)^{-2},(z-u)^{-3}$ as
+\[
+ -[f'']_u/6,\qquad [f']_u/6,\qquad -[f]_u/3.
+\]
+A uniform triangle instead has three factors, kernel $(z-t)^{-3}$ and coefficients $[f']_u/2,-[f]_u/2$. This follows in the same way from barycentric parameters $(1,1,1)$. Thus equality of rational functions is an exact test, including when two vertices project to one level.
+
+\head{How much room is there?}
+Fix knots and take at each knot the largest multiplicity in any single term. On a component with total multiplicity $M$, the allowed partial fractions that are $O(z^{-4})$ have dimension $M-3$. Indeed the common denominator has degree $M$ and the numerator degree at most $M-4$. Equivalently, the first three coefficients at infinity must vanish. Split $H$ into its disjoint negative and positive components.
+\[
+\begin{array}{l|rrrr|r}
+ &F&G&H_-&H_+&\text{sum}\\\hline
+ \text{original list}&31&33&15&45&124\\
+ \text{all surviving marks on fifths}&35&35&16&48&134
+\end{array}
+\]
+Writing $J_i=\int t^i\,dJ(t)$, a signed combination must satisfy
+\[
+ G_0=F_0,\quad H_0=2F_0,\quad H_1=2F_1,\quad H_2=2F_2+2G_2 . \tag{3}
+\]
+They follow by expansion. The four relations are independent in both ambient spaces. Each interval allows any quadratic density, since its endpoints allow poles through order three. The first three moments of such densities vary freely by positive definiteness of their Gram matrix. Vary $H_+$ first, then vary $G_0$. This leaves dimensions $120$ and $130$.
+
+\head{A basis in the smaller space}
+The \href{\linkbase/tree/dd1b18471ed423580363250622fd1918ca05fd75/followup/checkerboard/exact/rank}{rank certificate} uses the moments of $F$ of orders $0$ through $30$, of $G$ of orders $1$ through $32$, and of $H$ of orders $3$ through $59$. Use the complete homogeneous polynomial of each order in the four projected knots scaled by 90, adding both lists for $H$. This just scales each moment by $90^k\binom{k+3}{3}$ at order $k$. The determinant is $5732$ modulo $10007$ at $w=182$. These scaled entries lie in $\mathbb Z[w]$. The cubic is Eisenstein at 2 and vanishes at 182 modulo $10007$, so real vanishing would imply modular vanishing. The original 120 columns are independent and hence a basis in their prescribed space. The supplied weights are strictly positive and solve (1). Deleting a column makes equality impossible even with signed reweighting.
+
+This is a property of that list. On the full fifths grid there is an $8{,}102$-dimensional family of solutions, as we show next.
+\footline{A posteriori sufficiency and uniqueness}{4}
+
+\newpage
+\topline{05 \enspace NONUNIQUENESS}{How much freedom is there on fifths?}
+Let $A_i$ denote the 8,232 surviving marked profiles, $U_j$ the 2,744 uniform triangle profiles, and $d$ the target in (1). A profile includes all three measures. Use the partial fraction coordinates of page 4, with a unit mass coordinate adjoined to each column and to $d$.
+
+\head{All surviving marks can occur together}
+Let $\bar A$ be their equal average. Define $\rho$ as the maximum in
+\[
+ \text{maximize }s,\qquad \sum x_i A_i+s\bar A=d,\qquad x_i,s\ge0 .
+\]
+The mass equation reads $\sum x_i+s=1$. An exact primal and dual calculation gives
+\[
+ \textcolor{Teal}{0.0753151862701<\rho<0.0753151862702}.
+\]
+Thus \emph{each} surviving mark can have weight at least $\rho/8232$ in one common representation. The attaining solution uses the common component plus 129 individual marks. The 130 corresponding columns are independent by the elimination below. Since $\bar A$ is in the span of the 8,232 surviving columns, the rank of the dictionary is 130 by page 4. An affine fiber of dimension $8232-130=8102$ therefore meets the strictly positive orthant. In particular the original 120 give a vertex of this polytope. Any convex decomposition would have to stay on their support, where the weights are unique.
+
+\head{How much nonuniform mass is essential?}
+Allow both kinds of term. The minimum $\delta$ in
+\[
+ \text{minimize }\sum x_i,\qquad \sum x_i A_i+\sum y_j U_j=d,\qquad x_i,y_j\ge0
+\]
+satisfies
+\[
+ \textcolor{Teal}{0.0276596653681<\delta<0.0276596653682}.
+\]
+An attaining solution uses 58 marked and 66 uniform terms. This measures the cost of the marked component in this dictionary. In particular $\delta>0$ rules out the uniform fifths grid. A shorter independent obstruction in \tx{uniform5.py} puts integer prices on 112 one-sided limits inside knot spans. The target costs 551 while each uniform triangle costs more than 581. For these affine densities the limits are given directly by page 2.
+
+\head{How to verify both optima}
+For the first problem minimize $-s$. Write the two problems as $\min c^\top x$ with $Mx=d$, $x\ge0$. Each line of \tx{optima.dat} selects 130 columns $I$. Keep the mass row. In $F,G$ omit all poles at zero and the highest order at one. In $H$ omit all poles at $-a,b,q$. The retained rows $R$ give a square matrix $B=M_{R,I}$. Solve over $\QQ(w)$ for
+\[
+ Bx_I=d_R,\qquad B^\top p_R=c_I ,
+\]
+setting other entries to zero. Check $x\ge0$, \emph{all} rows of $Mx=d$, \emph{all} inequalities $M^\top p\le c$, and $c^\top x=p^\top d$. Weak duality proves attainment and optimality. This also defines both numbers exactly.
+
+The script \tx{extrema.py} checks the jumps by quadratic interpolation and again by (2), then tests 8,233 and 10,976 prices respectively. The bases were suggested by numerical searches. Neither rounded weights nor LP tolerances enter these tests.
+\footline{Two sharp optimization problems}{5}
+
+\newpage
+\topline{06 \enspace CONSTRUCTION}{A uniform solution for every finer grid}
+Use the same six lines in each coordinate, at $0,u,v,1-v,1-u,1$. The four moving lists below use $(u,v)=(h,2h)$. At each reference value, form the two point sets and apply the deletion rule of page 3. Sort the remaining points lexicographically within each set and concatenate the negative set before the positive one. The triples in \tx{grids.dat} are zero-based indices into this list.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lrrr}
+\hline
+Closed range of $h$ & Reference $h$ & Triangles & Panels\\
+\hline
+$[2/13,4/25]$ & $1590/10000$ & 50&14\\
+$[4/25,7/43]$ & $1610/10000$ & 50&8\\
+$[7/43,1/6]$ & $1662/10000$ & 47&12\\
+$[10/59,7/41]$ & $1703/10000$ & 50&3\\
+\hline
+\end{tabular}
+\end{center}
+
+Move each point with the two lines defining it. These intersections depend affinely on $h$. Keep the reference labels throughout, even when the ordering of some coordinates changes. Testing all half-plane inequalities at both endpoints proves containment throughout the range. Twice the oriented area of a triangle is a quadratic $A$. For endpoint values $L,R$ and midpoint value $M$, the Bernstein coefficients are $L,\,2M-(L+R)/2,\,R$. The program checks a common strict sign, so the triangle stays nondegenerate.
+
+\head{How to select a list}
+Write $n=6k+j$ with $0\le j<6$. Try $h=k/n$ in $[2/13,1/6]$. This works whenever $k\ge2j$, hence for all $n\ge60$. Otherwise try $h=(k+1)/n$ in $[10/59,7/41]$. For each of the remaining cases $6\le n<60$ a divisor $d$ occurs in the next table. Use $u=i/d$, $v=r/d$. The $d$-grid is contained in the $n$-grid. Checking these 54 integers finishes the selection.
+\[
+\begin{array}{c|rrrrrrrrr}
+ d &7&8&9&10&11&15&17&23&29\\\hline
+ i &1&1&1&2&2&2&3&4&5\\
+ r &2&3&3&3&4&5&6&8&10\\
+ \text{triangles} &43&44&44&45&49&40&49&45&45
+\end{array}
+\]
+
+\head{Example}
+For $n=37$, take $h=6/37$. Use the second moving list with cuts $6,12,25,31$ in units of $1/37$. Solve the projection equations for its 50 masses. To print exact weights and coordinates run \tx{python -B -S example.py 37 --table}.
+
+\head{What must still be checked}
+The existence of a suitable subgrid by itself gives no guarantee that a fixed list works throughout its range. The last page verifies positivity and the full projection equations between as well as at the endpoints. This covers all real $h$ in the table. In particular, the proof needs no assumption that a feasible grid remains feasible on unrelated finer grids.
+
+At $h=1/6$ two moving levels in $H$ coincide. For exact reconstruction, keep their separate limiting jump conditions before adding at the common knot. This removes the ambiguity of solving from the merged density alone. The program then checks the actual density on every open span.
+
+The search used numerical linear programming on open-span densities, deletion of possible vertices, and tests of how far a given solution could be varied. These steps select the lists. The subsequent proof uses only those lists and the tests described here.
+\footline{Four moving lists and nine fixed ones}{6}
+
+\newpage
+\topline{07 \enspace VERIFICATION}{Why the moving lists work}
+\head{A square system}
+For each uniform triangle and each projection take the three-factor version of (2). Partial fractions involve products of at most two reciprocal knot differences, possibly repeated. Within one projected triangle every pair of affine knot functions either agrees identically or stays distinct, checked at the endpoints. Keep separate labels for different affine functions even when they meet across triangles. At such a crossing one simply adds their coefficients at the common pole.
+
+Include the mass equation. In $F,G$ omit both orders at 0 and order two at 1. In $H_-$ omit both orders at $-a$. In $H_+$ omit both orders at $b,q$ and order one at one other label. All required endpoint orders are available. For every list the remaining system $Mx=d$ is square, with right side 1 for mass, $1/2$ for order two at $-b$, and zero elsewhere.
+
+These omissions suffice. For $F$ or $G$ the residual transform is $O(z^{-4})$ by total mass and has denominator dividing $z^2(z-1)$. It must vanish. For $H_-$ the analogous orders are $O(z^{-3})$ and degree at most two. Now (3) gives three matching moments for $H_+$, since $a+q-2b=2$, $q^2-a^2=2$ and $a^3+q^3-2b^3=4$ by the cubic for $w$. Its residual is $O(z^{-6})$ with denominator of degree at most five, hence vanishes too. Merging labels can only lower the degree. This proves (1).
+
+\head{Positive solutions}
+Subdivide each range as on page 6 and write the parameter on a panel as midpoint plus half-width times $t$, $|t|\le1$. The fixed lists use half-width zero. Let $C$ be an approximate inverse at the midpoint, rounded to a dyadic matrix. Put $E=I-CM$ and choose an affine vector $v=v_0+tv_1$ with $v_0=Cd$. Compute componentwise bounds
+\[
+ |E|\le W,\qquad |Cd+Ev-v|\le R .
+\]
+The certificate finds a strictly positive vector $r$ with
+\[
+ R+Wr<r,\qquad r<v_0-|v_1|.
+\]
+The map $x\mapsto Cd+Ex$ takes the closed box $|x-v|\le r$ strictly inside itself and contracts in the norm $\max_i|x_i|/r_i$. Its fixed point is positive. Since $I-E=CM$ is invertible and both factors are square, it solves the original system.
+
+\head{Rounding}
+Entries are sums of terms $c/((1-ut)(1-vt))$ with $|u|,|v|<1$. Here $v$ is a scalar. Expand through degree two. For $U=|u|,V=|v|$, the omitted tail is bounded by
+\[
+ |c|\left((1-U)^{-1}(1-V)^{-1}-1-U-V-U^2-UV-V^2\right).
+\]
+Use scale $2^{76}$, enclosing each coefficient and remainder within one unit by a dyadic bracket for $w$ of width $2^{-210}$. Add four units to the tail. Collect like powers before bounding the residual by absolute values. The proposal for $C$ may use floating point. The successful inequalities use integers and exact field comparisons.
+
+\head{Reproduction}
+Run \tx{moving.py} for all 46 panels and \tx{example.py --audit} to recover exact weights and check ordinary slices at 21 test parameters. The interval proof is the step covering the continuum. The new grid statements are separate from the Lean proofs of the original LP and of uniqueness on its chosen list.
+\footline{Standard-library verification in Python 3.10 or later}{7}
+\end{document}

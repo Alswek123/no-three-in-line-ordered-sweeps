@@ -1,0 +1,69 @@
+Checking ../check.py
+PASS 120 nondegenerate triangles, strictly positive weights summing to one
+PASS 168 exact projection evaluations, 56 intervals including the gap
+PASS total mass 4(m+h) = alpha and cubic root isolation
+Checking ../moments.py
+PASS first coordinate 60 exact moments
+PASS second coordinate 64 exact moments
+PASS pooled diagonals 112 exact moments
+Checking ../profiles.py
+120 marked triangles, 107 distinct unmarked triangles
+T 15 knots, multiplicities 322322312232223 sum 34 dimension 31
+V 16 knots, multiplicities 3232131223223223 sum 36 dimension 33
+pooled 7 knots, multiplicities 3323223 sum 18 dimension 15
+pooled 21 knots, multiplicities 332232232231232222223 sum 48 dimension 45
+Unconstrained dimension 124 minus four moment identities = 120
+Slice matrix 168 by 120 rank 120 at (p,w) = (10007, 182)
+Scaled moment determinant 5732 at (p,w) = (10007, 182)
+Scaled moment determinant 4043 at (p,w) = (10039, 988)
+PASS full rank for the supplied support
+Checking catalogue.py
+grid 3 (14, 13, 1782) to (12, 11, 1101) deletions [4]
+grid 4 (18, 17, 4137) to (14, 13, 1842) deletions [4, 2, 2]
+grid 5 (25, 24, 12120) to (22, 21, 8232) deletions [4, 2]
+PASS grids 1, 2, 4 fail by the upper endpoint
+PASS grid 3, 1101 scores, 16515 tails by two methods, gap above 1/40
+PASS grid 5 contains the original terms, dimensions [31, 33, 15, 45] [35, 35, 16, 48]
+PASS 19 columns span the ten extra coordinates as a cone
+Use the original rank and positive weights for the conclusion about all 8232 columns.
+Checking uniform5.py
+PASS 2744 uniform triangles, 112 limits, target 551, each score > 581
+Minimum (coefficients of 1, w, w^2 followed by denominator) (-7583609060, -227136800, 435676900, 860511)
+Checking extrema.py
+PASS all 8232 profiles by slice derivatives and pole coefficients
+PASS maximal common component in (0.0753151862701, 0.0753151862702)
+129 marked terms plus the common component, all 8233 costs checked
+PASS minimal marked component in (0.0276596653681, 0.0276596653682)
+58 marked and 66 uniform terms, all 10976 costs checked
+Checking moving.py
+PASS n=7  triangles=43  panels=1
+PASS n=8  triangles=44  panels=1
+PASS n=9  triangles=44  panels=1
+PASS n=10  triangles=45  panels=1
+PASS n=11  triangles=49  panels=1
+PASS n=15  triangles=40  panels=1
+PASS n=17  triangles=49  panels=1
+PASS n=23  triangles=45  panels=1
+PASS n=29  triangles=45  panels=1
+PASS [2/13, 4/25]  triangles=50  panels=14
+PASS [4/25, 7/43]  triangles=50  panels=8
+PASS [7/43, 1/6]  triangles=47  panels=12
+PASS [10/59, 7/41]  triangles=50  panels=3
+PASS 13 supports on 46 closed panels, at most 50 triangles
+PASS selection for all n >= 6
+Checking example.py --audit
+PASS reference 1/7, 43 triangles
+PASS reference 1/8, 44 triangles
+PASS reference 1/9, 44 triangles
+PASS reference 2/10, 45 triangles
+PASS reference 2/11, 49 triangles
+PASS reference 2/15, 40 triangles
+PASS reference 3/17, 49 triangles
+PASS reference 4/23, 45 triangles
+PASS reference 5/29, 45 triangles
+PASS reference 1590/10000, 50 triangles
+PASS reference 1610/10000, 50 triangles
+PASS reference 1662/10000, 47 triangles
+PASS reference 1703/10000, 50 triangles
+PASS exact density reconstructions 21, positive weights 995
+PASS grids of all positive orders, subject to the arguments in Mesh.pdf

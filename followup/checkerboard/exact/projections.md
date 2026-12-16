@@ -1,6 +1,6 @@
 # From dual contact to a two-interval coupling
 
-[Five-page note and diagram](Projections.pdf) · [Why all 120 terms are needed on that list](rank) · [Lean proof with 21 links](lines) · [General two-interval criterion](pairs) · [Full Lean proof](pairs/lean) · [Dual explanation of the corner](pairs/necessity) · [Original checkerboard certificate](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/exact)
+[Five-page note and diagram](Projections.pdf) · [Which grids work?](mesh/Mesh.pdf) · [Why all 120 terms are needed on that list](rank) · [Lean proof with 21 links](lines) · [General two-interval criterion](pairs) · [Full Lean proof](pairs/lean) · [Dual explanation of the corner](pairs/necessity) · [Original checkerboard certificate](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/exact)
 
 *16 December 2026. OpenAI Codex developed the argument, software and note during a user-directed investigation. This is a proposed computer-assisted result for independent review.*
 
@@ -11,6 +11,15 @@ Read [Prellberg's folded cover](https://arxiv.org/pdf/2605.09215v2#page=10) back
 The original certificate has 120 **marked** probabilities on 107 distinct triangles. The three spline spaces, with the computed knots and their multiplicities, have dimensions 31, 33 and 60. Four moment identities leave dimension 120. The 120 profiles form a basis and the target has strictly positive coordinates. The [formal uniqueness theorem](rank/RankFinal.lean) shows no term can be omitted from this particular list, even allowing the remaining weights to have arbitrary signs. This explains sufficiency once the support has been found. It proves no global minimum on support size.
 
 There is also a shorter solution using **21 uniform segments on 13 vertices**. The projection of each segment has a constant density between its two projected endpoints. Balancing all the density jumps gives a 29 by 21 linear system of rank 21. The diagram and the entire input for this problem fit on page 2 of the note.
+
+## Why fifths, and why a nonconstant density?
+
+The [grid theorem](mesh/Mesh.pdf) uses exactly the original clipping rule. Draw the horizontal and vertical lines of an $n$ by $n$ grid in the auxiliary square. Include their intersections with the polygon boundaries. Take any three noncollinear arrangement vertices in the same polygon. Overlaps and triangles crossing many cells are allowed.
+
+* With nonnegative affine densities this construction works **if and only if $n\ge5$**.
+* With uniform area alone it works **if and only if $n\ge6$**. At most 50 uniform triangles suffice throughout.
+
+A one-sided knot argument deletes six vertices on fifths. All 8,232 surviving marks can receive positive mass together. If both uniform triangles and marked terms are available, the minimum mass on marks is about 2.766%. The new [proof, exact construction and checks](mesh) use ordinary mathematics and computer-assisted certificates. The Lean proofs linked separately below cover the earlier results.
 
 ## Which pairs of intervals work?
 
