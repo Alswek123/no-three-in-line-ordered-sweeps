@@ -1,0 +1,42 @@
+\parttitle{Closed formulas and finite tables}\label{sec:examples}
+
+\begin{cor}\label{cor:periodic}
+Let $1\le k\le m$ and put $B=\max(2k-2,\lfloor k^2/4\rfloor)$.
+Then
+\begin{equation}\label{bounded}
+ \sigma_m(k)=\min\left(\{k\}\ \cup\
+ \left\{k-r_t+\sigma_t(r_t): t\mid m,\ m/t\ {\rm odd},\ t\le B\right\}\right).
+\end{equation}
+For fixed $k$ this is periodic in $m\ge k$, with period
+$2\operatorname{lcm}(1,\ldots,\max(1,B))$.
+If the largest power of two $u$ dividing $m$ satisfies $k\le u$,
+then $\sigma_m(k)=k$. If $u<m$, the next value is
+$\sigma_m(u+1)=u$.
+\end{cor}
+
+\begin{proof}
+The odd quotient construction gives one inequality in
+\eqref{bounded}, including the identity term when $t=m$.
+Suppose $\sigma_m(k)<k$. A halving improvement requires
+$m\le2k-2$. A subgroup improvement with $e=\gcd(c,d)$
+requires
+\[
+ m=cd/e\le(k-1+e)^2/(4e)\le k^2/4,
+\]
+where the last inequality uses $1\le e\le k-1$.
+Thus when $m>B$ only the odd quotient construction can give
+an improvement. Follow these steps as long as the parameter
+exceeds $B$. Each strictly decreases it, and successive
+reductions to the positive residue modulo $2t$ compose to
+a single such reduction. The current set size never exceeds
+$k$, so the bound $B$ remains valid. This proves \eqref{bounded}.
+The period follows since $t\mid m$ with $m/t$ odd is equivalent
+to $m\equiv t\bmod 2t$.
+
+For $k\le u$, induct on $m$ using \eqref{period}. The subgroup
+term is at least $u$ since one order is a multiple of $u$.
+Each odd quotient preserves $u$, and halving is possible only
+when $m=u$, in which case $k-m/2\le m/2$. Thus the minimum is
+$k$. For $u<m$ use $t=u$ in the odd quotient construction
+and monotonicity in $k$.
+\end{proof}

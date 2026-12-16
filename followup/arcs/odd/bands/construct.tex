@@ -1,0 +1,120 @@
+\parttitle{Constructing the inverses}\label{sec:construction}
+
+Call a point off $C$ external if it lies on two tangents and
+internal if it lies on none. These are the only possibilities:
+the tangents are a dual conic and their number at such a
+point is even. Each secant of $C$ has $(q-1)/2$ of each kind,
+as two of the $q+1$ tangents meet it at the endpoints.
+
+\begin{lem}\label{lem:plain}
+Fix a secant $L$ and integers $0\le v\le k$, $0\le c\le2$
+and $0\le e\le d-v-c$. There is a set $R$ giving
+\[
+            a=v+c,\qquad j=B_v+c+2e
+\]
+in \eqref{cost}.
+\end{lem}
+\begin{proof}
+On $L$ take $c$ of the two points of $C$, $e$ external points
+and $d-v-c-e$ internal points. Now choose $v$ further points
+of $C$ successively, avoiding all lines with two or more
+points already selected and all tangents containing any
+selected point. With $r<d$ points selected, these exclusions
+and the selected points forbid at most
+$r+2\binom r2+2r$ points on $C$. Our bound on $q$ leaves a
+choice. The line $L$ is already forbidden.
+
+Each line other than $L$ now contains at most two chosen points,
+and each tangent at most one. Thus
+\[
+ P=\left\lfloor\frac{d-v}{2}\right\rfloor+v(d-v)+\binom v2,
+ \qquad \tau=v+c+2e .
+\]
+Substitution gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:band}]
+For $B_k<j<L_{k+1}$ choose $v=k$ and $c=1$ or $2$ so that
+$j-B_k-c$ is even. Then $e=(j-B_k-c)/2$ is nonnegative and
+at most $d-k-c$, since $L_{k+1}-B_k\le d$. Lemma~\ref{lem:plain}
+attains the largest $a$ consistent with Lemma~\ref{lem:carrier}
+and $a\equiv j\bmod2$.
+\end{proof}
+
+\sub{An inverse available throughout each block}
+If $k\ge1$, apply Lemma~\ref{lem:plain} with $v=k-1$ and
+$c=1,2$. This realizes the largest $a\le k+1$ of the required
+parity throughout $L_k\le j<L_{k+1}$. Indeed
+\[
+ B_{k-1}+2\le L_k,\qquad
+ L_{k+1}-1\le B_{k-1}+2d-2k .
+\]
+Both follow by substitution and $d>(2k+3)^2$. If $k=0$ take
+$v=0$, $c=j\bmod2$ and $e=(j-c)/2$. What remains is precisely
+the possibility $a=k+2$ when $j\equiv k\bmod2$.
+
+\sub{Detecting the last two deletions}
+Suppose $a=k+2$. Lemma~\ref{lem:carrier} forces exactly $k$
+points of $R$ off $L$, all on $C$. Both points of $C\cap L$
+belong to $R$. Take coordinates with $C$ parametrized by
+$[t:t^2:1]$ and $[0:1:0]$, and $L$ the line $x=0$.
+A fractional linear change of parameter puts the two endpoints
+at $0,\infty$. For example the projectivity
+\[
+ [x:y:z]\longmapsto[x-tz:z:y-2tx+t^2z]
+\]
+preserves the conic and sends parameter $t$ to infinity.
+Such changes realize the normalization by first sending one
+endpoint to infinity, then the other to infinity and the first
+to zero.
+
+Choose a generator $\gamma$ of $\F_q^\times$.
+The $k$ points off $L$ correspond to parameters $\gamma^i$ for
+$i$ in a $k$-set $T\subset C_{q-1}$. The chord of parameters
+$s,t$ has affine equation $y=(s+t)x-st$, also valid for the
+tangent if $s=t$. Its intersection with $L$ has coordinates
+$(0,-st)$. Thus each sum $i+i'$ gives a projection
+$(0,-\gamma^{i+i'})$ on $L$. It is external exactly for even
+$i+i'$, by the tangent equation. This product description is
+related to the conic directions in \cite[Section~5]{bkm}.
+
+Let $p$ count the unordered pairs of distinct off-line points
+whose projection is selected in $R$. Let $z$ count the selected
+projections of their $k$ tangents, with one count per tangent.
+Let $e$ count all external points of $R$ on $L$. A projected pair
+hitting $R$ gives three points on a line in place of three
+separate pair contributions, a loss of two in $P$. Each tangent
+hit removes two incidences from the odd tangent count. We obtain
+\begin{align*}
+ P&=\left\lfloor\frac{d-k}{2}\right\rfloor+
+         k(d-k)+\binom k2-2p,\\
+ \tau&=k+2+2e-2z .
+\end{align*}
+Consequently \eqref{cost} becomes
+\begin{equation}\label{switch}
+       j=L_k+2-k+2\left(e+\binom k2-p+k-z\right).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:full}]
+Each distinct even sum costs at least one in the parentheses
+in \eqref{switch}. Its external projection is either selected
+and counted by $e$ or missed by at least one chord or tangent.
+Thus $a=k+2$ requires the inequality in the theorem.
+
+Conversely take a minimizing $T$ for $\sigma_m(k)$, select its
+$k$ points of $C$ and both endpoints of $L$, then include all
+distinct projections of pairs and tangents. There are at most
+$k(k+1)/2$ projections, exactly $\sigma_m(k)$ of them external.
+For a permitted $j$ add
+\[
+        e'=\frac{j-L_k-2+k-2\sigma_m(k)}2
+\]
+further external points on $L$ and fill the remaining places
+with internal points of $L$. This is integral since $L_k$ is
+even and $j\equiv k\bmod2$. We have $2e'+2k+4\le d$ by
+$j<L_{k+1}$. As $k^2+k\le d$, we get
+$k+2+k(k+1)/2+e'\le d$, and each type on $L$ has at least $d$
+available points before selection. Now \eqref{switch} gives
+the prescribed $j$. Together with the preceding construction
+and the upper bound on $a$ this proves all three cases.
+\end{proof}

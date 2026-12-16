@@ -1,0 +1,4 @@
+90600 witnesses verified for m=1..300
+construction types ['half', 'interval', 'odd', 'pair']
+m=20, k=9 (8, 'pair', 4, 5) [0, 10, 20, 30, 1, 9, 17, 25, 33]
+m=10, k=9 (8, 'half', 5, 4) [0, 4, 8, 12, 16, 1, 11, 3, 13]

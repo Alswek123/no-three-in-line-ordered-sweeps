@@ -1,0 +1,110 @@
+\sub{The final quotient}
+Suppose $g=n$. Then $E+J=C_n$. Let $p=n-2a+1$ be the number
+of classes missing from $D$ and let $l=n-|J|$.
+Aperiodicity and $n>1$ give $p\ge1$. Also
+\begin{equation}\label{holes}
+         n-l=|J|\ge |E|\ge p+a=n-a+1 ,
+           \qquad l\le a-1 .
+\end{equation}
+
+\smallskip\noindent\emph{One class missing.}
+Suppose $p=1$, so $n=2a$ and we are at the first step.
+By Lemma~\ref{lem:critical} the missing class is odd.
+Its contributions come from $V+V+1$, so the target for $V+V$
+is an even class $r$. The involution $i\mapsto r-i$ on
+$C_{2a}$ has two fixed classes. Each of the other $a-1$ pairs
+contains at most $h$ elements of $V$ in total since $w<h$.
+The two fixed fibers therefore contain at least
+\[
+        y-(a-1)h\ge k-m+h>0
+\]
+elements together, using $k>s\ge(2a-1)h$. They lie in a
+coset of the subgroup of order $2h$. After translation to this
+subgroup, sums in the target class are exactly the even sums.
+Consequently
+\[
+   s=m-h+w\ \ge\ m-h+\sigma_h(k-m+h).
+\]
+This is at least the halving candidate in \eqref{period}.
+Indeed, write $a=2^j b$ with $b$ odd and put $u=k-m+h$.
+Starting with $\sigma_{ah}((a-1)h+u)$, use the halving
+construction $j$ times, then the odd quotient construction
+with subgroup parameter $h$ if $b>1$. This gives at most
+$(a-1)h+\sigma_h(u)$, as needed.
+
+\smallskip\noindent\emph{A single occupied class for $X$.}
+Suppose $a=1$ and $p\ge2$. Then $n\ge3$ and $J=C_n$ by
+\eqref{holes}. Since $w<y$, Lemma~\ref{lem:one} shows that
+$Y+Y$ is a coset of a subgroup of order $ne$ projecting onto
+$C_n$. This must be the first step. Otherwise the preceding
+step had $Y$ in the role of $X$ and the projection of $Y+Y$
+there was aperiodic. A projected coset is aperiodic only if
+it is a singleton, impossible since it projects further onto
+all of $C_n$.
+
+Thus $X+X$ is a full $H$-coset. The two subgroups of orders
+$h,ne$ generate $C_m$, so their intersection has order $e$.
+Also $ne\le s<m$ and $k\le h+ne$. We obtain the last line
+of \eqref{period}, since $s=h+ne-e$.
+
+\smallskip\noindent\emph{Several missing classes and $a\ge2$.}
+For each of the $p\ge2$ missing classes count the elements
+of $Y+Y+c_Y$ there. Let $w_0$ be the smallest such count.
+Then
+\begin{equation}\label{wzero}
+    (a-1)h+p w_0<y\le ah,\qquad w_0<h/2.
+\end{equation}
+Fix a class with this count and subtract $\bar c_Y$ from its
+label to obtain $r$. Call $i\in J$ unmatched if $r-i\notin J$.
+There are at most $l$ unmatched indices. Each other fiber
+has size at most $w_0$. Thus
+\[
+ y\le lh+(n-2l)w_0,\qquad
+ (a-l-1)h<(2(a-l)-1)w_0 .
+\]
+
+In fact $l=a-1$. Otherwise $a-l\ge2$ implies $w_0>h/3$.
+For any matched pair of fibers, possibly the same fiber twice,
+let $e$ be the order of the period of their sumset.
+It divides $h$ and the sumset has size at most $w_0<h/2$.
+By \eqref{kneser} the two sizes add to at most
+\[
+     \left\lceil\frac{h}{2e}\right\rceil e\le 2h/3
+\]
+because $h/e\ge3$. Summing over matched indices with weight
+one half per index and allowing size $h$ for the unmatched
+ones gives $y\le lh+(n-2l)h/3\le(a-1+p/3)h$, contradicting
+\eqref{wzero}.
+
+With $l=a-1$ there must be exactly $l$ unmatched indices.
+Otherwise
+$y\le(l-1)h+(p+2)w_0\le lh+p w_0$.
+Write $M$ for their set. Each of these fibers has size greater
+than $h-w_0$, since the other $p+1$ matched fibers contribute
+at most $(p+1)w_0$ in total. Each missing class contributes
+less than $h-w_0$ as $w<h$ and $p\ge2$. Thus the same $M$
+is unmatched for every missing class, giving
+\[
+          r'-M=C_n\setminus J
+          \qquad(r'+\bar c_Y\notin D).
+\]
+The $p$ possible $r'$ therefore lie in one coset of the
+period of $J$. Its order $e\ge p$ divides $l$ and
+$n=2l+p+1$. Hence $e=p+1$.
+
+Write $l=be$, so the quotient by this period has order $2b+1$,
+where $b\ge1$. The set $J$ meets $b+1$ cosets. In the
+exceptional coset containing the missing classes, $D$ has just
+one element. If $A$ meets $b+1+c$ cosets, where $c\ge0$
+since $|A|=be+1$, at least $2c+1$ of them have a partner
+for this exceptional sum. Each contributing fiber has size
+one, whence
+\[
+          be+1=|A|\le (b-c)e+2c+1 .
+\]
+As $e\ge3$, this forces $c=0$. Both $X$ and $Y$ now meet
+$b+1$ cosets of the subgroup of order $eh$, and their sizes
+are in $(beh,(b+1)eh]$. Both projected sumsets are the full
+group of order $2b+1$. The equal support argument gives the
+second line of \eqref{period} with $t=eh$. This finishes
+the proof of Theorem~\ref{thm:period}. \hfill$\square$

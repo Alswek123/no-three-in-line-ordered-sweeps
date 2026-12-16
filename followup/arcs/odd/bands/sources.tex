@@ -1,0 +1,60 @@
+\parttitle{Scope and verification}
+
+\sub{Formal statements}
+The
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/BandStandard.lean}{interval theorem}
+and the
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/AxisStandard.lean}{full block theorem}
+are least-element statements for families of full lines in Mathlib's
+projectivization of a three-dimensional vector space over an
+arbitrary finite field of odd order. The full theorem tests whether
+some $k$-set $T$ modulo $q-1$ has at most the allowed number of
+even sums. After clearing denominators its test is
+\[
+  2dk+4+4|(T+T)\cap2C_{q-1}|\le 2j+3k^2+(k\bmod 2)+2k .
+\]
+The equivalence follows from $2\lceil3k^2/2\rceil=3k^2+(k\bmod2)$.
+The
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/arcs/odd/lean/verify_blocks.py}{replay script}
+checks the geometry and the reduction to this test. The divisor recurrence, its corollaries,
+Theorem~\ref{thm:long}, the finite table and the counts of arguments are separate mathematical or computational
+claims. They are outside this Lean statement.
+
+The intervals here leave many values of $f$ unknown. In particular
+the square-order question \cite[(9)]{bbft} concerns a different
+part of the range. The interpretation of the formal statements and
+the paper proofs are open to independent review.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{bbft}
+P.~Balister, B.~Bollob\'as, Z.~F\"uredi and J.~Thompson,
+\href{https://doi.org/10.1002/jcd.21390}{Minimal symmetric differences of lines in projective planes},
+\emph{J. Combin. Des.} \textbf{22} (2014), 435--451.
+See \href{https://arxiv.org/pdf/1303.4117#page=15}{arXiv:1303.4117, p.~15}.
+
+\bibitem{inverse}
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/33536e4d0cc522c23ea4cdf49033359c4c0b6c64/followup/arcs/odd/inverse/Inverse.pdf}{Divisibility and odd secants in finite projective planes}.
+Companion research draft, 2026.
+See the \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/33536e4d0cc522c23ea4cdf49033359c4c0b6c64/followup/arcs/odd/lean/StepExtremal.lean}{formal inverse image proposition}.
+
+\bibitem{bkm}
+A.~Blokhuis, G.~Korchm\'aros and F.~Mazzocca,
+\href{https://arxiv.org/pdf/0911.4100#page=8}{On the structure of 3-nets embedded in a projective plane},
+arXiv:0911.4100, p.~8.
+
+\bibitem{lev}
+V.~F.~Lev,
+\href{https://arxiv.org/pdf/math/0508179#page=3}{Critical pairs in abelian groups and Kemperman's structure theorem},
+arXiv:math/0508179. See Theorem A for Kneser's theorem and
+\href{https://arxiv.org/pdf/math/0508179#page=6}{Theorem C and the elementary pairs}
+for Kemperman's theorem.
+
+\bibitem{ekp}
+S.~Eliahou, M.~Kervaire and A.~Plagne,
+\href{https://doi.org/10.1016/S0022-314X(03)00060-X}{Optimally small sumsets in finite abelian groups},
+\emph{J. Number Theory} \textbf{101} (2003), 338--348.
+\bibitem{lewko}
+M.~Lewko,
+\href{https://arxiv.org/pdf/2609.27023v3#page=2}{A Szemer\'edi--Trotter theorem in arbitrary fields},
+arXiv:2609.27023v3 (2026), Theorem~1.
+\end{thebibliography}

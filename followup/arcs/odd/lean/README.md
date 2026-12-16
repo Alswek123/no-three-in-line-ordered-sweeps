@@ -2,6 +2,8 @@
 
 [Original problem](https://arxiv.org/pdf/1303.4117#page=6) · [Paper](../Odd-secants.pdf) · [中文导读](../zh.md) · [Build and replay log](replay.txt)
 
+The [paper on consecutive blocks](../bands/Blocks.pdf) determines entire intervals of even arguments near odd multiples of $q$. [Theorem 2 in Lean](../lean/AxisStandard.lean) gives the transition test by even sums. The divisor recurrence and the positive proportion of inputs for prime and prime square orders use separate paper proofs. [Formulas and programs](../bands/README.md) · [Kernel replay](../lean/blocks_replay.txt) · [中文导读](../bands/zh.md).
+
 The [paper on divisibility and conic stability](../inverse/README.md) includes the [next two weights at size $q+2$](../lean/StepThree.lean) for large $q$ and a [divisibility criterion](../lean/DivStandard.lean) for larger even arguments. [Full replay](../lean/divisor_replay.txt) · [中文导读](../inverse/zh.md).
 
 The shortest way to audit the meaning is to read [OddStandard.lean](OddStandard.lean). The type of **OddSecants.BBFT11_projective** uses only Lean and Mathlib definitions. It asserts an actual least element, so the conclusion includes an example and a universal lower bound.

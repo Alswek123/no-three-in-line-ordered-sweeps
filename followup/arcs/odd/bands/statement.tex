@@ -1,0 +1,96 @@
+\noindent\textbf{Abstract.}
+In a finite projective plane of odd order $q$, let $f(r)$ be the
+minimum size of a symmetric difference of $r$ distinct lines.
+For the Desarguesian plane we determine $f$ on consecutive
+blocks of even arguments near odd multiples of $q$. We obtain
+$\Omega(q^{5/4})$ distinct arguments up to $2q^{3/2}$ and a
+positive proportion of this range for primes and prime squares.
+The switch between two candidate values is governed by the
+number of even residues in a cyclic sumset. We give an exact divisor recurrence for this arithmetic
+minimum and prove periodicity in the field order at fixed block
+index. The interval formula and the reduction to even sums have
+Lean proofs. The recurrence is proved on paper.
+
+\parttitle{Results}\label{sec:results}
+
+Throughout, $q$ is an odd prime power and the plane is
+$\PG(2,q)$. A point belongs to a symmetric difference if and
+only if an odd number of the chosen lines cover it.
+Balister, Bollob\'as, F\"uredi and Thompson \cite[p.~15]{bbft}
+ask about $f(r)$ in the range $r\le 2q^{3/2}$. We study
+\[
+ W_j=(d+1)q+1-2j,\qquad Q(D)=136D^2-30D+1,
+\]
+where $d$ is even and $q\ge Q(d+2)$. We use a structural
+result from \cite{inverse} to obtain the following intervals.
+
+\begin{thm}\label{thm:band}
+Let $k\ge0$ be an integer with $(2k+3)^2<d$. Put
+\[
+    B_k=kd-\lceil k^2/2\rceil,\qquad
+    L_k=kd-\lceil 3k^2/2\rceil.
+\]
+For every integer $B_k<j<L_{k+1}$,
+\[
+ \boxed{\displaystyle
+ f(W_j)=q+1+d-2a,\qquad
+ a=\begin{cases}
+ k+2& j\equiv k\pmod 2,\\
+ k+1& j\not\equiv k\pmod 2 .
+ \end{cases}}
+\]
+\end{thm}
+For instance, $1\le j\le d-3$ at $k=0$ gives $q+d-3$
+for even $j$ and $q+d-1$ for odd $j$. All numerical thresholds
+are sufficient, and the standing size conditions on $d,q$
+apply throughout the geometric results.
+
+\sub{Number of determined arguments}
+There are $\Theta(\sqrt q)$ even $d$ in
+$[\sqrt q/40,\sqrt q/20]$, all satisfying the size condition
+for sufficiently large $q$. For each, take
+$0\le k\le\sqrt d/4$. Then $(2k+3)^2<d$ for large $d$ and
+$L_{k+1}-B_k-1=d-k^2-O(k+1)$ is bounded below by $d/2$.
+The resulting intervals are disjoint for fixed $d$ and lie
+strictly between $dq$ and $(d+1)q+1$ in the original argument.
+This gives $\Omega(q^{5/4})$ distinct exact values of the
+\emph{argument}, all below $2q^{3/2}$. The number of distinct
+outputs is smaller. Section~\ref{sec:incidence} gives a stronger
+bound in large characteristic by using a point-line incidence
+estimate and tracking the multiplicities of the odd sums as well.
+
+\sub{Filling the gaps}
+In the cyclic group $C_n=\Z/n\Z$ write
+\[
+  \sigma_m(k)=\min_{\substack{T\subset C_{2m}\\ |T|=k}}
+             |(T+T)\cap 2C_{2m}|.
+\]
+Thus we count distinct even sums and allow the two summands
+to agree. Let $m=(q-1)/2$.
+
+\begin{thm}\label{thm:full}
+Under the same assumptions, for $L_k\le j<L_{k+1}$ we have
+$f(W_j)=q+1+d-2a$ with
+\[
+ a=\begin{cases}
+ k+1& j\not\equiv k\pmod 2,\\
+ k+2& j\equiv k\pmod 2,\quad j\ge L_k+2-k+2\sigma_m(k),\\
+ k& j\equiv k\pmod 2,\quad j<L_k+2-k+2\sigma_m(k).
+ \end{cases}
+\]
+\end{thm}
+
+For fixed $d$, consecutive blocks join without gaps starting
+at $j=0$. Since $\sigma_m(k)\le k$, only the first $k+2$
+positions of a block can require arithmetic information.
+Theorem~\ref{thm:period} evaluates this test by arithmetic
+on divisors, and Corollary~\ref{cor:periodic} bounds the period. If $q\equiv3\bmod4$, it reduces to the
+divisor formula in Corollary~\ref{cor:oddm}.
+
+\sub{Example}
+Take $k=2$ and $d=50$. Then $L_2=94$ and $L_3=136$.
+At $j=96$, so $W_j=51q-191$, the answer is $q+43$ for
+$q\equiv3\bmod4$ and $q+47$ for $q\equiv1\bmod4$.
+Indeed, two distinct residues in $C_{2m}$ have just one even
+sum if and only if they are opposite and of different parities.
+This is possible precisely when $m$ is odd.

@@ -1,0 +1,113 @@
+\parttitle{Proof of the divisor formula}\label{sec:descent}
+
+\sub{Constructions}
+We use the decomposition
+\[
+ T=2U\ \cup\ (2V+1),\qquad
+ S=(U+U)\cup(V+V+1),\qquad U,V\subset C_m .
+\]
+The number sought is the minimum of $|S|$ for $|U|+|V|=k$.
+For the second line of \eqref{period}, write $k=2lt+r_t$.
+In $C_{2m}$ take the first $l$ cosets, numbered $0,\ldots,l-1$,
+of the subgroup of order $2t$ and in coset $l$ take a translate
+of an optimal $r_t$-set. The quotient has odd order $m/t\ge 2l+1$.
+The first $2l$ sum classes are full, each contributing $t$ even
+sums. In the last class the contribution is $\sigma_t(r_t)$,
+since the subgroup has odd index and the translating element
+is doubled in the sumset.
+
+For halving take $U=2C_m$ and a $(k-m/2)$-set $V$ attaining
+$\sigma_{m/2}(k-m/2)$. Exactly the even sums from $V+V$ add new
+elements to $S$ after translation by one. For the last line of
+\eqref{period} take $U,V$ to be subgroups of orders $c,d$.
+Their sum is $C_m$, so $U$ and $V+1$ intersect in $\gcd(c,d)$
+elements. Deleting excess elements of $T$ cannot increase the
+cost. These constructions prove all the upper bounds.
+
+\sub{Starting the lower bound}
+Take an optimal $T$ and put $s=|S|$. We may suppose $s<k$.
+By translating $T$ if necessary arrange $|U|\ge |V|$.
+Keep $c_U=0$, $c_V=1$ for the two translations in $S$.
+
+Consider a subgroup $H$ of order $h$ and index $n=m/h>1$.
+Write $X,Y$ for an ordering of $U,V$, and $x,y$ for their
+sizes. Bars denote projection to $C_n$. We will maintain
+\begin{equation}\label{state}
+\begin{gathered}
+ (a-1)h<x,y\le ah,\qquad A=\bar X,\qquad |A|=a,\\
+ D=A+A+\bar c_X\ \text{aperiodic},\qquad |D|=2a-1 .
+\end{gathered}
+\end{equation}
+Initially $X=U$ and $H$ is the period of $U+U$.
+It is proper since $s<k<m$. We have $|D|\ge2a-1$ by
+\eqref{kneser} and $|D|h\le s<k\le2ah$. Hence $|D|=2a-1$
+and $y=k-x>(a-1)h$ as required. At this first step all
+classes of $D$ are full in $S$. We will only pass to larger
+subgroups of odd index, interchanging $X,Y$ at each step.
+
+\sub{When the two supports have the same size}
+For any subgroup as in \eqref{state}, two different occupied
+fibers of $X$ have total size greater than $h$, so they fill
+their sum class. At most one fiber has size at most $h/2$.
+It follows that all classes of $D$ lift to full classes in
+$X+X+c_X$, with at most one exception arising from one fiber
+added to itself. That fiber has size at least $x-(a-1)h$.
+In particular
+\begin{equation}\label{dense}
+        |X+X|\ge (a-1)h+x .
+\end{equation}
+
+If $n$ is odd and $s\ge(2a-1)h$, the second line of
+\eqref{period} with $t=h$ is at most $s$, since
+$r_h=k-2(a-1)h$ and $\sigma_h(r_h)\le h$.
+Now suppose $n$ is odd and $s<(2a-1)h$. Write $J=\bar Y$.
+If $|J|=a$ and $|J+J|\ge2a-1$, the preceding argument for
+$Y$ forces $|J+J|=2a-1$. Each side supplies the same $2a-2$
+full classes. Their exceptional sum classes must also agree.
+Otherwise they contribute at least $x-(a-1)h$ and $y-(a-1)h$
+separately and $s\ge k$.
+
+The two corresponding fibers, returned to the original set
+$T\subset C_{2m}$, are in a single coset of the subgroup of
+order $2h$. Indeed, if their labels in $U,V$ are $i,j$,
+then $2i=2j+1$ in $C_n$, exactly the required equality for
+the original elements. They contain at least $r_h$ elements
+in total and contribute at least $\sigma_h(r_h)$ even sums
+in the exceptional class. This proves the desired bound.
+This argument for equal support sizes also works without the
+aperiodicity condition in \eqref{state}.
+
+\sub{Increasing the subgroup}
+By \eqref{dense}, the number $w$ of elements of $Y+Y+c_Y$
+outside the classes of $D$ satisfies
+\[
+               w\le s-|X+X|<y-(a-1)h\le h .
+\]
+Applying \eqref{layers} to $Y$ and $D$ yields a nonempty
+$E=J_i\subseteq J$ with
+\[
+           |E|-|(E+J+\bar c_Y)\setminus D|\ge a.
+\]
+Let $K$ be the period of $E+J$ in $C_n$, of order $g$, and
+let $b,z$ count the $K$-cosets occupied by $E,J$ respectively.
+Then
+\[
+   (b+z-1)g\le |E+J|\le |E|+a-1\le bg+a-1 .
+\]
+Since $(z-1)g<a\le|E|\le bg$ and $b\le z$, we have
+$b=z=\lceil a/g\rceil$. The two images modulo $K$ are equal.
+Thus $E+J=J+J$ is a union of exactly $2z-1$ cosets with
+aperiodic image in $C_{n/g}$.
+
+If $n/g$ were even, this would be the first step and
+$c_X=0$, $c_Y=1$. Lemma~\ref{lem:critical} applied to the
+image of $J$ would give at least $zg$ odd residues of $E+J+1$.
+The same lemma gives at most $a-1$ odd residues of $D$.
+The number outside $D$ would exceed $|E|-a$, a contradiction.
+Hence $n/g$ is odd.
+
+If $g=1$ we have already handled this case of equal support
+sizes. If $1<g<n$, replace $H$ by the subgroup of order $gh$,
+replace $a$ by $z$ and interchange $X,Y$. Then \eqref{state}
+holds again. As the order strictly increases, only the case
+$g=n$ remains.

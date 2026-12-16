@@ -1,0 +1,55 @@
+\begin{lem}\label{lem:one}
+Let $H\le C_m$ have order $h$ and index $n\ge3$. Suppose
+$Y$ meets every $H$-coset and fewer than $|Y|$ elements of $Y+Y$
+lie outside one $H$-coset. Then for some $e\mid h$, the set
+$Y+Y$ is a coset of a subgroup of order $ne$ projecting onto
+$C_n$. Moreover $|Y|>(n-1)e$.
+\end{lem}
+
+\begin{proof}
+Index the fibers $Y_i$ by $i\in C_n$. Write $c$ for the
+exceptional class, $w$ for the number of sums outside it and
+$v=|Y|$. Choose $i$ with $\alpha=|Y_i|$ maximal, and set
+$j_*=c-i$. Since the sums $Y_i+Y_j$ project to different
+classes as $j$ varies,
+\[
+   \sum_{j\ne j_*} (|Y_i+Y_j|-|Y_j|)
+           \le w-v+|Y_{j_*}| < \alpha.
+\]
+Some term is less than $\alpha/2$. Let $P$ be the period of
+that sum, $e=|P|$. We have $P\le H$. If $Y_i$ meets $l\ge2$
+cosets of $P$, \eqref{kneser} bounds the term below by
+$(l-1)e\ge\alpha/2$. Thus $Y_i$ is in one $P$-coset and
+$\alpha\le e<3\alpha/2$.
+
+For any $j\ne j_*$, two occupied $P$-cosets in $Y_j$ would
+give $|Y_i+Y_j|\ge2\alpha$ and $w\ge n\alpha\ge v$.
+Hence each such fiber lies in one $P$-coset. In fact every
+$Y_i+Y_j$ for $j\ne j_*$ fills a $P$-coset. Indeed a fiber
+with $|Y_j|\le e-\alpha$ would give a term at least
+$2\alpha-e>\alpha/2$, so there could be only one. The other
+$n-2$ sums would then fill their cosets by the pigeonhole
+principle, giving the contradiction
+\[
+        w\ge(n-2)e+\alpha\ge(n-2)\alpha+e\ge v .
+\]
+
+We now have a full $P$-coset in each of the $n-1$ classes
+outside $c$. Choose $l$ different from $i,j_*$. If $Y_{j_*}$
+met two $P$-cosets, $Y_l+Y_{j_*}$ would give at least $|Y_l|$
+extra sums outside $c$, whence $w\ge(n-1)e+|Y_l|\ge v$.
+So all fibers lie in single $P$-cosets. The same bound, using
+either summand fiber, excludes any further occupied $P$-coset
+outside $c$.
+
+Write $f_j\in C_{m/e}$ for the label of $Y_j$ modulo $P$.
+Thus $f_r+f_s$ depends only on $r+s$ when $r+s\ne c$.
+In particular $f_{r+1}-f_r=f_{s+1}-f_s$ whenever $r+s+1\ne c$.
+Any two indices can be compared through a third choice
+avoiding the two forbidden values. So the differences are
+constant. As $f_j$ projects to $j$ in $C_n$, the labels form
+a translate of a subgroup of order $n$ mapping onto $C_n$.
+Its inverse image contains $Y$ up to translation and has order
+$ne$. Finally $v>w\ge(n-1)e\ge ne/2$, so $Y+Y$ fills the
+corresponding coset.
+\end{proof}

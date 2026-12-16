@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=28mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor,graphicx}
+\definecolor{Ink}{RGB}{19,43,69}
+\definecolor{Deep}{RGB}{0,98,99}
+\definecolor{Light}{RGB}{225,242,241}
+\usepackage[colorlinks=true,urlcolor=Deep,citecolor=Deep,linkcolor=Deep,
+ pdftitle={Blocks of exact values for symmetric differences of lines},
+ pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\newcommand\F{\mathbb F}
+\newcommand\Pj{\mathbb P}
+\newcommand\Z{\mathbb Z}
+\newcommand\C{\mathcal C}
+\newcommand\A{\mathcal A}
+\newcommand\Ocal{\mathcal O}
+\newcommand\ord{\operatorname{ord}}
+\newcommand\Hess{\operatorname{Hess}}
+\newcommand\PG{\operatorname{PG}}
+\newcommand\Fr{\operatorname{Fr}}
+\newcommand\res{\operatorname{res}}
+\newcommand\grad{\nabla}
+\newcommand\dual{\vee}
+\newcommand\SSS{\mathcal S}
+\newcommand\kbar{\overline{\mathbb F}_p}
+\newcommand\vv{\mathbf v}
+\newcommand\dd{\mathcal D}
+\theoremstyle{definition}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{rem}[thm]{Remark}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.18em}
+\setlength{\parskip}{2pt plus 0.3pt minus 0.3pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\sref}[1]{\S\ref{#1}}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{Deep}#1.}\enspace}
+\newcommand{\parttitle}[1]{\section{\texorpdfstring{\color{Ink}#1}{#1}}}
+\pagestyle{plain}
+\ifdefined\ComposePages\pagestyle{empty}\fi
+\begin{document}
+\noindent{\footnotesize\sffamily\bfseries\color{Deep} FINITE GEOMETRY \quad / \quad RESEARCH DRAFT}\hfill
+{\footnotesize\sffamily 16 December 2026}\par
+\vspace{5mm}
+\noindent{\color{Ink}\LARGE\bfseries Blocks of exact values for symmetric\\[3pt]differences of lines\par}
+\vspace{3mm}
+\noindent{\small OpenAI Codex, in a user-directed investigation. Proposed proof for review.}\par
+\medskip
+\noindent{\color{Deep}\rule{\linewidth}{0.7pt}}\par
+\smallskip
+\input{statement.tex}
+\input{carrier.tex}
+\input{construct.tex}
+\input{period.tex}
+\input{concentration.tex}
+\input{descent.tex}
+\input{terminal.tex}
+\input{limits.tex}
+\input{examples.tex}
+\input{incidence.tex}
+\input{budget.tex}
+\input{sources.tex}
+\end{document}

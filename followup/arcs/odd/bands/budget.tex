@@ -1,0 +1,103 @@
+\sub{A consequence of the lower bound for even sums}
+Let $T\subset C_{2m}$ have $k>0$ elements and $s<k$ distinct
+even sums. There is a divisor $t$ of $m$ with $m/t$ odd and
+$k-r_t+\sigma_t(r_t)\le s$ for which one of the following holds.
+\begin{enumerate}
+\item $t\le 2k$.
+\item $T+T$ has $t$ odd residues. Each of them has at least
+$k-s$ unordered representations, and every even sum has at
+least $k-s+1$ unordered representations. Here a double counts
+as one representation.
+\end{enumerate}
+
+To prove this, for $m\le2k$ take $t=m$. For $m>2k$ run the lower
+bound proof of Theorem~\ref{thm:period}, which only used $s<k$,
+without requiring optimality. Whenever it concludes with an
+odd quotient of subgroup parameter $h$, either $h\le2k$ or
+the equal support case has $a=1$ in \eqref{state}. Indeed,
+$s\ge(2a-1)h$ implies $h<k$ and $a\ge2$ implies $h<k$.
+The final application of equal supports after \eqref{holes}
+has support size at least two. For equal singleton supports
+the proof places $T$ in one coset of the subgroup of order
+$2h$. Translate it to that subgroup and repeat there, preserving
+all sum parities and multiplicities because the index is odd.
+The successive odd indices multiply. The case of one missing
+class is impossible at $m>2k$ since it requires $s\ge m/2$.
+
+The remaining possibility is the subgroup construction in the
+lower bound, now at some ambient order $2t$ with $t>2k$.
+The two parts $U,V$ lie in cosets of subgroups of orders $c,d'$
+generating $C_t$, with $e=\gcd(c,d')$ and $s=c+d'-e$.
+Here $r_t=k$. Write $\delta=c+d'-k<e$. Before deleting these
+$\delta$ elements every mixed sum has $e$ representations,
+and $c/e=t/d'>2$, $d'/e=t/c>2$ since $c,d'\le s<k$.
+Thus all $t$ odd sums remain with at least $e-\delta=k-s$
+representations. Each even sum that occurs has at least
+$\lceil\min(c,d')/2\rceil-\delta\ge k-s+1$ representations
+from one of the two parts. This gives the second alternative.
+
+\begin{proof}[Proof of Theorem~\ref{thm:long}]
+The line just proved to exist gives $a\le k+2$, and the parity
+of $a$ is fixed as before. We first give simple constructions
+with few projections. Use $v$ consecutive exponents for the
+points off the secant, take $c$ endpoints and include all
+projections. There are at most $2v$ projections, $v$ of them
+external. Add $e'$ further external points and fill the
+remaining places on the secant with internal points. The same
+count as in \eqref{switch} gives
+\[
+         a=v+c,\qquad j=L_v+v+c+2e'.
+\]
+For $a=k+1$ or $k$ as required by parity, use $v=k$ if
+$j\ge L_k+a$, and $v=k-1$ otherwise. The latter case needs
+$k\ge1$, since for $k=0$ we have $j\ge a$ for these two
+choices. Take $c=a-v$. For $a=k+2$ and $A\ge k$ use
+$v=k,c=2$. In each case $0\le 2e'\le d+2$ by substitution,
+so there is space by \eqref{char}.
+
+It remains to decide whether $a=k+2$ can be attained for
+$A<k$. By \eqref{switch}, $A$ is exactly the number of selected
+external points plus the number of missed unordered pairs
+including doubles. Hence $A\ge0$ is necessary. For $0\le A<k$,
+given \eqref{budget} use the odd quotient construction with
+$t$ and include all projections. The number of external ones
+is $k-r_t+\sigma_t(r_t)\le A$. The number of internal ones is
+at most $k-r_t+t$, since each sum class in the construction
+contains $t$ odd residues. This bound is $t$ if $2t\ge k$ and
+less than $3k/2$ otherwise. Thus there is space to bring the
+external count to $A$ and fill the other places with internal
+points.
+
+Conversely let $T$ be the $k$ exponents in any such solution.
+The number $s$ of even sums is at most $A$. Take $t$ from
+the two alternatives above. If $t\le2k$ then $t+A\le b$
+immediately. In the second case, omitting any odd projection
+costs at least $k-s$ missed pairs. Omitting an even one costs
+at least $k-s+1$ missed pairs while saving just one external
+point. Either omission would give $A\ge k$. So every projection
+is selected and there are exactly $A$ external points as well
+as at least $t$ internal ones. This proves \eqref{budget}.
+\end{proof}
+
+\sub{An example where the capacity matters}
+In \eqref{budget} it suffices to check $t\le\max(2k,\lfloor
+k^2/4\rfloor)$. Indeed, in the second alternative with $t>2k$
+we have $t=cd'/e\le k^2/4$ by the subgroup bound in the proof
+of Corollary~\ref{cor:periodic}.
+
+Take the prime $q=1694415948377$, $k=665$, $j=L_k+k$.
+Here $A=664$ and $m=110284\cdot7682057$. Below the cutoff
+the possible $t$ are $4,316,1396,110284$. The first three
+give $k-r_t+\sigma_t(r_t)=665$, the last gives $664$ by
+using subgroups of orders $316$ and $349$ in $C_{110284}$.
+Both choices of $d$ in the table satisfy \eqref{char} and the
+bound on $q$. The last divisor fits exactly when $b\ge110948$.
+\begin{center}
+\begin{tabular}{r|r|r|r}
+$d$ & $b$ & $W_j$ & $f(W_j)$\\ \hline
+111614 & 110947 & 189122235930977582 & $q+110285$\\
+111616 & 110949 & 189125624762871676 & $q+110283$
+\end{tabular}
+\end{center}
+The arithmetic and the multiplicities of the projected sums
+can be checked with \texttt{blocks.py}.

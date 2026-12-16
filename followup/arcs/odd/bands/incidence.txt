@@ -1,0 +1,12 @@
+p 47 d 10 k 0 sigma 0 cases [1, 4, 3] threshold 2 samples (j, w, n) [(0, 518, 58), (2, 514, 54)]
+p 101 d 26 k 1 sigma 1 cases [1, 11, 10] threshold 27 samples (j, w, n) [(25, 2678, 126), (27, 2674, 122)]
+p 229 d 50 k 2 sigma 2 cases [2, 21, 19] threshold 98 samples (j, w, n) [(96, 11488, 276), (98, 11484, 272)]
+All lines counted for 72 auxiliary examples below the theorem bound
+p 366199 d 50 k 0 sigma 0 cases [1, 24, 23] threshold 2 samples (j, w, n) [(0, 18676150, 366250), (2, 18676146, 366246)]
+p 366199 d 50 k 1 sigma 1 cases [1, 23, 22] threshold 51 samples (j, w, n) [(49, 18676052, 366248), (51, 18676048, 366244)]
+p 366199 d 50 k 2 sigma 1 cases [1, 21, 20] threshold 96 samples (j, w, n) [(94, 18675962, 366246), (96, 18675958, 366242)]
+p 366193 d 50 k 0 sigma 0 cases [1, 24, 23] threshold 2 samples (j, w, n) [(0, 18675844, 366244), (2, 18675840, 366240)]
+p 366193 d 50 k 1 sigma 1 cases [1, 23, 22] threshold 51 samples (j, w, n) [(49, 18675746, 366242), (51, 18675742, 366238)]
+p 366193 d 50 k 2 sigma 2 cases [2, 21, 19] threshold 98 samples (j, w, n) [(96, 18675652, 366240), (98, 18675648, 366236)]
+p 26797481 d 442 k 9 sigma 8 cases [4, 207, 203] threshold 3865 samples (j, w, n) [(3863, 11871276358, 26797906), (3865, 11871276354, 26797902)]
+Geometric counts passed for 686 examples in the theorem range

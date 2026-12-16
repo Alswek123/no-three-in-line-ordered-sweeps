@@ -1,0 +1,104 @@
+\parttitle{A divisor formula for even sums}\label{sec:period}
+
+This section is independent of finite geometry. Write $C_n=\Z/n\Z$.
+For $0\le k\le 2m$ define
+\[
+  \sigma_m(k)=\min_{\substack{T\subset C_{2m}\\ |T|=k}}
+      |(T+T)\cap 2C_{2m}|.
+\]
+A sum can use its summand twice. We have $\sigma_m(0)=0$ and
+$\sigma_m(k)\le k$ by taking consecutive residues. In fact
+$\sigma_m(k)=m$ for $k\ge m$. To omit an even residue $z$,
+one must omit both fixed points of $x\mapsto z-x$ and select at
+most one element from each of its $m-1$ two-element orbits.
+
+\begin{thm}\label{thm:period}
+For $1\le k<m$, put $r_t=1+((k-1)\bmod 2t)$. Then
+$\sigma_m(k)$ is the minimum of the following numbers, over all
+parameters satisfying the conditions on the right.
+\begin{equation}\label{period}
+\begin{array}{ll}
+ k, & \\
+ k-r_t+\sigma_t(r_t), & t\mid m,\quad m/t>1\ \text{odd},\\
+ m/2+\sigma_{m/2}(k-m/2), & m\ \text{even},\quad k>m/2,\\
+ c+d-\gcd(c,d), & c,d\mid m,\quad c,d<m,\\[-2pt]
+ &\operatorname{lcm}(c,d)=m,\quad c+d\ge k .
+\end{array}
+\end{equation}
+\end{thm}
+
+The first line uses an interval. The others correspond to
+lifting through a quotient of odd order, halving, and taking
+two subgroups whose sum is the whole group. All recursive
+calls decrease the first parameter. In particular, evaluation
+uses only divisors and arithmetic. At $k=9$ the halving term
+is essential for $m=10$ and the subgroup term for $m=20$.
+
+We use the standard Kneser and Kemperman theorems as stated
+in \cite{lev}.
+For nonempty subsets $P,Q$ of a finite abelian group, if $K$ is
+the period of $P+Q$, i.e.\ the subgroup of translations fixing it,
+Kneser's inequality gives
+\begin{equation}\label{kneser}
+             |P+Q|\ \ge\ (|\bar P|+|\bar Q|-1)|K|.
+\end{equation}
+Bars denote images in the quotient by $K$. We call a set
+aperiodic if its period is trivial.
+
+\begin{lem}\label{lem:critical}
+Let $n$ be even and $P\subset C_n$ have $a>0$ elements.
+Suppose $|P+P|=2a-1$ and either $P+P$ is aperiodic or some
+element has just one ordered representation. Then $P+P$ contains
+at least $a$ even residues.
+\end{lem}
+
+\begin{proof}
+Apply Kemperman's structure theorem \cite[Theorem C]{lev}
+to $(P,P)$ and induct on $n$. We record how parity behaves
+in each of the elementary cases of that theorem.
+
+For a singleton this is immediate. For a progression, the
+$2a-1$ successive sums start with a double. Either all are
+even, or their parities alternate. In case~(III), $P+P$ is a
+coset of a subgroup of odd order $2a-1$. It contains a double,
+so all its elements are even.
+
+In case~(IV), $P$ lies in a coset of a subgroup $H$ of order
+$2a$. The sumset omits just one element of the doubled coset.
+If $H$ is contained in $2C_n$, the conclusion follows. Otherwise
+$H$ contains an odd residue, and its index is odd. In the doubled
+coset an even missing sum would give an involution of the original
+coset with two fixed points and $a-1$ pairs. Avoiding that sum
+would force $|P|\le a-1$. Thus all $a$ even sums occur.
+
+In the remaining case there is a nontrivial proper subgroup $H$
+such that $P$ occupies $z$ cosets, all full except possibly one.
+The distinguished cosets in the two copies of $P$ agree, since
+their sum has a unique ordered representation in the quotient.
+Write $P_0$ for this part translated into $H$. The projected
+sumset has $2z-1$ elements with a uniquely represented sum.
+Of these, $2z-2$ lift to full cosets. The remaining coset
+contains a translate by a double of $P_0+P_0$, which has size
+$2|P_0|-1$ by subtraction. The pair $(P_0,P_0)$ is elementary.
+If $H\subseteq 2C_n$, apply induction in the even quotient.
+At least $z-1$ full cosets are even, and the distinguished one
+contributes at least $|P_0|$ even sums. Otherwise every full
+coset splits equally between the parities, and the elementary
+case in $H$ gives at least $|P_0|$ even sums in the remaining
+coset. In either case the total is at least
+$(z-1)|H|+|P_0|=a$.
+\end{proof}
+
+\sub{Counting the occupied cosets}
+Let $H\le C_m$ have order $h$. For $Y\subset C_m$ let
+$J\subset C_{m/h}$ be its image and let $J_i$ consist of the
+classes whose fibers contain at least $i$ elements of $Y$.
+If $B$ is a set of quotient classes and $w$ is the number of
+elements of $Y+Y+c$ projecting outside $B$, then
+\begin{equation}\label{layers}
+ \sum_{i=1}^{h}|J_i|=|Y|,\qquad
+ \sum_{i=1}^{h}|(J_i+J+\bar c)\setminus B|\le w .
+\end{equation}
+Indeed, a class counted at level $i$ contains a translate of a
+fiber of size at least $i$. Its contributions over all levels
+are bounded by the size of the output fiber.

@@ -2,6 +2,8 @@
 
 [Lean theorem in Mathlib terminology](lean/OddStandard.lean) · [Kernel replay](lean/replay.txt) · [Seven-page paper](Odd-secants.pdf) · [中文导读](zh.md) · [Original conjecture, page 6](https://arxiv.org/pdf/1303.4117#page=6)
 
+The [paper on consecutive blocks](bands/Blocks.pdf) determines entire intervals of even arguments near odd multiples of $q$. [Theorem 2 in Lean](lean/AxisStandard.lean) gives the transition test by even sums. The divisor recurrence and the positive proportion of inputs for prime and prime square orders use separate paper proofs. [Formulas and programs](bands/README.md) · [Kernel replay](lean/blocks_replay.txt) · [中文导读](bands/zh.md).
+
 The [paper on divisibility and conic stability](inverse/README.md) includes the [next two weights at size $q+2$](lean/StepThree.lean) for large $q$ and a [divisibility criterion](lean/DivStandard.lean) for larger even arguments. [Full replay](lean/divisor_replay.txt) · [中文导读](inverse/zh.md).
 
 **Research draft, 15 December 2026.** OpenAI Codex developed the argument and checks in a user-directed investigation. The minimum, the [classification of all minimizers](lean/equality.md) and the collinear-triple corollary have Lean proofs. Independent review remains open. No acceptance or priority is claimed.

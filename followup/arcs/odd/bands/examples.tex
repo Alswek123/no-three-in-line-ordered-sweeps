@@ -1,0 +1,82 @@
+\begin{cor}\label{cor:oddm}
+If $m$ is odd and $1\le k\le 2m$, then
+\begin{equation}\label{oddm}
+ \sigma_m(k)=\min_{t\mid m}
+          \left(2\left\lceil\frac{k}{2t}\right\rceil-1\right)t .
+\end{equation}
+In particular this applies to all the intervals of
+Theorem~\ref{thm:full} for $q\equiv3\bmod4$.
+\end{cor}
+\begin{proof}
+In the decomposition into $U,V$ in $C_m$, the larger part has
+at least $\lceil k/2\rceil$ elements. Apply \eqref{kneser} to
+its self sum with period of order $t$. For attainment at any
+$t\mid m$, take $\lceil k/2\rceil$ elements in
+$\lceil k/(2t)\rceil$ consecutive cosets of the subgroup of order
+$t$. Call this set $U$. Take $\lfloor k/2\rfloor$ elements of
+$U-1/2$ as $V$, using that $2$ is invertible in $C_m$.
+Then $V+V+1\subseteq U+U$, proving the matching upper bound.
+The ordinary sumset minimum for two prescribed set sizes was
+studied in \cite{ekp}.
+\end{proof}
+
+\sub{A table for both parities of $m$}
+For $1\le k\le9$ and $m\ge k$ start at $k$ and take the minimum
+with each entry $y$ in a pair $(t,y)$ for which
+$m\equiv t\bmod 2t$. The table follows from
+Corollary~\ref{cor:periodic} and the finite computation described below.
+\begin{center}
+\begin{tabular}{c|l}
+$k$ & $(t,y)$\\ \hline
+1 & none\\
+2 & $(1,1)$\\
+3 & $(2,2)$\\
+4 & $(1,3),\ (2,2)$\\
+5 & $(3,3),\ (4,4),\ (6,4)$\\
+6 & $(1,5),\ (3,3),\ (4,4)$\\
+7 & $(2,6),\ (4,4),\ (5,5)$\\
+8 & $(1,7),\ (2,6),\ (4,4),\ (5,5)$\\
+9 & $(5,5),\ (6,6),\ (7,7),\ (8,8),\ (10,8),\ (12,8),\ (14,8),\ (20,8)$
+\end{tabular}
+\end{center}
+For instance the pair $(20,8)$ matters. In $C_{40}$ the set
+\[
+             \{0,1,8,11,16,21,24,31,32\}
+\]
+has nine elements and just eight even sums. Its two parts in
+$C_{20}$ are the subgroups of orders five and four. The first
+self sum and the translate by one of the second self sum
+overlap in exactly one element. This example ruled out an
+earlier proposed shortcut that missed such intersections.
+
+\sub{Reproducing the finite calculation}
+The program \texttt{sumsmall.cpp} uses two sets of residues
+$U,V$ and records $U+U$ and $V+V+1$ separately. By translation
+it can take $|U|\ge |V|$ and $0\in U$. A branch with nine or
+more sums cannot improve the initial bound $k\le9$. For each
+size, equal intermediate \emph{output} sets need only be paired
+once with the other side. The program treats all $m\le100$.
+For the table itself $m\le20$ suffices by \eqref{bounded}.
+
+A second calculation, \texttt{sumtest.cpp}, enumerates $U$ of
+all sizes for $m\le30$. For each output mask $P$ it computes
+the largest $|U|$ with $U+U\subseteq P$ by taking maxima over
+subsets. The sum of that value and the corresponding value at
+$P-1$ is the largest $k$ for which all even sums can lie over $P$.
+Minimizing $|P|$ with this capacity at least $k$ gives
+$\sigma_m(k)$. The two programs agree on all 254 common entries.
+The script \texttt{table.py} combines the 1,560 distinct results,
+checks \eqref{period}, \eqref{bounded} and \eqref{oddm} where applicable, and
+generates the table. An entry can be omitted if a smaller divisor
+is always available with at most the same score. The general
+theorems do not use the finite calculations.
+
+The program \texttt{divisors.py} evaluates the recurrence and
+constructs an attaining set. Direct checks of its even sums
+cover all 90,600 pairs $1\le m\le300$, $0\le k\le2m$.
+These verify upper bounds. In addition, \texttt{incidence.py}
+counts lines using actual coordinates in prime fields. It
+checks 686 constructions in the theorem range, including
+$q=26797481$ with the order 40 example above. It also compares
+two counts for 72 auxiliary examples in smaller planes by
+enumerating every line through the points of $C\triangle R$.

@@ -1,0 +1,91 @@
+\parttitle{A line containing most of the changes}\label{sec:carrier}
+
+Use a polarity to identify points and lines. Write $O(S)$ for
+the lines meeting the point set $S$ oddly and $o(S)=|O(S)|$.
+Then $f(r)=\min_{|S|=r}o(S)$. The operation $O$ is linear for
+symmetric difference $\triangle$. The count $o(S)$ is even.
+Moreover $O(O(S))=S$ when $|S|$ is even, since each point
+is on $q+1$ lines and each two distinct points are together
+on one line. Hence a set $S$ of even size $n$ with $o(S)=W_j$
+gives $f(W_j)\le n$. Minimizing over these $n$ gives equality.
+
+We use the following result proved in the companion paper
+\cite{inverse}, including a Lean proof. If $q\ge Q(d+2)$,
+$d\ge2$ is even, $w$ is even and
+\[
+        dq<w\le (d+1)(q+1),
+\]
+then every even set $S$ with $o(S)=w$ and $|S|\le q+1+d$
+has the form
+\[
+             S=C\triangle R,\qquad |R|=d,
+\]
+for a nonsingular conic $C$. This is the inverse image
+proposition there with $D=d+2$. In our blocks $j\ge0$ and
+$2j<2(k+1)d<q$, as required. We construct such sets below, so
+it suffices to consider these small inverses.
+
+\sub{The parameter to maximize}
+Write $a=|C\cap R|$, so $|S|=q+1+d-2a$. For even $|S|$,
+\begin{equation}\label{modfour}
+             o(S)\equiv q|S|\pmod4.
+\end{equation}
+Indeed, for line multiplicity $m$, its parity equals
+$m-2\binom m2$ modulo four. Summing gives
+$|S|(q+2-|S|)$ modulo four. This gives \eqref{modfour} and
+shows $a\equiv j\bmod 2$.
+
+Let $m_\ell=|R\cap\ell|$ and put
+\[
+ P=\sum_\ell\lfloor m_\ell/2\rfloor,\qquad
+ \tau=|O(R)\cap O(C)|.
+\]
+There are $q+1$ tangents to $C$, exactly the lines of $O(C)$.
+Since $o(R)=d(q+1)-2P$, linearity gives
+\begin{equation}\label{cost}
+      o(C\triangle R)=W_j
+       \quad\Longleftrightarrow\quad j=P-d/2+\tau.
+\end{equation}
+
+\begin{lem}\label{lem:carrier}
+If $j<L_{k+1}$ in \eqref{cost}, some line contains at least
+$d-k$ points of $R$. Consequently $a\le k+2$.
+\end{lem}
+
+\begin{proof}
+Take a line $L$ with maximum multiplicity $u$, let $v=d-u$ and
+$h=k+1$. We use three elementary bounds,
+\begin{align}
+         2uP &\ge d(d-1),\label{ineq:a}\\
+         2P &\ge u-1+uv,\label{ineq:b}\\
+         2P &\ge u-1+2uv-v(v-1).\label{ineq:c}
+\end{align}
+For \eqref{ineq:a} sum $m(m-1)\le2u\lfloor m/2\rfloor$.
+For each line other than $L$ through one of the $u$ selected
+points on $L$, let $r$ count its points of $R$ off $L$.
+Summing $2\lfloor(1+r)/2\rfloor\ge r$ gives \eqref{ineq:b}
+after including the contribution of $L$. Instead use
+$2\lfloor(1+r)/2\rfloor\ge2r-r(r-1)$ and observe that each
+ordered pair of distinct points off $L$ contributes at most
+once to the correction. This proves \eqref{ineq:c}.
+
+We have
+\[
+        2P\le d+2j,\qquad 2j+3h^2+1<2hd,\qquad d>(2h+1)^2.
+\]
+If $u\le2h+1$, then
+$2uP<(2h+1)^2d\le d(d-1)$, contradicting \eqref{ineq:a}.
+Thus $u\ge2h+2$. If $v\ge2h+1$ then \eqref{ineq:b} gives
+\[
+ 2j\ge v(u-1)-1 \ge (2h+1)(d-2h-2)-1\ge 2hd-3h^2.
+\]
+For the middle inequality expand
+$(v-2h-1)(u-2h-2)\ge0$. The last uses $d\ge h^2+6h+3$,
+valid even for $h=1$. Hence $v\le2h$. If $h\le v\le2h$,
+\eqref{ineq:c} gives
+\[
+   2j\ge 2vd-3v^2-1\ge 2hd-3h^2-1
+\]
+because $2d\ge3(v+h)$. This too is impossible. Therefore
+$v\le k$ and $|C\cap L|\le2$ gives the result.
+\end{proof}

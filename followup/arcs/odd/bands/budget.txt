@@ -1,0 +1,2 @@
+Translated candidates with fewer than nine even sums 5
+Minimum slots for cost < 9 in C_40 28
