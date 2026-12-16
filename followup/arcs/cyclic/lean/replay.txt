@@ -1,0 +1,85 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking CyclicProblem
+Checking CyclicBase
+Checking CyclicArc
+Checking CyclicMoments
+Try this: ring_nf
+Checking CyclicIsolation
+Checking CyclicPair
+Checking CyclicCap
+Checking CyclicSlope
+Checking CyclicQuadratic
+Checking CyclicDown
+Checking CyclicCRT
+Checking CyclicSquare
+Checking CyclicPrime
+Checking CyclicVanish
+Checking CyclicTangents
+Checking CyclicOval
+Checking CyclicConic
+Checking CyclicPencil
+Checking CyclicSmallPrime
+Checking CyclicReduction
+Checking CyclicPositive
+Checking CyclicEightLocal
+Checking CyclicEight
+Checking CyclicEightBound
+Checking CyclicTwentyFour
+Checking CyclicEightGraph
+Checking CyclicSixteen
+Checking CyclicNineTen
+Checking CyclicCross
+Checking CyclicChart
+Checking CyclicCluster
+Checking CyclicFourRows
+Checking CyclicSeven
+Checking CyclicPaint
+Checking CyclicTriple
+Checking CyclicFive
+Checking CyclicFinal
+'CyclicTriples.core_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicTriples.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicTriples.graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying against a fresh library environment
+Replayed CyclicProblem (5 declarations)
+Replayed CyclicBase (14 declarations)
+Replayed CyclicArc (36 declarations)
+Replayed CyclicMoments (23 declarations)
+Replayed CyclicIsolation (7 declarations)
+Replayed CyclicPair (15 declarations)
+Replayed CyclicCap (12 declarations)
+Replayed CyclicSlope (12 declarations)
+Replayed CyclicQuadratic (9 declarations)
+Replayed CyclicDown (11 declarations)
+Replayed CyclicCRT (4 declarations)
+Replayed CyclicSquare (6 declarations)
+Replayed CyclicPrime (5 declarations)
+Replayed CyclicVanish (14 declarations)
+Replayed CyclicTangents (16 declarations)
+Replayed CyclicOval (24 declarations)
+Replayed CyclicConic (6 declarations)
+Replayed CyclicPencil (5 declarations)
+Replayed CyclicSmallPrime (8 declarations)
+Replayed CyclicReduction (15 declarations)
+Replayed CyclicPositive (54 declarations)
+Replayed CyclicEightLocal (15 declarations)
+Replayed CyclicEight (11 declarations)
+Replayed CyclicEightBound (14 declarations)
+Replayed CyclicTwentyFour (1 declarations)
+Replayed CyclicEightGraph (3 declarations)
+Replayed CyclicSixteen (31 declarations)
+Replayed CyclicNineTen (56 declarations)
+Replayed CyclicCross (31 declarations)
+Replayed CyclicChart (5 declarations)
+Replayed CyclicCluster (10 declarations)
+Replayed CyclicFourRows (31 declarations)
+Replayed CyclicSeven (111 declarations)
+Replayed CyclicPaint (20 declarations)
+Replayed CyclicTriple (4 declarations)
+Replayed CyclicFive (59 declarations)
+Replayed CyclicFinal (3 declarations)
+Local modules 37, kernel declarations 706, unsafe/partial compiler auxiliaries skipped 323
+Checked CyclicTriples.core_free, axioms #[propext, Quot.sound, Classical.choice]
+Checked CyclicTriples.classification, axioms #[propext, Quot.sound, Classical.choice]
+Checked CyclicTriples.graphs, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the cyclic classification

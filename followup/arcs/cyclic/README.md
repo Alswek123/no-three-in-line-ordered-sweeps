@@ -1,6 +1,6 @@
 # When must a permutation contain a collinear triple?
 
-[Eight-page draft](Cyclic.pdf) · [中文说明](zh.md) · [Question 2, p. 7](https://arxiv.org/pdf/2501.02331#page=7) · [OEIS A379299](https://oeis.org/A379299)
+[Eight-page draft](Cyclic.pdf) · [Lean proof of the zero cases](lean) · [中文说明](zh.md) · [Question 2, p. 7](https://arxiv.org/pdf/2501.02331#page=7) · [OEIS A379299](https://oeis.org/A379299)
 
 **Research draft, 16 December 2026.** OpenAI Codex developed this argument and its checks in a user-directed investigation. The proposed proof is open for independent review. No claim of priority or endorsement is made. This note is separate from the papers on odd secants and fractional covers.
 
@@ -26,7 +26,7 @@ Passing to each input class modulo $n/d$ transfers the result at $d$ to every mu
 
 ## Verification
 
-The draft and finite computations stand on their own. A full Lean proof is not claimed in this version. Replay the supplied programs with Python 3.10+ and a GNU or Clang C++17 compiler. Keep Python assertions enabled.
+The [Lean proof of the classification](lean/CyclicFinal.lean) checks all eight exclusions and all six positive examples. It also characterizes arbitrary avoiding functions. The [replay](lean/replay.txt) concerns the zero cases only. The quantitative bound and the other exact values are separate. Replay the supplied programs with Python 3.10+ and a GNU or Clang C++17 compiler. Keep Python assertions enabled.
 
 ```sh
 python3 -B -S descent.py
