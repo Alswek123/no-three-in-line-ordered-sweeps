@@ -1,0 +1,306 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Uniform projections from eight triangles},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{{\footnotesize\sffamily\bfseries\color{Teal} UNIFORM MARGINALS\enspace /\enspace #1}\hfill{\footnotesize\sffamily 16 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Un}{\operatorname{Unif}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\tx}[1]{\texttt{#1}}
+\newcommand{\linkbase}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps}
+\newcommand{\Tri}{\mathcal T}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Ui}[1]{U_{#1}}
+\newcommand{\ww}{https://sas.uwaterloo.ca/~wang/papers/2015Wang-Wang-MOR.pdf}
+\newcommand{\previous}{\linkbase/blob/ab75d1991daddab76259425464ae44a55fff53f4/followup/checkerboard/exact}
+\begin{document}
+
+\topline{01 \enspace GEOMETRY}{Uniform projections from eight triangles}
+Write $U_a$ for uniform probability on $[-a,a]$. Given $a,b,c>0$, we want
+\[
+ X\sim U_a,\qquad Y\sim U_b,\qquad Z\sim U_c,\qquad X+Y+Z=0.
+\]
+The triangle inequalities are necessary and sufficient. This is a special case of the uniform joint mixability criterion in \href{\ww\#page=10}{Wang and Wang, Theorem 3.1}. A short proof takes three vectors in a plane of lengths $a,b,c$ summing to zero. Their scalar products with the same uniform point of the unit sphere in $\RR^3$ have the required laws. Necessity follows from $\|X\|_2=a/\sqrt3$ and the $L^2$ triangle inequality. Equality in a triangle inequality forces a law supported on a line.
+
+\head{Theorem 1}
+Under strict triangle inequalities one can use at most eight uniform area probabilities on triangles with vertices among the six corners of
+\[
+ P=\{(x,y,z)\in[-a,a]\times[-b,b]\times[-c,c]\mid x+y+z=0\}.
+\]
+The resulting density with respect to $\dd x\dd y$ is bounded above and below by positive constants on $P$, up to null sets. Eight is sharp in this dictionary even without requiring symmetry. Only the sharpness statement here uses computation.
+
+\head{The six vertices}
+Use cyclic labels $0,\ldots,5$ given by
+\[
+ V_0=(a,-b,b-a),\quad V_1=(a,c-a,-c),\quad V_2=(c-b,b,-c),
+ \quad V_{i+3}=-V_i
+\]
+for $0\le i<3$. Write $015$ for the triangle $V_0V_1V_5$. Pair each triangle with its negative, giving the two equal probabilities. Throughout, the mass of a pair refers to both triangles together.
+
+\includegraphics[width=\linewidth]{Hexes.pdf}
+
+{\small\color{Navy}The three possible kinds of triangle, shown for $a=b=c$. Only complete boundary edges contribute to endpoint densities. Pairing with the negatives turns three entire marginal requirements into three endpoint equations.}
+
+\head{Two further results}
+Page 3 treats the linear part of the checkerboard problem. Pages 4--6 give a second construction in which all four projections, including the spare one, are prescribed. Page 7 extends the positive density conclusion to box sections under strict polygon inequalities. The original list of 120 marked triangles concerns a different, pooled projection constraint.
+\footline{Motivation and results}{1}
+\newpage
+\topline{02 \enspace A CLOSED FORM}{Three endpoint equations}
+\head{Why endpoints suffice}
+A uniform triangle with projected vertex values $l\le m\le h$, $l<h$, has a triangular density with peak $2/(h-l)$ at $m$, by similar triangles. When $m$ is an endpoint the peak is a one-sided limit. Thus the $x$-density of an opposite-pair mixture is even and affine between the knots $-a,-|c-b|,|c-b|,a$. Each interior knot comes from a single vertex if $b\ne c$, so the density is continuous there. If $b=c$ the only possible interior jump is at zero, where evenness makes it removable.
+
+The middle piece is constant and the outer pieces are linear. Once the mass is one and the endpoint height is $1/(2a)$, integrating forces the middle height to be the same. This works also for a middle piece of length zero. Apply the argument to all three axes.
+
+\head{The table}
+Set $(r_x,r_y,r_z)=(a,b,c)$, $p_i=(a+b+c)/2-r_i$, and $(\alpha,\beta,\gamma)=(p_x,p_y,p_z)$. Thus $a=\beta+\gamma$ and cyclically. Put $L_i=1/(p_i r_i)$. Multiply the right endpoint height on each axis by $2r_i$. For an opposite pair of mass one the normalized heights are
+\[
+\renewcommand{\arraystretch}{1.07}
+\begin{array}{c|c|ccc}
+ &\text{representative}& x&y&z\\ \hline
+ E_{xy}&015&a/\beta&b/\alpha&0\\
+ E_{xz}&012&a/\gamma&0&c/\alpha\\
+ E_{yz}&045&0&b/\gamma&c/\beta\\
+ F_x,F_y,F_z&013,\ 035,\ 124&\multicolumn{3}{c}{\text{respective coordinate unit vectors}}\\
+ G&024&0&0&0
+\end{array}
+\]
+For example the third vertex of $015$ lies $2\beta$ below $x=a$. The target vector is $(1,1,1)$.
+
+\head{Case 1}
+If the $L_i$ satisfy all three triangle inequalities, take
+\[
+ w(E_{ij})=\tfrac12 p_i p_j(L_i+L_j-L_k),\qquad
+ w(G)=1-\sum_{i<j} w(E_{ij})
+      =\tfrac12\left(\sum_{\rm cyc}\frac{\beta\gamma}{\alpha a}-1\right).
+\]
+Here $k$ is the remaining index. The $x$-entry is $a\alpha L_x=1$, and likewise for $y,z$. Set $d_i=1/p_i$. Cauchy--Schwarz gives $\sum_{\rm cyc} d_x/(d_y+d_z)\ge(\sum_i d_i)^2/(2\sum_{i<j} d_i d_j)\ge3/2$. Hence $w(G)\ge1/4$.
+
+\head{Case 2}
+If $L_i>L_j+L_k$, take
+\[
+ w(E_{ij})=p_i/r_j,\quad w(E_{ik})=p_i/r_k,\quad
+ w(F_i)=1-(L_j+L_k)/L_i .
+\]
+The table gives all three ones. Put the remaining mass on $G$. It is positive since it equals
+$\sum_{\ell\in\{j,k\}}(p_i/r_\ell)(r_i/p_\ell-1)$. All unlisted pairs have zero mass.
+
+\head{Coverage}
+At least two edge pairs $E$ and $G$ have positive mass. For example, even without $015$ and $234$, the triangles $012,024,045$ fill the pentagon $01245$ and their negatives fill its opposite. These cover $P$. The other two omissions follow by relabelling. This proves the density bounds.
+\footline{Proof of Theorem 1 apart from sharpness}{2}
+\newpage
+\topline{03 \enspace CHECKERBOARD}{The unpriced projection still has a cap}
+In \href{https://arxiv.org/pdf/2605.09215v2\#page=10}{Prellberg's folded cover}, write $z=1-y$. On a linear contact region the slopes cancel because $x-y=x+z-1$. The $x+y$ price vanishes there. The \href{\previous/Projections.pdf}{lengths to fill} are $2h$ for $x,z$ together and $h$ for $x-y$. A convenient construction with total mass $h$ is
+\[
+ (x,z)=(k+h\min(X,Y),\,k+h\max(X,Y)),\qquad
+ X,Y\sim U_1,\quad X+Y\sim U_{1/2}.
+\]
+Here $k$ is the midpoint of the first interval. Sorting preserves both the pooled marginal and the sum. The unused projection is $x+y=1-h|X-Y|$, so its density is capped at one exactly when the density of $|X-Y|$ is. Its range $[1-2h,1]$ is disjoint from the priced diagonal bands. The scale and the separation inequality are on page 1 of the linked note.
+
+\head{Four pairs}
+With $(a,b,c)=(1,1,1/2)$, the formula on page 2 gives
+\[
+\begin{array}{c|rrrr}
+  \text{representative} &012&015&024&045\\ \hline
+  \text{total mass with its opposite} &1/4&1/6&1/3&1/4
+\end{array}
+\]
+In $(X,Y)$ coordinates the first three vertices are $(1,-1),(1,-1/2),(-1/2,1)$. The entries in the picture on the left also illustrate the coverage argument on page 2.
+
+\includegraphics[width=\linewidth]{Central.pdf}
+
+\head{The fourth law is forced in this dictionary}
+For any mixture of the twenty vertex triangles giving these three marginals, the only projected levels of $X-Y$ are $\pm2$ and $\pm3/2$. Each extreme is a single vertex. Folding gives a constant $p$ on $(0,3/2)$, followed by $2q(2-u)$ on $(3/2,2)$. A jump at $3/2$ is allowed. Write $f$ for this folded density. Mass and second moment give
+\[
+ \tfrac32 p+\tfrac14 q=1,\qquad
+ \int_0^2 u^2 f(u)\dd u=2\EE(X^2+Y^2)-\EE(X+Y)^2=5/4.
+\]
+They give $p=74/147$ and $q=48/49$. In particular the essential supremum is strictly below one.
+
+\head{Folding}
+The eight-term formula is invariant under swapping $X,Y$. In one swap pair each triangle lies on its own side of the diagonal. Each of the other pairs cuts into a triangle and a quadrilateral on one side after using the symmetry. Splitting the quadrilaterals gives at most ten triangles in folded coordinates. The \href{\previous/mesh/Mesh.pdf}{grid construction} for the quadratic region can supply the remaining part entirely with uniform triangles too.
+\footline{A planar replacement for the sphere}{3}
+\newpage
+\topline{04 \enspace FOUR PROJECTIONS}{When are the eight corners enough?}
+One can go further and prescribe a uniform distribution on both diagonals. Set
+\[
+ S=X+Y,\qquad D=X-Y,\qquad X,Y\sim U_1,\qquad S\sim U_t,\quad D\sim U_s .
+\]
+Assume $t,s>0$. The second moment identity forces $t^2+s^2=4$. Under this condition a spherical projection works by choosing unit vectors with scalar product $t^2/2-1$. The aim here is a finite mixture of uniform area probabilities.
+
+\head{Theorem 2}
+At most 28 triangles suffice for every such pair. Using only the eight vertices of the supporting octagon is possible exactly when $ts\ge1$. In that case 20 triangles suffice. When $ts<1$ we add four points on the two longer sides, at the trisection levels of the full $D$ range.
+
+\head{Coordinates}
+Interchange $S,D$ if needed by changing the sign of $Y$, so $t\le s$. In $(S,D)$ use the octagon $|S|\le t$, $|D|\le s$, $|S|+|D|\le2$. Set
+\[
+ u=2-s,\qquad v=2-t,\qquad h=t+s-2=t-u=s-v,\qquad 2uv=h^2 .
+\]
+All of $u,v,h$ are strictly positive. Label the corners cyclically from 0 to 7, with
+\[
+ 0=(t,v),\quad 1=(t,-v),\quad 2=(u,-s),\quad 3=(-u,-s),\quad
+ V_{i+4}=-V_i\quad(0\le i<4).
+\]
+Average each triangle over the four sign changes of $S,D$. This makes both diagonal laws even, and the $X,Y$ laws even and equal. Conversely any candidate can be symmetrized in this way.
+
+\includegraphics[width=\linewidth]{Octagons.pdf}
+
+{\small\color{Navy}Horizontal coordinate $S$, vertical coordinate $D$. Axes scaled separately. Left $t=1.14$, right $t=1/2$. Each name denotes all four reflected triangles, with equal shares of its indicated probability.}
+
+\head{Example}
+The sphere on page 3 gives $s=\sqrt{15}/2$ and $t=1/2$. Thus $ts=\sqrt{15}/4<1$. With the eight corners alone one cannot reproduce all four spherical laws by uniform area triangles. With the four extra vertices one can. The original checkerboard cap permits the simpler hexagon instead.
+\footline{The octagon and its extra vertices}{4}
+\newpage
+\topline{05 \enspace THE THRESHOLD}{One inequality for the octagon}
+Let $e_X,e_S,e_D$ be the right endpoint heights of a symmetrized triangle multiplied by $2,2t,2s$ respectively. Write $Q=t+u$ and $R=s+v$. The relevant normalized heights are
+\[
+\renewcommand{\arraystretch}{1.27}
+\begin{array}{c|ccc|c}
+ &e_X&e_S&e_D&\text{orbit probability for }ts\ge1\\\hline
+ 012&1/v&2t/h&0&sh/4\\
+ 067&1/u&0&2s/h&th/4\\
+ 013&0&2t/Q&0& Q(2-ts)/(4t)\\
+ 023&0&0&2s/R& R(2-ts)/(4s)\\
+ 024&0&0&0&h(1-1/(ts))
+\end{array} \tag{2}
+\]
+For example $012$ contains $01$ on $S=t$, with third vertex at height $h$ from it in that coordinate. It also contains $12$ on $Y=1$ with height $v$. The latter edge contributes to $X=1$ in one of the four reflections. This gives $e_X=1/v$.
+
+\head{Necessity}
+For every orbit using only original vertices we have
+\[
+ \frac{Q}{2t}e_S+\frac{R}{2s}e_D-h e_X\le1. \tag{3}
+\]
+Indeed, $012$ and $067$ give equality by $2uv=h^2$. These are all types with two boundary edges. A triangle using $01$ but no adjacent edge has third vertex on $S=-u$ or $S=-t$, so $e_S\le2t/Q$ and $e_D=0$. The analogous bound holds at $D=\pm s$. In all remaining cases the positive terms vanish. Applying (3) to a solution gives
+\[
+ 1\ge\frac Q{2t}+\frac R{2s}-h
+    =1-h\left(1-\frac{1}{ts}\right).
+\]
+Thus $ts\ge1$.
+
+\head{Sufficiency}
+When $1\le ts\le2$ the table entries in the last column are nonnegative. The first four give the three required endpoint heights by $su+tv=2h$ and $2uv=h^2$. Since all four saturate (3), their total is $1-h(1-1/(ts))$. The last orbit supplies the remaining mass.
+
+For the listed triangles the only repeated $S$ or $D$ levels within a triangle are outer endpoints. Thus the argument on page 2 applies, with the single positive interior knot $u$ for $S$ and $v$ for $D$. Both laws are uniform.
+
+For $X$, suppose first $t\ne1$ and $t<s$. The two positive interior knots are $|1-t|$ and $s-1$, each coming from just one vertex. The even continuous density minus $1/2$ vanishes at the outer endpoint. On the positive half it is constant up to the first knot and then has two linear pieces. It can change sign at most once. Its integral and second moment are zero, the latter by $2(X^2+Y^2)=S^2+D^2$. A nonzero such difference with a sign change at $z$ would integrate strictly with one sign against $x^2-z^2$. Hence it vanishes. Continuity of the mixtures in the weak topology covers $t=1$ and $t=s$.
+\footline{Proof of Theorem 2 on the original vertices}{5}
+\newpage
+\topline{06 \enspace TRISECTION}{A fixed selection for all thin octagons}
+\head{Geometry}
+When $ts<1$ and $t\le s$, add the following points in $(S,D)$ coordinates,
+\[
+ 8=(t,s/3),\qquad 9=(-t,s/3),\qquad
+ \mathrm A=(t,-s/3),\qquad \mathrm B=(-t,-s/3).
+\]
+These divide the range $[-s,s]$ of $D$ into thirds. They lie strictly between $-v$ and $v$ in the $D$ coordinate. Use only the orbits of
+\[
+ 012,\quad019,\quad02\mathrm A,\quad067,\quad079,\quad09\mathrm B,\quad23\mathrm A.
+\]
+None of these triples lies on one side of the octagon, so all seven triangles have positive area. Reflections give 28 triangles in all.
+
+\head{A rational parameter}
+Put $r=t/(2+s)$. Then
+\[
+ t=\frac{4r}{1+r^2},\qquad s=\frac{2(1-r^2)}{1+r^2}.
+\]
+On $0<t\le s$ the product $ts$ increases with $r$. At $r=1/7$ it is $672/625>1$. It therefore suffices to check the closed right end and all $0<r\le 1/7$. In this range $t\le14/25$ and $s\le2$, so $s/3<v$.
+
+\head{Weights}
+The seven probabilities are given in factored form in \tx{small} in \tx{octagon.py}. Each triple gives the orbit label, a list of numerator factors and a list of denominator factors. Each factor has coefficients in ascending order. For example the first orbit has mass
+\[
+ \frac{r(r-1)^2(9-16r+9r^2+4r^3)}
+ {2(r-4)(r+1)(2r-1)(1+r^2)}.
+\]
+For each factor remove the lowest power of $r$ and write the remainder as $\sum a_jr^j$. In every case $|a_0|>\sum_{j>0}|a_j|7^{-j}$. The program verifies this and the resulting positive signs of all seven ratios by rational arithmetic.
+
+\head{How to certify a continuum with 65 evaluations}
+For the projection of a uniform triangle with vertex values $l,m,h$ the moment of order $k$ is
+\[
+ \binom{k+2}{2}^{-1}\sum_{i+j+q=k} l^i m^j h^q .
+\]
+This follows by integrating the barycentric monomials over the unit simplex. Equate moments $0$ through $9$ of each projected mixture to those of the desired uniform. Each vertex value has degree at most two over $1+r^2$. The seven denominator degrees sum to 44 and the largest numerator degree minus denominator degree is 2. Multiplying by the product of denominators and $(1+r^2)^9$ gives degree at most $44+2+18=64$. The checks at $r=j/455$, $1\le j\le65$, prove all identities.
+
+\head{Why ten moments suffice}
+For the difference $f$ of two densities here, $f''$ as a distribution is a combination of point masses at projected vertices and their first derivatives. A derivative is needed only at a level attained at least twice, including the two target endpoints. There are at most twelve coefficients counted with these multiplicities. The moments imply $f''$ kills all polynomials of degree at most eleven. Hermite interpolation isolates every coefficient. Thus $f''=0$ and compact support gives $f=0$. This proves Theorem 2.
+\footline{Proof of Theorem 2 with four extra vertices}{6}
+\newpage
+\topline{07 \enspace GLUING}{A positive density on a box section}
+\head{Theorem 3}
+Let $n\ge3$ and $r_i>0$ satisfy $2\max_i r_i<S=\sum_i r_i$. On
+\[
+ P_n=\{x\in\RR^n\mid |x_i|\le r_i,\ \sum_i x_i=0\}
+\]
+there is a probability with marginals $U_{r_i}$ and a piecewise constant density bounded above and bounded away from zero almost everywhere on $P_n$. Volume here and below means Lebesgue measure in the coordinates remaining after dropping any one coordinate. Changing the dropped coordinate has absolute Jacobian determinant one.
+
+\head{Induction}
+The case $n=3$ is Theorem 1. For $n\ge4$, let
+\[
+ \delta=\min(2\min_i r_i,\ S-2\max_i r_i)>0,\qquad \sigma=\delta/(2n).
+\]
+For each pair $i,j$, put $A=r_i+r_j$, $B=S-A$, $M=\max_{k\ne i,j} r_k$, and $t=\min(A,B)-\sigma/2$. The triple $r_i,r_j,t$ and the shorter list consisting of $t$ and all the other radii satisfy strict polygon inequalities. Indeed
+\[
+ \min(A,B)-\max\{|r_i-r_j|,2M-B,0\}\ge\delta .
+\]
+For the first entry this follows by subtraction from $A$ and $B$. For the second, the two differences are $S-2M$ and $2(B-M)$, each at least $\delta$ since at least two radii remain.
+
+\head{One pair at a time}
+Form the triple $(x_i,x_j,-z)$ and the shorter tuple $(z,(x_k)_{k\ne i,j})$, both with sum zero. Couple them conditionally independently using the same $z\sim U_t$. In coordinates $z,x_i$ and all but one of the remaining $x_k$, the density is $2t$ times the product of the two densities. The factor divides out the repeated marginal. Changing from $z$ to $x_j=z-x_i$ has absolute determinant one. This gives the right marginals and a positive lower bound on the part of $P_n$ with $|x_i+x_j|\le t$. The density is zero elsewhere.
+
+\head{Why the pieces cover}
+At any point of $P_n$, colour index $k$ red if $x_k>r_k-\sigma$, blue if $x_k<-r_k+\sigma$ and neutral otherwise. Any group containing a neutral index or both colours has absolute sum at most the sum of its radii minus $\sigma$.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item With at least two neutrals, separate two of them between a pair and its complement.
+\item With just one neutral, the others cannot all have the same colour. Otherwise their absolute sum exceeds the neutral radius since $S-2r_k\ge\delta>(n-1)\sigma$. Choose a red and a blue.
+\item With none neutral, there must be at least two of each colour, by the same bound and the zero sum. Again choose a red and a blue.
+\end{itemize}
+The pair and its complement have opposite sums. Hence their common absolute sum is at most $\min(A,B)-\sigma<t$. Averaging over the finitely many pairs proves the theorem. Products and finite sums of piecewise constant densities here remain piecewise constant on finite polyhedral subdivisions.
+\footline{Higher dimensions}{7}
+\newpage
+\topline{08 \enspace SHARPNESS}{How many triangles are necessary?}
+\head{A finite lower bound}
+There are $\binom63=20$ triangles with vertices in the hexagon on page 1. We impose only nine necessary equations on their weights. The six one-sided endpoint heights must be correct, total mass must be one, and the means of $X,Y$ must be zero. At the endpoint $e=\pm r_i$, the normalized height for a triangle is zero unless two vertices project to $e$. In that case, if the third projects to $q$, the normalized height is $4e/(e-q)$. The mean in each coordinate is the mean of the three vertex values.
+
+\head{Why independent columns suffice}
+Take a representation of minimum support for these equations with nonnegative coefficients. Any nontrivial linear dependence of the used columns has both signs because of the mass row. Moving along it until the first coefficient reaches zero would reduce the support. Thus it is enough to search independent subsets. A failure already at this stage rules out a mixture with all the prescribed laws.
+
+\head{Exact search}
+The program \tx{minimum.py} visits increasing subsets of column indices, retaining only independent extensions. Integer elimination carries the identity matrix alongside the columns to track their linear combinations. If the target enters the current span, its coordinates are unique. Their signs decide feasibility, and further independent columns could only have zero coefficients. For the two tests below, every nonnegative candidate found also passes a separate density check on each interval between knots.
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{c|rr|rr|c}
+ (a,b,c)&\multicolumn{2}{c|}{\text{visited at size}}&
+ \multicolumn{2}{c|}{\text{first spans at size}}&\text{nonnegative through 7}\\
+ &6&7&6&7&\\ \hline
+ (10,9,2)&36\,862&67\,688&0&8&0\\
+ (2,2,1)&36\,476&65\,697&14&653&14
+\end{array}
+\]
+There are no earlier spans in either case. Thus eight are necessary in the worst case, and at the checkerboard ratio the exact minimum is seven. The symmetric eight-term formula on page 3 is useful for its simple weights. The lower bounds concern only uniform triangles with vertices in the specified hexagon.
+
+\head{Reproduction}
+Run \tx{python -B -S verify.py} in this directory with Python 3.10 or later and assertions enabled. The program checks the finite lower bounds, the exact four-projection certificate and additional slice tests. The symbolic argument for the full three-projection family is on page 2.
+
+\head{Context and scope}
+\href{\ww}{B. Wang and R. Wang, \emph{Joint Mixability}}, Theorem 3.1, gives the interval criterion. The checkerboard application uses \href{https://arxiv.org/abs/2605.09215v2}{T. Prellberg, \emph{No-three-in-line sets on the checkerboard grid}}, \S4.2. The \href{\previous/projections.md}{earlier proof and explanatory notes} cover the two different contact regions and the Lean results. The present constructions do not address the integer problem with all slopes.
+
+{\small\color{Navy}OpenAI Codex developed this argument, software and text during a user-directed investigation. This note is offered for independent review. The computations above use exact arithmetic. They are separate from the earlier Lean formalizations.}
+\footline{Verification and scope}{8}
+\end{document}

@@ -1,0 +1,22 @@
+Checking triangles.py
+PASS central law for |X-Y| with peak 48/49
+PASS up to 10 pieces after folding the central part
+PASS three marginal densities for 1728 ordered examples
+Checking minimum.py
+radii (10, 9, 2) through 7 visited [1, 20, 190, 1140, 4830, 15264, 36862, 67688] first spans [0, 0, 0, 0, 0, 0, 0, 8] nonnegative 0
+PASS eight is sharp in the six-vertex dictionary
+radii (2, 2, 1) through 7 visited [1, 20, 190, 1140, 4828, 15222, 36476, 65697] first spans [0, 0, 0, 0, 0, 0, 14, 653] nonnegative 14
+PASS seven is sharp at ratio 2 to 2 to 1
+Checking octagon.py
+PASS positive factors through 1/7, degrees [(6, 5), (9, 7), (7, 6), (7, 7), (8, 7), (7, 5), (7, 7)]
+PASS moments 0..9 for four projections, degree <= 64 at 65 rational points
+PASS direct slice checks at 153 parameters plus the second rule at 1/7
+Checking example.py --test
+PASS direct slices at t = 1/2 and s = (0 + (1) sqrt(15/4)) with 28 triangles
+PASS direct slices at t = 1/9 and s = (0 + (1) sqrt(323/81)) with 28 triangles
+PASS direct slices at t = 1 and s = (0 + (1) sqrt(3)) with 20 triangles
+PASS direct slices at t = 6/5 and s = 8/5 with 20 triangles
+PASS direct slices at t = 8/5 and s = 6/5 with 20 triangles
+PASS direct slices at t = 7/4 and s = (0 + (1) sqrt(15/16)) with 20 triangles
+PASS direct slices at t = 39/20 and s = (0 + (1) sqrt(79/400)) with 28 triangles
+PASS direct slices at t = 1999/1000 and s = (0 + (1) sqrt(3999/1000000)) with 28 triangles
