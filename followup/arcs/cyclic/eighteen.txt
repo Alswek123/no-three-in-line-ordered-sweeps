@@ -1,0 +1,5 @@
+excluded n 18 limit 15 second 1 third -1 counts 1 14 163 1996 22147 217870 1897658 11995633 52327685 100835244 43730091 5161877 375927 18387 631 48 0
+excluded n 18 limit 15 second 2 third -1 counts 1 8 58 422 2753 15280 69143 113030 109619 36678 1943 37 0 0 0 0 0
+excluded n 18 limit 15 second 3 third -1 counts 1 4 11 18 17 0 0 0 0 0 0 0 0 0 0 0 0
+excluded n 18 limit 15 second 6 third -1 counts 1 2 3 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+excluded n 18 limit 15 second 9 third -1 counts 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0

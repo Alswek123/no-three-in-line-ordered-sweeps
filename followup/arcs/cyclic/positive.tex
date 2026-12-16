@@ -1,0 +1,99 @@
+\parttitle{Collisions in the projections}\label{pair}
+
+For $n=pq$, $p<q$, take a graph of $N=pq$ labelled points.
+Project its two coordinates modulo $p$ and modulo $q$. Use subscripts
+$p,q$ on the quantities in \sref{red} to identify the plane.
+Write $T=T_n(f)$. A bad triple is exactly a triple with zero determinant in
+both planes. In a projection, this includes a triple with a repeated point.
+
+\begin{lem}[Isolated pairs]\label{iso}
+Put $a=(p-1)(p-2)$, $b=(q-1)(q-2)$ and $B=q(q-p)/2$. Then
+\begin{align}
+ D_p&\ge B,\label{cauch}\\
+ a(D_p-3T)&\le 2pB+2qD_q,\label{one}\\
+ b(D_q-3T)&\le -2pB+2pD_p.\label{two}
+\end{align}
+\end{lem}
+\begin{proof}
+Cauchy--Schwarz gives $pq+2D_p=\sum w_c^2\ge (pq)^2/p^2$.
+For any pair coinciding in the $p$-plane the two $q$-projections
+are distinct, since the input residues together determine a label.
+If their line contains a third label, those three form a bad triple.
+At most $3T$ pairs can belong to bad triples. Every remaining pair
+therefore gives a line of weight two in the $q$-plane, and different
+such pairs give different lines. Apply \eqref{var} with $(Q,r)=(q,p)$.
+Switching the roles of the primes proves \eqref{two}.
+\end{proof}
+
+In particular, when $T=0$, adding \eqref{one} and \eqref{two}
+gives $(a-2p)D_p+(b-2q)D_q\le0$. For $p\ge5$ both coefficients
+are positive, contradicting \eqref{cauch}. For a quantitative
+version substitute $U=D_p-B\ge0$ into \eqref{two} to get
+$D_q\le3T+2pU/b$. Using this in \eqref{one} gives
+\begin{equation}\label{mainineq}
+ (a-2p)D_p+2p(1-2q/b)U\le 3(a+2q)T.
+\end{equation}
+Both coefficients on the left are positive. In particular $T>0$
+for every such $p,q$, and
+\begin{equation}\label{gap}
+ \frac{T}{pq}\ \ge\ \frac{(a-2p)(q-p)}{6p(a+2q)}.
+\end{equation}
+We improve this for close primes in \sref{linear}.
+
+\sub{A repeated prime}
+Let $n=p^2$, $p\ge5$, and write $D$ for the number of pairs
+coinciding modulo $p$. A coincident pair has difference
+$p(u,v)$ with $u\ne0$ modulo $p$. The line through their common
+reduction in direction $(u,v)$ contains both labels. Every further
+label on it would complete a bad triple, by cancelling a factor $p$
+in \eqref{det}. The weight-two argument and \eqref{var} now show
+\begin{equation}\label{square}
+ a(D-3T)\le2pD,\qquad D\le18T.
+\end{equation}
+The last inequality uses $a\ge12p/5$.
+
+For each of the $p$ classes in Lemma~\ref{div} with $d=p$, consider
+the graph of $f_a$ over $\F_p$. Among its $\binom p2$ pairs,
+horizontal pairs contribute to $D$, and every other pair has a
+nonzero finite slope. At a given slope, an affine line containing
+$k$ graph points contributes at most
+\[
+ \binom{k}{2}\ \le\ \lfloor k/2\rfloor+2\binom{k}{3}
+\]
+pairs. Summing over the parallel lines gives at most $(p-1)/2$
+plus twice the number of triples of this slope. Thus the horizontal
+pairs in this class number at least $(p-1)/2-2T_p(f_a)$.
+Summing and using \eqref{square} gives
+\begin{equation}\label{sqresult}
+ 18T\ge D\ge p(p-1)/2-2T,\qquad
+ T\ge p(p-1)/40.
+\end{equation}
+
+\sub{The small first primes, with no errors}
+Suppose $p\in\{2,3\}$, $q\ge5$, $q+1>4p$, and $T=0$.
+For any line of the $p$-plane the labels on that line project to
+an arc in the $q$-plane as soon as their number is at least three.
+Indeed a repeated point or a collinear triple there would violate
+\eqref{det}. Hence every $p$-line has weight at most $q+1$.
+In each direction the $p$ line weights sum to $pq$.
+If they all equalled $q$ in every direction, summing the weights
+on the $p+1$ lines through a cell $c$ would give
+$ (p+1)q=pq+p w_c$, impossible since $p\nmid q$.
+
+There is therefore a line of weight $q+1$. It is nonvertical
+because a vertical line has exactly $q$ labels. Its projected arc
+is an affine $(q+1)$-arc and hence a conic. Each vertical line
+of the $p$-plane projects to a $q$-point graph with one point at
+every abscissa in $\F_q$, by the Chinese remainder theorem.
+It extends to a $(q+1)$-arc by adjoining the vertical point at
+infinity, so it lies on a conic containing that point.
+Our nonvertical line shares at least five labels with one vertical
+line since $q+1>4p$. The two conics must coincide. This contradicts
+the fact that the former has all $q+1$ points affine.
+
+\sub{The prime moduli}
+For odd prime $p$, a permutation graph has no horizontal or
+vertical pair. Without bad triples each of the $p-1$ other slopes
+would account for at most $(p-1)/2$ pairs. This is too few for
+$\binom p2$. Together with the finite checks in \sref{finite},
+the preceding arguments already prove the classification of zeros.

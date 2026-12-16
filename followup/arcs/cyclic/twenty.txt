@@ -1,0 +1,5 @@
+excluded n 20 limit 11 second 1 third -1 counts 1 16 195 2321 28375 316775 3168471 24580370 114485658 201377401 91389375 15479313 1584847 101387 4168 153 11 2 0
+excluded n 20 limit 11 second 2 third -1 counts 1 8 47 274 1491 6017 16071 23096 12367 1088 20 0 0 0 0 0 0 0 0
+excluded n 20 limit 11 second 4 third -1 counts 1 3 5 4 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+excluded n 20 limit 11 second 5 third -1 counts 1 2 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+excluded n 20 limit 11 second 10 third -1 counts 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0

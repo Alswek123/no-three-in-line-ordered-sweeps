@@ -1,0 +1,139 @@
+\parttitle{A uniform lower bound}\label{linear}
+We prove $T\ge pq/48$ at the two-prime moduli. The other cases
+follow from \eqref{sqresult}, Lemma~\ref{div} and the finite checks,
+all of whose moduli are less than $48$.
+
+\sub{Separated primes with $p\ge5$}
+The bound in \eqref{gap} increases with $q$ for fixed $p$.
+For $p=7$ it suffices to put $q=11$. For $p=5$ it suffices
+to put $q=29$, leaving $q=7,11,13,17,19,23$.
+Positivity suffices for $7$. The ceilings of the bounds for $T$
+in \eqref{gap} for $17,19,23$ are $2,2,3$, respectively.
+
+For $p=5$ and $q=11,13$, suppose $T\le1$. If $D_q=0$,
+\eqref{one} gives $12(B-3)\le10B$, whereas $B\ge33$.
+Otherwise a pair coinciding modulo $q$ gives a line of weight at
+most three in the $p$-plane, as every other label on it contributes
+a different bad triple. The squared deviations in \eqref{var} sum
+to $10U$, so $10U\ge(q-3)^2\ge64$. But \eqref{mainineq} gives
+$2B+9U\le 3(12+2q)\le114$ since $2q/b\le1/4$.
+This is impossible. Thus $T\ge2$ in both cases.
+
+Let $p\ge11$. If $q\ge2p$, use \eqref{gap} at $2p$ and
+$a\ge8p$. Otherwise $D_p\ge pq-p^2$, by counting excess labels
+in occupied cells, so \eqref{mainineq} gives
+\begin{equation}\label{medium}
+ \frac{T}{pq}\ \ge\
+ \frac{a-2p}{a+2q}\cdot\frac{q-p}{3q}.
+\end{equation}
+For $7p/6\le q<2p$ the first factor is at least $1/2$ and the
+second at least $1/21$. For $11p/10\le q<7p/6$ one has $p\ge17$
+by checking $11,13$. Now $a\ge14p$, so the factors are at least
+$36/49$ and $1/33$. Both products exceed $1/48$.
+
+\sub{Close primes and missing cells}
+Suppose $p\ge11$, $p<q<11p/10$. Then $p\ge23$ since the
+prime gap is at least two. Assume $T<pq/48$. As $a\ge20p$,
+\eqref{mainineq} and \eqref{two} give $D_p\le4T$ and $D_q\le4T$.
+For $Q=p,q$ put
+\[
+ e_Q=\sum_{c:w_c>0}(w_c-1),\qquad h_Q=Q^2-pq+e_Q,
+ \qquad e=e_p+e_q.
+\]
+Thus $h_Q$ counts empty cells and $e_Q\le D_Q$.
+In particular $e\ge p(q-p)\ge2p$. Both $h_Q<Q^2/6$ since
+$h_Q<Q^2-11pq/12$ and $q/p<11/10$. Also
+\begin{equation}\label{holes}
+ \frac{h_p}{p}+\frac{h_q}{q}
+ =\frac{e_p}{p}+\frac{e_q}{q}\le\frac e p.
+\end{equation}
+Call a line light if $m_\ell<Q/3$ in its own plane.
+If $z_\ell$ counts empty cells on a line, \eqref{mom} applied to
+the set of empty cells gives
+\[
+ \sum_\ell (z_\ell-h_Q/Q)^2=Qh_Q-h_Q^2/Q.
+\]
+Each light line has $z_\ell>2Q/3$, a deviation greater than $Q/2$.
+Hence the number $s$ of light lines in both planes together is at
+most $4e/p$ by \eqref{holes}.
+
+In each plane pair off labels within each cell, using
+$\lfloor w_c/2\rfloor$ disjoint pairs. Assign each pair to its line
+in the opposite plane. For each line in either plane let $r_\ell$
+be its number of assigned pairs. Then
+\begin{equation}\label{assigned}
+ \sum r_\ell\ge e/2,\qquad 2r_\ell\le m_\ell,\qquad
+ \sum r_\ell(m_\ell-2)\le2T.
+\end{equation}
+For the last inequality, every assigned pair forms a bad triple
+with every other label on its line. A triple can contain at most one
+of the disjoint pairs chosen on each side.
+
+On a line that is not light, integrality gives
+$m_\ell-2\ge(Q-5)/3\ge p/4$ since $Q>3$ is prime.
+These lines account for at most $8T/p$ pairs.
+On the light lines, $\sum (r_\ell-1)_+^2\le T$ follows from
+$2(r_\ell-1)_+^2\le r_\ell(m_\ell-2)$, where $x_+=\max(x,0)$.
+Cauchy--Schwarz now yields
+\[
+ e/2\le 8T/p+s+\sqrt{sT}.
+\]
+But $\tau=T/(ep)<11/960$. Dividing by $e$ gives the contradiction
+\[
+ \tfrac12\le8\tau+4/p+2\sqrt{\tau}
+ <\tfrac{11}{120}+\tfrac4{23}+\tfrac{13}{60}<\tfrac12 .
+\]
+
+\sub{The small first primes, allowing errors}
+We still need $p=2,3$ with $pq>48$ and $q\ge5$, since
+positivity suffices below that threshold. Here $q\ge17$.
+We record the only large-arc input for the quantitative conclusion.
+
+\begin{lem}\label{longarc}
+For a prime $q\ge17$, an arc in $\mathrm{PG}(2,q)$ of size
+$m>47q/48$ lies on a nonsingular conic.
+\end{lem}
+\begin{proof}
+For $q>640$, $47q/48>44q/45+8/9$ and the result is Voloch's
+theorem \cite[Theorem~52]{bl}. For $17\le q\le640$, put
+$t=q+2-m$. Then $1\le t<q$ and $t+1<q/48+3$.
+By \cite[Theorem~54]{bl}, an arc outside the conic case lies on
+two curves without a common component of degrees at most
+$t+q^{\lfloor\log_q t\rfloor}=t+1$.
+B\'ezout gives $m\le(t+1)^2$, impossible since
+$(q/48+3)^2<47q/48$ throughout this interval by convexity
+and evaluation at the two endpoints. A singular conic cannot
+contain an arc of this size.
+\end{proof}
+
+Assume $T<pq/48$. Choose one label per bad triple and delete
+the union of these choices. Let $k\le T$ be the number deleted.
+No bad triple remains. Each $p$-line has weight at most $q+1$
+in the remaining set, and hence at least $q-k-p+1$ by the sum
+in its parallel class. This is at least three. The $q$-projection
+is globally injective, for a repeated pair would give a $p$-line
+containing that pair and at least one further label.
+
+The pencil through a $p$-cell of weight $w$ has total weight
+$pq-k+pw$, giving
+\begin{equation}\label{pencil}
+ \frac{q-pk-p^2+1}{p}\le w\le\frac{q+p+1+k}{p}<2q/3.
+\end{equation}
+Call a $p$-line heavy if its weight exceeds $47q/48$.
+Every parallel class has a heavy line by averaging.
+For $q\ge29$ the lower bound in \eqref{pencil} is greater than
+$(13q/16-8)/3>4$. Take a heavy horizontal and a heavy vertical
+line. They share at least five labels.
+
+For $q=17,19,23$ we have $p=3$ and $k\le1$.
+Two vertical lines still have weight $q$. A horizontal line of
+maximum weight has at least $q$ labels. If it shared at most four
+with each of those vertical lines it would have at most
+$8+(q+5)/3<q$ by \eqref{pencil}. Again we have two heavy lines
+sharing at least five labels.
+
+Their projected arcs lie on conics by Lemma~\ref{longarc}.
+Five common points force the same conic. Yet their union projects
+injectively and has size greater than
+$2(47q/48)-2q/3>q+1$ by \eqref{pencil}.
+This contradiction proves the linear bound.

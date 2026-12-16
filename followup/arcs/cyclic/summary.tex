@@ -1,0 +1,60 @@
+\noindent\textbf{Abstract.}
+Let $\Psi(n)$ be the least number of unordered triples with zero
+determinant modulo $n$ in the graph of a permutation of $\Z/n\Z$.
+We propose a solution to the positivity part of a question of Cooper
+and Hyatt. The exceptional composite moduli are $4,6,8,12$. In fact,
+away from those exceptions every function at a composite modulus
+has at least $n/48$ such triples. The proof uses two projections of the
+graph. Pairs that coincide in one projection must lie on unusually
+sparse lines in the other. A count of missing points handles the case
+of two primes of nearly equal size. Eight small exclusions are checked
+by finite search. A separate permutation search gives
+$\Psi(18)=16$ and $\Psi(20)=12$.
+
+\parttitle{The question and the convention}
+Write $R_n=\Z/n\Z$, with $n\ge1$. For a function $f:R_n\to R_n$ put
+$P_x=(x,f(x))$. A \emph{bad triple} is a three-element set of inputs
+$\{x,y,z\}$ for which
+\begin{equation}\label{det}
+ \Delta(P_x,P_y,P_z)
+ =(y-x)(f(z)-f(x))-(z-x)(f(y)-f(x))=0\quad\text{in }R_n.
+\end{equation}
+Write $T_n(f)$ for the count. We use the convention of OEIS
+A379299 \cite{oeis}, cited in Question~2 of Cooper and Hyatt
+\cite{ch}. That question asks for the minimum over permutations
+and for the set of composite $n$ where it is positive.
+See also Cooper and Solymosi \cite{cs}, Problem~2.
+
+\begin{thm}\label{main}
+For every positive integer $n$,
+\[
+ \Psi(n)=0\quad\Longleftrightarrow\quad n\in\{1,2,4,6,8,12\}.
+\]
+For composite $n\notin\{4,6,8,12\}$ and \emph{every} function
+$f:R_n\to R_n$ one has $T_n(f)\ge n/48$.
+\end{thm}
+
+\noindent The exact value at a general composite modulus remains open
+in this work. Our two further exact counts are computer-assisted
+(\sref{exact}). The positivity proof requires no permutation search.
+
+\sub{Why specify the determinant}
+Over a composite ring it matters. Modulo $25$ the points
+$(0,0),(5,10),(10,5)$ have zero determinant, but no equation
+$ax+by=c$ with $\gcd(a,b,25)=1$ contains them all.
+Conversely, modulo $6$ the equation $3x=0$ contains
+$(0,0),(2,1),(4,3)$ whose determinant is nonzero.
+Both triples extend to permutation graphs at their respective moduli.
+All assertions here use \eqref{det} throughout.
+
+\sub{Plan of proof}
+A divisor test transfers lower bounds for functions to all multiples.
+It reduces the obstruction to a small set of powers of $2$ and $3$,
+prime squares, and products of two distinct primes. At a product
+$pq$, finding a repeated projected point modulo $p$ is easy. The
+useful constraint is that every such pair unused by a bad triple
+consumes a whole line of weight two modulo $q$. Applying this in
+both directions proves positivity for $p,q\ge5$. To obtain the
+uniform constant we also count how few lines can be sparse when
+the two primes have similar size.
+\newpage

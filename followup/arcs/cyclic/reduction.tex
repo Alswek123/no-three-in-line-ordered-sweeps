@@ -1,0 +1,56 @@
+\parttitle{Reduction and a line count}\label{red}
+
+\begin{lem}[Descent to a divisor]\label{div}
+If $d\mid n$, write $h=n/d$. Then
+\[
+ T_n(f)\ \ge\ \sum_{a=0}^{h-1} T_d(f_a),\qquad
+ f_a(i)=f(a+hi)\pmod d.
+\]
+\end{lem}
+\begin{proof}
+On each class $x\equiv a\bmod h$ both abscissa differences in
+\eqref{det} have a factor $h$. Dividing out this factor leaves exactly
+the determinant test modulo $d$. The $h$ classes are disjoint.
+\end{proof}
+
+The $f_a$ need not be permutations. This explains the stronger
+statement about functions. If a composite $n$ has a prime divisor
+at least $5$, select either its square if available, or its product
+with another prime divisor. Otherwise write $n=2^i3^j$.
+In the absence of a divisor $9$, $16$ or $24$ the only possibilities
+are $1,2,3,4,6,8,12$. Thus it suffices to prove the linear bound at
+\[
+ p^2\ (p\ge5),\qquad pq\ (p<q,\ q\ge5),\qquad 9,16,24,
+\]
+where letters $p,q$ denote primes.
+
+\sub{Counting with multiplicity}
+Take $N$ labelled points in $\F_Q^2$, allowing repetitions.
+Let $w_c$ be the multiplicity at a cell $c$, let $D=\sum_c\binom{w_c}2$,
+and let $m_\ell=\sum_{c\in\ell}w_c$ for an affine line $\ell$.
+Every point is on $Q+1$ lines, and distinct cells share exactly one.
+Consequently
+\begin{equation}\label{mom}
+ \sum_\ell m_\ell=(Q+1)N,\qquad
+ \sum_\ell m_\ell^2=N^2+Q(N+2D).
+\end{equation}
+For the second identity count ordered pairs, including equal labels.
+There are $N+2D$ ordered pairs at a common cell. When $N=rQ$ we get
+\begin{equation}\label{var}
+ \sum_{\ell}(m_\ell-r)(m_\ell-r-1)
+    =rQ(Q-r)+2QD.
+\end{equation}
+Indeed the left side equals the sum of squared deviations from $r$
+because $\sum_\ell(m_\ell-r)=0$. Its advantage over that sum is
+that every term is nonnegative and a line of weight two contributes
+$(r-1)(r-2)$.
+
+\sub{An odd-order plane}
+In an affine plane over $\F_Q$, $Q$ odd, a set with no three on a
+line has size at most $Q+1$. Lines through any of its points first
+give the bound $Q+2$. At equality every line meeting the set would
+meet it twice, contradicting the odd size in any parallel class.
+We call such a set an arc and also regard it in the projective plane.
+We use Segre's theorem that a $(Q+1)$-arc there is a nonsingular
+conic \cite[Theorem~46]{bl}. Two distinct nonsingular conics
+have at most four common points by B\'ezout's theorem.

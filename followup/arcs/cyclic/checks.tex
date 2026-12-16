@@ -1,0 +1,148 @@
+\parttitle{The finite exclusions}\label{finite}
+
+The remaining moduli are $9,16,24$, together with the products
+$pq$ for $p=2,3$, $q\ge5$ and $q+1\le4p$. The following finite
+lemma completes the proof of Theorem~\ref{main}.
+
+\begin{lem}[Computer-assisted]\label{small}
+At each of $9,10,14,15,16,21,24,33$, every function has a bad
+triple. At $1,2,4,6,8,12$ some permutation has none.
+\end{lem}
+\begin{proof}
+At $1,2$ take the identity. At the other four exceptional moduli
+use the following lists of values, in input order starting at zero.
+\[
+\begin{array}{r|l}
+4&0,\ 1,\ 3,\ 2\\
+6&0,\ 1,\ 3,\ 2,\ 5,\ 4\\
+8&0,\ 1,\ 3,\ 7,\ 5,\ 4,\ 2,\ 6\\
+12&0,\ 1,\ 3,\ 9,\ 11,\ 6,\ 5,\ 10,\ 2,\ 4,\ 8,\ 7
+\end{array}
+\]
+Direct substitution suffices. For the exclusions, subtract
+$f(0)+(f(1)-f(0))x$ from $f(x)$. This leaves \eqref{det} unchanged
+and normalizes $f(0)=f(1)=0$. Repeated ordinates are allowed.
+
+The following exhaustive recursion is implemented in \texttt{direct.cpp}.
+Each unassigned $x$ starts with domain $R_n$, except that $0,1$ start
+with singleton domain $\{0\}$. A call with no inputs left would be a
+solution. Otherwise take an input $j$ with smallest domain, breaking
+ties by smallest input. For each $h$ in that domain tentatively put
+$f(j)=h$. For each previous assignment $f(i)=a$ remove at every
+remaining $b$ all values $v$ satisfying
+\[
+ (j-i)v=(j-i)a+(h-a)(b-i)\pmod n.
+\]
+Use all roots of this congruence, including at nonunit $j-i$.
+If a domain is empty discard that branch. Otherwise recurse on these
+new domains. Exactly the forbidden completions of pairs have been
+removed. Induction on the number of remaining inputs therefore
+justifies the recursion.
+
+\begin{center}
+\begin{tabular}{c|r|r@{\qquad}c|r|r}
+$n$&calls&max.\ depth&$n$&calls&max.\ depth\\\hline
+9&211&6&16&44\,939&10\\
+10&460&8&21&398\,725&13\\
+14&2\,854&10&24&1\,627\,551&14\\
+15&34\,319&12&33&73\,626\,387&16
+\end{tabular}
+\end{center}
+Here the initial call has depth zero and maximum depth is the largest
+number of assignments in a recursive call. No run reaches depth $n$.
+The complete depth histograms accompany the source.
+\end{proof}
+
+\sub{A second check}
+The separate script \texttt{descent.py} changes the branch order,
+computes masks from \eqref{det} and uses multiplication of all
+ordinates by a unit to reduce the possibilities at input $2$.
+For $33$ it instead checks a small geometric obstruction.
+
+Indeed if $T=0$ at $33$, every line of the $3$-plane has weight
+between $9$ and $12$ by parallel classes. Thus the $11$-projection
+is injective. Each vertical class projects to the graph of a quadratic
+$Ax^2+Bx+C$ over $\F_{11}$ with $A\ne0$. To see this, extend it
+by the vertical point at infinity to a conic as in \sref{pair}.
+Its only point at infinity is that point, so the quadratic part
+in affine coordinates is a nonzero multiple of $x^2$ and the
+coefficient of $y$ is nonzero.
+
+Normalize one class to $y=x^2$ by an affine change of ordinate
+in the $11$-plane. Any second class is a pointwise disjoint
+quadratic graph. Color each class by ordinates modulo three.
+A chord in one class meeting the other class cannot have equally
+colored ends, since such ends would coincide in the $3$-plane.
+Of $1\,210$ possible second quadratics, $505$ are disjoint.
+Exactly $60$ of these allow a proper three-coloring of the first
+class subject to this chord restriction, and none of the $60$
+allows such a coloring of the second class. The script enumerates
+the colorings by a direct recursive test.
+
+\parttitle{Two additional exact values}\label{exact}
+
+\begin{prop}[Computer-assisted]
+For permutation graphs one has $\Psi(18)=16$ and $\Psi(20)=12$.
+\end{prop}
+\begin{proof}
+For the upper bounds take, respectively,
+\begin{align*}
+ &(2,16,11,13,10,17,7,0,1,3,6,4,9,8,15,5,14,12),\\
+ &(7,5,18,9,14,13,11,10,3,2,0,19,4,15,8,6,17,12,1,16).
+\end{align*}
+The script \texttt{witnesses.py} counts all triples. The first upper
+bound also appears in Table~1 of \cite{cs}.
+
+For the lower bounds use \texttt{exact.cpp} with budgets $15,11$.
+Here we search only permutations. Independent translations and unit
+scalings of both coordinates, and swapping the coordinates, preserve
+the count. In either orientation take an ordered pair with unit
+abscissa difference, and minimize $d=\gcd(\Delta y,n)$ over all such
+choices. Normalize the pair to $(0,0),(1,d)$ by those operations.
+Indeed, a residue of gcd $d$ is a unit multiple of $d$, by lifting
+a unit modulo $n/d$ to a unit modulo $n$ using the Chinese remainder
+theorem. For ties take the lexicographically least normalized list.
+Hence every orbit is represented by a branch with $d$ a proper
+positive divisor of $n$.
+
+For clarity the implementation uses only some of the possible
+comparisons with competing lists. It prunes if an available ordered
+pair in either orientation has smaller gcd, or if some normalization
+with the same gcd is already strictly smaller on a known initial
+segment through at most input $5$. Comparisons stop at the first
+unknown position. Omitting comparisons can only leave extra branches.
+
+Maintain the cost $c(i,j)$ of an unassigned input $i$ taking an
+unused value $j$, equal to the number of already assigned pairs it
+would complete to bad triples. Charge this cost when assigning $i$.
+Thus each bad triple is paid for once, at its last input. Each new
+pair updates the costs at all remaining sites by solving the same
+congruence as in Lemma~\ref{small}. For $n\le22$ each cost is bounded
+by $\binom{21}2=210$ and fits in the unsigned byte used.
+
+The sum of row minima of the remaining cost matrix is a lower
+bound on the future cost. The sum of column minima is a separate
+lower bound since every remaining value must be used once.
+For a tentative choice $(i,j)$ one may replace the minimum of
+row $i$ or of column $j$ by $c(i,j)$ in the respective test.
+A failing bound discards the choice. All other choices at a selected
+input are searched, with the actual cost deducted from the budget.
+The two bounds are never added together.
+
+\begin{center}
+\begin{tabular}{c|r|r|r}
+$n$&budget&calls for $d=1$&total calls\\\hline
+18&15&216\,585\,372&216\,934\,403\\
+20&11&452\,518\,839&452\,579\,340
+\end{tabular}
+\end{center}
+Every branch is excluded in both runs. The histograms count calls
+starting at depth two for each $d$, including calls failing a bound.
+These numbers are for the unsplit runs. Running the $d=1$ cases
+separately by their third value gives identical counts below the
+initial node.
+\end{proof}
+
+\noindent The two exact searches are separate from the proof of
+Theorem~\ref{main}. The search counts allow a replay to be compared with the reported
+runs. Correctness also requires checking the reductions and the code.

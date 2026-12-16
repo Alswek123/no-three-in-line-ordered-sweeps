@@ -1,0 +1,47 @@
+\newpage
+\sub{Reproducing the computations}
+The code uses only standard Python and C++17 with GNU or Clang bit
+intrinsics. Run the following in the source directory with Python
+assertions enabled.
+\begin{verbatim}
+python3 descent.py
+python3 witnesses.py
+c++ -std=c++17 -O3 direct.cpp -o direct
+./direct
+c++ -std=c++17 -O3 exact.cpp -o exact
+./exact 18 15
+./exact 20 11
+\end{verbatim}
+The two programs testing arbitrary functions use only the zero
+threshold. The last two commands exclude permutations at their
+respective budgets. No floating point arithmetic is used in these
+decisions. A witness with fewer triples or an omitted admissible
+branch would require revising the corresponding exact count.
+\begin{thebibliography}{9}
+\bibitem{bl}
+S. Ball and M. Lavrauw.
+\emph{Arcs in finite projective spaces}.
+\href{https://arxiv.org/abs/1908.10772}{arXiv:1908.10772},
+Theorems 46, 52 and 54. Theorem 52 is due to J. F. Voloch.
+\bibitem{ch}
+J. Cooper and J. Hyatt.
+\emph{Permutations minimizing the number of collinear triples}.
+\href{https://arxiv.org/pdf/2501.02331\#page=7}{arXiv:2501.02331},
+Question 2, p.~7.
+\href{https://doi.org/10.1007/s10623-025-01632-w}{Journal version}.
+\bibitem{cs}
+J. N. Cooper and J. Solymosi.
+\emph{Collinear points in permutations}.
+Ann. Comb. \textbf{9} (2005), 169--175.
+\href{https://arxiv.org/pdf/math/0408396\#page=5}{Preprint},
+Problem 2 and Table 1, p.~5.
+\bibitem{oeis}
+J. Cooper. \href{https://oeis.org/A379299}{OEIS A379299}.
+The determinant convention appears in the comments.
+\end{thebibliography}
+
+\noindent{\small\color{Deep}\textbf{Status and materials.}
+This is a research draft produced with AI in a user-directed
+investigation. The accompanying directory contains the search
+programs and run logs. The proof uses classical theorems as cited.
+No claim of priority or independent refereeing is made.}
