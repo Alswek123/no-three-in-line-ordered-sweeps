@@ -1,0 +1,5 @@
+full-range closed form 1.208197348344
+128 512 direct 1.2081634927 error 3.39e-05 max width-integral error 3.64e-05
+512 2048 direct 1.2081952356 error 2.11e-06 max width-integral error 2.91e-06
+1024 4096 direct 1.2081968176 error 5.31e-07 max width-integral error 6.46e-07
+PASS numerical agreement. This is a quadrature check.

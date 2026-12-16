@@ -1,0 +1,174 @@
+\parttitle{Extra intervals in square order}\label{sec:caps}
+
+Suppose $q=H^2$ with $H$ integral. In a subplane $\Pi$
+of order $H$ take $m=n-t$ points $A$. Adjoin $t$ points
+$T$ outside $\Pi$ and put $W=o_\Pi(A)$. For the moment
+allow $t=O(H)$. Define $\Delta$ by
+\[
+ M(A\cup T)=\big((H+1)m-W\big)/2+mt+\binom t2-\Delta .
+\]
+The first term counts $M(A)$ since a line with two points
+of $\Pi$ extends a line of $\Pi$. Directly,
+\begin{align}
+   0&\le\Delta\le t(H+1)+t(t-1),\label{loss}\\
+   D&=n(t+H/2)-(tH+t^2)/2-t-W/2-\Delta .\label{id}
+\end{align}
+Indeed on a line with $i$ points of $A$ and $j$ of $T$
+the loss is $ij+\binom j2-\lfloor j/2\rfloor-\delta_i\delta_j$.
+For $i\le1$ this lies between zero and $2\binom j2$.
+Otherwise add $j(H+1)$ to the upper bound. Each outside
+point lies on at most one extended subplane line.
+
+We give a construction for fixed $t$. Only this construction,
+not a classification of all losses, is needed at interior
+densities.
+
+\begin{lem}\label{fixed}
+Let $\alpha\to a\in(0,1)$, let $t\ge0$ be fixed and put
+$v=(H+1)/2+t$. Suppose for some integers $k$ that
+\[
+                 k-z-\beta v\longrightarrow -\omega/4,
+                    \qquad 0<\omega<1 .
+\]
+Then $n=u_0+4k$ is attainable for all sufficiently large
+indices.
+\end{lem}
+
+\begin{proof}
+Put $D=(nq-w)/2$, $m=n-t$ and
+\[
+                W_0=2(nv-D)-n-tH-t^2-2t.
+\]
+We need $W=W_0-2\Delta$. Since
+$n-w/q=2\alpha v+4(k-z-\beta v)$, we have
+$W_0/H^2\to\omega$ and $m/H^2\to a$.
+Place the $t$ outside points on the extension of the vertical
+$x=0$ of $\Pi$. If the vertical contains $r$ points of $A$,
+then
+\[
+       \Delta=tr+\binom t2-\lfloor(r+t)/2\rfloor+\lfloor r/2\rfloor .
+\]
+All other lines containing a point of $T$ meet $A$ in at most
+one point and contain no second point of $T$. The displayed
+loss is even. Also $W\equiv Hm+\delta_m\bmod4$.
+For instance this last congruence follows by reducing
+$M(A\cup T)=n/2+D$ modulo two and using
+$\binom n2=\binom m2+mt+\binom t2$.
+
+We recall how to prescribe the two inside counts while
+fixing $r$. Use the construction of \cite[Section~2]{joint}
+in order $H$. Write $A=O_\Pi(X)\triangle Y$, where $X$
+is a set of $b$ lines with $b$ even, $O_\Pi(X)$ denotes
+the points covered oddly and $Y$ is a set of $c$ points.
+Take $b=m/H+4\sqrt H+O(1)$, $c=W_0/H+4\sqrt H+O(1)$
+with $c\equiv m\bmod2$. Choose an integer
+$\kappa=bc/H+O(1)$ so $bH+c-2\kappa-m$ is divisible by four.
+Require the incidences between $X$ and $Y$ to be a matching
+of size $\kappa$. For half-multiplicity decreases
+$D_X=M(X)-\lfloor b/2\rfloor$ and $D_Y=M(Y)-\lfloor c/2\rfloor$
+the required values are
+\begin{equation}\label{inside}
+   2D_X=bH+c-2\kappa-m,\qquad
+   2D_Y=cH+\delta_c+b-2\kappa-W .
+\end{equation}
+These equations follow by counting the matching twice,
+using the involution on $X$. Both right sides are divisible
+by four by the congruences above.
+
+For clarity, the position choices work as follows. Use
+$b-j$ verticals and $j$ lines $y=x/u+u$, then $c-i$ points
+on $y=0$ and $i$ points $(s^2,s)$. The parameters $u,s$
+are consecutive powers of a generator of $\F_H^\times$,
+starting at exponents $\lfloor(H-1)/5\rfloor$ and
+$\lfloor(H-1)/6\rfloor$. A vertical or an axis point is
+specified by its $x$-coordinate. For a family of size $l$
+with $j$ members off its main pencil or line the upper
+decrease is
+\[
+      U(l,j)=\lfloor(l-j)/2\rfloor-\lfloor l/2\rfloor
+                        +j(l-j)+\binom j2.
+\]
+Choose the least $j$ with $U(b,j)\ge D_X$.
+The first decrease is $2H^{3/2}+O(H)$, so
+$j\sim 2\sqrt H/a$. Select vertical labels $uu'$ to
+decrease $U(b,j)$ by two per pair, exactly as in
+Section~\ref{sec:red}. The required number of pairs
+is at most $b/2$ by minimality, and $\binom j2>b/2$.
+Avoid label zero in both main families. Now
+$r=j+\delta_j$ since the $j$ intercepts on $x=0$ are
+distinct, its point at infinity contributes $\delta_j$,
+and $Y$ avoids it. Thus $\Delta$ and $W$ are fixed before
+choosing the second family.
+
+The second decrease is again $2H^{3/2}+O(H)$.
+Use the same selection with $i\sim2\sqrt H/\omega$,
+this time selecting labels $-ss'$. Cross incidences
+outside the matching are avoided by excluding $s^2$
+for verticals and $-u^2$ for axis points. The four label
+clusters are disjoint since their normalized exponents tend
+to $2/5,5/6,1/3,9/10$. Also $s/u$ cannot solve
+$X^2-X+1=0$ since its normalized exponent tends to
+$-1/30$ modulo one. Such roots have order six, or order
+two in characteristic three. All reserved labels together
+occupy $O(\sqrt H)$ positions. Among the rest we can
+complete both families with intersection $\kappa$. Indeed
+the desired proportions in both, in only the first, in only
+the second and in neither tend respectively to
+$a\omega,a(1-\omega),(1-a)\omega,(1-a)(1-\omega)$,
+all positive. This proves \eqref{inside} with the prescribed
+loss, hence \eqref{id}.
+\end{proof}
+
+\begin{prop}\label{cap}
+Uniformly on every compact subinterval of $(0,1)$, if
+$q$ is a square then $E\le\alpha H+O(1)$.
+\end{prop}
+
+\begin{proof}
+Suppose the difference is unbounded above and pass to a
+sequence on which it tends to infinity. Pass further so
+$\alpha\to a\in(0,1)$ and $z+\beta(H+1)/2$ has a limit
+modulo one. Try $v=(H+1)/2+t$ for fixed nonnegative $t$.
+Each successive $t$ shifts the limiting phase by $a/2$.
+At each phase we have two open intervals for $k-z-\beta v$,
+\[
+     ((a-3/4)/4,(a-1/4)/4),\qquad (-1/4,0),
+\]
+by \eqref{phase} and Lemma~\ref{fixed}.
+If $a/2$ is irrational, the phases are dense. Otherwise
+write $a/2=d/b$ in lowest terms. The centers differ by
+$d/(2b)$. If $d$ is even then $b\ge5$ and the second
+interval alone has length greater than $1/b$. If $d$ is
+odd the two grids interlace, with adjacent centers
+$1/(2b)$ apart. The sum of the two half lengths is
+$3/16>1/(2b)$ since $b\ge3$. Thus a fixed $t$ gives a
+strict hit in every case, and $n-w/q=\alpha H+O(1)$.
+This contradicts the sequence.
+\end{proof}
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(350,80)
+\put(0,67){\makebox(350,10)[l]{\small\sffamily\bfseries\color{Ink} Phase coverage at density $2/3$ and $v/H\to1/2$}}
+\put(0,46){\makebox(77,10)[l]{\footnotesize\sffamily Ordinary}}
+\put(0,29){\makebox(77,10)[l]{\footnotesize\sffamily Subplane}}
+\put(82,46){\color{Light}\rule{264pt}{10pt}}
+\put(82,29){\color{Light}\rule{264pt}{10pt}}
+\put(164.5,46){\color{Ink}\rule{99pt}{10pt}}
+\put(82,29){\color{Deep}\rule{99pt}{10pt}}
+\put(247,29){\color{Deep}\rule{99pt}{10pt}}
+\put(82,21){\color{Ink}\line(1,0){264}}
+\put(82,19){\color{Ink}\line(0,1){4}}
+\put(214,19){\color{Ink}\line(0,1){4}}
+\put(346,19){\color{Ink}\line(0,1){4}}
+\put(82,5){\makebox(0,9){\small$-1/6$}}
+\put(214,5){\makebox(0,9){\small$0$}}
+\put(346,5){\makebox(0,9){\small$1/6$}}
+\end{picture}
+\end{center}
+\noindent\small
+One period has length $1/3$. Centering the ordinary interval
+at zero, its width is $1/8$. The subplane adds width $1/4$
+across the ends of the period. The two kinds of interval
+overlap on each side, so no phase is missed.
+\normalsize

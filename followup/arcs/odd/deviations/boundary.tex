@@ -1,0 +1,134 @@
+\parttitle{The upper boundary}\label{sec:edge}
+
+For $\lambda\ge2$ define
+\[
+ V(\lambda)=\lambda-\sqrt{\lambda^2-2},\qquad
+ P(\lambda)=\lambda\sqrt{2\lambda}/2,\qquad
+ F_q(\lambda)=2V(\lambda)H+
+              \frac{4P(\lambda)}{\sqrt{\lambda^2-2}}\sqrt H .
+\]
+
+\begin{thm}\label{edge}
+For $2\le\ell\le3$, uniformly in non-square order, and in
+square order if $\ell\ge 2+9/\sqrt H$,
+\[
+          \max_{w\in\Om_\ell} E_q(w)
+                 =\max\{C_q H,F_q(\ell)\}+O(1).
+\]
+The upper bound applies without the additional restriction.
+\end{thm}
+
+At $\ell=3$, $2V(3)=6-2\sqrt7<6/7$, so this gives the
+outstanding upper bound in Theorem~\ref{main}. To see
+\eqref{sym}, use
+$\ell=(J-q-1)/q^{3/2}=2+\sqrt2/\sqrt H+O(1/H)$.
+In square order apply the lower bound at $2+9/\sqrt H$
+and use inclusion. In non-square order the expansion is
+more precise:
+\[
+  \max_{\substack{J<w\le N-J\\w\ {\rm even}}} E_q(w)
+     =(4-2\sqrt2)\sqrt q+(6\sqrt2-4)q^{1/4}+O(1).
+\]
+We do not determine that second coefficient for squares
+at this particular cutoff.
+
+\sub{An integer form of the intervals}
+It remains to study sequences with $\alpha=1-\lambda/H$
+and $2\le\lambda=O(1)$, by Lemma~\ref{rational} and the
+interior discussion. Write $n=a+2v$ with $a$ even, put
+$d=q-a$, $r=w-aq$, and require $v\equiv(w-a)/2\bmod2$.
+Equation \eqref{product} is just
+\[
+ A_v(d)=2dv-3v^2+2v+\delta_v\ \le r\le\
+ B_v(d)=2dv-v^2+\delta_v .
+\]
+Both endpoints have the residue of $r$ modulo four and
+\begin{equation}\label{gap}
+          A_{v+2}(d)-B_v(d)=2\big(2d-(v+1)(v+4)\big).
+\end{equation}
+
+First choose $a$ largest even with $a\le w/q$.
+Then $0\le r<2q$ and $d=\lambda H+O(1)$. Take the least
+nonnegative $v$ of the required parity with $B_v(d)\ge r$.
+Solving the quadratic gives $v\le V(\lambda)H+O(1)$.
+If $A_v(d)\le r$ we are done. Otherwise \eqref{gap}
+applied to $v-2$ gives $v\le\sqrt{2d}+O(1)$,
+also true if $v\le1$. In particular
+\begin{equation}\label{short}
+       r\le2\sqrt2\, d^{3/2}+O(d)=4P(\lambda)H^{3/2}+O(H).
+\end{equation}
+Replace $a,d,r$ by $a-2,d+2,r+2q$ and repeat the least
+$v$ rule with the new parity. Now $v\asymp H$ so
+\eqref{gap} ensures a hit. Moreover
+\begin{align*}
+ v&\le d+2-\sqrt{(d+2)^2-2q-r}+O(1)\\
+  &\le V(\lambda)H+
+             \frac{2P(\lambda)}{\sqrt{\lambda^2-2}}\sqrt H+O(1).
+\end{align*}
+The expansion has bounded error since $r=O(H^{3/2})$ and
+$\lambda^2-2\ge2$. In either trial we have $v<0.6H$ for
+large $q$, whence $3v\le d$ and the ordinary construction
+fits. Thus $E\le F_q(\lambda)+O(1)$. On each bounded
+interval $2\le\ell\le\lambda$, $F_q$ is decreasing for
+large $q$. Together with Section~\ref{sec:worst} this proves
+the upper bound, including its uniformity by the same
+subsequence argument.
+
+\sub{Forcing the switch}
+Choose an odd integer $d\in[\ell H+1,\ell H+3)$, let
+$a=q-d$, and put
+\[
+    v_0=\lfloor\sqrt{2d}\rfloor-6,\qquad
+    r=B_{v_0}(d)+4,\qquad w=aq+r .
+\]
+For large $q$ this is even with $\lambda=\ell+O(1/H)\ge\ell$
+and $r=4P(\ell)H^{3/2}+O(H)$. Equation \eqref{gap} leaves
+$r$ strictly inside a gap for the required parity.
+
+Suppose first that $n=f(w)$ has an ordinary interval with
+$v=O(H)$. We may use the boundary upper bound just proved,
+so $n<q$. Write $n-2v=a-2j$. We have
+$d+2j=q-n+2v\ge2v$, hence $A_v(d+2j)\ge0$ and
+$r+2jq\ge0$, giving $j\ge0$. Also $d+2j=O(H)$, so the
+upper endpoint implies $j=O(1)$. The case $j=0$ is
+impossible. Indeed $v\le d/2$, and up to $v_0$ the upper
+endpoints increase. From $v_0+2$ through $d/2$ the lower
+endpoints stay above $r$, by concavity on the fixed parity
+class and the value $d^2/4+O(d)$ at the far end.
+Thus $j\ge1$, and
+\[
+  2q+r\le B_v(d+2j),\qquad
+  v\ge V(\ell)H+\frac{2P(\ell)}{\sqrt{\ell^2-2}}\sqrt H-O(1).
+\]
+Since $n-w/q=2v-2j-r/q$, this is the required lower bound.
+
+\sub{The possible subplane}
+In the remaining case of Lemma~\ref{dichotomy}, let
+$v=(H+1)/2+t$ with $t$ the number of outside points.
+Use $x=v/H$ and again write $n-2v=a-2j$. By
+\eqref{id} we have $n-w/q=2\alpha v+O(1)$, so
+$x\le V(\ell)+O(H^{-1/2})$ and $j=O(1)$. Equations
+\eqref{loss}--\eqref{id} give
+\begin{equation}\label{subedge}
+ \frac{\lambda x}{2}-\frac{3x^2}{4}+\frac3{16}-O(H^{-1})
+ \le \frac{r+2jq}{4q}\le
+ \frac{\lambda x}{2}-\frac{x^2}{4}+\frac5{16}+O(H^{-1}).
+\end{equation}
+For detail, the middle expression equals
+\[
+ \lambda x/2-x^2+1/4+(x^2-1/4)/4+
+                    W/(4q)+\Delta/(2q)+O(H^{-1}),
+\]
+and $\Delta/q\le x^2-1/4+O(H^{-1})$.
+
+Here $1/2\le x\le 2-\sqrt2+o(1)$, so
+$\lambda\le 9/4+o(1)$ since $V(9/4)=1/2$.
+The upper endpoint of \eqref{subedge} stays below $0.9$,
+and the lower endpoint is at least $\lambda/4-O(H^{-1})$
+by monotonicity in $x$. A hit therefore requires $j=1$ and
+\[
+            1/2+P(\ell)/\sqrt H\ge \ell/4-O(H^{-1}).
+\]
+This is impossible for $\ell\ge2+9/\sqrt H$. Indeed the
+inequality first gives $\ell=2+O(H^{-1/2})$, after which
+$P(\ell)=2+O(H^{-1/2})$. This proves Theorem~\ref{edge}.

@@ -1,0 +1,100 @@
+\parttitle{The limit on the scale of a cube root}\label{sec:limit}
+
+We now turn to uniformly distributed even inputs as in
+Theorem~\ref{law}. We specify how randomness enters, since
+$z\bmod1$ is itself determined by the input.
+
+\sub{Replacing the input by two continuous variables}
+Up to an exceptional probability $O_I(1/q)$ we can couple
+$(\alpha,z\bmod1)$ with $(a,s)$ so that
+\begin{equation}\label{couple}
+     |\alpha-a|\le 5/q,\qquad
+     \|z-s\|_{\R/\Z}\le 1/q ,
+\end{equation}
+where $a$ is uniform on the continuous density interval
+$I\cap[J/q^2,1-\ell/H]$ and $s$ is independently uniform
+modulo one. Indeed, split the inputs by $w\bmod4$. For each
+residue take blocks of $q$ consecutive terms of that
+progression. In each block the phases form a complete shifted
+grid with spacing $1/q$. Couple the grid to $s$ by equal
+intervals, and take $a$ uniform over that block independently.
+End fragments, grid endpoints and the rounding of the two
+residue probabilities together cost $O_I(1/q)$.
+
+\sub{A translated lattice}
+Work first away from the density endpoints zero and one, and
+fix $t>0$. If $E\le tL$, Lemma~\ref{dichotomy} excludes the
+subplane alternative. In \eqref{phase}, $v=O(H)$ then
+improves to $v=O(L)$ since $2\alpha v\le tL+O(1)$.
+With $x=v/L$, put
+\[
+           y=L(k-z-\beta v).
+\]
+The right sides of \eqref{phase} multiplied by $L$ become
+$(\alpha-3/4)x^2+o(1)$ and $(\alpha-1/4)x^2+o(1)$
+uniformly on bounded $x$. Also
+$(n-w/q)/L=2\alpha x+o(1)$ there for bounded $y$.
+Thus $E\le tL$ is a test for a point in the region
+\begin{equation}\label{region}
+    0\le x\le t/(2a),\qquad
+    (a-3/4)x^2\le y\le(a-1/4)x^2 ,
+\end{equation}
+up to vanishing boundary errors. The replacement \eqref{couple}
+introduces a vertical error $O(L^2/q)$ and changes the
+density by $O(1/q)$. Integer parts of the phase are
+absorbed in $k$.
+
+In row-vector convention the resulting array of points is
+\[
+   \Z^2
+   \begin{pmatrix}1&-a/2\\0&1\end{pmatrix}
+   \begin{pmatrix}L^{-1}&0\\0&L\end{pmatrix}
+                         -(0,Ls).
+\]
+Add an independent uniform horizontal displacement in
+$[0,1/L)$. This changes $x$ by $o(1)$ and makes the
+translation uniform on the torus of this lattice. Indeed
+a rectangle of width $1/L$ and height $L$ is a fundamental
+region, by reducing the horizontal coordinate first.
+
+Marklof's equidistribution statement \cite[Theorem~1]{marklof}
+with $d=2$, horospherical parameter $-a/2$ and time $\log L$
+gives joint convergence of $a$ and the underlying lattice to
+independent uniform density and Haar lattice. One can apply
+it on fixed interior intervals and then remove the endpoint
+restrictions. To include the translation, average a bounded
+continuous test function over the torus in a local lattice
+basis. This gives a bounded continuous function of the lattice
+and $a$, independent of the basis chosen. The same convergence
+therefore holds for the translated lattices.
+
+For a fixed lattice a uniform translate hits a prescribed
+area-zero boundary with probability zero, by countability.
+On each compact interior interval the regions in
+\eqref{region} are uniformly bounded for fixed $t$.
+Consequently their hit events are continuity sets, and the
+same limit holds for the perturbed boundaries above. These
+statements also follow by taking inner and outer neighborhoods
+and then shrinking them to the boundary. The limiting law has
+no atom at zero or any positive finite $t$. When $I=[0,1]$
+we discard total density length $2\eps$ at the two ends and
+let $\eps\downarrow0$.
+
+\sub{Uniform tail bound}
+For all $T\ge L$ we have
+\begin{equation}\label{uniform}
+                     \Prb(E>T)\ll_I q/T^3 .
+\end{equation}
+Indeed $E\ll H$ by Theorem~\ref{edge}. For $L\le T\ll H$
+put $R=q/T^2$. By Lemma~\ref{rational}, the event is covered
+by intervals of length $O(1/(bT))$ around $O(b)$ fractions
+per denominator $b\ll R$. The density mesh $2/q^2$ is
+smaller than these lengths, so counting the grid points
+costs $O_I(R/T)$. If we restrict further to
+$\alpha\notin[\eps,1-\eps]$, the count of fractions at each
+$b$ is $O(\eps b+1)$, giving the stronger bound
+\begin{equation}\label{trunc}
+         O_I\big((\eps R+\log(2+R))/T\big).
+\end{equation}
+This proves tightness and shows that the limiting variable
+is finite almost surely.

@@ -1,0 +1,119 @@
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\wh}{w/q}
+\newcommand{\LS}{\mathcal L}
+\newcommand{\spos}[1]{\left(#1\right)_+}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Om}{\Omega}
+\noindent\textbf{Abstract.}
+Let $f(w)$ be the smallest size of the symmetric difference of
+$w$ distinct lines in the Desarguesian plane of odd order $q$.
+For even $w$ in the central range the approximation $f(w)\simeq w/q$
+has two different error scales. The largest error is of order
+$\sqrt q$. We compute its sharp constant and show how it changes
+when $q$ is a square. The typical error is of order $q^{1/3}$.
+We identify its limiting distribution by a random translated
+lattice and prove a cubic tail law with an explicit coefficient.
+The geometric reason is that small errors force almost all
+points of an inverse image onto a line. At the larger scale,
+a subplane can supply a competing inverse image.
+
+\parttitle{Two scales for the same error}
+
+Throughout, $q$ tends to infinity through odd prime powers. Write
+$N=q^2+q+1$, $H=\sqrt q$ and $L=q^{1/3}$. For even $w$ put
+\[
+                 E=E_q(w)=f(w)-w/q,\qquad \alpha=w/q^2.
+\]
+The function $f$ is defined in the abstract. By complementation
+$f(N-w)=f(w)$, so results on even inputs also give results on
+odd inputs. Balister, Bollob\'as, F\"uredi and Thompson
+\cite[Corollary~18]{bbft} proved, for a sufficiently large
+constant $C$, that
+\[
+  0\le E\le C(1+\alpha^{3/2}H)
+  \quad\text{when}\quad Cq^{3/2}\le w\le N-Cq^{3/2}.
+\]
+We first ask how large $E$ can actually get. Define
+\[
+  J=\max\{w\in2\Z:0\le w\le q^2/4,\ f(w)>q/2\},\qquad
+  \Om_\ell=\{w\in2\Z:J<w\le q^2-\ell q^{3/2}\}.
+\]
+We use $J=2q^{3/2}+\sqrt2\,q^{5/4}+O(q)$ from
+\cite[Theorem~1]{jump}. This choice includes the whole central
+range on the left. At $J$ the error is already of order $q$.
+
+\begin{thm}\label{main}
+With an absolute bounded remainder,
+\[
+   \boxed{\displaystyle
+   \max_{w\in\Om_3} E_q(w)=C_q\sqrt q+O(1),\qquad
+   C_q=\begin{cases}
+     4\sqrt6/9 & q\text{ not a square},\\[2pt]
+     6/7 & q\text{ a square}.
+   \end{cases}}
+\]
+The same result holds with $\Om_3$ replaced by the even
+$w$ in $[q^2/10,9q^2/10]$.
+\end{thm}
+
+The extremal examples in the two cases have densities near
+$2/3$ and $6/7$, respectively. The denominators arise because
+each step of a geometric construction moves a phase by
+$\alpha/2$ modulo one. A subplane of order $H$, when available,
+adds new intervals of phases at exactly the scale needed to
+change the maximum.
+
+The upper end of the range matters. Approaching $q^2$ more
+closely, the largest error instead comes from $\alpha$ near one.
+We will prove a formula with a second term in
+Theorem~\ref{edge}, implying in particular
+\begin{equation}\label{sym}
+   \max_{\substack{J<w\le N-J\\ w\ {\rm even}}}E_q(w)
+                 =(4-2\sqrt2)\sqrt q+O(q^{1/4})
+\end{equation}
+The maximum here runs over the even inputs for both kinds of orders.
+
+\sub{Random arguments}
+Take $I=[0,1]$ or any closed interval of positive length contained
+in $(0,1)$. Choose $w$ uniformly from $\Om_\ell$ subject to
+$\alpha\in I$, where $2\le\ell\le3$. Write $|I|$ for its length.
+Let $A$ be uniform on $I$. Independently take a lattice of
+covolume one in $\R^2$ with Haar probability on
+$\mathrm{SL}_2(\Z)\backslash\mathrm{SL}_2(\R)$ and translate it
+uniformly modulo itself. Denote this random point set by $\LS$.
+
+\begin{thm}\label{law}
+The random variable $E/L$ converges in distribution to
+\[
+  Z=\inf\{2Ax:(x,y)\in\LS,\ x>0,\
+            (A-3/4)x^2\le y\le(A-1/4)x^2\}.
+\]
+The law is continuous, with $0<Z<\infty$ almost surely.
+For every sequence $T/L\to\infty$ and $T/H\to0$ we have
+\[
+        \boxed{\displaystyle\Prb(E>T)\sim K_I\,q/T^3.}
+\]
+Also $\Prb(Z>t)\sim K_I/t^3$ as $t\to\infty$. With
+$r(a)=\operatorname{dist}(a,[1/4,3/4])$ the coefficient is
+\begin{equation}\label{coef}
+  K_I=\frac1{\pi^2 |I|}\int_I(2a)^3
+   \left(6-4r(a)+2\sqrt{2r(a)}\arctan\sqrt{2r(a)}\right)\,da .
+\end{equation}
+\end{thm}
+
+For instance $K_{[1/4,3/4]}=7.5/\pi^2$ and
+$K_{[0,1]}\simeq1.20819735$. The two scales have different
+effects on the moments. In Section~\ref{sec:mom} we show that
+$\Ee E^p\sim q^{p/3}\Ee Z^p$ for $0<p<3$, whereas
+$\Ee E^3\sim(K_I/2)q\log q$. For $p>3$ the scale is
+$q^{(p-1)/2}$ and we compute the constant using small
+denominators.
+
+The only geometric inputs beyond elementary plane incidence
+are specified below. The limiting distribution uses a classical
+equidistribution theorem. The proofs of the sharp maxima and
+the intermediate tail estimate do not require that theorem.

@@ -1,0 +1,111 @@
+\parttitle{Small denominators and the maximum}\label{sec:worst}
+
+We first record a uniform estimate near zero. For $w\in\Om_2$
+and $\alpha\le1/2$ we have
+\begin{equation}\label{rough}
+                E\ll 1+\alpha^{3/2}H .
+\end{equation}
+Indeed the bound of \cite[Corollary~18]{bbft} gives this
+except possibly for $w<Cq^{3/2}$. There $n=f(w)\le q/2$
+by the definition of $J$. Then \eqref{sandwich} gives
+$n=O(H)$ and $E=O(1)$.
+
+\begin{lem}\label{rational}
+Fix $B>0$. If $w\in\Om_2$, $L\le T\le BH$ and $E>T$,
+there is a reduced fraction $d/b$ with
+\begin{equation}\label{arcs}
+         1\le b\le C q/T^2,\qquad
+         |\beta-d/b|\le C/(bT).
+\end{equation}
+The constant depends at most on $B$.
+\end{lem}
+
+\begin{proof}
+By \eqref{rough} we may take $\alpha\gg (T/H)^{2/3}$
+when $\alpha\le1/2$. In particular $\alpha q/T\to\infty$
+uniformly in the cases considered. Choose a small constant
+$\gamma>0$, with $4\gamma<1$ and $4\gamma B<1$.
+For integers $v\in[\gamma T,(\gamma+\eta)T]$ with $\eta>0$
+small, any hit of \eqref{phase} gives $n-w/q<T$,
+$n\ge3v$ and $n+v\le q+4$ for large $q$. Here we use
+$\alpha\le1-2/H$ and may take $\eta<\gamma/4$.
+The intervals on the right of \eqref{phase} have a common
+subinterval of length $c_0T^2/q$ for some $c_0>0$.
+Indeed after scaling by $q/T^2$ the endpoints differ
+uniformly from $(\alpha-3/4)(v/T)^2$ and
+$(\alpha-1/4)(v/T)^2$ by $o(1)$. At $v/T=\gamma$
+their separation is $\gamma^2/2$.
+
+Dirichlet approximation with parameter $\lfloor\eta T/2\rfloor$
+gives a fraction as in the second inequality in \eqref{arcs}
+with $b\le\eta T/2$. On $b$ consecutive values of $v$ in
+the above interval, the phases $z+\beta v$ are translates
+of a grid of spacing $1/b$, up to $O(1/T)$ errors
+obtained by anchoring at the first $v$. Their largest gap
+is $O(1/b)$. A miss of the common interval forces the
+first inequality of \eqref{arcs}.
+\end{proof}
+
+\sub{Rational limits inside the range}
+Consider a sequence for which $\beta=d/b+c/H$, with
+$d/b$ fixed and reduced, $0<a=2d/b<1$, and $c$ bounded.
+Then
+\begin{equation}\label{gridcap}
+             E\le 2a\sqrt{2/b}\,H+O(1).
+\end{equation}
+To see this, try $b$ consecutive $v$ starting at
+$\lceil\sqrt{2/b}\,H\rceil+K$. Their phase intervals
+modulo one have centers on a translated grid of mesh $1/b$
+up to $O_{b,\sup|c|}(1/H)$, by \eqref{phase}. In comparing
+centers only differences over these $b$ consecutive steps
+matter. The widths are $v(v-1)/(2(q-2v))$ and exceed
+$1/b$ by more than twice the error on choosing a sufficiently
+large fixed $K$. Thus the intervals cover the circle.
+
+The largest right-hand coefficient in \eqref{gridcap} is
+$4\sqrt6/9$ at $d/b=1/3$. It suffices to inspect
+$b=3,4,5,6$ since $2\sqrt{2/7}<4\sqrt6/9$.
+In square order take also the minimum with $a$, by
+Proposition~\ref{cap}. The largest coefficient is now $6/7$
+at $d/b=3/7$. Here one inspects $3\le b\le10$ since
+$2\sqrt{2/11}<6/7$.
+
+\sub{Attaining both constants}
+In non-square order choose $w\equiv0\bmod4$ with
+$\alpha=2/3+O(1/q)$ and $z=1/18+O(1/q)$ modulo one.
+This is possible since $q$ consecutive multiples of four
+give a complete grid of phases with spacing $1/q$.
+Let $n=f(w)$. By \eqref{gridcap} and Lemma~\ref{dichotomy}
+we must have an ordinary interval with $v=O(H)$.
+For $x=v/H$ its limiting endpoints, up to $O(1/H)$, are
+$-x^2/12,5x^2/12$. The grid of $k-z-v/3$ touches this
+interval first at $x=\sqrt{2/3}$, where its two neighboring
+points are $-1/18$ and $5/18$. Hence
+$x\ge\sqrt{2/3}-O(1/H)$.
+
+In square order choose
+\[
+       \alpha=6/7-2/(5H)+O(1/q),\qquad
+       z=23/280+O(1/q)\pmod1,\qquad w\equiv0\bmod4.
+\]
+For ordinary intervals and $0\le x\le1/2$, the union of
+the limiting right sides after incorporating the phase drift
+is contained in
+\[
+ \bigcup_{0\le x\le1/2}
+  \left[-x/5+3x^2/28,\,-x/5+17x^2/28\right]
+   \subset [-41/560,29/560].
+\]
+This misses $(1/7)\Z-23/280$. The nearest grid points
+are $-46/560$ and $34/560$. Thus no ordinary hit at that
+scale can reduce the coefficient $6/7$. The alternative
+in Lemma~\ref{dichotomy} gives the same lower bound
+$E\ge(6/7)H-O(1)$.
+
+To finish the maximum proof, a sequence exceeding $C_qH$
+by an unbounded positive amount would, on a subsequence,
+satisfy \eqref{arcs} with $T=0.8H$ and a fixed fraction
+$d/b$. The case $d=0$ is excluded by \eqref{rough} and the
+interior fractions were just treated. This already proves
+the assertion for $[q^2/10,9q^2/10]$. Only the fraction
+$1/2$ remains for $\Om_3$. We handle it next.

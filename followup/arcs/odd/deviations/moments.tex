@@ -1,0 +1,99 @@
+\parttitle{The extreme tail and all positive moments}\label{sec:mom}
+
+Suppose now $\ell\to\ell_0\in[2,3]$. Work along square
+or non-square orders separately. The following formula
+gives the coefficient of the rare events on the scale $H$.
+
+For $t>0$ define $R_I(t)$ by the following sum, divided
+by $|I|$. For every reduced fraction $d/b$ with
+$a=2d/b\in I\cap(0,1)$ add
+\begin{equation}\label{high}
+                    2\int \spos{1-bM(a,c;t)}\,dc .
+\end{equation}
+In square order omit the term when $t\ge a$.
+The domain is $\R$, restricted to $c\ge0$ at a left endpoint
+of $I$ and to $c\le0$ at a right endpoint. Only finitely many
+terms can be nonzero, since $M(a,c;t)\ge t^2/(8a^2)$.
+If $I=[0,1]$, also add
+\begin{equation}\label{endpoint}
+       \int_{\ell_0}^{\infty}\spos{1-\lambda t/2+t^2/8}\,d\lambda
+                 \quad (t\le6/5)
+\end{equation}
+and add zero instead for $t>6/5$.
+
+\begin{thm}\label{moments}
+For almost all fixed $t>0$,
+$H\Prb(E>tH)\to R_I(t)$. For every fixed $p>0$,
+\[
+  \Ee E^p\sim
+  \begin{cases}
+       q^{p/3}\Ee Z^p & 0<p<3,\\
+       (K_I/2)\,q\log q & p=3,\\
+       q^{(p-1)/2}\displaystyle\int_0^\infty
+                     p t^{p-1} R_I(t)\,dt & p>3 .
+  \end{cases}
+\]
+\end{thm}
+
+\begin{proof}
+For fixed $t$ the rational approximation lemma confines
+the event to finitely many neighborhoods
+$\beta=d/b+c/H$ with $b$ and $c$ bounded. We can discard
+$d=0$ by \eqref{rough}. The coupling error has probability
+$O(1/q)=o(1/H)$. At an interior rational density $a=2d/b$,
+repeat \eqref{sweep} with $x=v/H$ and the interval
+$0\le x\le t/(2a)$. Each residue class has mesh $b/H$.
+The limiting uncovered fraction is $\spos{1-bM(a,c;t)}$,
+with density element $2\,dc/H$. For non-square orders
+this uses the ordinary alternative in
+Lemma~\ref{dichotomy}. In square order that alternative
+suffices for $t<a$, and Proposition~\ref{cap} gives a
+vanishing contribution for $t>a$. We may exclude the
+countable set of thresholds $t=a$. The constants in the
+neighborhood bounds may be increased to include all
+positive terms, as in Section~\ref{sec:tails}.
+
+For $a=1$ we have $\alpha=1-\lambda/H$ with $\lambda$
+bounded and asymptotically at least $\ell_0$. If $t>6/5$
+then the boundary upper bound suffices. For $0<t\le6/5$
+the ordinary construction fits up to $x=t/2$ since
+$3x<2$. Its limiting phases sweep an interval of length
+\[
+                g_\lambda(t/2),\qquad
+                g_\lambda(x)=\lambda x/2-x^2/4
+\]
+on a circle of length $1/2$. Indeed the positive phase
+$z-p/2$, $p=2k-v$, ranges from
+$\lambda x/2-3x^2/4$ to $g_\lambda(x)$, and both
+endpoints increase from zero. The two parities of $v$
+supply the half-period. This gives \eqref{endpoint} since
+the density element is $d\lambda/H$.
+
+There is no extra reduction of this limiting miss probability
+from a subplane. Such a reduction would need $t\ge1$
+by \eqref{threshold}, and $g_\lambda(t/2)<1/2$, so
+$\lambda\le9/4$. In \eqref{subedge} the middle quantity
+is $z-p/2$ for an integer $p$, since $u_0$ and $a$ in
+the integer parametrization there differ by an even number.
+For $1/2\le x\le t/2\le0.6$ it lies, up to a vanishing
+error, in $[1/2,0.9]$. But
+$g_\lambda(t/2)\ge g_2(1/2)=7/16$, so these phases
+modulo $1/2$ were already covered, up to boundary points
+of measure zero. This proves the tail limit.
+
+For $0<p<3$, \eqref{uniform} gives uniform integrability
+on scale $L$ and Theorem~\ref{law} gives the limit.
+For $p=3$ integrate $3T^2\Prb(E>T)$ on
+$[L\log q,H/\log q]$. Theorem~\ref{law} is uniform
+there by its sequential formulation. The result is
+$3K_I q\log(H/L)+o(q\log q)$, with the omitted part
+$O_I(q\log\log q)$ by \eqref{uniform} and $E=O(H)$.
+
+For $p>3$ use the tail limit and dominated convergence
+on scale $H$. Indeed $H\Prb(E>tH)\ll_I t^{-3}$
+also for $tH<L$ by the trivial probability bound.
+The tails vanish above an absolute constant. The limiting
+integral is positive since $I$ has an interior rational
+density and its term is positive for all sufficiently
+small $t$. This proves all assertions.
+\end{proof}

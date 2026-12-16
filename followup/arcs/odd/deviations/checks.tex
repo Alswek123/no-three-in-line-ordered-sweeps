@@ -1,0 +1,98 @@
+\parttitle{Checks and scope}
+
+The scripts supplied with this draft exercise different
+parts of the argument. They are not used as premises of
+any theorem.
+
+\sub{Extremal inputs}
+The program \texttt{peaks.py} searches by size using the
+prime-order exclusion in \cite[Proposition~9]{jump}. It also
+searches independently by $v$ using \eqref{product}.
+The first search proves minimality using the cited exclusion
+of gaps, including for the examples near the upper boundary.
+The second checks the ordinary construction. The two searches
+agree on twelve inputs over three primes. For
+$q=1\,099\,511\,627\,791$ they give
+\[
+\begin{array}{r|r|r}
+     w & f(w)& E/H\\ \hline
+     805950546431254343858548 &733008893404&1.0886610\\
+     1208923513801315304116336&1099510764892&1.1770782
+\end{array}
+\]
+The first input has density near $2/3$. The second uses
+the boundary construction at $\ell=2$.
+
+\sub{Subplanes}
+The script \texttt{squares.py} constructs six examples
+using the fixed-outside-point argument. It counts the actual
+chord incidences inside the subplane and computes the
+ambient count from the extended vertical. For $H=65537$
+and $w=12298579997709311296$ it gives
+$n=2863442604$. The first ordinary construction in the
+range $3v\le n$, $n+v\le q+4$, $n\le q$ needs $27456$
+more points. The smaller value is an upper bound on $f(w)$.
+
+\sub{Two samples}
+For $q=10^9+7$ and $I=[1/4,3/4]$ the program
+\texttt{sample.cpp} evaluates the integer rule at one million
+pseudorandom even inputs. A separate stream draws one million
+translated lattices. In the usual modular fundamental domain
+it uses $x=\sin\theta$, $y=\cos\theta/U$, where $\theta$
+is uniform on $[-\pi/6,\pi/6]$ and $U$ uniform on $(0,1)$,
+independently. The resulting density is proportional to
+$dx\,dy/y^2$. The implementation adds a uniform rotation
+and a uniform shift in the basis. The measured fractions
+above threshold $t$ were as follows.
+\[
+ \begin{array}{c|rrrrr}
+     t &0.5&1&1.5&2&4\\ \hline
+     E/L &0.963652&0.757242&0.473877&0.253494&0.014592\\
+     Z   &0.963861&0.758208&0.474330&0.253366&0.014803
+ \end{array}
+\]
+The lattice experiment uses floating point. These tests
+do not prove a limiting distribution or control the error
+in any finite-order approximation.
+
+\sub{Quadrature}
+For $I=[0,1]$, substituting $u=\sqrt{2r}$ on the two outer
+quarters of \eqref{coef} and integrating by parts gives
+\[
+  \pi^2 K_I=\frac{36047}{3360}+\frac{173}{210}\log(3/2)
+        +\frac{104\sqrt2}{105}\arctan(1/\sqrt2).
+\]
+The program \texttt{coefficient.py} maximizes the two quadratics
+directly and integrates the reciprocal squared width.
+With $1024$ density cells and $4096$ cells on each transformed
+half-line its result for $K_I$ is within $5.4\cdot10^{-7}$
+of the displayed expression divided by $\pi^2$.
+
+\sub{Status}
+This is a proposed proof for independent review. It uses the
+companion drafts cited below. There is no Lean verification
+of the results of this paper. The separate question of
+equality in \cite[equation~(9)]{bbft} concerns an input
+below our range and is not resolved here.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{bbft}
+P.~Balister, B.~Bollob\'as, Z.~F\"uredi and J.~Thompson,
+\href{https://doi.org/10.1002/jcd.21390}{Minimal symmetric differences of lines in projective planes},
+\emph{J. Combin. Des.} \textbf{22} (2014), 435--451.
+See \href{https://arxiv.org/pdf/1303.4117#page=10}{arXiv:1303.4117, Corollary~18}.
+
+\bibitem{marklof}
+J.~Marklof,
+\href{https://arxiv.org/pdf/1003.4613#page=1}{Horospheres and Farey fractions},
+arXiv:1003.4613, Theorem~1.
+
+\bibitem{jump}
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/e884242c6ac96fdaaf4e9384f69fdac83fd44e12/followup/arcs/odd/transition/Transition.pdf}{The last large jump in symmetric differences of lines}.
+Companion research draft (2026), especially Theorem~1,
+Proposition~6 and the prime-order gap exclusion.
+
+\bibitem{joint}
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/a83a358b74f0917ddcd1187322f373fe509cab62/followup/arcs/odd/joint/Joint.pdf}{Prescribed odd-line counts and a fourth-power correction}.
+Companion research draft (2026), Sections~2--4.
+\end{thebibliography}

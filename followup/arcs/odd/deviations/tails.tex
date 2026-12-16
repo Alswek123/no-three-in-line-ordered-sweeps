@@ -1,0 +1,123 @@
+\parttitle{The cubic tail and its coefficient}\label{sec:tails}
+
+Suppose $L=o(T)$ and $T=o(H)$. Now $R=q/T^2\to\infty$
+and $R=o(T)$. We first work on a fixed interior interval $I$.
+The possible fractions in \eqref{arcs} have disjoint neighborhoods
+for large $q$ since two unequal reduced fractions are separated
+by at least the reciprocal of the product of their denominators.
+Those with $b<\eps R$ cost $O_I(\eps R/T)$ in probability.
+Use the coupling \eqref{couple}, enlarging the constants in
+\eqref{arcs} as needed. In a remaining neighborhood write
+\[
+       a_0=2d/b,\qquad a/2=d/b+cT/q,\qquad
+       \rho=b/R,\qquad \eps\le\rho\le C,\quad |c|\le C'/\rho .
+\]
+Here $a$ denotes the continuous density, and
+$C,C'$ may be increased by any fixed factors.
+
+\sub{The width of the swept interval}
+For $0<a_0<1$ define
+\begin{align}
+ M(a_0,c;t)={}&\max_{0\le x\le t/(2a_0)}
+                      \{cx+(a_0-1/4)x^2\}\nonumber\\
+               &-\min_{0\le x\le t/(2a_0)}
+                      \{cx+(a_0-3/4)x^2\}.       \label{width}
+\end{align}
+Write $M(a_0,c)=M(a_0,c;1)$ in this section.
+With $x=v/T$ the phase condition for a hit by $T$ becomes
+\begin{equation}\label{sweep}
+ R(k-s-dv/b)\in
+ \left[cx+(a_0-3/4)x^2,\ cx+(a_0-1/4)x^2\right]
+\end{equation}
+up to $o(1)$ in both endpoints, with $0\le x\le
+1/(2a_0)+o(1)$. For example, the coupling error in the
+left side is $O(R(1+T)/q)=o(1)$. The remaining errors follow
+from \eqref{phase} since $T/q\to0$ and $a-a_0=O_\eps(T/q)$.
+Necessity again uses Lemma~\ref{dichotomy} and $T=o(H)$.
+Conversely strict hits with margins greater than these errors
+give the desired ordinary configurations.
+
+For each residue of $v$ modulo $b$, the spacing of $x$ is
+$b/T=o(1)$. The continuous union on the right of
+\eqref{sweep} is an interval of length $M(a_0,c)$.
+Indeed the two boundary functions are continuous, with
+the upper one above the lower one. For a uniform inner
+approximation discard a length $\eta$ at each end of the
+$x$ interval. In the remainder the widths are at least
+$\eta^2/2$ and the derivatives are uniformly bounded for
+fixed $\eps$. Thus successive intervals overlap even after
+shrinking by the error terms, and their range loses at most
+$O_\eps(\eta)+o(1)$ at each end. The outer approximation
+follows from the same derivative bound. Let $\eta$ tend to
+zero. The $b$ residues give a complete grid of spacing $1/b$
+in $s$, so the conditional probability of a miss is
+\begin{equation}\label{void}
+                        \spos{1-\rho M(a_0,c)}+o(1)
+\end{equation}
+uniformly here. The endpoint errors before rescaling
+contribute $o(b/R)=o(1)$ in total.
+
+\sub{A primitive lattice sum}
+On these neighborhoods $da=2T\,dc/q$. For continuous
+functions on the compact parameter ranges we use
+\[
+ \frac1{R^2}\sum_{b,d:\ (b,d)=1} F(2d/b,b/R)
+ \ \longrightarrow\
+   \frac{1}{2\zeta(2)}\int F(a,\rho)\rho\,d\rho\,da .
+\]
+This follows by M\"obius inversion on the gcd and ordinary
+Riemann sums, using coordinates $(d/R,b/R)$ with Jacobian
+$\rho/2$. Multiples of a common divisor $m$ contribute
+$O(1/m^2)$ after normalization on the bounded ranges.
+The same limit holds with interval boundaries, by approximation.
+In particular the neighborhoods straddling the ends of $I$
+do not affect the leading term.
+
+We may extend the limiting integrals to all $\rho>0$ and
+$c\in\R$. In fact $M$ is at least $1/(8a^2)$ by the width
+at the right-hand end. It is also bounded below by a positive
+multiple of $|c|$ minus a constant on $I$, by comparison
+with the values at zero. Thus $C,C'$ can be taken large
+enough for the entire positive part in \eqref{void}, and
+the part $0<\rho<\eps$ costs $O_I(\eps)$ after normalization.
+It follows that
+\begin{align*}
+ \lim \frac{T^3}{q}\Prb(E>T)
+ &=\frac{1}{\zeta(2)|I|}
+    \int_I\int_\R\int_0^\infty
+        \rho\,\spos{1-\rho M(a,c)}\,d\rho\,dc\,da\\
+ &=\frac1{\pi^2|I|}\int_I\int_\R M(a,c)^{-2}\,dc\,da .
+\end{align*}
+For $I=[0,1]$, \eqref{trunc} permits passage to the limit
+from interior intervals, since $\log(2+R)=o(R)$.
+
+\sub{Evaluating the integral}
+Set $V=1/(2a)$ and $c=Vz$. Then $M(a,c)=V^2 W_a(z)$,
+where $W_a$ uses \eqref{width} with $x$ running from zero
+to one and with $z$ in place of $c$. For $1/4\le a\le3/4$,
+\[
+       W_a(z)=\max(1/2,z+a-1/4,-z-a+3/4).
+\]
+Thus $\int_\R W_a(z)^{-2}\,dz=6$. By the symmetry
+$W_{1-a}(-z)=W_a(z)$ we need only the other case
+$a=3/4+r$, $0<r\le1/4$. Here
+\[
+ W_a(z)=
+ \begin{cases}
+    -z-r & z\le-1/2-r,\\
+    1/2  & -1/2-r\le z\le-2r,\\
+    1/2+(z+2r)^2/(4r)&-2r\le z\le0,\\
+    z+1/2+r&z\ge0.
+ \end{cases}
+\]
+Integrating the reciprocal square, using
+$u=(z+2r)/\sqrt{2r}$ on the third piece, gives
+$6-4r+2\sqrt{2r}\arctan\sqrt{2r}$. The factor from
+rescaling is $V^{-3}=(2a)^3$, proving \eqref{coef}.
+
+Finally, take any $t_j\to\infty$. By the proved convergence
+at fixed thresholds choose orders $q_j$ so large that
+$t_j L_j/H_j\to0$ and the difference between
+$\Prb(E_{q_j}>t_j L_j)$ and $\Prb(Z>t_j)$ is $o(t_j^{-3})$.
+The intermediate estimate gives the asserted tail for $Z$.
+This finishes Theorem~\ref{law}.

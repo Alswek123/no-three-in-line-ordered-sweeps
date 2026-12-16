@@ -1,0 +1,107 @@
+\parttitle{From line counts to intervals}\label{sec:red}
+
+For a set $R$ of $n$ points write $o(R)$ for the number of
+lines meeting it in an odd number of points. The operation taking
+$R$ to this family of lines, then taking the points covered
+oddly, returns $R$ for even $n$. Indeed, each point is on
+$q+1$ lines and any two distinct points share just one.
+Every output of either operation has even size. Thus for even
+$w$, $f(w)$ is the least even $n$ for which $o(R)=w$.
+
+Put $m_\ell=|R\cap\ell|$ and
+\[
+    M=\sum_\ell\lfloor m_\ell/2\rfloor,\qquad
+    D=M-n/2,\qquad w=nq-2D .
+\]
+For even $n$, $D$ is even since $\lfloor m/2\rfloor\equiv
+\binom m2\bmod 2$. Consequently $n\equiv w\bmod4$.
+Also $M\ge n/2$ for even $n>0$, by counting on the lines
+through one selected point and using
+$\lfloor m/2\rfloor\ge (m-1)/2$. Counting all pairs gives
+$M\le\binom n2$, so
+\begin{equation}\label{sandwich}
+              n(q+2-n)\le w\le nq .
+\end{equation}
+
+\sub{The ordinary intervals}
+Set $\delta_v=v\bmod2$ and
+\[
+   L_v=nv-(3v^2+\delta_v)/2,\qquad
+   U_v=nv-(v^2+\delta_v)/2-v .
+\]
+If $n-v$ points lie on a line, then $L_v\le D\le U_v$.
+For the upper bound count pairs except on that line, where
+we use $\lfloor(n-v)/2\rfloor$. For the lower bound each of
+the $n-v$ pencils contributes at least $v$ off the line,
+less the pairs among the $v$ remaining points in that pencil.
+A pair can be deducted only once. This proves the two bounds.
+
+Conversely, suppose $n\equiv w\bmod4$, $3v\le n$,
+$n+v\le q+4$, $n\le q$ and $v=O(H)$. Then the interval
+suffices for all large $q$. Here are details, following
+\cite[Lemma~17]{bbft} and \cite[Lemma~5]{jump}.
+Use $v$ points $(t^2,t)$ for consecutive powers $t$ of a
+generator of $\F_q^\times$. The chord for $t,t'$ cuts
+$y=0$ at $(-tt',0)$.
+For $v\ge2$ there are $2v-3$ such positions, by adding
+distinct exponents. Their multiplicities include every
+integer from one through $\lfloor v/2\rfloor$ and no larger
+one. Hence their subset sums cover $[0,\binom v2]$ by
+successive addition in increasing order. Choose positions
+of total multiplicity $(U_v-D)/2$ and complete to $n-v$
+points on the line using unused non-chord positions. The
+size assumptions give room. Each selected chord lowers
+$D$ by two, as the three pair contributions become one.
+The cases $v=0,1$ use no chords.
+
+\begin{lem}\label{dichotomy}
+Suppose $\alpha$ is bounded away from zero, $o(R)=w$,
+$n$ is even and $n-w/q=O(H)$. Then either the ordinary
+bounds hold for some $v=O(H)$, or $q$ is a square and all
+but $O(H)$ points of $R$ lie in a subplane of order $H$.
+In this last case
+\begin{equation}\label{threshold}
+                  n-w/q\ge \alpha H-O(1).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Let $u$ be the largest number on a line. Counting through
+the $u$ points gives $u(n-u)\le2M=O(q^{3/2})$, since a
+line through one such point and $j$ others contributes at
+least $j/2$. Thus $n-u=O(H)$ or $u=O(H)$.
+In the latter case we use precisely the following implication
+of \cite[Proposition~6]{jump}. If $M=O(n^{3/2})$ and
+$u=O(\sqrt n)$, then $n-O(\sqrt n)$ points lie in a subplane
+over a subfield of order $h\asymp\sqrt n$. Here $n\asymp q$.
+Since $q=h^e$ for an integer $e$, necessarily $e=2$ for
+large $q$. On the lines of this subplane the selected
+subplane points alone give
+\[
+        2M\ge (H+1)(n-O(H))-(H^2+H+1)\ge Hn-O(q).
+\]
+Now use $n-w/q=(2M-n)/q$.
+\end{proof}
+
+\sub{The phase}
+Let $u_0=w\bmod4$, $z=(w/q-u_0)/4$, $\beta=\alpha/2$,
+$n=u_0+4k$ with $k$ integral. The ordinary bounds are
+equivalent, for $v<q/2$, to
+\begin{align}
+ w-3v^2-\delta_v &\le n(q-2v)\le w-v^2-2v-\delta_v ,
+                                                   \label{product}\\
+ k-z-\beta v &\in
+ \left[\frac{(\alpha-3/4)v^2-\delta_v/4}{q-2v},
+        \frac{(\alpha-1/4)v^2-v/2-\delta_v/4}{q-2v}\right].
+                                                   \label{phase}
+\end{align}
+In particular, if $x=v/H$ stays bounded, the endpoints in
+\eqref{phase} are
+\[
+     (\alpha-3/4)x^2+O(H^{-1}),\qquad
+     (\alpha-1/4)x^2+O(H^{-1}).
+\]
+Any such hit gives $n-w/q=2\alpha v+O(1)$.
+At densities bounded away from zero and one, all these
+hits are realizable. Close to one we check the available
+room separately.
