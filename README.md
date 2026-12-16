@@ -2,6 +2,12 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Projections and complete mixability, 16 December 2026
+
+**Can all hyperplanes pass the test?** The [proof](followup/mixability/hyperplanes/Hyperplanes.pdf) addresses [Yitzchak Shmalo's question in dimensions at least three](https://github.com/yspennstate/projection-complete-mixability/blob/6594850c076ae13d2178b9db1847502ae020d696/main.tex#L398-L402). For each $d\ge2$ a single centred law can have all proper linear images $n$-completely mixable for every $n\ge3$ while it fails in the ambient space for every $n\ge2$. There are compact and everywhere positive analytic versions. [Scope](followup/mixability/hyperplanes) · [中文导读](followup/mixability/hyperplanes/zh.md). This is a proposed mathematical proof for review.
+
+**Uniform triangles.** The [companion note](followup/mixability/triangles) constructs three and four uniform projections by planar mixtures. It gives a direct geometric alternative to the spherical part of the [checkerboard argument](followup/checkerboard/exact/projections.md).
+
 ## Cyclic permutations, 16 December 2026
 
 **Permutations modulo composite integers.** This [eight-page draft](followup/arcs/cyclic/Cyclic.pdf) addresses the positivity part of [Cooper and Hyatt's Question 2](https://arxiv.org/pdf/2501.02331#page=7), using the [A379299 determinant](https://oeis.org/A379299). The proposed zero set is $1,2,4,6,8,12$. At every other composite modulus any function has at least $n/48$ bad triples. Separate exhaustive searches give $\Psi(18)=\Psi(21)=16$ and $\Psi(20)=12$. The general exact minimum remains open in this work. [Proof guide and finite checks](followup/arcs/cyclic/README.md) · [中文说明](followup/arcs/cyclic/zh.md).

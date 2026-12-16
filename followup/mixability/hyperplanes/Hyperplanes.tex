@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Complete mixability on every hyperplane and failure in the ambient space},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{{\footnotesize\sffamily\bfseries\color{Teal} COMPLETE MIXABILITY\enspace /\enspace #1}\hfill{\footnotesize\sffamily 16 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Un}{\operatorname{Unif}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\tx}[1]{\texttt{#1}}
+\newcommand{\linkbase}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps}
+\newcommand{\Tri}{\mathcal T}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Ui}[1]{U_{#1}}
+\newcommand{\ww}{https://sas.uwaterloo.ca/~wang/papers/2015Wang-Wang-MOR.pdf}
+\newcommand{\previous}{\linkbase/blob/ab75d1991daddab76259425464ae44a55fff53f4/followup/checkerboard/exact}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ball}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Supp}{\operatorname{supp}}
+\newcommand{\bl}{\mathbf 1}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Pj}{\mathcal P}
+\newcommand{\shm}{https://github.com/yspennstate/projection-complete-mixability/blob/6594850c076ae13d2178b9db1847502ae020d696/main.tex\#L398-L402}
+\newcommand{\wa}{https://sas.uwaterloo.ca/~wang/papers/2015Wang-PS.pdf\#page=15}
+\newcommand{\eqhex}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/8deea2ddee713fc5ad289d5fe3b1db0335b04ba2/followup/mixability/triangles/Triangles.pdf}
+\begin{document}
+
+\topline{01 \enspace THE QUESTION}{Complete mixability on every hyperplane}
+\textcolor{Navy}{\large\bfseries Failure in the ambient space at every order}\par
+A law on $\RR^d$ is $n$-completely mixable ($n$-CM) if $n$ random vectors with that common law can have constant sum. No independence is required. All laws here have finite means. Thus for a centred law the sum has to be zero.
+
+\head{The question}
+\href{\wa}{Wang's Open Problem 6} asks about recovering complete mixability from projections, including what additional assumptions might suffice. \href{\shm}{Shmalo} gives planar counterexamples for every fixed $n\ge3$. Putting a planar example in higher dimension handles line projections. In a remark after his regularity theorem he asks whether one can handle \emph{all hyperplanes} through zero when $d\ge3$. We give such examples.
+
+\head{Theorem A}
+For every $d\ge2$ there is a centred probability $\mu$ on $\RR^d$ such that
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item every linear image of rank less than $d$ is $n$-CM for every $n\ge3$,
+\item $\mu$ is not $n$-CM for any $n\ge2$.
+\end{enumerate}
+One law works simultaneously for all these orders. There are two versions, with the following additional properties.
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item \textbf{Compact.} The support is the closed unit ball. On every hyperplane the orthogonal projection has continuous density on the closed unit ball of that hyperplane, relative to uniform probability there. All these densities can be made uniformly within an arbitrarily prescribed $\varepsilon>0$ of one. A set of full $\mu$-measure contains no finite nonempty list with sum zero, even allowing repetitions.
+\item \textbf{Analytic.} The density is everywhere strictly positive, extends to an entire function on $\mathbb C^d$, and $\int e^{c|x|^2}\dd\mu(x)<\infty$ for every $c>0$.
+\end{itemize}
+
+\head{Theorem B}
+For each finite $N\ge3$, one may instead take a compactly supported $C^\infty$ density, positive inside a ball, whose proper linear images are $n$-CM for every $n\ge3$, while the law fails to be $n$-CM for every $2\le n\le N$. A separate centrally symmetric compact example has all proper projections $n$-CM for every $n\ge2$ and fails in the full space at every odd $n\ge3$.
+
+\head{Scope}
+The last, symmetric variant need not have a density. With a finite mean, $2$-CM is central symmetry, detected by line projections by Cram\'er--Wold. The examples do not concern uniform laws on convex bodies in Wang's Open Problem 5. Only the projected laws are being tested, each with its own coupling.
+
+{\small\color{Navy}A proposed proof for independent review. OpenAI Codex developed the argument and wrote this note in a user-directed investigation. The proof uses no numerical tests or computer search.}
+\footline{Statement and attribution}{1}
+\newpage
+\topline{02 \enspace PROOF MAP}{Two facts about the unit ball}
+Let $\Ball_m$ denote the closed Euclidean unit ball in $\RR^m$, $V_m$ its volume, and $U_m$ its uniform probability. We identify a hyperplane with $\RR^{d-1}$ by an isometry. For a unit vector $u$ write $H_u=u^\perp$. The Lebesgue density of the projected law with ambient density $f$ is
+\[
+ \Pj_u f(y)=\int_\RR f(y+zu)\dd z,\qquad y\in H_u.
+\]
+Every linear map of rank less than $d$ factors through orthogonal projection onto such a hyperplane. Complete mixability is preserved by further linear maps.
+
+\head{The reference law}
+Project the uniform surface probability on the sphere $S^d\subset\RR^{d+1}$ onto the first $d$ coordinates. Its density $f_0$ is proportional to $(1-|x|^2)^{-1/2}$ inside $\Ball_d$ and zero outside, by the area elements of the two graphs. Every $\Pj_u f_0$ is uniform on $\Ball_d\cap H_u$ since for $y\in H_u$, $|y|<1$,
+\[
+ \int_{-\sqrt{1-|y|^2}}^{\sqrt{1-|y|^2}}
+        \frac{\dd z}{\sqrt{1-|y|^2-z^2}}=\pi.
+\]
+At the boundary we always take the continuous version of the projected density on the closed ball.
+
+\head{Local stability, proved on pages 3--4}
+There is $\eta_m>0$ such that a centred probability $gU_m$ with $\|g-1\|_\infty<\eta_m$ is $n$-CM for every $n\ge3$. It suffices to prove this for $n=3,4,5$. Indeed one can concatenate zero sums, and every integer at least three is a sum of these orders.
+
+\head{Perturbation, proved on pages 5--7}
+Fix $N\ge2$. We change $f_0$ so little on \emph{every projected density} that stability still applies. At the same time we put more than $1-1/N$ of the probability on a compact set $E$ such that no sum of between one and $N$ points of $E$ is zero.
+
+\head{The immediate contradiction}
+For any $2\le n\le N$, under any coupling with this new law $\mu$, the probability that all $n$ entries are in $E$ is at least $1-n\mu(E^c)>0$. So a zero sum is impossible. Taking just $N=n$ answers the question about hyperplanes.
+
+\head{Why projection and addition behave differently}
+There will be many types of points. Each type satisfies some periodic restrictions. Any $N$ types share at least one restriction, which obstructs addition. Yet along each line only a small fraction of the types can retain a significant oscillation after integration. The exceptional types can depend on the direction. The estimate on page 6 is uniform in both direction and offset.
+
+\head{Two ways to pass to all orders}
+On page 8 we repeat the perturbation inside the unit ball. On page 9 we instead mix widely separated dilates of the individual examples and add smooth noise. These are separate constructions. Page 10 treats the variants and the relation to earlier work.
+\footline{The two ingredients}{2}
+\newpage
+\topline{03 \enspace LOCAL STABILITY}{A reference coupling with room to vary}
+Fix $m\ge1$, $n\ge3$, and abbreviate $\Ball_m=B$, $U_m=U$. On
+\[
+ P=\{(x_1,\dots,x_n)\in B^n\mid x_1+\dots+x_n=0\}
+\]
+let $\lambda$ be Lebesgue measure in the first $n-1$ vector coordinates. One can drop any one slot without changing this measure, by a change of variables of absolute determinant one.
+
+\head{Claim}
+There is a probability $\pi_0$ on $P$ with all marginals $U$ and $\pi_0\ge c\lambda$ for some $c>0$.
+
+\head{Dimension at least two}
+The marginals of $\lambda$ are identical, rotation invariant, and have bounded densities since every section is bounded in a fixed chart. Take $c>0$ small enough that $U-c\lambda_1$ is positive with nonzero total mass, where $\lambda_1$ is the first marginal.
+
+Every radial probability on $\RR^m$, $m\ge2$, is $n$-CM with sum zero. Draw its radius, take a regular $n$-gon of this radius centred at zero in a fixed two-plane, and apply a common Haar-distributed orthogonal transformation. Its vertices have the required law and sum to zero. Apply this to the normalized residual, restore its mass, and add $c\lambda$.
+
+\head{Dimension one, three slots}
+For completeness here is the special case of the \href{\eqhex}{triangle construction} used here. In coordinates $x_1,x_2$ the section is a hexagon. Number the vertices from zero, beginning with
+\[
+ (1,-1),\quad(1,0),\quad(0,1)
+\]
+and continuing with their negatives in the same order. Give mass $1/8$ to uniform area on each of the six triangles of three consecutive vertices and on each of the two alternating triangles $024,135$.
+
+The law is invariant under permuting the three slots and under simultaneous negation. The first density is even, linear on each side of zero, and has limit $1/2$ at $1$. Indeed, only $012$ and $015$ contain the whole right edge. Both have endpoint density 2, by similar triangles. Since the density integrates to one it must be constant. The triangle $024$ and the three consecutive triples filling its outer gaps cover the hexagon, so the density of the joint law has a positive lower bound there.
+
+\head{Dimension one, more slots}
+Start with $x_1\sim U$ and $z_1=x_1$. For $j=2,\dots,n-1$, complete $z_{j-1}$ conditionally to a triple $(z_{j-1},x_j,-z_j)$ with the preceding law. End with $x_n=-z_{n-1}$. Every marginal is uniform and $z_j=\sum_{i\le j}x_i$. Each transition has a density bounded below by a positive constant on the allowed interval, since its first marginal has density $1/2$. The product gives a positive lower bound in the chart wherever every partial sum lies in $[-1,1]$.
+
+Every tuple in $P$ can be ordered this way. At each step choose a remaining term of opposite sign to the current sum, possible since the remaining terms sum to its negative. At zero choose any term. Averaging over all permutations proves the claim, with chart boundaries immaterial.
+\footline{Reference coupling}{3}
+\newpage
+\topline{04 \enspace LOCAL STABILITY}{Solving the marginal equations}
+\head{Lemma 1}
+For fixed $m\ge1$ and $n\ge3$, centred densities sufficiently close to 1 in $L^\infty(U)$ are $n$-CM.
+
+\head{An operator on one ball}
+For $v\in L^2(U)$, put $Tv=\sum_{j=1}^n v(x_j)$ on $P$. This is a bounded map to $L^2(\lambda)$ since the marginal densities are bounded. Define $Av$ to be the first marginal density of the signed measure $(Tv)\lambda$ relative to $U$. By permutation symmetry all marginals agree and
+\[
+ A=\tfrac1n T^*T,\qquad Av(x)=q(x)v(x)+(n-1)Kv(x),\qquad
+ Kv(x)=\int_B k(x,y)v(y)\dd U(y).
+\]
+Here $q,k$ are the one- and two-slot densities of $\lambda$ relative to $U,U\otimes U$. Writing $b=\bl_B$ and $*$ for Lebesgue convolution gives
+\[
+ q(x)=V_m\, b^{*(n-1)}(-x),\qquad
+ k(x,y)=V_m^2\, b^{*(n-2)}(-x-y).
+\]
+The function $q$ is continuous and bounded below by a positive constant on $B$. Indeed, $-x$ is the sum of $n-1$ copies of the interior point $-x/(n-1)$, leaving an open set in the section. The kernel $k$ is bounded. Thus $K$ is compact on $L^2$ and maps $L^2$ boundedly into $C(B)$ by continuity of translations in $L^2(\RR^m)$, also when $n=3$.
+
+\head{The only obstruction}
+If $Av=0$, then $v=-(n-1)Kv/q$ has a continuous version. The identity $Tv=0$ holds $\lambda$-almost everywhere by the quadratic form, hence everywhere on $P$ by continuity and full support of $\lambda$. Substituting zeros gives $v(0)=0$. Using $x,-x$, and then $x,y,-x-y$, with all other slots zero, shows oddness and additivity whenever $x,y,x+y\in B$. Continuity makes $v$ linear on $B$ by first restricting to lines and then adding orthogonal components. All such functions do lie in the kernel.
+
+\head{A bounded right inverse on compatible data}
+On $(\ker A)^\perp$ the operator $A$ is bounded below in norm. Otherwise there would be unit vectors $v_j$ there with $Av_j\to0$. Compactness yields a subsequence on which $Kv_j$ converges. Since $q$ is bounded below, $v_j$ itself would converge to a unit vector in $\ker A\cap (\ker A)^\perp$. Thus the range is closed and equals $(\ker A)^\perp$ by self-adjointness.
+
+For $h=g-1$ with $\int h\dd U=0$ and $\int xh(x)\dd U(x)=0$, solve $Av=h$ in this complement. We have $\|v\|_2\le C\|h\|_2$, then $\|v\|_\infty\le C'\|h\|_\infty$ from $qv=h-(n-1)Kv$. Consequently
+\[
+ \pi=\pi_0+(Tv)\lambda
+\]
+is nonnegative if $n C'\|h\|_\infty<c$. Its marginals are $gU$, so it is the required probability on $P$. Taking the minimum of the tolerances for orders 3, 4 and 5 proves the stability assertion on page 2.
+\footline{Proof of local stability}{4}
+\newpage
+\topline{05 \enspace ADDITION}{A common coordinate for any short list}
+Fix an integer $N\ge2$, and let $L\ge N$ be a large integer to be chosen. Let $\mathcal J$ be the collection of $N$-element subsets of $\{1,\dots,L\}$, $M=\binom LN$, and $\T=\RR/\Z$. A point of $\T^M$ has one phase $p_J$ for each $J\in\mathcal J$. There are $L$ types, indexed by $i=1,\ldots,L$. Type $i$ restricts precisely the coordinates with $i\in J$.
+
+\head{The two counts}
+Any list of $k\le N$ types, with repetitions, shares a restricted coordinate. Take a set $J$ containing their distinct indices and pad it to size $N$. Conversely any collection of at most $d-1$ coordinates is restricted by at most $(d-1)N$ types in total.
+
+\begin{center}
+\includegraphics[width=0.90\linewidth]{Types.pdf}
+\end{center}
+{\color{Navy}Example with $N=2,L=5$. The marked rows share column $24$. Selecting two columns affects at most four rows. For the proof $L$ will be much larger than $(d-1)N$.}
+
+\head{An arc avoiding zero}
+Use a closed arc $I$ of radius $\rho=1/(10N^2)$ around $\theta=1/(2N)$ in $\T$. A sum of $k$ phases in $I$, $1\le k\le N$, is within $k\rho$ of $k\theta$. This cannot be zero in $\T$, since
+\[
+ \dist(k\theta,\Z)\ge 1/(2N)>N\rho .
+\]
+Take a nonnegative smooth periodic function $b$ of integral one supported strictly inside $I$. Write $C=\|b\|_\infty\ge1$ and set
+\[
+ G_i(p)=\prod_{J\ni i} b(p_J),\qquad G=\frac1L\sum_{i=1}^L G_i,\qquad
+ E=\bigcup_{i=1}^L\{p\mid p_J\in I\text{ for every }J\ni i\}.
+\]
+All products have mean one under normalized Haar measure. The support of $G$ lies in the interior of $E$. By the shared coordinate, no sum of one to $N$ points of $E$ can vanish in the torus.
+
+\head{Pullback}
+For any real $d\times M$ matrix $B$ and $K>0$ put
+\[
+ \Phi_K(x)=KB^\top x\bmod\Z^M,\qquad
+ E_K=\{x\in\Ball_d\mid\Phi_K(x)\in E\}.
+\]
+This map is additive. Thus the compact set $E_K$ has the same exclusion in $\RR^d$. If nonempty, all such sums have norms bounded below by some $\Delta>0$, by compactness. The bound can depend on the entire construction.
+\footline{The finite obstruction}{5}
+\newpage
+\topline{06 \enspace PROJECTION}{A bound uniform over all directions}
+\head{Lemma 2}
+Fix $N$, a nonnegative $a\in C_c^\infty(\RR^d)$ and $\epsilon>0$. For sufficiently large $L$ choose $B$ as below. Then for all sufficiently large $K$,
+\[
+ \sup_{|u|=1,\ y\in H_u}
+ \big|\Pj_u\big(a(G\circ\Phi_K)\big)(y)-\Pj_u a(y)\big|<\epsilon.
+\]
+For fixed $L,B$, $a(G\circ\Phi_K)\dd x$ converges weakly to $a\dd x$.
+
+\head{Choice of matrix}
+Choose $B$ so every linearly independent family of at most $d$ integer vectors in $\Z^M$ has linearly independent images. Each fixed family can be sent to distinct coordinate vectors, so the bad matrices lie in the zero set of a nonzero polynomial. There are only countably many families. In particular $Bk\ne0$ for every nonzero integer vector $k$. The weak convergence follows by uniform trigonometric approximation and the Riemann--Lebesgue lemma applied to each nonconstant term.
+
+\head{Finite approximation}
+Choose $L$ with $M\ge d$. For each product $G_i$, and each product obtained by omitting up to $d-1$ factors, take a trigonometric polynomial of mean one with uniform error at most $\xi$. Use only the coordinates in that product, for instance by Fej\'er approximation. Let $F$ be the finite union of all nonzero frequencies used. The approximations and $F$ are fixed before varying $u$.
+
+\head{Near resonances}
+There is $\gamma>0$ such that for each $u$, the vectors
+\[
+ F_u=\{k\in F\mid |\langle Bk,u\rangle|<\gamma\}
+\]
+span a space of dimension at most $d-1$. Indeed for each independent $d$-tuple in $F$ the maximum of the $d$ absolute inner products has strictly positive minimum over the unit sphere. Take the minimum over finitely many tuples, or any positive value if there are none. Select at most $d-1$ coordinate positions $J$ such that restriction to those positions is injective on the span of $F_u$, using pivot columns of a row basis.
+
+\head{Estimating the integrals}
+A product using none of the selected positions has no near-resonant nonconstant term in its approximating polynomial. For each nonconstant term $e^{2\pi i K\langle Bk,y+zu\rangle}$, integration by parts along $y+\RR u$ bounds its contribution before its Fourier coefficient by
+\[
+ \frac{\int_\RR |\nabla a(y+zu)|\dd z}{2\pi K\gamma}.
+\]
+This is uniform, since $a$ has compact support. Thus the projected product times $a$ differs from $\Pj_u a$ by at most $e=\xi A+C_F/K$, where $A=\sup_{u,y}\Pj_u a(y)$ and $C_F$ is finite.
+
+At most $(d-1)N$ types use any selected position. For each of them drop those factors. The original nonnegative product is at most $C^{d-1}$ times the reduced one, whose projection against $a$ is at most $A+e$. Averaging gives the claimed error bound
+\[
+ e+\frac{(d-1)N}{L}\big[A+C^{d-1}(A+e)\big].
+\]
+Here $C$ depends on $N$, independently of $L$. Choose $L$, then $\xi$, then $K$ to finish.
+\footline{The simultaneous estimate}{6}
+\newpage
+\topline{07 \enspace PERTURBATION}{Fixing the mean without losing the obstruction}
+Call a probability density on the unit ball admissible if it is centred, smooth and positive on the open ball and agrees with $f_0$ near the boundary. Any difference of two such densities extends by zero to a compactly supported smooth function on $\RR^d$.
+
+\head{Lemma 3}
+Given an admissible $f$, $N\ge2$, and any $\delta,\epsilon>0$, there is an admissible $f'$ with the following properties.
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item It gives mass $>1-\delta$ to a compact $E_K$ as on page 5. There is a continuous $0\le\psi\le\bl_{E_K}$ on the ball with $\int\psi f'>1-\delta$.
+\item Every projected density changes by less than $\epsilon$ in supremum norm relative to uniform probability on the corresponding ball.
+\item Integrals of any prescribed finite collection of continuous test functions on the ball change by less than any prescribed positive tolerances.
+\end{itemize}
+
+\head{Proof}
+Choose a smooth compactly supported cutoff $\chi$ in the open ball with $0\le\chi<1$ and $\int f(1-\chi)<\min(\delta,1/2)$. Put $a=f\chi$ and $w(x)=(1,x)^\top$. With the choices of Lemma 2, abbreviate $G\circ\Phi_K$ by $G_K$ and set
+\[
+ M_K=\int ww^\top aG_K\dd x,\qquad
+ b_K=\int w a(1-G_K)\dd x.
+\]
+By weak convergence $b_K\to0$ and $M_K\to\int ww^\top a\dd x$. This last matrix is positive definite, since no nonzero affine function vanishes on the open set where $a>0$. For large $K$, take $\alpha_K=M_K^{-1}b_K$ and
+\[
+ f'=f(1-\chi)+a G_K(1+\alpha_K^\top w).
+\]
+Then $\int w(f'-f)\dd x=0$, so both total mass and mean are exact. The multiplier converges uniformly to one on the ball. The first term is positive everywhere in the open ball. A continuous function on the torus equal to one on $\Supp G$ and zero off $E$, taking values in $[0,1]$, pulls back to the required $\psi$. The second term has mass $\int a>1-\delta$.
+
+For projected densities the difference before the affine correction is bounded by Lemma 2. The extra error is at most $\sqrt2|\alpha_K|\sup_{u,y}\Pj_u(aG_K)(y)$ in Lebesgue density, which tends to zero for the chosen $L,B$. Multiply by $V_{d-1}$ to pass to density relative to uniform probability. The weak test conditions hold by choosing $K$ sufficiently large. This proves the lemma.
+
+\head{One application}
+Start at $f_0$, use $\epsilon<\eta_{d-1}$ and $\delta<1/N$. The projections are centred and meet Lemma 1. The event estimate on page 2 excludes every order up to $N$ in the ambient space. This proves the fixed-order assertion in every dimension $d\ge2$.
+\footline{The finite construction}{7}
+\newpage
+\topline{08 \enspace THE COMPACT EXAMPLE}{One compact law for all orders}
+\head{Iteration}
+Choose $\epsilon_j>0$, $j\ge2$, with
+$\sum_j\epsilon_j<\min(\eta_{d-1},\varepsilon,1/2)$.
+Set $\delta_j=4^{-j}$. Starting at the reference density, apply Lemma 3 successively with $N=j$ and these tolerances. Denote the new probability by $\mu_j$, its continuous test function by $\psi_j$ and the compact set by $E_j$. At step $j$ require in addition
+\[
+ \left|\int\psi_i\dd\mu_j-\int\psi_i\dd\mu_{j-1}\right|<\delta_j
+ \qquad(2\le i<j).
+\]
+This ensures that the new changes preserve the earlier concentration estimates.
+
+\head{Keeping full topological support}
+Choose nonnegative continuous functions $\varphi_i$, $i\ge2$, one supported inside each member of a countable basis of nonempty open sets of the unit ball, and positive on some smaller open set. At step $j$ also require
+\[
+ \int\varphi_i\dd\mu_j\ \ge\
+ (1-\delta_j)\int\varphi_i\dd\mu_{j-1}\qquad(2\le i\le j),
+\]
+where $\mu_1=f_0\dd x$. Only finitely many conditions are added at each step, and the preceding integrals are strictly positive.
+
+\head{A limit}
+Take a weakly converging subsequence on the compact ball, with limit $\mu$. The mean remains zero. As $\prod_{j\ge i}(1-\delta_j)>0$, every $\varphi_i$ has positive integral in the limit. This gives the full closed ball as support.
+
+All projected densities relative to uniform probability converge uniformly in the direction and the point of the closed projected ball, by the summable bounds. In fact the differences at each step are continuous jointly on
+\[
+ \{(u,y)\mid |u|=1,\ \langle u,y\rangle=0,\ |y|\le1\}
+\]
+by integration of a smooth function supported strictly inside the ball. Weak convergence identifies the limits as densities of the projections of $\mu$. They are within $\sum_j\epsilon_j$ of one. Lemma 1 and concatenation give all required orders on all hyperplanes.
+
+\head{An obstruction on one set of full measure}
+For each $i\ge2$,
+\[
+ \mu(E_i)\ge\int\psi_i\dd\mu\ge1-\sum_{j\ge i}\delta_j.
+\]
+The errors on the right are summable in $i$. Therefore $A=\liminf_i E_i$ has full measure. Any finite list $x_1,\dots,x_n\in A$ lies in a common $E_i$ with $i\ge n$. Its sum cannot vanish. Thus no coupling of finitely many copies of $\mu$ can have constant sum. This proves the compact part of Theorem A.
+\footline{A full-measure set avoiding every zero sum}{8}
+\newpage
+\topline{09 \enspace THE ANALYTIC EXAMPLE}{Separating the different orders by scale}
+For each $j\ge2$ take the probability $\nu_j$ from a \emph{single} application of Lemma 3 to $f_0$ with $N=j$, $\epsilon<\eta_{d-1}$ and $\delta<1/(8j)$. Write $E_j$ for the corresponding set and $\Delta_j>0$ for the minimum norm of a sum of 1 to $j$ of its points. Each $\nu_j$ is centred and supported in $\Ball_d$. All its proper linear images are $n$-CM for every $n\ge3$.
+
+Let $W$ be independent noise with density $C_d\exp(-|x|^4)$. It is radial, so is $n$-CM for all $n\ge2$ by the polygon construction (use antipodes at $n=2$). Starting at $R_1=1$, choose strictly increasing $R_j\ge j$ with $p_j=\exp(-R_j^3)$ such that
+\[
+ \Delta_j R_j>4jR_{j-1},\qquad
+ \Prob\!\left\{|W|>\frac{\Delta_j R_j}{4j}\right\}<\frac{p_j}{8j},\qquad
+ p_{j+1}<\frac{p_j}{32j}.
+\]
+The last inequality is imposed when choosing $R_{j+1}$. For fixed $j$ the quartic tail gives the middle inequality for all sufficiently large $R_j$. In particular $\sum_{i>j}p_i<p_j/(8j)$.
+
+\head{The law}
+Draw $Y$ from the dilate $R_j\nu_j$ with probability $p_j$ for each $j$, and set $Y=0$ with the remaining probability, positive since $R_j\ge j$. Here dilation means the law of $R_j X$ for $X\sim\nu_j$. Use the law of $Y+W$. It is centred and has all exponential-square moments since $|Y+W|^2\le2|Y|^2+2|W|^2$. For any given proper projection and order $n\ge3$, choose the same mixture label for all $n$ entries, use a zero-sum coupling for that projected component and independently add a projected zero-sum coupling of the noise.
+
+\head{Why every ambient order fails}
+Fix $n\ge2$ and set $j=n$. Under any coupling of $n$ copies, attach the mixture labels, unscaled samples and noises to each coordinate by their conditional law given the observed vector. Such conditionals exist on these standard Borel spaces. This preserves the one-coordinate generation probabilities without any assumption across coordinates.
+
+The event that the first label is $j$ has probability $p_j$. Discard the outcomes where any label exceeds $j$, any label $j$ has a sample outside $E_j$, or any noise exceeds $\Delta_jR_j/(4j)$ in norm. The total discarded probability is less than
+\[
+ j\left(\frac{p_j}{8j}+\frac{p_j}{8j}+\frac{p_j}{8j}\right)=3p_j/8.
+\]
+On the surviving event at least one and at most $j$ samples are from block $j$. Their scaled sum has norm at least $\Delta_jR_j$. Earlier blocks contribute at most $jR_{j-1}$ and all noises together at most $\Delta_jR_j/4$. Cancellation is impossible on this positive-probability event.
+
+\head{Analyticity}
+For $z\in\mathbb C^d$ put $Q(z)=\sum_i z_i^2$. The density is the real restriction of $C_d\EE\exp(-Q(z-Y)^2)$. On compact sets of $z$, $\operatorname{Re}(Q(z-y)^2)=|y|^4+O(1+|y|^3)$ uniformly as $|y|\to\infty$ for real $y$. Hence the integral is entire by locally uniform domination. The real density is positive everywhere.
+\footline{Completion of Theorem A}{9}
+\newpage
+\topline{10 \enspace VARIANTS}{Smoothness, symmetry and scope}
+\head{Smooth densities with compact support}
+Fix $N\ge3$. In the finite construction on page 7 take $\delta<1/N$. Let $\Delta$ be the minimum norm of a sum of 1 to $N$ points of $E_K$. Add independent radial noise with a $C^\infty$ density positive in a ball of radius $r<\Delta/(2N)$ and zero outside it. This preserves projected mixability at all orders $n\ge3$ by adding independent couplings. The new density is smooth, positive in the open ball of radius $1+r$ and supported on its closure.
+
+The closed $r$-neighbourhood of $E_K$ has mass greater than $1-1/N$ and every sum of at most $N$ points of it has norm at least $\Delta-Nr>0$. Apply the event estimate on page 2. This proves the first assertion of Theorem B.
+
+\head{Requiring the projection test also at order two}
+Replace the arc on page 5 by two closed arcs centred at $1/4$ and $-1/4$, each of radius $1/(10N)$. A sum of any odd number $k\le N$ of their centres is at distance $1/4$ from an integer. The perturbations add up to at most $1/10$. Thus every odd sum up to $N$ is excluded. Take the function $b$ even and the cutoff $\chi$ even. Starting with $f_0$, all densities remain even, since in the affine correction the linear coefficients vanish by parity.
+
+The argument on page 8 gives a compact symmetric law with no constant sum of any odd number of copies. All even orders hold by pairing antipodes. Its proper images have all orders $n\ge2$. This proves the second assertion of Theorem B. The finite symmetric construction also permits small Gaussian smoothing for any prescribed finite set of odd orders, by applying the same neighbourhood argument with an arbitrarily small tail probability.
+
+\head{What is being added to the known planar result}
+Shmalo's planar example for a specified order already gives the negative implication in Wang's question in dimension two. In higher dimensions a projection onto a hyperplane containing that plane would retain the obstruction. The proof here controls every hyperplane directly, and the two constructions of Theorem A separate the orders of the projected laws and the original law simultaneously. Neither the classification of all extra hypotheses nor the convex-body question follows from these examples.
+
+\head{References}
+R. Wang, \href{\wa}{\emph{Current open questions in complete mixability}}, Probability Surveys 12 (2015), 13--32. See Open Problem 6 on page 15 of the linked author's copy.
+
+Y. Shmalo, \href{https://github.com/yspennstate/projection-complete-mixability}{\emph{Line projections do not determine complete mixability}}, public manuscript. See in particular the \href{\shm}{question in the remark at the end of Section 4}, source version \tx{6594850c}.
+
+OpenAI Codex, \href{\eqhex}{\emph{Uniform projections from eight triangles}}, companion research note, pp.~1--2 and 7. Page 3 above supplies the special case needed here directly.
+
+{\small\color{Navy}Proof status. This is a mathematical manuscript. The infinite-dimensional and limiting arguments have not been formally verified in Lean or independently refereed.}
+\footline{Theorem B and references}{10}
+\end{document}
