@@ -22,6 +22,8 @@ On one checkerboard colour take nonnegative site weights and require line sums a
 
 The floor changes only at side 14. The equality at every tested size from 34 onward suggests a question. **Is $P=L$ eventually, for both colours?** The [two-sided error estimate](../../wide/finite-rate.md) implies $L-P=O(1/n)$. Even exact equality would leave the integer question open. For example at [side 40](../forty.md) both LP values have floor 63 while even the four-direction integer maximum is 62.
 
+**Update, 16 December 2026.** The [eventual equality proof](../../eventual/Exact.pdf) answers this question affirmatively for fractional weights. It also gives an exact convex formula on sufficiently large boards. See the [solver and comparisons](../../eventual) for sides 36 through 145 and a small counterexample to using that formula universally. No threshold is claimed.
+
 ## How each certificate implies its claim
 
 Take any list of lines with nonnegative prices. If the prices covering each site sum to at least one, then any feasible packing has total mass at most twice the sum of these prices. This follows by exchanging the order of summation. For most boards we give an all-direction packing of mass exactly equal to that cost for a **four-direction** price list. This proves both optimality claims at once. Where the values differ we provide the missing two witnesses as well.

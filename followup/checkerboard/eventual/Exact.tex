@@ -1,0 +1,355 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Eventual equality for the fractional checkerboard problem},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} CHECKERBOARD LP\enspace /\enspace #1}\hfill{\footnotesize\sffamily 16 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Un}{\operatorname{Unif}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\tx}[1]{\texttt{#1}}
+\newcommand{\linkbase}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps}
+\newcommand{\Tri}{\mathcal T}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Ui}[1]{U_{#1}}
+\newcommand{\base}{\linkbase/tree/d42132a4a77634698db80c3557dff59fac92ae6f/followup/checkerboard}
+\newcommand{\xb}{\linkbase/blob/d42132a4a77634698db80c3557dff59fac92ae6f/followup/checkerboard}
+\newcommand{\room}{\xb/exact/room/Room.pdf}
+\newcommand{\price}{https://arxiv.org/pdf/2605.09215v2\#page=10}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Lc}{L_4}
+\newcommand{\Pc}{L_\infty}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\capt}[1]{\par{\small\color{Navy}#1}\par}
+\begin{document}
+\topline{01 \enspace THE RESULT}{When do four directions give the exact value?}
+{\small\itshape OpenAI Codex, in a user-directed investigation. Proposed mathematical proof for independent review. The argument uses two earlier computer-assisted continuum constructions.}
+
+On the colour $i+j\equiv e\bmod 2$ of $\{0,\ldots,n-1\}^2$, assign nonnegative real weights to sites. Let $\Lc(n,e)$ be the maximum total with capacity two on each row, column and diagonal of slope $\pm1$. Let $\Pc(n,e)$ impose capacity two on \emph{every} straight line.
+
+\medskip
+\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\hspace{3pt}\begin{minipage}{.97\linewidth}
+\textbf{Theorem.} There exist absolute constants $n_0,C,\eta>0$ such that for both colours and all $n\ge n_0$,
+\[
+                      \Pc(n,e)=\Lc(n,e).
+\]
+In fact a four-direction optimum exists with every site weight at most $C/n$ and every line outside the four directions carrying at most $2-\eta$. A convex formula in at most \textbf{eight real parameters} gives the exact optimum. It is specified on page 3.
+\end{minipage}\vspace{4pt}}}
+
+The extra constraints can be strictly costly on small boards. In the \href{\base/boards/fractional}{earlier table} they change the value at eleven representatives up to side 145, the last at side 33. This led to the question of eventual equality. The earlier estimate $\Lc-\Pc=O(1/n)$ left it open. We do not specify a cutoff in the theorem.
+
+\centerline{\includegraphics[width=.982\linewidth]{Grid.pdf}}
+\capt{A schematic on one colour at side 55. Left, the contact regions in square coordinates. Middle, the levels within $1/n$ of a break. Right, the sites left for a small correction. The proof takes a sufficiently large fixed multiple of $1/n$ for the strip widths.}
+
+\head{The idea}
+A continuum optimizer has density bounded below on every contact polygon. The dual prices there obey polynomial identities. On a large grid we optimize a few coefficients. The optimality equations supply exactly the compatibility conditions for correcting the sampled density. Treating the lines near the breaks separately leaves a correction of order $n^{-2}$ at each remaining site.
+
+\head{Scope}
+In particular the conclusion survives a unit site cap. A unit cap permits fractional values. \href{https://arxiv.org/pdf/2605.09215v2\#page=9}{Prellberg's Conjecture 2} requires actual subsets and remains open in this work.
+\footline{Eventual equality of fractional optima}{1}
+\newpage
+\topline{02 \enspace INPUTS}{A density positive on every contact region}
+Divide all weights by two so each line now has capacity one. Put $\delta=2/n$ and
+\[
+ u=(2i+1-n)/n,\qquad v=(2j+1-n)/n,\qquad
+ R=(u+v)/2,\qquad S=(u-v)/2 .
+\]
+These sites are exactly the product grid of spacing $\delta$ in the diamond $|R|+|S|\le1$, with $nR\equiv n-1+e$ and $nS\equiv e$ modulo two. Indeed $u=R+S,v=R-S$ then lie in the two midpoint grids. The condition $|u|,|v|\le1$ is equivalent on these grids to $|u|,|v|\le1-1/n$.
+
+\head{Continuum notation}
+Use \href{\room}{\emph{What the checkerboard dual forces}}, hereafter \textbf{Room}. Let $w\in(4,5)$ solve $w^3-24w+14=0$ and set
+\begin{align*}
+ b&=(w-4)/6,\quad a_0=2b^2+3b+1/3,\quad m=(a_0+4b+2)^{-1},\quad h=2bm,\\
+ L&=2(m+h),\quad M=L-m,\quad G=1-m-L/2,\quad F=L-h/2,\quad E=L+h/2.
+\end{align*}
+Here $m\simeq.331$, $M\simeq.458$, $L\simeq.788$, $G\simeq.275$, $F\simeq.757$, $E\simeq.820$. Write $r=\max(|R|,|S|),s=\min(|R|,|S|),t=r+s,d=r-s$ and $J=[G,F]\cup[E,1]$. The full contact set $\C$ consists of the following polygons in all sectors.
+\[
+\begin{array}{lll}
+ \textcolor{Rust}{\text{Linear}}& m\le s\le r\le M,& F\le t\le E,\\
+ \textcolor{Teal}{\text{Quadratic}}& M\le r\le L,\quad 0\le s\le m,& G\le d\le F,\quad t\in J .
+\end{array}
+\]
+
+\head{Density input}
+Use a symmetric piecewise affine density $f$ with respect to $dR\,dS$, zero off $\C$ and bounded above and away from zero on $\C$ up to edges. Its projections on the four forms are at most one. They equal one on the active intervals
+\[
+            |R|, |S|<L \quad\text{and}\quad |u|, |v|>G
+\]
+for the respective forms, with a uniform strict margin on the remaining intervals. For every additional primitive integer form $pU+qV$ in unit square coordinates $U=(1+u)/2,V=(1+v)/2$, its projection density is at most $(1-\kappa)c_{pq}$ for a fixed $\kappa>0$, where $c_{pq}=1+((p+q)\bmod 2)$.
+
+All these properties follow by the mixture on page 11 of Room. It combines the \href{\base/exact/room}{corner construction} with the \href{\xb/wide/solid.md}{strict-slack construction}. The latter is supported on $\C$ by the exact equality-set theorem in Room. A bounded planar density on the square has uniformly bounded projection densities for nonzero integer forms, so a sufficiently small positive proportion of the first construction preserves every strict margin.
+\footline{Units and dependence on earlier certificates}{2}
+\newpage
+\topline{03 \enspace THE FORMULA}{Six, seven or eight parameters}
+Use the following real parameters. $K,l,a,\mu,d_1,b_1$ are always free. The remaining choices depend on the board.
+\[
+\begin{array}{c|ccc|c}
+&d_2& b_2&\tau&\text{number free}\\\hline
+ n\ \text{even}&\text{free}&\text{free}&0&8\\
+ n\ \text{odd},\ e=0&d_1&b_1&0&6\\
+ n\ \text{odd},\ e=1&d_1&b_1&\text{free}&7
+\end{array}
+\]
+For a signed diagonal level use $z$ equal to its absolute value, with $i=1,2$ indexing $R,S$ and $j=3-i$. The price $D_i(z)$ is the largest of the available entries
+\[
+ \begin{array}{c|c|c|c}
+ \text{zero}&\text{inner}&\text{outer}&\text{middle, only if }3/10\le z\le 1/2\\\hline
+ 0 & d_i-Kz^2 & 1-2a-d_j-Kz^2-2lz & b_i+\mu z
+ \end{array}
+\]
+For a row or column with physical index $k$, use $z=|(2k+1-n)/n|$. Its price $H_k(z)$ is the largest of
+\[
+ \begin{array}{c|c|c}
+ \text{zero}&\text{middle}&\text{quadratic, only if }z\ge 1/5\\\hline
+ 0 &1-b_1-b_2-\mu z & a+(-1)^k\tau+lz+Kz^2/2 .
+ \end{array}
+\]
+Write $\theta$ for the parameter vector and $\Phi_n(\theta)$ for $\delta$ times the sum of all prices, counting each physical line once. Precisely,
+\begin{align*}
+ \Phi_n(\theta)/\delta={}&
+ \sum_{\substack{|j|<n\\j\equiv n-1+e\ (2)}} D_1(|j|/n)
+ +\sum_{\substack{|j|<n\\j\equiv e\ (2)}} D_2(|j|/n)\\
+ &+2\sum_{k=0}^{n-1} H_k\big(|2k+1-n|/n\big).
+\end{align*}
+\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+\[
+             \quad \Lc(n,e)=\Pc(n,e)=n\min_{\theta}\Phi_n(\theta)
+                      \quad\text{for all sufficiently large }n.\quad        \tag{1}
+\]
+}}
+
+\head{Why these branches?}
+On a linear contact take two middle diagonal terms, a middle axial term at $t$, and zero at $d$. Their sum is one. On a quadratic contact take an outer term at $r$, an inner term at $s$, and both axial quadratics. The two parity shifts cancel because $\tau$ is only used on opposite index parities. The remaining terms sum to one by $t^2+d^2=2(r^2+s^2)$ and $t+d=2r$. Both are polynomial identities on continuing the chosen branches, for \emph{every} parameter vector.
+\footline{The convex objective}{3}
+\newpage
+\topline{04 \enspace LOCALIZATION}{Why a minimizer stays close to the cover}
+Write $\theta_*$ for the normalized cover of Room, pp.\ 6--7. To recover it in the table set
+\[
+ \gamma=\frac{G^2-15h^2/4}{2G-4h},\quad \rho=2\gamma-G,\quad
+ \omega=2L^2-3\gamma L+G\rho,\quad
+ K=1/\omega,\quad l=-K\gamma,\quad a=KG\rho/2,
+\]
+\[
+ \tau=0,\quad \mu=-K(L-\gamma),\quad d_i=1-2a-KL^2-2lL,\quad
+ b_i=d_i-Km^2-\mu m .
+\]
+The maxima select the correct branches. The extra middle diagonal option has $|z-L/2|<\gamma-h$ whenever available. There it lies below the relevant quadratic outside $[m,M]$. The quadratic axial option is negative on $[1/5,G)$. The other comparisons are those on page 7 of Room. At each of the six positive breaks the two adjacent options meet transversely and all other available options are strictly lower.
+
+\head{Feasibility near $\theta_*$}
+The page 3 identities ensure coverage on a fixed neighbourhood of $\C$ for \emph{all} parameters. Indeed every needed branch is available with room to spare at each contact, and the same polynomial identity works nearby in that sector. At a zero small argument one can use either sign. The linear identity works on the unsorted hexagon. Outside this neighbourhood the original cover has a strictly positive minimum slack. The maxima are uniformly Lipschitz in the parameters, so all sufficiently close parameters give covers everywhere for the allowed parities.
+
+\centerline{\includegraphics[width=.90\linewidth]{Crossing.pdf}}
+\capt{Schematic of a shifted crossing at a price break. The upper branch is used. A change of size $r$ in a jump affects $O(nr+1)$ levels.}
+
+\head{Growth of the objective}
+Perturb by $v$ of norm $r$ in a small fixed ball. First continue to sample the original winning branches. Their summed price change in $\Phi_n$ is $O(\delta r)$. Indeed the continuum integrals of the changes add to zero. Integrate the derivative identities on $\C$ against $f$, using saturation on active intervals and zero change on inactive ones. Average the two parity choices with equal weights. Each grid now approximates the corresponding integral to $O(\delta r)$ by bounded variation, also for alternating subgrids of step $2\delta$.
+
+The linear map from $v$ to the right-minus-left jumps of these changes at all breaks, including both axial parities, is injective. Matching at $G$ forces the parity shift to vanish. Then apply the homogeneous trace calculation in Room, p.\ 9. Thus some jump has size at least $c r$ for a fixed $c>0$.
+\footline{The relevant parameters lie in a fixed open set}{4}
+\newpage
+\topline{05 \enspace LINE TARGETS}{Turning optimality into line loads}
+Since the competing polynomials have bounded derivatives in a fixed neighbourhood of a break, on one side of the selected break an interval of length $c' r$ improves its old branch by at least $c' r$. It contains at least $c' r/(2\delta)-1$ levels of the relevant parity. Thus for some constants $c_1,c_2>0$,
+\[
+       \Phi_n(\theta_*+v)-\Phi_n(\theta_*)\ge c_1 r^2-c_2\delta r .
+\]
+For a sufficiently large constant $A$ the objective on the sphere of radius $A\delta$ is strictly greater than at the centre. By convexity a global minimum exists inside this ball and all minimizers are inside. Fix one, $\theta_n$. By page 4 it covers the board. At every level further than $B\delta$ from all its price breaks the old branch is still the unique winner, for a sufficiently large constant $B$. This follows from the nonzero crossing slopes and compactness away from the breaks.
+
+\head{Ordinary and exceptional lines}
+Call a basic line exceptional when its level is within $B\delta$ of any break of its family, using the magnitudes $m,M,L$ for $R,S$ and $G,F,E$ for $u,v$. Each family has $O(1)$ exceptional lines. The others are ordinary. An ordinary line is active if the original price is positive, inactive otherwise. The \emph{core} consists of sites in $\C$ on four ordinary lines.
+
+\head{Shares}
+Each line price is a maximum of affine functions of the parameters. At a minimum, one may assign to its winning labels nonnegative shares $\lambda_{j,b}$ summing to one on line $j$, so that
+\[
+                    \sum_{j,b}\lambda_{j,b}\nabla p_{j,b}=0.                 \tag{2}
+\]
+Here $p_{j,b}$ denotes the branch value. Otherwise the sum of the convex hulls of the winning gradients could be strictly separated from zero, giving a simultaneous descent direction. This proves (2) with no differentiability assumption. Average the shares over interchanging the two board coordinates and simultaneous reversal, and also over individual reversals when $n$ is odd. These are symmetries of the board and the table. In the only case with $\tau\ne0$, individual reversals preserve the index parity.
+
+\head{Targets}
+A nonzero \emph{label}, meaning any label other than the identically zero polynomial, requests load $\lambda_{j,b}$ on its line. A zero label makes no request. Thus each ordinary active line requests one and each ordinary inactive line is free. When an exceptional line assigns positive share to zero its actual price must vanish.
+
+We will realize all requests by sites at which the four selected labels sum to one. A site can supply several requests at once. A useful fact for doing this exactly is that (2) contains every compatibility condition in the interior of the polygons. The next three pages prove this fact quantitatively.
+\footline{Taking account of ties in the maximum}{5}
+\newpage
+\topline{06 \enspace RANK IN THE INTERIOR}{Exactly which price changes vanish?}
+On ordinary active levels assign signed values, extended by zero on the inactive ones. Take symmetric values, meaning invariance under the board symmetries on page 5. The two diagonal arrays are even and, for odd $n$, equal to one another. At rows and columns use a common array invariant under index reversal. Let $T_n$ add the four values at each core site. Let $\K_n$ be restrictions to the ordinary active levels of all derivatives in the parameters of the original winning branches at $\theta_*$. By page 3, $T_n\K_n=0$.
+
+\head{The continuum version}
+Fix the parities of $n$ and $e$. In the limit use even diagonal functions $A_1,A_2$, equal for odd $n$, and two axial functions $B_0,B_1$. Split physical indices by parity. Reversal requires $B_c(x)=B_{c\oplus(n-1\bmod2)}(-x)$, where $\oplus$ is addition modulo two. Use integrable functions on the active intervals and zero on the rest. The equations to be satisfied almost everywhere on $\C$ are
+\[
+ A_1(R)+A_2(S)+B_c(R+S)+B_{c\oplus e}(R-S)=0,\qquad c=0,1 .             \tag{3}
+\]
+Both equations matter even when only one colour is considered. Losing the split can lose a degree of freedom on odd boards with $e=1$.
+
+\head{Claim}
+The solutions of (3) are precisely the derivatives used to define $\K_n$, before sampling. Apply the local argument in Room, p.\ 8 to each equation separately. In the linear region the repeated argument is the sum of the magnitudes. The two diagonal middle slopes agree, say $\mu'$, and if the intercepts are $b'_1,b'_2$ the axial middle branches must be $-b'_1-b'_2-\mu' z$. Every parity and sign occurs as the active axis.
+
+In either quadratic polygon, in a signed sector, take the mixed derivative in the larger and smaller magnitudes. The two axial second derivatives agree in the independent arguments $r+s,r-s$. Thus they are constant. Connectivity, the overlapping diagonal intervals and polynomial continuation as on page 8 of Room give a common axial curvature $K'$ and the same polynomial on both components of $J$ for each branch. More explicitly, every signed axial branch occurs on $r-s$ with full projection $(G,F)$ in the polygon with $t<F$. Every sign pairing occurs there. In the second polygon $r-s$ is still in $(G,F)$ and the other axial argument fills $(E,1)$. The $r$-projections of the polygons overlap, as do their $s$-projections. The two equations share the diagonal functions, so the curvatures agree across the equations. A small signed diagonal argument crosses zero with the larger argument in $(M,F)$. The resulting polynomial extends across zero and is even. Hence the inner diagonal functions are $d_i'-K'z^2$.
+
+\head{Linear and constant terms}
+The coefficient of the small argument now forces the two axial linear coefficients to agree in magnitude coordinates. Every sign pairing occurs. The coefficient of the large argument and the shared even diagonal functions force one common axial coefficient $l'$ across both parity choices. Write the axial quadratic constants as $a_c^\pm$.
+\footline{The two index parities must be retained}{6}
+\newpage
+\topline{07 \enspace A UNIFORM ESTIMATE}{The interior equations stay well conditioned}
+For $d=c\oplus e$, comparing constants in (3) gives
+\[
+ a_c^++a_d^+=a_c^-+a_d^-=W_1,\qquad
+ a_c^++a_d^-=a_c^-+a_d^+=W_2 .
+\]
+Equal axial signs correspond to $R$ being dominant, opposite signs to $S$. Thus $W_i$ depends only on this choice of dominant diagonal. Adding the two equalities on each side gives $W_1=W_2$. Each $a_c^\pm$ is therefore independent of sign. For $e=0$ the constants also agree across parities. For even $n$ this follows from reversal. Only for odd $n$ and $e=1$ can they be $a'\pm\tau'$ with an arbitrary difference. The outer diagonal functions are then $-2a'-d_j'-K'z^2-2l'z$. This proves the claim, including the parity term.
+
+\head{Uniform estimate}
+For all sufficiently large $n$ and all symmetric signed arrays $v$ on the ordinary active levels,
+\[
+ \inf_{k\in\K_n}\delta\sum_j |v_j-k_j|
+                \ \le\ C_1\delta^2\sum_{\text{core sites }p}|(T_nv)_p| .       \tag{4}
+\]
+The constant can depend on $B$. Suppose (4) fails along a sequence $n\to\infty$ of fixed parities. Subtract a closest element of $\K_n$ and rescale to obtain arrays of scaled norm $\delta\sum|v_j|=1$, still at distance one, with the right-hand sum times $\delta^2$ tending to zero.
+
+\head{Compactness on lines}
+Represent each diagonal array by step functions on centred cells of width $\delta$ and each axial parity separately on cells of width $2\delta$. Keep only ordinary active levels. Use zero elsewhere, clipping the cells to $[-1,1]$. These four functions have bounded $L^1$ norms. Each retained cell has length at least half its full width. Its represented interval can protrude beyond an active interval by $O(\delta)$ without affecting the argument.
+
+For a retained line $j$ let $a_j$ be $\delta$ times the number of its core sites. Uniformly on these lines, $0<c_0\le a_j\le C_0$. Indeed the continuum section length in the corresponding coordinate parametrization stays bounded below on each active interval, including the one-sided limits at its ends. See Room, p.\ 10. The grid counts have error $O(1)$ in a fixed finite union of intervals, and deleting the exceptional transverse lines costs only $O(1)$ sites. Summing $T_n v$ along $j$ gives
+\[
+ a_jv_j=\delta\sum_{p\in j\ {\rm in\ core}}(T_nv)_p
+           -\delta\sum_{p\in j\ {\rm in\ core}}\ \sum_{\substack{i\ni p\\i\ne j}} v_i .
+                                                                         \tag{5}
+\]
+The step functions formed by the first term on the right tend to zero in $L^1$ by the assumed residual bound.
+\footline{Normalization and averaging along each line}{7}
+\newpage
+\topline{08 \enspace COMPACTNESS}{Why no other discrete conditions survive}
+\head{Variation of the second term}
+For any fixed source line $i$ transverse to the family of target lines $j$, each intersection contributes at most once. The targets encountered along the source form a union of boundedly many consecutive runs in the target sequence. To see this, first restrict to $\C$, a fixed finite union of polygons. Then deleting other exceptional lines removes at most $O(1)$ intersections. Tests of target activity and exceptionality also have boundedly many changes.
+
+The lattice detail is important. The diagonal coordinates form a product grid. One diagonal and one axial coordinate also determine a lattice site whenever the intersection is in the diamond, by the stated parities. For two axial coordinates, a whole target parity is either compatible or incompatible with a fixed source. This is why the axial target sequence was split into two in (3). There are no alternating gaps within a target sequence.
+
+Thus the second term in (5), extended by zero at unretained levels, has both supremum and total variation bounded by $C\delta\sum_i|v_i|$. The same argument with weights one in any one transverse family, including inactive source lines, gives a uniform variation bound for $a_j$ extended by zero. Its reciprocal on the retained levels, zero elsewhere, has bounded variation by the lower bound. Equation (5) expresses our step functions as a bounded-variation family plus an $L^1$ error tending to zero. Approximating bounded-variation functions by their averages on a uniform mesh gives $L^1$ error bounded by the mesh times the variation. Hence a subsequence converges strongly in $L^1$. Symmetry and support on the active intervals pass to the limit.
+
+\head{Identifying the limit}
+Test the vanishing residual against a continuous function $\varphi$ compactly supported in the interior of a contact polygon, away from the break lines. Restrict to sites with $i\equiv c\bmod2$ and multiply the sum by $\delta^2$. The limit is half the integral of $\varphi$ times the left side of (3) with respect to $dR\,dS$.
+
+For clarity, on a fixed diagonal $R$ the inner sum over $S$ for those sites has spacing $2\delta$ and the outer sum spacing $\delta$. The roles interchange for fixed $S$. For $u$ fixed, the outer sum has step $2\delta$ and the inner sum along $R$ has step $\delta$, with $S=u-R$ and Jacobian one. For fixed $v$ the parity is $c\oplus e$ and the same calculation applies. The inner sums converge uniformly after multiplying by their step, by uniform continuity. The outer sums converge by the strong $L^1$ convergence. Endpoints and removed levels do not enter these tests.
+
+The limit therefore solves both equations (3). It is a derivative in the parameters by pages 6--7. Sampling that fixed derivative on the ordinary active levels gives a member of $\K_n$ whose step functions converge to the very same limit, since there are only finitely many pieces and $O(1)$ deleted levels. The half-cell bound gives convergence in the scaled array norm as well, contradicting distance one. This proves (4).
+\footline{A compactness proof, with no numerical cutoff}{8}
+\newpage
+\topline{09 \enspace THE MATCHING PACKING}{Supply the exceptional lines first}
+\head{Where to put a requested share}
+At each break, every incident active branch has a contact edge of positive length on the corresponding level. Take a fixed closed subsegment of the relative interior avoiding all other break lines and sector boundaries. The following table gives the required choices in magnitude coordinates. Signs and assignments can be chosen for each physical family.
+\[
+\renewcommand{\arraystretch}{1.16}
+\begin{array}{c|ll}
+  &\text{first incident active branch}&\text{second if present}\\\hline
+ m&s=m\ \text{in a quadratic polygon}&\text{a side of the linear hexagon}\\
+ M&r=M\ \text{in a quadratic polygon}&\text{a side of the linear hexagon}\\
+ L&r=L\ \text{in a quadratic polygon}&\\
+ G&d=G\ \text{in a quadratic polygon}&\\
+ F&t=F\ \text{in a quadratic polygon}&t=F\ \text{in the linear hexagon}\\
+ E&t=E\ \text{in a quadratic polygon}&t=E\ \text{in the linear hexagon}
+\end{array}
+\]
+Translate the segment parallel to itself onto the exceptional line, a displacement $O(B\delta)$. Its other three arguments are still strictly in the same branches and are on ordinary lines. For large $n$ it contains at least $c/\delta$ sites of the board. For each nonzero winning label on that line place its requested share uniformly over these sites. We use the continued polynomial identity of that contact edge. Thus the chosen label and the other three ordinary labels have sum exactly one, and their gradients have sum zero. This holds even for translated sites just outside $\C$. No site here is incident to a second exceptional line.
+
+The loads placed are $O(\delta)$ per site and $O(\delta)$ on each ordinary or additional line, since only boundedly many exceptional lines were used. Average the placement over the same board symmetries as in (2). It retains these properties and all requested exceptional loads.
+
+\head{The core sample}
+On the remaining core put weight $\delta f(R,S)$. At edges of the piecewise affine subdivision, after extending the density by zero, use the average of the two traces. At its finitely many vertices in $\C$ choose uniformly bounded positive values. Use symmetric choices. Every ordinary active line now has load $1+O(\delta)$, including the exceptional-line contributions just placed.
+
+Indeed, along any such line an inner variable of Jacobian one and step $\delta$ is available as on page 8, now using both parities on diagonal lines. The density is of uniformly bounded variation along all lines. A line coinciding with an edge integrates the average of the two one-sided projected densities, by taking limits from the two sides. This average is one in an active interval. Deleting the bounded number of intersections costs $O(\delta)$. The same estimate on ordinary inactive lines shows that they retain a uniform strict margin.
+\footline{Every selected site has price sum exactly one}{9}
+\newpage
+\topline{10 \enspace THE CORRECTION}{Exact loads by finite-dimensional separation}
+For every ordinary active line $j$, let $b_j$ be one minus its current load. Thus $|b_j|\le C_2\delta$. This residual is symmetric. It annihilates $\K_n$ under the ordinary pairing $\sum_j b_j v_j$. In fact the derivative pairing with all requested loads vanishes by (2). Each placement so far pairs to zero using the incident labels, by the polynomial identities on pages 3 and 9. Exceptional requests have been met exactly and the derivative of the zero label is zero. Subtraction proves the assertion.
+
+\head{Solving all line equations together}
+For a symmetric array $v$ on ordinary active levels use (4) to obtain
+\[
+ \left|\sum_j b_j v_j\right|
+   \le C_2\delta\inf_{k\in\K_n}\sum_j|v_j-k_j|
+   \le C_3\delta^2 \sum_{p\ {\rm in\ core}} |(T_n v)_p|.                    \tag{6}
+\]
+The inequality holds for an arbitrary array by averaging over the board symmetries. The left pairing is unchanged and the sum of absolute values cannot increase. The right side is the support function of the line loads obtainable from signed changes of size at most $C_3\delta^2$ per core site. That set is compact and convex. Separation gives changes attaining $b$.
+
+On the core the initial weights are at least $c\delta$, so the corrected weights are positive for large $n$. No exceptional line is affected. An ordinary inactive line receives an additional $O(\delta)$ in absolute value, preserving its strict margin. This proves feasibility in the four basic families. Every positive price has a full line and every positive site has price sum one. Summing the prices against the packing proves optimality, with original objective $2\sum_j p_j=n\Phi_n(\theta_n)$.
+
+\head{Every remaining line}
+In the unit square the area density is $2f$ under the inverse change of variables. On $pU+qV=t$ the admissible lattice sites, if present, have spacing
+\[
+             c_{pq}\sqrt{p^2+q^2}/n
+\]
+in arclength, since the primitive step is $(q,-p)$ and must be doubled when it interchanges colours. A projection density is the line integral of $2f$ divided by $\sqrt{p^2+q^2}$. Consequently the sample $\delta f$ has line load at most $1-\kappa+O(\delta)$ by page 2. At discontinuity levels take the average of the two traces. The quadrature error is uniform even at large steps. The error for a sum of samples compared with the integral divided by the step is bounded by the variation of the restriction extended by zero.
+
+Deleting noncore sites does not increase the sampled load. Only $O(1)$ exceptional-line placements can intersect an extra line, and the corrections at $O(n)$ sites cost $O(n\delta^2)$. Thus every extra line retains a fixed strict margin. All site weights are $O(\delta)$. Lines meeting only one site satisfy the strict margin directly. Restoring the factor two proves the theorem and (1).
+\footline{The same packing is feasible for every lattice direction}{10}
+\newpage
+\topline{11 \enspace COMPUTATION}{Why the number of relevant levels is bounded}
+The six to eight parameters in (1) are unrestricted reals. The objective is a sum of maxima of affine functions. For a fixed $n$ the exact minimum is rational by linear programming. The number of sites on the board grows quadratically. The number of individual line prices to optimize can in fact be bounded independently of $n$.
+
+\head{Bounded dimension}
+Keep the competing branches at levels within $B\delta$ of a break and only the original winning branch elsewhere. This gives a convex lower bound to $\Phi_n$. At $\theta_n$ all winners are retained, so its subgradient still contains zero by (2). Thus its minimum is unchanged. Outside the bounded windows the objective is a sum of polynomials on arithmetic progressions, computable from counts, first powers and squares. This gives, for all sufficiently large $n$, a linear program of bounded size with rational coefficients of $O(\log n)$ bits. The argument does not give a useful numerical value of $B$.
+
+\head{A checkable solver}
+The supplied \tx{calc.py} instead proposes short windows and checks the result. Each retained term has one or two options. With constants included, the lower objective apart from a scaling factor is
+\[
+         c_0+c\cdot x+\sum_{j=1}^N w_j\max(0,h_j+a_j\cdot x).
+\]
+For $0\le z_j\le w_j$ and $c+\sum_j z_j a_j=0$, a lower bound is $c_0+\sum_j z_jh_j$. The code finds such numbers with rational simplex pivots. It also constructs a candidate $x$ and verifies the cost in the full formula. For each progression, dominance of one branch over another is a quadratic inequality checked at the two ends and the integers next to any interior minimum. Equality with the lower bound proves the minimum of the full formula, independent of the proposed window size. The argument of the stored polynomials is $j=nz$, so the quadratic and linear coefficients are rescaled.
+
+\head{The reference value}
+For completeness, $\Lc=n\alpha+O(1/n)$ where $\alpha=2L$. Indeed the sample of the continuous prices costs $\alpha+O(\delta^2)$ in $\Phi_n$. Each smooth interval contributes the usual midpoint error since the prices are quadratic there. Only boundedly many cells contain corners, where Lipschitz continuity suffices. The diagonal prices vanish near both ends and the axial levels are exact midpoints. Pages 4--5 bound the improvement at the minimizer by $O(\delta^2)$ as well.
+
+\head{A consequence for dual prices}
+Every optimal nonnegative dual cover of the all-lines board, even with a unit site cap, must give zero price to every extra line and every unit site constraint for sufficiently large $n$. Indeed the packing on page 10 is optimal and has uniform slack there. This follows directly by summing the nonnegative slacks.
+\footline{Rational lower and upper checks for the reduced program}{11}
+\newpage
+\topline{12 \enspace CHECKS AND LIMITS}{Finite checks and the quantifiers}
+The proof gives an unspecified threshold for (1). On a given board the formula might overestimate or underestimate the optimum if the hypotheses of the large-board argument have not taken effect. Each individual value in the comparison below also has a separate finite verification.
+
+\head{Sides 36 through 145}
+The script \tx{verify.py} tests 165 representatives, one for each even side and two for each odd side. On an even board a single reflection interchanges the colours. For each representative it checks the rational minimum of the reduced formula and evaluates its prices at every admissible site. With the archived packings it also verifies a matching lower bound for every line and the unit site cap. These results use the \href{\base/boards/fractional}{earlier finite witnesses}. Examples are shown in the original units.
+\[
+\renewcommand{\arraystretch}{1.17}
+\begin{array}{c|c|c|c}
+ n&e&\text{reduced formula }n\min\Phi_n&\Lc=\Pc\\\hline
+ 35&1&3032/55&13836/251\\
+ 36&0&1758/31&1758/31\\
+ 37&0&1458/25&1458/25\\
+ 37&1&23944/411&23944/411\\
+ 40&0&10146/161&10146/161\\
+ 41&0&42304/655&42304/655\\
+ 41&1&16088/249&16088/249
+\end{array}
+\]
+At $(35,1)$ the formula exceeds the actual value by $52/13805$. The values in the last column for that row concern the two line problems without a separate site cap. The reduced formula can fail even when the two original optima agree.
+
+\head{Reproduction}
+Run \tx{python -B -S verify.py} for the program and upper checks. In a checkout of the repository append \tx{--boards ../boards/fractional} for all the lower checks. For a single input run \tx{python -B -S calc.py 40 0}. The bundled larger examples certify the value of the reduced expression only. Neither the tests through 145 nor the existence proof rules out an intermediate exception above 145.
+
+\head{What was needed}
+The continuum inputs are \href{\room}{Room, pp.\ 2--7 and 11}, and the \href{\xb/wide/solid.md}{all-directions strict margin}. The kernel calculation is the local polynomial argument on pp.\ 8--9 of Room, applied here with the two physical index parities. The compactness proof and the finite correction are mathematical arguments. They are outside the scope of the \href{\base/lean}{earlier Lean verification of the limit}.
+
+\head{Integer question}
+Every occupied core site in the construction can have positive weight of order $1/n$. Requiring each weight to belong to $\{0,1\}$ changes the problem. Proving the integer asymptotic would require a further argument.
+\footline{Finite evidence is separate from the eventual theorem}{12}
+\end{document}

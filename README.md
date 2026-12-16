@@ -2,6 +2,10 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Exact equality on large fractional boards, 16 December 2026
+
+The [new proof](followup/checkerboard/eventual/Exact.pdf) answers the eventual-equality question in our [finite table](followup/checkerboard/boards/fractional). On either colour of every sufficiently large board, one four-direction optimum has $O(1/n)$ weight per site and uniform slack on every additional slope. Hence the two fractional optima agree exactly. A formula with six to eight parameters gives the common value. [Solver and checks](followup/checkerboard/eventual) · [中文导读](followup/checkerboard/eventual/zh.md). The argument gives no numerical threshold. The integer problem remains open here.
+
 ## What the checkerboard dual forces, 16 December 2026
 
 The [illustrated proof](followup/checkerboard/exact/room/Room.pdf) identifies the complete equality set and proves uniqueness of the four optimal continuum price functions up to null sets, without assuming symmetry. A geometric construction gives an optimal density bounded away from zero throughout the equality regions. The two polygons need only cuts through their nine corners. All 3,553 resulting triangles can be used simultaneously. [Construction and two checks](followup/checkerboard/exact/room) · [中文导读](followup/checkerboard/exact/room/zh.md).
