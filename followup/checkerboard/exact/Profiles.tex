@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,98,99}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Why 120 marked triangles suffice},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+{\footnotesize\sffamily\bfseries\color{Teal} CHECKERBOARD LP\enspace /\enspace PRIMAL CERTIFICATE}
+\hfill{\footnotesize\sffamily 16 December 2026}
+
+{\color{Navy}\LARGE\bfseries Why 120 marked triangles suffice}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par
+For the \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/exact}{original certificate}, let $F,G$ be the densities of $T,V$ and let $H$ be the sum of the densities of $T+V$ and $T-V$. Each marked triangle carries the uniform probability law multiplied by $3\beta_0$, where $\beta_0$ is the barycentric coordinate of its marked vertex. There are 120 marked atoms on 107 distinct triangles. We explain their sufficiency \emph{after} the knots have been chosen.
+The target is $F=G=\mathbf1_{[0,1]}$, $H=\mathbf1_{[-a,-b]}+\mathbf1_{[b,q]}$, with
+\[
+ b=(w-4)/6,\qquad a=2b^2+3b+1/3,\qquad q=5/3-b-2b^2,
+\]
+where $w$ is the root of $w^3-24w+14=0$ in $(4,5)$. Densities are understood almost everywhere.
+
+\head{Counting the degrees of freedom}
+A linear projection of this law has a piecewise quadratic density. For vertex values $z_0,z_1,z_2$, use the knot list $(z_0,z_0,z_1,z_2)$. The repetition comes from splitting $\beta_0$ into two nonnegative coordinates, which realizes the law as a projection of a uniform tetrahedron. Equivalently, in a slice of the triangle the length and the mean of $\beta_0$ are both affine between knots. The slice formula gives continuity of the value and first derivative at a simple knot, continuity of the value at a double knot and no matching condition at a triple knot.
+
+Take the maximum multiplicity at each knot over the projected atoms. For $H$, take the maximum over both signs. On a support interval with triple endpoints the dimension is $\sum m_i-3$. Indeed the first span gives three coefficients, and every interior knot of multiplicity $m_i$ adds $m_i$ free coefficients. The counts from the file are
+\[
+\begin{array}{lrrr}
+\text{profile and interval}&\text{knots}&\sum m_i&\text{dimension}\\ \hline
+ F\text{ on }[0,1]&15&34&31\\
+ G\text{ on }[0,1]&16&36&33\\
+ H\text{ on }[-a,-b]&7&18&15\\
+ H\text{ on }[b,q]&21&48&45
+\end{array}
+\]
+Write $J_k=\int t^k J(t)\,dt$. Every profile satisfies four linear identities
+\[
+ G_0=F_0,\quad H_0=2F_0,\quad H_1=2F_1,\quad H_2=2F_2+2G_2.
+\]
+They are independent. Varying $H$ over quadratics on $[b,q]$ alone gives three independent moments by positive definiteness of the integral of a square. Varying $G_0$ gives the fourth. The compatible space therefore has dimension $31+33+15+45-4=\mathbf{120}$.
+
+\head{Checking the basis}
+Use one row per atom in file order and the moments $F_{0:30},G_{1:32},H_{3:59}$, with both endpoints included. Scale each order $j$ by $90^j\binom{j+3}{3}$. The simplex formula gives the complete homogeneous polynomial of degree $j$ in the four scaled knots, added over the two signs for $H$. Indeed, for uniform simplex coordinates $\lambda_i$ and $\sum k_i=j$, the mean of $\prod_i\lambda_i^{k_i}$ is $6\prod_i k_i!/(j+3)!$. The multinomial expansion then gives the stated formula. All scaled knots belong to $\mathbb Z[w]$, so the matrix does too. At $w=182$ modulo the prime $10007$, the cubic vanishes and the determinant is $5732$. The cubic is irreducible by the rational root test. Thus the determinant is nonzero in $\Q(w)$ and these profiles are a basis.
+
+\head{What this explains}
+The exact weights from the certificate sum to one, are all strictly positive and give the target by the slice identities. This places the target in the relative interior of the simplex spanned by these profiles at unit mass. No proper sublist can work even after reweighting. The computation still supplies the knots and the positivity check. Other supports may work as well.
+
+\smallskip
+{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily AI-assisted research note for review \hfill OpenAI Codex \enspace / \enspace Reproduce with profiles.py}
+\end{document}

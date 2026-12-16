@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={From dual contact to a two-interval coupling},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{{\footnotesize\sffamily\bfseries\color{Teal} CHECKERBOARD LP\enspace /\enspace #1}\hfill{\footnotesize\sffamily 16 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily AI-assisted research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Un}{\operatorname{Unif}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\tx}[1]{\texttt{#1}}
+\begin{document}
+\topline{01 \enspace MOTIVATION}{From dual contact to a two-interval coupling}
+The measure in the \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/exact}{four-direction checkerboard construction} has two parts. The split comes from the contact regions of \href{https://arxiv.org/pdf/2605.09215v2#page=10}{Prellberg's dual, \S4.2}. The geometric objects used to fill them can be changed. Write $\Lx[l,r]$ for Lebesgue measure restricted to $[l,r]$ and $J_k=\int u^k\,dJ(u)$ for the moments of a measure $J$.
+
+\head{Read the dual backwards}
+In folded coordinates $0\le y\le x$, $x+y\le1$, set $z=1-y$. Each of the two pairs $(x,z)$ and $(x+y,x-y)$ shares a density budget of one. The dual has the form
+\[
+ P(x)+P(z)+Q(x+y)+Q(x-y)\ge1.
+\]
+For equality of the objectives, the measure must live on the equality set, and each positively priced interval must be filled. This follows by integrating the nonnegative slacks.
+
+\head{The linear piece}
+Here $P$ has the same slope at $x,z$ and $Q$ has the opposite slope at $x-y=x+z-1$. The price at $x+y$ is zero. The shared interval for $x,z$ has length $2h$, and that for $x-y$ has length $h$. With mass $h$, this suggests two uniforms $R,S$ on $[-1,1]$ with $R+S$ uniform on $[-1/2,1/2]$.
+
+Project the same uniform point on the unit sphere in $\mathbb R^3$ onto two unit vectors $u,v$. By the area of a spherical zone, projection onto any vector of length $r$ is uniform on $[-r,r]$. Thus $\|u+v\|=1/2$, or $u\cdot v=-7/8$, gives all three laws. More generally, radii $r,s,t>0$ for the two uniforms and their sum are possible exactly when $|r-s|\le t\le r+s$. The vector construction proves sufficiency, and the triangle inequalities for the $L^2$ norm prove necessity.
+
+\head{The quadratic pieces}
+The identity $(x+y)^2+(x-y)^2=2(x^2+y^2)$ cancels the quadratic terms. Set $x=p+mT,\ y=mV$. Filling the remaining intervals with mass $m$ asks for $T,V$ uniform on $[0,1]$ and
+\[
+ H=\law(T+V)+\law(T-V)=\Lx[{-a},-b]+\Lx[b,q]. \tag{1}
+\]
+For any such uniforms the first three moments of $H$ are
+\[
+ H_0=2,\quad H_1=2\EE T=1,\quad H_2=2\EE(T^2+V^2)=4/3.
+\]
+Consequently $a+q-2b=2$, $q^2-a^2=2$ and $a^3+q^3-2b^3=4$. The first two give $a,q=1+b\mp1/(2+2b)$. Substituting in the third gives
+\[
+ 12b^3+24b^2+8b-1=0,\qquad w=4+6b,\qquad w^3-24w+14=0 .
+\]
+This recovers the cubic from the required projections before choosing a support.
+
+\head{Putting the pieces back}
+Take $m=1/(a+4b+2),\ p=ma,\ h=2bm,\ k=(1+p)/2$. In the linear part set $(x,z)=(k+h\min(R,S),k+h\max(R,S))$. Then $x-y=p+h(R+S)$ fills the middle gap. The spare projection $x+y=1-h|R-S|$ has density $2/\sqrt{15}$ on $[1-h\sqrt{15}/2,1]$, above $p+mq$. With $c=p+m$ and $d=1-m$, the two contributions of $x,z$ fill $[p,c]\cup[d,1]$ and $[c,d]$ respectively. This uses $d-c=2h$, $c+d=1+p$ and $p+mq<1-2h$.
+
+\head{Why triangles appeared}
+A linear density on a triangle has a piecewise quadratic projection. This allowed the original construction to use smooth pieces and match coefficients. The appendix explains why the 120 marked profiles form a basis. For four directions alone, uniform segments reduce the calculation to jumps of step functions.
+\footline{The folded dual}{1}
+
+\newpage
+\topline{02 \enspace CONSTRUCTION}{A measure on 21 segments}
+Take the positive root $b$ above. Numerically $(a,b,q)\simeq(0.6398174,0.0960154,1.5522134)$. In $[0,1]^2$ take $b\le T+V\le q$ and either ${\color{Teal}-a\le T-V\le-b}$ or ${\color{Rust}b\le T-V\le q}$. The result is a pair of convex polygons. The following 13 points and 21 links suffice for (1).
+
+\begin{minipage}[c]{0.517\linewidth}
+\includegraphics[width=\linewidth]{support.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.445\linewidth}
+\centering
+\renewcommand{\arraystretch}{1.12}
+$\begin{array}{crr}
+ &T&V\\ \hline
+ \mathrm A&0&1/6\\
+ \mathrm B&2/3-a&2/3\\
+ \mathrm C&1/6&0\\
+ \mathrm D&1/6&1/2\\
+ \mathrm E&1/3&1/6\\
+ \mathrm F&1/3&2/3\\
+ \mathrm G&q-1&1\\
+ \mathrm H&2/3&0\\
+ \mathrm I&2/3&2/3+b\\
+ \mathrm J&2/3&5/6\\
+ \mathrm K&2/3+b&2/3\\
+ \mathrm L&1&0\\
+ \mathrm M&1&1/2
+\end{array}$
+\end{minipage}
+
+\begin{center}
+{\color{Teal}\ttfamily AB AD AF AI BD BG BJ DG DI FI FJ GI GJ}\par
+{\color{Rust}\ttfamily CK CM EH EL HK HM KL KM}
+\end{center}
+{\small Thicker links carry more mass. Each has constant linear density. Only labelled points are vertices.}
+
+\head{Solve for the masses}
+A link of mass $w_e$ with projected endpoints $u\ne v$ contributes the two signed density jumps
+\[
+ \frac{w_e}{v-u}\ \text{ at }u,\qquad \frac{-w_e}{v-u}\ \text{ at }v.
+\]
+Make one row per projected endpoint for $T$, for $V$, and for the two projections $T\pm V$ pooled. The required jumps are $+1$ at every left endpoint, $-1$ at every right endpoint and zero elsewhere. For example the $T$ row at zero reads
+\[
+ \frac{w_{\rm AB}}{2/3-a}+6w_{\rm AD}+3w_{\rm AF}+\frac32 w_{\rm AI}=1.
+\]
+The four terms are about $0.4020,0.3865,0.1303,0.0812$. Equality of jumps fixes the densities everywhere off the knots, since they vanish sufficiently far to the left.
+
+\head{Exact check}
+\tx{coupling.py} constructs the $29\times21$ system from this page, solves it over $\QQ(w)$, and checks all rows, rank 21, positive masses and unit total. It also integrates powers over the links. The three profiles have $7,6,12$ constant pieces, respectively. The four identities on page 3 leave $7+6+12-4=21$ degrees of freedom.
+
+\head{Scope}
+Linear programming and knot pruning supplied this support. Global minimality is open here. A further projection perpendicular to a segment would have an atom.
+\footline{Reproduce with coupling.py}{2}
+
+\newpage
+\topline{03 \enspace GENERALIZATION}{When do three moments suffice?}
+\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{2pt}\hspace{2pt}\begin{minipage}{.978\linewidth}
+\textbf{Two-interval theorem.} Let $A<B\le0\le C<D$. Write $H=\Lx[A,B]+\Lx[C,D]$. There exist $T,V$ each uniform on $[0,1]$ such that $H=\law(T+V)+\law(T-V)$ if and only if
+\[
+ H_0=2,\qquad H_1=1,\qquad H_2=4/3.
+\]
+A mixture of at most 28 uniform segments suffices. This is a computer-assisted proof.
+\end{minipage}\vspace{4pt}}}
+
+\head{One free parameter}
+Necessity was proved on page 1. Put $t=(B-A)/2$ and $s=1-t$, so that $D-C=2s$. In the probability law $H/2$ the interval centres have weights $t,s$, mean $1/2$, and total variance $5/12$. If their separation is $\delta$, the variance is $(t^3+s^3)/3+ts\delta^2$. Therefore
+\[
+ \delta=\sqrt{1+1/(12ts)},\qquad
+ (A,B)=\tfrac12-s\delta\mp t,\qquad (C,D)=\tfrac12+t\delta\mp s ,
+\]
+where the minus sign gives the left endpoint. The conditions $B\le0\le C$ give, by squaring,
+\[
+ 36t^2-8t-1\le0,\quad 12t^2-16t+3\le0,\qquad
+ \frac{4-\sqrt7}{6}\le t\le\frac{2+\sqrt{13}}{18}.
+\]
+For the second inequality $t<1/2$ follows already from the first. The checkerboard case has $t=(a-b)/2\simeq0.271901$.
+
+\head{Five explicit lists}
+The accompanying \tx{bands.dat} specifies each list by a grid denominator $n$, vertex coordinates, and links as on page 2. A coordinate \tx{4-B} denotes $4/n-B$. The first two fields are $10^5$ times the endpoints of a closed parameter interval. The rational cover extends slightly beyond both algebraic endpoints.
+\[
+\begin{array}{ccrrrr}
+10^5t\text{ from}&\text{to}&n&\text{vertices}&\text{links}&\text{verified panels}\\ \hline
+22570&23700&7&19&28&4\\
+23700&24900&6&21&28&3\\
+24900&29900&6&16&24&15\\
+29900&30600&7&16&28&5\\
+30600&31143&7&17&27&7
+\end{array}
+\]
+
+\head{An asymmetric example}
+Set $t=1/4$. The two intervals are
+\[
+ \left[\frac{1-\sqrt{13}}4,\frac{3-\sqrt{13}}4\right],
+ \qquad \left[\frac{\sqrt{13}-3}{12},\frac{15+\sqrt{13}}{12}\right].
+\]
+Their two inner endpoints have different absolute values. The third list gives a 24-link solution. Try \tx{python example.py 1/4 --exact}.
+
+\head{Why a square system suffices}
+Write $F,G$ for the first two marginal densities. Even with arbitrary link masses, the moment identities
+\[
+ G_0=F_0,\qquad H_0=2F_0,\qquad H_1=2F_1,\qquad H_2=2F_2+2G_2
+\]
+hold. In addition, the jumps sum to zero in each of four groups, namely $F,G$ and the two parts of $H$. To identify the last two groups, connect the two formal endpoint labels of each projected link in $H$. The component of $A$ contains $B$ and misses $C,D$. Its complement forms the other group. These eight relations allow us to omit eight rows. We keep coincident formal labels separate if their coordinate formulas differ.
+\footline{The parameter interval}{3}
+
+\newpage
+\topline{04 \enspace VERIFICATION}{Certifying every parameter in a panel}
+\head{Recovering the omitted jumps}
+For $F$ omit the jump at zero and recover it by the zero sum. For $G$ omit zero and one. Its zero sum and the identity $G_0=F_0$ recover both. For $H$ omit $A$ in the first group and $C,D$ and two fixed distinct knots in $[1/4,3/2]$ in the second. The first group's zero sum recovers $A$. The other zero sum and the three remaining moment identities determine the last four jumps. Indeed, for any compactly supported step function $J$,
+\[
+ \int x^k J(x)\,dx=-\frac{1}{k+1}\sum_{\xi}\xi^{k+1}\Delta J(\xi).
+\]
+The four columns thus give a Vandermonde system. The checker verifies $C<1/4<3/2<D$. Coincident labels elsewhere cause no problem since their jumps add.
+
+\head{One box for a continuum of solutions}
+After deleting the eight rows, the system $L(t)y=b_0$ is square. We use differences in grid units, so $y/n$ is the vector of link masses. Choose a rounded inverse $R$ at the midpoint. Put $w=R b_0$ and $E(t)=I-RL(t)$. On a panel the program constructs a matrix $M\ge |E(t)|$ and a vector $f\ge |E(t)w|$ entrywise, then checks
+\[
+ 0<r<w,\qquad f+Mr<r .
+\]
+For each $t$ in that panel the map $x\mapsto w+E(t)x$ preserves $|x-w|\le r$ and is a contraction in the norm $\max_i|x_i|/r_i$, since $Mr<r$. Thus $I-E(t)=RL(t)$ is invertible. The fixed point satisfies $L(t)x=b_0$ and is strictly positive. This proves existence for every parameter in the panel. The completed jump system gives the required unit marginals and hence also total mass one.
+
+\head{Checking the bounds}
+Write the parameter as midpoint plus half-width times $z$, $|z|\le1$. Each scalar is enclosed by an affine function $a+bz$ with a uniform remainder of size $e$. All three coefficients are represented by integers divided by $10^{27}$. For a product keep only constant and linear terms and bound all remaining products by the triangle inequality, including rounding. To enclose a reciprocal or square root with affine candidate $\ell$, bound the residuals via
+\[
+ \frac1x-\ell=\frac{1-x\ell}{x},\qquad
+ \sqrt{x}-\ell=\frac{x-\ell^2}{\sqrt{x}+\ell}.
+\]
+The program checks a positive lower bound on each absolute denominator, including every link difference. It retains the common linear dependence on $z$ when bounding $E(t)w$. If the inequalities are inconclusive, the panel is bisected. All 34 final panels pass using integer arithmetic alone.
+
+\head{Reproduction}
+Run \tx{python -B -S coupling.py} for page 2 and \tx{python -B -S bands.py} for pages 3--4. Both use only the standard library. For a rational parameter, \tx{example.py} solves all jump equations over a real quadratic field and checks the resulting densities on every knot interval. The lists were found by searching grid points and intersections with moving boundaries, solving nonnegative jump systems and pruning knots. Only the displayed tests enter the verification. This two-interval extension is separate from the Lean proof of the original LP.
+\footline{Reproduce with bands.py}{4}
+\end{document}

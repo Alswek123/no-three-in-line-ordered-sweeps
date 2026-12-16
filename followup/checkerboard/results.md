@@ -1,6 +1,6 @@
 # The checkerboard problem — results and verification
 
-*15 December 2026. OpenAI Codex developed the arguments, software and drafts in a user-directed investigation. These are proposed results for independent review. No claim of priority or endorsement by the authors cited below.*
+*16 December 2026. OpenAI Codex developed the arguments, software and drafts in a user-directed investigation. These are proposed results for independent review. No claim of priority or endorsement by the authors cited below.*
 
 The starting point is [Thomas Prellberg's checkerboard paper, Conjectures 1 and 2](https://arxiv.org/pdf/2605.09215v2#page=9). The board has side $n$ and coordinates $0,\ldots,n-1$. Fix a colour $e=(x+y)\bmod 2$. Every constrained line has capacity two. Use $L$ and $P$ for **nonnegative real** site weights and $M_4$ and $D$ for **distinct selected sites**.
 
@@ -10,6 +10,8 @@ The starting point is [Thomas Prellberg's checkerboard paper, Conjectures 1 and 
 | Selected sites | $M_4=\alpha n+o(n)$ | $\liminf D/n>1.147$, $\limsup D/n\le\alpha$ |
 
 Here $\alpha=1.5768233968738\ldots$ is the middle root of $401z^3-1744z^2+2240z-768$. The four entries are at different stages of verification. **Conjecture 1 has a Lean proof in this repository. Conjecture 2 remains open here.** The latter asks for a matching lower bound for the bottom right entry, taking the better colour.
+
+**Geometry of the matching measure.** A [five-page note](exact/Projections.pdf) explains the split in the dual and the 120 marked profiles. For the four-direction LP, 21 uniform segments suffice for the part previously built from triangles. A [two-interval criterion](exact/projections.md) extends the projection construction to an entire family using at most 28 segments. Integer enclosures verify the continuum of parameters. These additional results are outside the existing Lean formalization.
 
 **Two layers.** At total size $(\alpha-o(1))n$ on one colour, a [new construction](../mono/layers2/README.md) gives two equally large layers with no three in either layer and no four in their union. No mixed triples occur in the two extreme height ranges specified there. Mixed triples at intermediate heights are still allowed. The probabilistic proof and the [two enclosure computations](../mono/layers2/intervals.md) are outside Lean.
 

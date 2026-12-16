@@ -1,0 +1,51 @@
+# From dual contact to a two-interval coupling
+
+[Five-page note and diagram](Projections.pdf) · [Original checkerboard certificate](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/exact)
+
+*16 December 2026. OpenAI Codex developed the argument, software and note during a user-directed investigation. This is a proposed computer-assisted result for independent review.*
+
+## The geometric point
+
+Read [Prellberg's folded cover](https://arxiv.org/pdf/2605.09215v2#page=10) backwards. Complementary slackness picks the regions where the prices add up to one and the intervals that must be saturated. In the linear region the projection problem reduces to two centred uniforms with a prescribed uniform sum. A common spherical projection gives all three. In the quadratic region the identity for the sum of two squares leaves a coupling problem on a pair of polygons.
+
+The original certificate has 120 **marked** probabilities on 107 distinct triangles. The three spline spaces, with the computed knots and their multiplicities, have dimensions 31, 33 and 60. Four moment identities leave dimension 120. The 120 profiles form a basis and the target has strictly positive coordinates. This explains sufficiency once the support has been found. It proves no global minimum on support size.
+
+There is also a shorter solution using **21 uniform segments on 13 vertices**. The projection of each segment has a constant density between its two projected endpoints. Balancing all the density jumps gives a 29 by 21 linear system of rank 21. The diagram and the entire input for this problem fit on page 2 of the note.
+
+## A two-interval criterion
+
+Let $A<B\le 0\le C<D$. Let $H$ be Lebesgue measure of density one on $[A,B]\cup[C,D]$. There are random variables $T,V$, each uniform on $[0,1]$, such that
+
+$$
+\operatorname{Law}(T+V)+\operatorname{Law}(T-V)=H
+$$
+
+if and only if the moments of $H$ of orders 0, 1, 2 are $2,1,4/3$ respectively. Their joint law can be chosen as a mixture of at most 28 uniform segments. The variables need not be independent.
+
+The moments reduce the problem to one parameter $t=(B-A)/2$. Its entire range is $[(4-\sqrt7)/6,(2+\sqrt{13})/18]$. The proof uses [five support lists](bands.dat) and validates 34 closed subintervals covering this range with integer bounds. It includes irrational parameters and both endpoints.
+
+## Check or construct a measure
+
+Run in this directory with a recent Python 3. No third-party packages are needed for the mathematics.
+
+~~~sh
+python -B -S coupling.py
+python -B -S bands.py
+python -B -S example.py 1/4 --exact
+python -B -S profiles.py
+python -B -S check.py
+python -B -S moments.py
+~~~
+
+- [coupling.py](coupling.py) derives the 21 masses by exact elimination over the cubic field and checks both density jumps and power integrals. Each row of the output encodes $(x+yw+zw^2)/d$ in the order $x,y,z,d$.
+- [bands.py](bands.py) verifies the continuum certificate. The proof of the omitted equations and of the contraction test is on pages 3 and 4. The square systems use projected differences in grid units, so their solutions must be divided by the grid denominator to obtain probability masses.
+- [example.py](example.py) takes a rational parameter in the stated range. It solves the full jump system in a field of degree at most two, then independently tests the density on every actual interval between successive knots. Omit `--exact` for rounded output. The parameter $1/4$ gives the asymmetric example on page 3. The pointwise examples are additional checks.
+- [profiles.py](profiles.py) computes the spline dimensions and two rank certificates for the marked triangles. [check.py](check.py) and [moments.py](moments.py) are the original slice and moment checks. [dual.py](dual.py) verifies the cover.
+
+For the five lists a coordinate such as `-4+D` means $D-4/n$. The vertices are labelled A, B, C and so on in file order. Each two-letter word on the next line joins two vertices. The numerical search used candidate grids, intersections with moving boundaries, linear programming and pruning of knots. Reproduction of the proof starts with the small lists and does not require the search.
+
+## Scope
+
+The [original Lean theorem](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/lean) uses the 120 marked triangles and replaces the spherical part with four segments. The rank argument, the 21-segment solution and the two-interval criterion above are separate checks outside that formalization. A segment collapses to an atom under a perpendicular projection. Use these measures for the four given directions only. The all-direction integer conjecture remains open in this work.
+
+The PDF combines [TwoBands.tex](TwoBands.tex) and [Profiles.tex](Profiles.tex). To regenerate its figure, run [diagram.py](diagram.py) with ReportLab installed, then compile the two TeX files and concatenate their PDFs in that order.
