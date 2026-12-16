@@ -1,0 +1,15 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking PairedLaw
+Checking PairedTail
+Checking PairedWidth
+'Paired.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairedCorner
+'Paired.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Local modules 4, kernel declarations 48, unsafe/partial compiler auxiliaries skipped 8
+Replayed Paired.moments, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Paired.lower_tail, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Paired.sharp, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Paired.root, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Paired.necessary, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Paired.corner, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of all listed targets

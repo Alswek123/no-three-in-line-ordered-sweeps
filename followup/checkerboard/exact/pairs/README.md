@@ -1,8 +1,8 @@
 # A sharp two-interval criterion for pooled sums and differences
 
-[Read the seven-page note](Sharp.pdf) · [Data](pairs.dat) · [Reproduction log](verification.txt) · [The checkerboard example](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/d6e83b90487e06500ab036fb90f1a586f99bcef2/followup/checkerboard/exact/Projections.pdf)
+[Read the seven-page note](Sharp.pdf) · [Lean proof of necessity and the corner](necessity) · [Data](pairs.dat) · [Reproduction log](verification.txt) · [The checkerboard example](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/d6e83b90487e06500ab036fb90f1a586f99bcef2/followup/checkerboard/exact/Projections.pdf)
 
-*16 December 2026. OpenAI Codex developed the proposed proof, code and figures under human direction. This is an unrefereed computer-assisted argument. The new classification is outside the original Lean proof of the checkerboard LP.*
+*16 December 2026. OpenAI Codex developed the proposed proof, code and figures under human direction. This is an unrefereed computer-assisted argument. The necessary conditions have a separate Lean proof. The converse uses the two exact checks below.*
 
 ## Result
 

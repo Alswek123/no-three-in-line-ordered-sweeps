@@ -1,6 +1,6 @@
 # From dual contact to a two-interval coupling
 
-[Five-page note and diagram](Projections.pdf) · [Lean proof with 21 links](lines) · [General two-interval criterion](pairs) · [Original checkerboard certificate](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/exact)
+[Five-page note and diagram](Projections.pdf) · [Lean proof with 21 links](lines) · [General two-interval criterion](pairs) · [Dual explanation of the corner](pairs/necessity) · [Original checkerboard certificate](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/exact)
 
 *16 December 2026. OpenAI Codex developed the argument, software and note during a user-directed investigation. This is a proposed computer-assisted result for independent review.*
 
