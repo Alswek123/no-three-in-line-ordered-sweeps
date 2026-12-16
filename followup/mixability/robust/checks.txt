@@ -1,0 +1,6 @@
+PASS base 4 order 5 depth 8 states [2, 6, 22, 92, 422, 2076, 10782, 58372]
+PASS base 6 order 7 depth 7 states [2, 6, 22, 94, 452, 2386, 13582]
+PASS base 8 order 9 depth 6 states [2, 6, 22, 94, 454, 2428]
+PASS base 10 order 11 depth 5 states [2, 6, 22, 94, 454]
+PASS base 18 order 19 depth 5 states [2, 6, 22, 94, 454]
+PASS base 100 order 101 depth 3 states [2, 6, 22]

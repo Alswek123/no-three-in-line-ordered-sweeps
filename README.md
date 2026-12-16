@@ -6,6 +6,8 @@
 
 **Can all hyperplanes pass the test?** The [proof](followup/mixability/hyperplanes/Hyperplanes.pdf) addresses [Yitzchak Shmalo's question in dimensions at least three](https://github.com/yspennstate/projection-complete-mixability/blob/6594850c076ae13d2178b9db1847502ae020d696/main.tex#L398-L402). For each $d\ge2$ a single centred law can have all proper linear images $n$-completely mixable for every $n\ge3$ while it fails in the ambient space for every $n\ge2$. There are compact and everywhere positive analytic versions. [Scope](followup/mixability/hyperplanes) · [中文导读](followup/mixability/hyperplanes/zh.md). This is a proposed mathematical proof for review.
 
+**Which laws are stably mixable?** A [sumset criterion](followup/mixability/robust) relates perturbations of the density, sums of full-measure sets, and joint mixability for long lists of different laws. For symmetric two-digit Cantor laws in integer base $b\ge3$, the exact orders are all even $n$ and all odd $n>b$. [Proof](followup/mixability/robust/Robust.pdf) · [中文导读](followup/mixability/robust/zh.md).
+
 **Uniform triangles.** The [companion note](followup/mixability/triangles) constructs three and four uniform projections by planar mixtures. It gives a direct geometric alternative to the spherical part of the [checkerboard argument](followup/checkerboard/exact/projections.md).
 
 ## Cyclic permutations, 16 December 2026

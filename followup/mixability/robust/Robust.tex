@@ -1,0 +1,375 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={A sumset criterion for stable complete mixability},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{{\footnotesize\sffamily\bfseries\color{Teal} COMPLETE MIXABILITY\enspace /\enspace #1}\hfill{\footnotesize\sffamily 16 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Un}{\operatorname{Unif}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\tx}[1]{\texttt{#1}}
+\newcommand{\linkbase}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps}
+\newcommand{\Tri}{\mathcal T}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Ui}[1]{U_{#1}}
+\newcommand{\ww}{https://sas.uwaterloo.ca/~wang/papers/2015Wang-Wang-MOR.pdf}
+\newcommand{\previous}{\linkbase/blob/ab75d1991daddab76259425464ae44a55fff53f4/followup/checkerboard/exact}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ball}{\mathbb B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Supp}{\operatorname{supp}}
+\newcommand{\bl}{\mathbf 1}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Pj}{\mathcal P}
+\newcommand{\shm}{https://github.com/yspennstate/projection-complete-mixability/blob/6594850c076ae13d2178b9db1847502ae020d696/main.tex\#L398-L402}
+\newcommand{\wa}{https://sas.uwaterloo.ca/~wang/papers/2015Wang-PS.pdf\#page=15}
+\newcommand{\eqhex}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/8deea2ddee713fc5ad289d5fe3b1db0335b04ba2/followup/mixability/triangles/Triangles.pdf}
+\newcommand{\Kconv}{\operatorname{conv}}
+\newcommand{\chm}{https://github.com/yspennstate/complete-mixability-large-n/tree/42e2d14d1571a3590fbe095d5ec9bfca7e8dcf62}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ddx}{\,{\rm d}x}
+\newcommand{\Leb}{\mathcal L^d}
+\newcommand{\push}{_{\#}}
+\begin{document}
+
+\topline{01 \enspace THE CLASSIFICATION}{A sumset criterion for stable complete mixability}
+A list of probability laws is jointly mixable if one can couple one vector of each law so their sum is constant. For $n$ copies of a single law this is called $n$-complete mixability, abbreviated $n$-CM. The constant here must equal the sum of the means.
+
+Let $\mu$ be a compactly supported probability on $\RR^d$, $d\ge1$. Translate it to mean zero and restrict the ambient space to its affine span. Write $K=\Supp\mu$ and assume $K$ spans $\RR^d$. For $A\subset K$, write $kA$ for all sums of $k$ elements of $A$, allowing repetitions. All density comparisons below are measure inequalities.
+
+\head{Theorem 1}
+The following five properties are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+\item \textbf{Stability at one order.} For some $n\ge2$ and $\epsilon>0$, every probability $f\mu$ with $\|f-1\|_{L^\infty(\mu)}<\epsilon$ is $n$-CM. Its mean can vary.
+\item \textbf{A sum with a density component.} For some $k$, there is a coupling of $k$ copies of $\mu$ whose sum has a nonzero absolutely continuous component.
+\item \textbf{Full-measure sets.} For every Borel $A\subset K$ with $\mu(A)=1$,
+\[
+ \bigcup_{k\ge1} kA=\RR^d.
+\]
+\item \textbf{A common ball.} For some $k$ and $r>0$, the same ball $B(0,r)$ is contained in $kA$ for every such full-measure set $A$.
+\item \textbf{Uniform joint mixability.} For every $0<\eta\le1$ there is $n_0$ such that every list of $n\ge n_0$ probabilities $\nu_i$ on $K$ with $\nu_i\ge\eta\mu$ is jointly mixable. They may be different, with atoms, and may have different means.
+\end{enumerate}
+
+In (2) one may even ask for the sum to be uniform on a ball about the origin. If the properties fail, there is a full-measure Borel set all of whose finite sums together form a set of Lebesgue outer measure zero. Almost every sufficiently small linear tilt of $\mu$ then fails to be $n$-CM at every order, simultaneously.
+
+\head{Why robustness matters}
+An individual law can be mixable for every $n\ge2$ yet fail all five properties. For instance, on $-1,0,1$ take equal probabilities. A pair is coupled by reflection, a triple by a random permutation, and one concatenates. Every finite sum is integral. Property (1) asks for a neighbourhood of probabilities.
+
+{\small\color{Navy}A proposed mathematical proof for independent review. OpenAI Codex developed the argument and wrote this note in a user-directed investigation.}
+\footline{The five conditions}{1}
+\newpage
+\topline{02 \enspace GEOMETRY OF THE MEAN}{Tilting a law and mixing the sums}
+\head{Notation}
+Let $D_\mu=\operatorname{int}\Kconv K$. It contains zero, since a supporting half-space through the mean would concentrate the full law in its bounding hyperplane. The matrix $\Sigma=\int xx^\top\dd\mu(x)$ is positive definite for the same reason.
+
+\head{From (1) to a uniform sum}
+For all sufficiently small $y$, the measure
+\[
+ \mu_y(\dd x)=(1+\langle\Sigma^{-1}y,x\rangle)\mu(\dd x)
+\]
+is a probability of mean $y$, with density uniformly within $\epsilon$ of one. Choose a closed ball of positive radius $\rho$ about zero of such $y$. Under (1) there is a coupling of $n$ copies of $\mu_y$ with sum $ny$.
+
+Approximate the uniform probability on this ball by finite symmetric probabilities. For each finite approximation mix the corresponding couplings using its weights. Every marginal of the resulting coupling is precisely $\mu$, since the affine tilt averages to zero. Along a weakly convergent subsequence on $K^n$ the marginals stay fixed and the sum converges to uniform probability on $B(0,n\rho)$. This proves the stronger form of (2) without a measurable selection assumption.
+
+\head{From (5) to (1)}
+Take $\eta=1/2$ and any fixed $n\ge\max(n_0,2)$. Repeat a law from the $L^\infty(\mu)$ neighbourhood of radius $1/2$ exactly $n$ times.
+
+\head{From (4) to (3)}
+For any $x\in\RR^d$ take a positive integer $m$ with $x/m\in B(0,r)$. Repeating a representation of $x/m$ by $k$ members of $A$ gives $x\in(mk)A$.
+
+\head{The negative case}
+Suppose a full-measure Borel set $A$ has all its sums in a set $Z$ of Lebesgue outer measure zero. For almost every $y$ near zero, $ny\notin Z$ simultaneously for every positive integer $n$, by countable subadditivity and scaling. Under $\mu_y$ all coordinates of any finite coupling belong to $A$ almost surely. Hence no coupling can have sum $ny$. This proves the assertion about tilts as soon as the null set is constructed.
+
+\head{What remains}
+On page 3 we obtain that null set whenever (2) fails, giving (3) implies (2). Page 4 turns (2) into a family of couplings with prescribed sums and controlled marginals, proving (4). Pages 5--6 turn the same family into a uniform theorem for long lists, proving (5). Examples and the relation to earlier work are on pages 7--10.
+
+Throughout, $B(z,r)$ denotes a closed Euclidean ball. A sumset need not be treated as Borel in any of the arguments below.
+\footline{The elementary implications}{2}
+\newpage
+\topline{03 \enspace A NULL SET}{What prevents smoothing by a coupling?}
+Fix $k\ge1$. Let $S(x)=\sum_{i=1}^k x_i$ on $K^k$, let $P_i$ be its coordinate maps and let $\lambda$ be Lebesgue measure restricted to the compact set $kK$. Pushforward is denoted by a subscript $\#$.
+
+\head{A bounded version of (2)}
+At this order (2) holds if and only if for some finite $C\ge1$ there is a probability $\pi$ on $K^k$ such that
+\[
+ (P_i)_\#\pi\le C\mu\quad(1\le i\le k),\qquad S_\#\pi\le C\lambda. \tag{1}
+\]
+Indeed, take a nonzero bounded-density submeasure of the absolutely continuous part of the sum. Pull back its Radon--Nikodym derivative relative to the sum law by $S$, weight the original coupling by it and normalize. Conversely, take mass $1/C$ of $\pi$ and fill the remaining marginals $\mu-(P_i)_\#\pi/C$ by any coupling of these equal-mass measures. This gives the desired positive component.
+
+\head{Assume (1) fails for all $C$}
+Work with finite signed measures in the topology of integration against continuous functions. The set of tuples
+\[
+ \big((P_1)_\#\pi,\ldots,(P_k)_\#\pi,S_\#\pi\big)
+\]
+over all probabilities on $K^k$ is compact convex. For each $C$ it is disjoint from the compact convex product of measure intervals $[0,C\mu]^k\times[0,C\lambda]$. The latter is closed in a product of bounded positive measure balls, hence compact in this topology.
+
+Strict separation gives continuous real functions $f_i$ on $K$ and $g$ on $kK$ with
+\[
+ \min_{x\in K^k}\left(\sum_i f_i(x_i)+g(Sx)\right)
+ >
+ C\left(\sum_i\int (f_i)_+\dd\mu+\int g_+\dd\lambda\right).
+\]
+The left side is the infimum on the first set, obtained by point masses. The right side is the supremum on the second set, by restricting to the positive parts. Replacing the functions by their positive parts cannot decrease the left side.
+
+\head{Simultaneous exceptional sets}
+For $C=2^j$, normalize the resulting nonnegative functions so the minimum is one. Their integrals sum to less than $2^{-j}$. Thus as $j\to\infty$ all $k$ functions on $K$ tend to zero pointwise on a common Borel set $A_k$ of full $\mu$-measure. The functions on $kK$ tend to zero outside a Borel Lebesgue null set $Z_k\subset kK$. The pointwise inequality forces $kA_k\subset Z_k$.
+
+If (2) fails, do this for every $k$. The intersection $A=\bigcap_k A_k$ has full measure, while all its nonempty finite sums lie in $Z=\bigcup_k Z_k$. This proves the dichotomy in the negative case and shows (3) implies (2).
+\footline{Compact separation}{3}
+\newpage
+\topline{04 \enspace PRESCRIBING A SUM}{A bounded cost for reaching an interior mean}
+\head{Lemma 2}
+Assume (2) of Theorem 1. For each compact $D'\subset D_\mu$ and every sufficiently large even $m$ there exists $C_m<\infty$ such that for every $y\in D'$ there is a probability on $K^m$ with
+\[
+ \sum_{i=1}^m x_i=my\quad\text{almost surely},\qquad
+ \text{each marginal}\ \le C_m\mu .
+\]
+The constant may depend on $m$ and $D'$, uniformly in $y$.
+
+\head{Smoothing a fixed block}
+Take a probability satisfying (1). Its sum has a bounded compactly supported density. Add the sums of two independent copies of the block. The new density is continuous by translation continuity in $L^2$ and is positive somewhere. Thus it dominates a positive constant on some ball $B(v,\rho)$ of positive radius. All individual marginals remain dominated by $C\mu$.
+
+Fix $R>0$ with $K\subset B(0,R)$. Take $L$ independent copies of this doubled block, with $L\rho>2dR+3$. Their joint length $q$ is fixed. Their sum density dominates a constant $a>0$ on $B(Lv,2dR+3)$, since the convolution of the ball indicators is positive in the interior of their sum and continuous for $L\ge2$.
+
+\head{Moving the centre}
+Write $m=2k$. For large $k>q$, put $l=k-q$. The points
+\[
+ b_y=\frac{ky-Lv}{l}
+\]
+belong to $\Kconv K$ for all $y\in D'$, since $b_y-y$ tends uniformly to zero. By Carath\'eodory's theorem write $b_y$ as a convex combination of at most $d+1$ points of $K$. Multiply the coefficients by $l$ and round all but the last one down. Put the remaining copies on the last point. The resulting $l$ points have sum within $2dR$ of $ky-Lv$.
+
+Append $l$ independent draws from $\mu$, independent also of the first $q$ slots. The probability of each draw being within $1/l$ of its chosen point is bounded below uniformly in the point by some $b_l>0$, by compactness and the definition of support. Hence the whole $k$-block has sum law dominating $a b_l^l$ times Lebesgue measure on $B(ky,1)$.
+
+\head{Two blocks}
+For $Z$ uniform on $B(0,1)$, draw two such $k$-blocks conditionally at sums $ky+Z$ and $ky-Z$, using regular conditional probabilities. Each sum law used for conditioning is dominated by the original sum law times $1/(V_d a b_l^l)$, where $V_d$ is the unit ball volume. Integrating the conditional probabilities therefore bounds each block law by the same multiple of the original block law. This proves the lemma with $C_m=C/(V_d a b_l^l)$.
+
+Take for $D'$ a small ball about zero. Each full-measure $A$ contains all the entries almost surely under each of the prescribed couplings. Thus $mA$ contains $mD'$, proving (4).
+\footline{The positive case}{4}
+\newpage
+\topline{05 \enspace HETEROGENEOUS LAWS}{A joint theorem for long lists}
+\head{Theorem 3}
+Assume (2) of Theorem 1. Fix a closed ball $B=B(0,R)$ containing $K$, a compact set $D\subset D_\mu$ and $\eta>0$. There exists $n_0$ depending only on this information and $\mu$ such that the following holds. If $n\ge n_0$, the probabilities $\nu_i$ on $B$ satisfy $\nu_i\ge\eta\mu$, and
+\[
+ y=\frac1n\sum_{i=1}^n\int x\dd\nu_i(x)\in D,
+\]
+then $\nu_1,\dots,\nu_n$ are jointly mixable.
+
+\head{A continuous test}
+It suffices to show, for every choice of continuous real functions $f_i$ on $B$, that
+\[
+ \min_{x\in P_y}\ \sum_i f_i(x_i)
+ \ \le\ \sum_i\int f_i\dd\nu_i,\qquad P_y=\left\{x\in B^n\mid\sum_i x_i=ny\right\}. \tag{2}
+\]
+Indeed the tuples of marginals of probabilities on the indicated compact section form a compact convex set. If the prescribed marginals did not belong to it, strict separation would violate (2). The section is nonempty since all slots can equal $y$.
+
+\head{Removing a common slope}
+The compact convex set
+\[
+ Q=\sum_{i=1}^n\Kconv\{(x,f_i(x))\mid x\in B\}
+\]
+has first-coordinate projection $nB$. Its lower boundary is a convex function there. Since $ny$ is an interior point of $nB$, there is a supporting affine function with slope $p\in\RR^d$ at $ny$. Put
+\[
+ c_i=\min_{x\in B}(f_i(x)-\langle p,x\rangle),\qquad
+ g_i(x)=f_i(x)-\langle p,x\rangle-c_i,\qquad Z_i=\{x\in B\mid g_i(x)=0\}.
+\]
+The $g_i$ are nonnegative and the test is unchanged, since the same affine contribution is removed on both sides. The minimizing face of a Minkowski sum in a given direction is the sum of the minimizing faces. Each such face of the convexified graph is the convex hull of the contact points. Consequently $ny\in\sum_i\Kconv Z_i$.
+
+\head{Rounding with a dimension bound}
+Use finite convex combinations witnessing this last membership. Among the choices of their coefficients that still work on these finite lists, take an extreme point. There are $n$ row sums and $d$ coordinates to preserve, so at most $n+d$ coefficients are positive. Indeed any larger support has a linear dependence allowing a small perturbation of both signs. Every row needs one positive coefficient. Thus at most $d$ rows require a choice among several points.
+
+Choose one active point $z_i\in Z_i$ in each row. The resulting error satisfies
+\[
+ E=ny-\sum_i z_i,\qquad |E|\le A:=2dR.
+\]
+All $n$ costs $g_i(z_i)$ vanish. We next correct this bounded vector error using only a small fraction of the positions.
+\footline{A dual test and rounding}{5}
+\newpage
+\topline{06 \enspace CORRECTING THE SUM}{Reserving a small group of positions}
+\head{Choosing constants before costs}
+Take $\rho>0$ so the closed $\rho$-neighbourhood $D'$ of $D$ lies in $D_\mu$. Choose an even integer $m$ large enough for Lemma 2 on $D'$ and for the two inequalities
+\[
+ A/m\le \rho/4,\qquad 16R^2/(m\rho^2)<1/2.
+\]
+With the corresponding $C_m$ fix $n_0\ge\max(m,2mC_m/\eta)$. These choices apply to all lists and all continuous tests in Theorem 3.
+
+\head{Selecting positions}
+Pick $I$ uniformly among the $m$-element subsets of $\{1,\ldots,n\}$. Write $\bar z=n^{-1}\sum_i z_i$ and $z_I=m^{-1}\sum_{i\in I}z_i$. The sample variance identity gives
+\[
+ \EE|z_I-\bar z|^2
+ =\frac{n-m}{m(n-1)}\,\frac1n\sum_i|z_i-\bar z|^2\le\frac{4R^2}{m}.
+\]
+This follows by expanding the square with inclusion probabilities $m/n$ and $m(m-1)/(n(n-1))$. With probability at least $1/2$ we have $|z_I-\bar z|\le\rho/2$. Call these subsets good. For each one,
+\[
+ y_I=\frac{ny-\sum_{i\notin I}z_i}{m}=z_I+E/m
+ \quad\text{satisfies}\quad |y_I-y|\le\rho/2+A/n+A/m\le\rho.
+\]
+
+\head{Paying for the correction}
+For good $I$ keep $z_i$ outside $I$, and in $I$ take a tuple from Lemma 2 of sum $my_I$. The full sum is exactly $ny$. Each changed marginal is bounded by $C_m\mu\le(C_m/\eta)\nu_i$, so the expected total cost is at most
+\[
+ \frac{C_m}{\eta}\sum_{i\in I}\int g_i\dd\nu_i .
+\]
+Since $g_i\ge0$ and the conditional inclusion probability of any position given a good subset is at most $2m/n$, averaging this bound over good subsets gives at most
+\[
+ \frac{2mC_m}{n\eta}\sum_i\int g_i\dd\nu_i\le\sum_i\int g_i\dd\nu_i .
+\]
+A minimum is bounded by each such average. This proves (2), hence Theorem 3. The tuples just used witness the dual inequalities. The separating argument on page 5 supplies the coupling with the exact marginals.
+
+\head{Finishing Theorem 1}
+When all $\nu_i$ are supported on $K$, subtract the mass $\eta\mu$ in each. Since $\mu$ is centred, the average mean belongs to $(1-\eta)\Kconv K$, a compact subset of $D_\mu$ for each fixed $0<\eta\le1$. Thus Theorem 3 gives (5), completing the equivalences.
+\footline{Proof of the joint theorem}{6}
+\newpage
+\topline{07 \enspace APPLICATIONS}{When dependence creates a density}
+\head{A continuous component}
+If any convolution power of $\mu$ has a nonzero absolutely continuous component, (2) of Theorem 1 holds by independence. In particular, every compactly supported probability with a nonzero absolutely continuous part, in any finite dimension, satisfies all five properties. This includes uniform probabilities on convex bodies. The argument yields an eventual threshold depending on the law. It does not give the sharp conjectured threshold $d+1$ for all convex bodies.
+
+\head{A singular example}
+Let $X=\sum_{j\ge1}2B_j/3^j$ where the $B_j$ are independent fair bits. To couple $X$ to another copy $Y$ use independent pairs of bits, with one pair at each digit position and probabilities
+\[
+ \begin{array}{c|cc}
+   &0&1\\ \hline
+ 0 &1/3&1/6\\
+ 1 &1/6&1/3
+ \end{array}.
+\]
+Then $(X+Y)/2$ has independent uniform ternary digits, so is uniform on $[0,1]$. Translating the original law by $-1/2$ gives a centred instance of (2). All five properties follow.
+
+\head{Independence never works in this example}
+For independent copies, every convolution power of the Cantor law is singular. Indeed, at integer frequencies $3^m$ the Fourier transform under the $2\pi$ convention has absolute value
+\[
+ \prod_{j\ge1}|\cos(2\pi/3^j)|>0.
+\]
+No factor vanishes and the tail deficits are summable. The same non-decay holds for every fixed power. The Riemann--Lebesgue lemma excludes absolute continuity, so some Borel null set has positive probability. Enlarge it by all translations in the countable group $\Z[1/3]$. This is still null, and membership of the sum in it is unchanged by modifying finitely many bits. The tail zero-one law implies probability one.
+
+The same construction works for the symmetric two-digit Cantor laws in every integral base $b\ge3$. With $b-1$ copies, at each position choose the number of ones uniformly from $0,\dots,b-1$ and choose that subset of the copies uniformly. Each bit is fair. With digits $0,b-1$ the average of the copies has independent uniform base-$b$ digits. Non-decay follows at frequencies $b^m$ from the factors $|\cos(\pi(b-1)/b^j)|$, and the same null-set argument applies.
+
+\head{A sharp contrast with projections}
+The compact example in \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/0b9b0ebe197585ce102dacf54114f92e63d4afcd/followup/mixability/hyperplanes/Hyperplanes.pdf}{the hyperplane note} has full topological support on a ball but a full-measure set omitting zero from all its sums. It fails property (3). In particular no finite coupling of its copies can create any absolutely continuous part in their sum, although each hyperplane projection has a density arbitrarily close to uniform in the construction.
+\footline{Examples and a consequence for projections}{7}
+\newpage
+\topline{08 \enspace AN EXACT EXAMPLE}{The exact orders for two-digit Cantor laws}
+\head{Proposition 4}
+Let $b\ge3$ be an integer. Put
+\[
+ X=(b-1)\sum_{j\ge1}\epsilon_j b^{-j},\qquad
+ \Prob(\epsilon_j=1)=\Prob(\epsilon_j=-1)=1/2
+\]
+with independent signs. This is the centred and rescaled two-digit law of page 7. It is $n$-CM exactly for even $n$ and for odd $n>b$.
+
+\head{Necessity}
+Even orders work by pairing antipodes. Suppose an odd $n\le b$ has a zero-sum coupling. Write $S_j=\sum_{i=1}^n\epsilon_{ij}$ for the column sums of the digit signs. Within each row the signs are independent and fair, since the coding is injective and has that law. From the zero sum and the bound on the remaining tail,
+\[
+ |S_1|\le n/(b-1)<2,\qquad |bS_1+S_2|\le n/(b-1)<2.
+\]
+For $n<b-1$ this contradicts oddness of $S_1$. For $n=b-1$ the entire remaining tail must attain an extreme value. This requires all later digits of a row to be identical, an event of probability zero. The only remaining case is $n=b$ odd. Then the first integer is odd and the second even, so $S_1=\pm1$ and $S_2=-bS_1$. This forces every second sign to equal $-S_1$. It would give
+$\sum_i\EE[\epsilon_{i1}\epsilon_{i2}]=-\EE S_1^2=-1$, contradicting independence within each row.
+
+\head{Sufficiency for odd bases}
+It suffices to construct $n=b+2$, since extra pairs can be added. Make successive pairs of columns independently. In the first column choose a uniform set of $(n+1)/2$ rows to have sign $+1$, and give the others sign $-1$. In the second column exactly one row has sign $+1$. Choose it uniformly among the first column's positive rows with probability $3/4$, and uniformly among the negative rows with probability $1/4$. Finally negate both columns together with probability $1/2$.
+
+The column sums satisfy $bS_1+S_2=0$, so each pair contributes zero to the total. Each row has two fair signs by the common negation. Their expected product is zero by exchangeability, since before negation the sum of the products is $-1$ plus twice the first sign of the selected row. Its expectation is $-1+2(3/4-1/4)=0$. Two fair signs with zero correlation are independent. Thus each row has exactly the required independent signs at every digit. In base three the only failure among $n\ge2$ is $n=3$.
+
+\head{Even bases} For $b$ even, it remains to construct order $b+1$. A different argument is needed since $bS_1+S_2$ is now odd. Pages 9--10 give the construction.
+
+\head{Context}
+R. Wang's \href{\wa}{Open Problem 7} in \emph{Current open questions in complete mixability}, Probability Surveys 12 (2015), 13--32, concerns eventual complete mixability in one dimension. Y. Shmalo's \href{\chm}{\emph{Absolutely continuous laws on a bounded interval are completely mixable for all large $n$}} already covers bounded laws on the line with a nonzero absolutely continuous part and gives a quantitative threshold. Theorem 1 asks for stability and allows general compact supports and heterogeneous lists.
+
+{\small\color{Navy}The proofs here are analytic and combinatorial. They have not been independently refereed or verified in Lean.}
+\footline{The digit obstruction and odd bases}{8}
+\newpage
+\topline{09 \enspace EVEN BASES}{The first feasible odd order}
+Let $b\ge4$ be even and $n=b+1$. We construct an array with $n$ exchangeable rows, with an infinite sequence of fair independent signs in each row. The columns may depend on one another. Set $c_0=0$ and prescribe
+\[
+ c_j=b c_{j-1}+\sum_{i=1}^n\epsilon_{ij}\in\{-1,1\}\qquad(j\ge1).
+\]
+The sum of the $n$ series up to digit $j$ is then $(b-1)c_j b^{-j}$, tending to zero.
+
+\head{The invariant}
+For any row $i$, its word $W_i$ through digit $j$, any sign word $w$ of length $j$ and $s=\pm1$, maintain
+\[
+ \Prob\{c_j=s,W_i=w\}=2^{-j-1}(1+\delta_j s w_1),\qquad
+ \delta_j=\frac{1}{n b^{j-1}}. \tag{3}
+\]
+In particular all words in one row are equiprobable, and $c_j$ is fair. Start with a fair $c_1$ and choose the first column uniformly given sum $c_1$. This gives (3) at $j=1$.
+
+\head{The transition}
+With fixed probability $p=n/(2b)$ stay at the current sign $c_j$, independently of the preceding history. Otherwise flip it. Start the next column with all entries $-c_j$. On a stay only, select one row $I$ and change its new sign to $c_j$. The new column sum is $-(b-1)c_j$ on a stay and $-(b+1)c_j$ on a flip, so the prescribed carry equation holds.
+
+We need an exchangeable selection rule making every individual selection probability, conditional on a stay and the entire past, at most $2/n$. The selected word should satisfy
+\[
+ \Prob\{W_I=w\mid c_j=s,\ \text{stay}\}=2^{-j}(1+b\delta_j s w_1).
+ \tag{4}
+\]
+Page 10 proves existence of this rule, using the same bound on probabilities at previous steps.
+
+\head{Checking the invariant}
+Write $z=\delta_j s w_1$. By exchangeability, in (4) the joint probability with $I=i$ gains the factor $1/n$. The probabilities that $W_i=w$, $c_{j+1}=s$ and the next sign in row $i$ is $s$ or $-s$, respectively, are
+\begin{align*}
+ &2^{-j-1}\left((1-p)(1-z)+\tfrac pn(1+bz)\right),\\
+ &2^{-j-1}\left(p(1+z)-\tfrac pn(1+bz)\right).
+\end{align*}
+The first line combines a flip from $-s$ with a stay at $s$ selecting this row. The second is a stay at $s$ selecting some other row. Both expressions equal $2^{-j-2}(1+z/b)$ since $n=b+1$. This is (3) at depth $j+1$. It is important to preserve the small dependence on the first sign while keeping every row word uniform.
+\footline{Maintaining independent digits in each row}{9}
+\newpage
+\topline{10 \enspace EVEN BASES}{How to choose the exceptional row}
+\head{The required transfer}
+Fix $c_j=s$, and condition on staying. A uniformly chosen row has word law (3) conditional on $s$. To get (4), for each suffix $t\in\{-1,1\}^{j-1}$ transfer probability
+\[
+ D=(b-1)\delta_j\,2^{-j}
+\]
+from the word $(-s,t)$ to $(s,t)$. For $j=1$ there is one empty suffix.
+
+For each realized history let $A,B$ be the sets of rows starting with $s,-s$, respectively, of sizes $a,d$ with $\{a,d\}=\{(n+1)/2,(n-1)/2\}$. Let $H$ be the rows never selected before this step. All members of $H$ have the common suffix
+\[
+ T=(-c_1,\ldots,-c_{j-1}).
+\]
+Define, under the law of histories already constructed,
+\[
+ G_{s,t}=\EE\left[
+   \bl_{\{T=t\}}\frac{|A\cap H|\,|B\cap H|}{ad}\ \middle|\ c_j=s\right].
+\]
+The fresh decision to stay does not change this law.
+
+\head{Enough eligible pairs}
+We claim $G_{s,t}\ge(2b)^{1-j}$. For a given $s,t$ the signs of the whole carry path through step $j$ are prescribed. At the first column choose a pair of rows uniformly, one from each initial sign group, as auxiliary observers without changing the process. The first required carry has probability $1/2$. At each subsequent transition along the path the conditional probability of making the required move and avoiding both rows is at least
+\[
+ \min(1-p,\ p(1-4/n))\ \ge\ 1/(2b)
+\]
+by the earlier selection bound and $b\ge4$. Divide the product by $\Prob(c_j=s)=1/2$. This is exactly the claimed lower bound for the conditional probability of that suffix and survival of the chosen pair, which equals $G_{s,t}$.
+
+\head{The rule}
+Start at $1/n$ probability for each row. In the realized history, for every ordered pair in $(A\cap H)\times(B\cap H)$ transfer
+\[
+ \frac{D}{ad\,G_{s,T}}
+\]
+from the second row to the first. The change at any row is at most
+\[
+ \frac{D}{\min(a,d)G_{s,T}}\le
+ \frac{b-1}{2n}\,\frac{2}{b}<1/n.
+\]
+Thus probabilities stay positive, sum to one and are at most $2/n$. The rule respects permutations. For each $t$ its total expected transfer conditional on $s$ from suffix $t$ is exactly $D$, by the definition of $G_{s,t}$. This gives (4). The initial step uses no earlier bound. Induction now defines consistent finite laws, hence the infinite process. This proves Proposition 4.
+
+{\small\color{Navy}The accompanying \tx{verify.py} enumerates sample prefixes with exact fractions. The induction above applies at every depth and uses no finite verification assumption.}
+\footline{Completion of the Cantor construction}{10}
+\end{document}
