@@ -25,6 +25,8 @@ The resulting density is bounded away from zero. Consequently any additional fin
 
 Work in $|R|+|S|\le1$, with each of $R,S,R+S,R-S$ capped by length. We prove that the optimal prices are unique up to null sets even when the four functions can be chosen separately. The $L^1$ error at excess cost $\varepsilon$ is $O(\sqrt\varepsilon)$ with sharp exponent. The integral of the distance to the displayed contact set is at most $10^4$ times the packing mass deficit. The last page also uses the earlier [strict slack result for other primitive directions](../../wide/solid.md).
 
+[The Lean proof](lean) now establishes existence of an optimal continuum measure, the exact equality set of the cover, saturation, the two masses and all five projection identities for **every** optimizer. The [formal theorem](lean/ForcedSplit.lean) strengthens the integrated distance estimate to 1000 times the mass deficit in the one-norm. This proof uses the earlier lower bound. [Kernel replay](lean/audit.txt). The nine-corner construction and the assertions about uniqueness and stability of the prices require the separate arguments in the paper.
+
 ## Verification
 
 With Python 3.10 or later, run the following in this directory. The first program needs only the standard library. Its [log](checks.txt) gives all signs by round. It builds the geometry from scratch and verifies the systems by rational enclosures. The optional CSV is for inspection.
