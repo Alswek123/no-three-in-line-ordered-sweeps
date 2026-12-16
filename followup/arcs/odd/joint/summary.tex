@@ -1,0 +1,73 @@
+\newcommand{\Zp}{\mathcal Z}
+\newcommand{\Gp}{\mathcal G}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\parit}[1]{\delta_{#1}}
+\noindent\textbf{Abstract.}
+In a finite projective plane of odd prime power order, we
+prescribe the size of a point set and the number of lines
+meeting it oddly. In the Desarguesian plane, away from two
+boundary intervals of order $q^{3/2}$, the necessary congruence
+modulo four suffices for every pair. A version with prescribed
+incidences lets us count the additional weights contributed
+by subplanes at a smaller scale. In the count of even inputs
+through $2q^{3/2}$ having a small minimum symmetric difference,
+the coefficient of $q^{5/4}$ changes when $q$ is a fourth power.
+
+\parttitle{Two results}
+Write $N_q=q^2+q+1$. For a point set $R$ in $\PG(2,q)$ let
+$O(R)$ be the set of lines meeting $R$ in an odd number of
+points, and let $o(R)=|O(R)|$. We use the dual notation for
+sets of lines. Throughout, $q$ is an odd prime power. Put
+$\delta_n=n\bmod2$. Counting incidences and unordered pairs
+gives the necessary congruence
+\begin{equation}\label{necessary}
+    |R|=n,\quad o(R)=W\quad\Longrightarrow\quad
+             W\equiv qn+\delta_n\pmod4 .
+\end{equation}
+Indeed a line with multiplicity $m$ contributes
+$m-2\binom m2$ modulo four.
+
+\begin{thm}\label{prescribe}
+Set $F(q)=2q^{3/2}+\sqrt2\,q^{5/4}+100q$.
+For every sufficiently large odd prime power $q$, every pair
+of integers $n,W$ satisfying
+\[
+     F(q)\le n,W\le N_q-F(q),\qquad
+     W\equiv qn+\delta_n\pmod4
+\]
+is realized by a point set of size $n$ with $o(R)=W$.
+\end{thm}
+
+Thus for every eligible $n$ the interior weights form an
+arithmetic progression with step four. The constants here are
+sufficient. No optimality of the boundary is asserted.
+
+For the second result let $f(w)$ be the least size of the
+symmetric difference of $w$ distinct lines. Let
+\[
+ B(q)=|\{w\in2\Z:0\le w\le 2q^{3/2},\ f(w)\le q/2\}| .
+\]
+The range is the one singled out in \cite[p.~15]{bbft}.
+The first two terms for orders that are not fourth powers
+are given in \cite[Theorem~3]{transition}.
+
+\begin{thm}\label{correction}
+As $q$ tends to infinity through odd prime powers,
+\[
+ \boxed{\displaystyle
+ B(q)=\frac{q^{3/2}}3
+ -\left(\frac{2^{5/2}}{15}
+ -{\bf1}_{q\ {\rm fourth\ power}}
+     \left(\frac7{192}-\frac{3\sqrt6}{320}\right)\right)q^{5/4}
+ +o(q^{5/4}).}
+\]
+\end{thm}
+
+The correction is positive, about $0.01349437$ times $q^{5/4}$
+in the fourth-power case. It comes from point sets of size
+between approximately $\sqrt q/4$ and $\sqrt q$, with all
+but $O(q^{1/4})$ points in a subplane of order $q^{1/4}$.
+Our proof uses the subplane concentration result in
+\cite{transition}. We first give the construction behind both
+theorems.

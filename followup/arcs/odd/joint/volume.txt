@@ -1,0 +1,10 @@
+Exact expression 7/192 - 3 sqrt(6)/320 = 0.013494366995
+grid 16 coefficient 0.013468742371 absolute error 2.562e-05
+grid 32 coefficient 0.013487875462 absolute error 6.492e-06
+grid 64 coefficient 0.013492625207 absolute error 1.742e-06
+grid 128 coefficient 0.013493944192 absolute error 4.228e-07
+grid 256 coefficient 0.013494264407 absolute error 1.026e-07
+grid 512 coefficient 0.013494341390 absolute error 2.561e-08
+grid 1024 coefficient 0.013494360577 absolute error 6.418e-09
+grid 2048 coefficient 0.013494365401 absolute error 1.594e-09
+PASS antiderivatives, neighboring shifts and midpoint sums

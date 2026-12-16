@@ -1,0 +1,47 @@
+\parttitle{Checks and scope}
+
+For a finite example in Section~\ref{sec:active}, take
+$h=65537$, $q=h^4$ and $n=3865588532$. The program
+\texttt{fourth.py} gives the following data.
+\[
+\begin{array}{r|r}
+ i&47187\\
+ U_{i-1}(n)&182400547164468\\
+ D&182400697492910\\
+ L_i(n)&182402186140030\\
+ t,\ l&14418,\ 7864\\
+ \loss,\ w_H&568151232,\ 3502422126
+\end{array}
+\]
+This gives a strictly interior gap entry. At these parameters
+removing the loss from \eqref{identity} would require a
+subplane weight $w_H+2\loss=4638724590>h^2+h+1$.
+The program selects the two inside families and recounts the
+affected verticals and pairs. It uses a smaller shift for $b$
+in these finite examples, checking the needed sizes directly.
+The remaining outside points are given by the formula for
+$Q_s$. The program \texttt{extension.py} checks the outside
+configuration by field arithmetic in nine smaller quartic
+extensions.
+
+The program \texttt{pairs.py} also checks examples of
+Theorem~\ref{prescribe} and counts all lines for smaller
+auxiliary configurations. The script \texttt{volume.py}
+compares the correction with finite midpoint sums.
+The proofs above do not use these tests, which do not
+establish the asymptotic results. This is a proposed proof
+for independent review and has no Lean verification.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{bbft}
+P.~Balister, B.~Bollob\'as, Z.~F\"uredi and J.~Thompson,
+\href{https://doi.org/10.1002/jcd.21390}{Minimal symmetric differences of lines in projective planes},
+\emph{J. Combin. Des.} \textbf{22} (2014), 435--451.
+See \href{https://arxiv.org/pdf/1303.4117#page=15}{arXiv:1303.4117, p.~15}.
+
+\bibitem{transition}
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/e884242c6ac96fdaaf4e9384f69fdac83fd44e12/followup/arcs/odd/transition/Transition.pdf}{The last large jump in symmetric differences of lines}.
+Companion research draft (2026).
+See Proposition~6 and Corollary~7 on concentration in a
+subplane, as well as the counting argument in Section~6.
+\end{thebibliography}

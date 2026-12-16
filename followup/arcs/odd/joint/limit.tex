@@ -1,0 +1,49 @@
+\parttitle{Evaluation of the correction}
+
+\begin{proof}[Proof of Theorem~\ref{correction}]
+We need only evaluate $E(q)$ in \eqref{baseline} for $q=h^4$.
+The other subfield orders contribute $O(q)=o(h^5)$ as shown
+in Section~\ref{sec:upper}. Restrict attention to the
+entries that can come from $H$ of order $h$.
+The coordinates $(\alpha,u,z)$ have spacings $2/h^2,1/h,2/h^2$
+because $n,D$ are even and $in$ is even.
+The restriction $1/4-O(1/h)\le\alpha\le1+O(1/h)$ also ensures
+that $u,z$ remain bounded.
+
+In these coordinates the limiting region is
+\[
+ \frac12\le u\le1,\qquad u^2\le\alpha\le1,\qquad z\in I\cap I'.
+\]
+For the upper bound, the nonzero shifts considered in
+Section~\ref{sec:upper} cover only $O(1/h)$ length in $z$
+per gap, contributing $O(h^4)$ entries.
+The possible errors of order $1/h$ at the other boundaries
+also have vanishing normalized volume. For the lower bound
+each compact subset of the interior is filled for all
+sufficiently large $h$. If this failed, a convergent
+subsequence of missing entries in that compact set would
+contradict Proposition~\ref{fill}. The boundaries have
+measure zero, so ordinary Riemann sums give
+\[
+ \lim_{h\to\infty}\frac{E(h^4)}{h^5}
+       =\frac14\int_{1/2}^{1}\int_{u^2}^{1}
+               \min(\alpha-u^2,u^2+1/4)\,d\alpha\,du .
+\]
+The integrand is the length in \eqref{length}. The inner
+integral changes form at $u=\sqrt{3/8}$. The limit is
+\begin{align*}
+  &\frac18\left(
+     \int_{1/2}^{1}(1-u^2)^2\,du
+        -\int_{1/2}^{\sqrt{3/8}}(3/4-2u^2)^2\,du
+    \right)\\
+  &\hspace{35mm}=\frac7{192}-\frac{3\sqrt6}{320} .
+\end{align*}
+Combining this with \eqref{baseline} proves the assertion.
+\end{proof}
+
+The same argument applies to a cut at $xq^{3/2}$ for any
+fixed $0\le x\le2$. Replace the first two terms in
+\eqref{baseline} by $x^3q^{3/2}/24-x^{5/2}q^{5/4}/15$ and
+intersect the integration region with $\alpha\le x$.
+The fourth-power contribution starts at $x=1/4$ and reaches
+its full size at $x=1$.

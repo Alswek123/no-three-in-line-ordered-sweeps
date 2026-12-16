@@ -1,0 +1,148 @@
+\parttitle{Two interacting constructions}\label{sec:pairs}
+
+We work in order $h$, an odd prime power. This notation will
+allow us to use the same construction inside a larger plane.
+For a set of $a$ lines with $o(X)$ odd-incidence points, the
+integer
+\[
+             D_X=(ah+\delta_a-o(X))/2
+\]
+is even. The same definition applies to point sets by duality.
+Write
+\[
+ C(a)=\binom a2-\lfloor a/2\rfloor,\qquad
+ U_v(a)=\lfloor(a-v)/2\rfloor-\lfloor a/2\rfloor+
+                   v(a-v)+\binom v2 .
+\]
+In particular $U_{a-1}(a)=C(a)$, $U_0(a)=0$ and
+$U_v(a)-U_{v-1}(a)=2\lfloor(a-v)/2\rfloor$.
+
+\sub{A pencil and a line}
+In the affine chart take $X$ to consist of $a-v$ vertical
+lines $x=c$ and $v$ lines
+\[
+                 y=x/t+t\qquad(t\in T).
+\]
+Take $Y$ to consist of $b-u$ points $(c,0)$ and $u$ points
+\[
+                 (s^2,s)\qquad(s\in S).
+\]
+We refer to the labels $c\in\F_h$ of the verticals and
+horizontal-axis points as positions. Choose a generator $g$
+of $\F_h^\times$. The sets $T,S$ are runs of $v,u$ consecutive
+powers of $g$ starting at exponents
+$\lfloor(h-1)/5\rfloor,\lfloor(h-1)/6\rfloor$, respectively.
+Both lengths will be $O(\sqrt h)$.
+
+The lines for $t,t'$ meet at $x=tt'$ if $t\ne t'$.
+The chord from $s$ to $s'$ meets the horizontal axis at
+$x=-ss'$ if $s\ne s'$. Neither family has any triple
+concurrence or collinearity among its off-axis members.
+All the products for $X$ lie in $TT$, all the negatives
+for $Y$ in $-SS$. The only positions to forbid for cross
+incidences are the $s^2$ for the verticals and the $-t^2$ for
+the points on the axis. They lie in $SS$ and $-TT$.
+
+For large $h$ the four sets
+\begin{equation}\label{clusters}
+                  TT,\quad -TT,\quad SS,\quad -SS
+\end{equation}
+are pairwise disjoint. In exponents divided by $h-1$ they are
+within $O(h^{-1/2})$ of $2/5,9/10,1/3,5/6$ respectively.
+Also $(s^2,s)$ cannot be on the line for $t$, since $s/t$
+would solve $z^2-z+1=0$. Any such element has order six or,
+in characteristic three, order two. The exponent difference
+divided by $h-1$ tends to $-1/30$, incompatible with either.
+
+\sub{Choosing the products}
+Suppose the prescribed even $D_X$ lies in $[a^{3/2},C(a)]$.
+Take the least $v$ with $U_v(a)\ge D_X$. Provided $v=O(\sqrt h)$
+we can attain $D_X$ by selecting appropriate verticals and
+otherwise avoiding $TT$. Indeed the desired number of pairs
+whose product position is selected is
+\[
+              p_X=(U_v(a)-D_X)/2<\lfloor(a-v)/2\rfloor .
+\]
+It is at most $\binom v2$. To see this, if $v\le\sqrt a$
+then $U_v(a)-v(v-1)\le av\le a^{3/2}$. If $v>\sqrt a$,
+use $U_v-U_{v-1}=2\lfloor(a-v)/2\rfloor\le v(v-1)$.
+The multiplicities of the distinct pair products include
+$1,\ldots,\lfloor v/2\rfloor$ and no larger number. This
+follows by counting pairs of indices with a specified sum.
+Their subset sums therefore fill $[0,\binom v2]$.
+Realizing $p_X$ needs at most $p_X$ positions. The vertical
+pencil contributes $\lfloor(a-v)/2\rfloor$ to the sum of the
+rounded-down half multiplicities. Each included pair reduces
+the other contributions by two relative to counting all
+pairs separately. This gives exactly $D_X$.
+The argument for $D_Y$ uses $-SS$ in the same way.
+
+Suppose now the two main position sets intersect in exactly
+$\kappa$ positions. Avoid the cross incidences just described.
+The incidence graph between $X$ and $Y$ is then a matching
+of size $\kappa$. In particular
+\begin{align}
+ |O(X)\triangle Y|&=ah+\delta_a-2D_X+b-2\kappa,\label{pair1}\\
+ |X\triangle O(Y)|&=bh+\delta_b-2D_Y+a-2\kappa.\label{pair2}
+\end{align}
+
+\begin{proof}[Proof of Theorem~\ref{prescribe}]
+Use $h=q$, and put
+$r=\min(n,N_h-n)$ and $s=\min(W,N_h-W)$.
+By \eqref{necessary} as a congruence on $n,W$ we have
+\begin{equation}\label{compat}
+            s\equiv hr+\delta_r-h\delta_s\pmod4.
+\end{equation}
+Indeed $hn+\delta_n$ is even and is unchanged modulo four
+by replacing $n$ by $N_h-n$. Complementing $W$ adds
+$N_h\equiv-h\bmod4$ and makes $s$ odd.
+
+We aim for $r,s$ in \eqref{pair1} and \eqref{pair2}.
+Set $\kappa=0$ if $r+s\le 9h^2/10$ and
+$\kappa=\lfloor h/4\rfloor$ otherwise.
+Choose the residue of $a$ modulo four to be $\delta_s$ and
+that of $b$ to be $r+2\kappa-ah-\delta_a$ modulo four.
+Then $\delta_b=\delta_r$. By \eqref{compat} both required
+decreases
+\[
+   D_X=(ah+\delta_a-r+b-2\kappa)/2,\qquad
+   D_Y=(bh+\delta_b-s+a-2\kappa)/2
+\]
+are even.
+
+Choose $a$ least in its residue class with $a\ge r/h-2$ and
+\[
+      ah+\delta_a-r+s/h-2\kappa\ge 2a^{3/2}+10\sqrt h .
+\]
+Choose $b$ by the same rule with $a,b$ and $r,s$ interchanged.
+These choices give $|a-r/h|,|b-s/h|\le4\sqrt h$ for large
+$h$, by testing the first permitted residue above $r/h+3\sqrt h$
+and $s/h+3\sqrt h$ respectively. The inequality fails four
+units earlier, even if this is below the imposed lower
+limit. Consequently
+\[
+       a^{3/2}\le D_X\le a^{3/2}+2h+7\sqrt h\le C(a),
+\]
+and similarly for $D_Y$. For the last bound use
+$a\ge2\sqrt h+\sqrt2\,h^{1/4}+98$ and
+$C(a)\ge a^2/2-a$. At this lower endpoint
+$a^2/2-a-a^{3/2}=2h+192\sqrt h+O(h^{1/4})$,
+and the difference increases thereafter.
+
+Both progression lengths are at most $6\sqrt h$. For example
+if $a>6\sqrt h$, taking $v=\lceil4\sqrt h\rceil$ gives
+$U_v(a)\ge4a\sqrt h-9h>D_X$ for large $h$.
+After prescribing the selected products, avoid all positions
+in \eqref{clusters} for the remaining choices. The number of
+reserved positions is $O(\sqrt h)$. When $\kappa=0$, the two
+remaining sizes sum to at most $0.9h+O(\sqrt h)$ and can be
+placed disjointly. Otherwise both are between $0.39h$ and
+$0.51h$ for large $h$, so an intersection of size $\kappa$
+is possible. This yields the required matching.
+
+Finally set $R_0=O(X)\triangle Y$. Then $|R_0|=r$.
+Since $O(O(X))$ is $X$ for even $a$ and its complement for
+odd $a$, we obtain $o(R_0)=W$ by the definition of $s$.
+If needed complement $R_0$ to attain size $n$. This preserves
+every line parity.
+\end{proof}

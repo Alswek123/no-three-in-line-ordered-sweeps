@@ -1,0 +1,105 @@
+\parttitle{The extra weights inside gaps}\label{sec:upper}
+
+We use the notation and results of \cite{transition}. For
+clarity we give the reduction to the required count.
+For even $n$ and an $n$-set $R$ in order $q$, write
+\[
+ M(R)=\sum_\ell\lfloor|\ell\cap R|/2\rfloor,\qquad
+ D=M(R)-n/2,\qquad o(R)=nq-2D .
+\]
+Let $L_i(n)=ni-\lceil3i^2/2\rceil$ and
+$U_i(n)=L_i(n)+i(i-1)$. The gaps are the even integers $D$
+satisfying
+\begin{equation}\label{gaps}
+           U_{i-1}(n)<D<L_i(n),\qquad 1\le i\le\sqrt{n-4}.
+\end{equation}
+
+\sub{Reduction to attained gaps}
+When $w$ is even, $f(w)$ is the least even $n$ with an
+$n$-set of weight $w$. The first possible size is the least
+$n\ge w/q$ with $n\equiv qw\bmod4$. This groups the inputs by
+$n$, with $0\le D<2q$. For $4\le n\le 2\sqrt q-4$ the next
+candidate $n+4$ has decrease $D+2q>C(n+4)$. No later candidate
+through $q/2$ works either since the minimum possible weight
+$r(q+2-r)$ increases up to that point. Therefore only the
+first size matters. The omitted boundary sizes cost $O(q)$
+inputs.
+
+Every even $D$ between zero and $C(n)$ outside the gaps is
+attained at these sizes \cite[Lemma~5]{transition}.
+There are $n^{3/2}/3+O(n)$ gap entries per even $n$, by
+summing $\lfloor(n-i^2)/2\rfloor-1$ over $i$.
+As in \cite[Section~6]{transition}, summing over $n$ gives
+\begin{equation}\label{baseline}
+  B(q)=q^{3/2}/3-2^{5/2}q^{5/4}/15+E(q)+O(q),
+\end{equation}
+where $E(q)$ counts attained gap entries at even
+$4\le n\le2\sqrt q-4$.
+
+By \cite[Corollary~7]{transition}, for large $n$ an attained
+gap requires a subplane of order $h\asymp\sqrt n$ with
+$n-O(\sqrt n)$ of the points, where
+\[
+               h^2/4-O(h)\le n\le h^2+O(h).
+\]
+Since $q$ is a power of $h$ and $n\le2\sqrt q$, large orders
+require $q=h^e$ for an integer $e\ge4$. Contributions with
+$e\ge5$ have $n=O(q^{2/5})$ and cost only $O(q)$ by the
+gap count. Henceforth $q=h^4$ and $H$ is a subplane of order
+$h$. The subfield of order $h$ is unique, though the subplane
+need not be.
+
+\sub{How far from the subplane?}
+Let $R=A\cup T$ where $A=R\cap H$, $|T|=t=O(h)$ and
+$m=|A|=n-t$. Put $w_H=o_H(A)$ for the weight measured in $H$.
+Every ambient line with at least two points of $H$ extends a
+line of $H$. Thus $M(A)=((h+1)m-w_H)/2$.
+Define the loss $\loss$ by
+\begin{equation}\label{loss}
+ M(R)=M(A)+mt+\binom t2-\loss .
+\end{equation}
+Then
+\begin{equation}\label{lossbounds}
+          0\le\loss\le t(h+1)+2\binom t2 .
+\end{equation}
+Indeed on a line containing $a$ points of $A$ and $b$ of $T$,
+the increase of the floor is
+$\lfloor b/2\rfloor+\delta_a\delta_b$.
+It lies between zero and $ab+\binom b2$. On a line with
+$a\le1$ the loss is at most $2\binom b2$. On an extended
+subplane line allow the extra term $b(h+1)$. Each outside
+point lies on at most one extended subplane line, proving
+\eqref{lossbounds}. It follows that
+\begin{equation}\label{identity}
+   D=n(t+h/2)-(th+t^2)/2-t-w_H/2-\loss .
+\end{equation}
+
+\sub{Locating a possible extra entry}
+Write
+\[
+       \alpha=n/h^2,\quad u=i/h,\quad z=(in-D)/h^2,\quad
+       v=t+(h+1)/2 .
+\]
+Up to errors $O(1/h)$ in the endpoints the gap at $i$ is the
+interval
+\begin{equation}\label{firstint}
+            I=[3u^2/2,\ \alpha+u^2/2]
+\end{equation}
+in $z$. We have $1/4-O(1/h)\le\alpha\le1+O(1/h)$.
+Since $0\le w_H\le h^2+h+1$, \eqref{identity} first gives
+$|i-v|=O(1)$. Therefore $t/h=u-1/2+O(1/h)$.
+Using \eqref{lossbounds} and \eqref{identity} now gives
+\[
+    z\in (i-v)\alpha+I'+[-O(1/h),O(1/h)],\qquad
+    I'=\left[\frac{\alpha+u^2-1/4}{2},
+              \frac{\alpha+3u^2+1/4}{2}\right].
+\]
+The intervals $I,I'$ have the same center, $\alpha/2+u^2$.
+The sum of their half lengths is $(\alpha+1/4)/2\le
+\alpha+O(1/h)$. A nonzero shift can therefore add only
+$O(1/h)$ length per gap. Up to this error it suffices to take
+$v=i$, which requires $u\ge1/2$. The maximum length supplied
+by $H$ is then
+\begin{equation}\label{length}
+           \min(\alpha-u^2,u^2+1/4).
+\end{equation}

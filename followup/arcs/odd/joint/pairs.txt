@@ -1,0 +1,9 @@
+Direct 101 32 27 (3073, 2650)
+Direct 101 41 61 (3961, 5957)
+Direct 137 32 27 (4225, 3622)
+Direct 137 41 61 (5437, 8153)
+Direct 257 32 27 (8065, 6862)
+Direct 257 41 61 (10357, 15473)
+Dense paired constructions 65537 12 distinct branches 5
+Dense paired constructions 100003 12 distinct branches 5
+PASS direct incidence counts, matching conditions and prescribed cardinalities

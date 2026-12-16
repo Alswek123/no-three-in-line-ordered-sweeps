@@ -1,0 +1,10 @@
+13 outside points 5 line ranks 10 triples 10
+17 outside points 6 line ranks 15 triples 20
+29 outside points 11 line ranks 55 triples 165
+37 outside points 14 line ranks 91 triples 364
+41 outside points 16 line ranks 120 triples 560
+53 outside points 21 line ranks 210 triples 1330
+73 outside points 29 line ranks 406 triples 3654
+97 outside points 38 line ranks 703 triples 8436
+149 outside points 59 line ranks 1711 triples 32509
+PASS subplane incidences and absence of collinear triples in nine quartic fields

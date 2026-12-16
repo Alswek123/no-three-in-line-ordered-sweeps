@@ -1,0 +1,191 @@
+\parttitle{Filling the overlap}\label{sec:active}
+
+\begin{prop}\label{fill}
+Take any sequence of odd prime powers $h$ tending to infinity
+and even $n,D$ with gap index $i$ as in \eqref{gaps}. Suppose
+the three coordinates $\alpha,u,z$ tend to limits
+$\alpha_0,u_0,z_0$ satisfying
+\[
+  \tfrac14<\alpha_0<1,\qquad
+  \tfrac12<u_0<\sqrt{\alpha_0},\qquad
+  z_0\in\operatorname{int}(I_0\cap I'_0),
+\]
+where the intervals use the limiting parameters. Then for all
+sufficiently large indices of this sequence, $D$ is attained
+at $n$ in $\PG(2,h^4)$.
+\end{prop}
+
+\begin{proof}
+We will realize $t=i-(h+1)/2$, so that $t/h\to\beta=u_0-1/2$.
+Use $m=n-t$ and put
+\[
+             \rho=z_0-(\alpha_0+u_0^2-1/4)/2 .
+\]
+We need constants $\gamma,\omega$ with
+\begin{equation}\label{choose}
+ 0\le\gamma<\min(\beta,1/8),\qquad
+ 0<\omega<1,\qquad
+ \rho=\omega/2+\gamma+\gamma^2 .
+\end{equation}
+The two contributions represent the subplane weight and
+the loss respectively. If $\rho<1/2$ take $\gamma=0$.
+Otherwise the two strict upper bounds on $z_0$ give
+\[
+   \rho<\alpha_0/2+1/8<5/8,\qquad
+   \rho<1/2+\beta+\beta^2 .
+\]
+In particular $\alpha_0>3/4$ and we can choose $\gamma$
+with $\rho-1/2<\gamma+\gamma^2<\rho$ as required.
+
+\sub{The outside points}
+Use standard coordinates on $H=\PG(2,h)$ inside $\PG(2,h^4)$.
+Take $l=\lfloor\gamma h\rfloor$, a generator $g$ of
+$\F_h^\times$ and an element $\lambda$ of degree four over
+$\F_h$.
+The first $l$ outside points are
+\[
+              (r^2,1+\lambda r),\qquad r=g^j,\quad 0\le j< l .
+\]
+They lie on distinct extended verticals as $l<h/8$.
+Each has that vertical as its only extended subplane line.
+They form an arc, and a chord for $r,r'$ meets $H$ at the
+unique point $(-rr',1)$. Indeed its intersection with $y=1$
+has this coordinate and it cannot be an extended subplane line.
+
+For the remaining $t-l$ points we can use
+\[
+       Q_s=(\lambda+s,\ 1+\lambda^2 s+\lambda s^2)
+\]
+with distinct $s\in\F_h^\times$ avoiding $r^2$ and $1/r$
+for all first parameters $r$. There are enough choices since
+$t/h\to\beta<1/2$ and $l<h/8$. Each $Q_s$ lies on no
+extended subplane line, by independence of $1,\lambda,\lambda^2$.
+
+No chord involving a $Q_s$ meets $H$. Indeed the three line
+coefficients for $Q_s,Q_{s'}$ have respective degrees two,
+zero and three in $\lambda$, and are independent over $\F_h$.
+For a mixed pair with the first point indexed by $r$, the
+coefficients $a,b,c$ satisfy
+\[
+  a=s\lambda^2+(s^2-r)\lambda,\quad b=r^2-s-\lambda,\quad
+  c+b=(r-r^2s)(\lambda^2+s\lambda).
+\]
+Here $a$ and $c+b$ are independent and $b$ has nonzero
+constant term. This proves the assertion. No three outside
+points are collinear. The $Q_s$ lie on a parabola, and the
+line through $Q_s,Q_{s'}$ has at $x=r^2$ the value
+$1+\lambda^2 z+\lambda((s+s')z-ss')$ with $z=r^2-\lambda$,
+of degree three in $\lambda$. A triple with just one $Q_s$
+is excluded by the chord intersections with $H$.
+
+Consequently the loss has the exact expression
+\begin{equation}\label{exactloss}
+ \loss=\sum_r\big(a_r-\delta_{a_r}\big)+2P,\qquad
+ a_r=|A\cap\{x=r^2\}| ,
+\end{equation}
+where the vertical includes its point at infinity, and $P$
+counts unordered pairs of distinct parameters with
+$(-rr',1)\in A$. Each pair contributes separately.
+This follows directly from the line count in \eqref{loss}.
+
+\sub{Preparing the inside sets}
+We must prescribe a weight in $H$ while controlling
+\eqref{exactloss}. Define
+\[
+       L_*=lh+2\binom l2,\qquad
+       w_*=(h+1)m-2\left(n/2+D-mt-\binom t2+L_*\right).
+\]
+If the actual loss were $L_*$, the required inside weight
+would be $w_*$. By \eqref{identity} and \eqref{choose},
+$w_*/h^2\to\omega$. The exact weight to realize is
+\begin{equation}\label{target}
+           w_H=w_*-2(\loss-L_*).
+\end{equation}
+In particular, we must determine $\loss$ before the last
+choices implementing $w_H$.
+
+Write $A=O_H(X)\triangle Y$ using the two families of
+Section~\ref{sec:pairs}. This time always take $a=|X|$
+even, so that the second cardinality in \eqref{pair2} is
+$w_H$. Choose $a$ the closest even integer to
+$m/(h-8\sqrt h)$, and $b$ the nearest integer of parity $m$
+to $w_*/h+100\sqrt h$. Then
+\[
+          a/h\to\alpha_0,\qquad b/h\to\omega .
+\]
+Take $\kappa$ within two of $ab/h$ so that
+$m-b+2\kappa\equiv ah\pmod4$.
+The first required decrease
+\[
+     D_X=(ah-m+b-2\kappa)/2=4a\sqrt h+O(h)
+\]
+is even. The selection rule of Section~\ref{sec:pairs} applies
+and needs $v_X\le6\sqrt h$ off-pencil lines:
+$U_{\lceil5\sqrt h\rceil}(a)=5a\sqrt h+O(h)>D_X$.
+Here $v_X$ counts the progression length for $X$ and is
+unrelated to the index $v$ in Section~\ref{sec:upper}.
+
+Let $R_1=\{r^2\}$ be the $l$ outside vertical labels and
+$R_2=\{-rr':r\ne r'\}$ the labels of the chord intersections.
+They use at most $3l$ positions. The normalized exponents
+belong to $[0,1/4]$ or $[1/2,3/4]$ for large $h$.
+These intervals are separated from the four clusters in
+\eqref{clusters}, even if we reserve the whole potential
+progression for $Y$ up to length $\lceil200\sqrt h/\omega\rceil$.
+Every possible off-axis point of $Y$ then lies off the
+specified verticals and off $y=1$.
+
+Fix the main positions of $X$ to include $R_1\cup R_2$ and its
+selected products. Avoid every other position in the clusters,
+including the reserved ones. This is possible because either
+$l=0$ or $\alpha_0>3/4$ and $3l\le3h/8$, while
+$h-a\gg h$ for this sequence. Prescribe the positions of the
+main part of $Y$ inside $R_1$ by choosing any
+$\lfloor lb/h\rfloor$ of them and forbidding the rest.
+
+\sub{Fixing the exact loss}
+These choices determine $a_r$ and $P$ in \eqref{exactloss}
+independently of all remaining choices for $Y$.
+On each specified vertical the vertical line of $X$ supplies
+all $h$ affine points. Each of the $v_X$ other lines toggles
+one point, the main part of $Y$ toggles at most one, and
+the point at infinity contributes at most one. Thus
+$|a_r-h|\le v_X+2$. All prescribed chord positions on $y=1$
+would be covered by the chosen verticals alone. Each of the
+$v_X$ other lines can disturb one position, which accounts for
+at most $l$ pairs. Therefore
+\[
+ |\loss-L_*|\le l(v_X+3)+2v_Xl\le4h^{3/2}
+\]
+for large $h$. In particular \eqref{target} now gives a fixed
+integer. It satisfies $w_H\equiv mh+\delta_m\pmod4$:
+the loss is even, $D$ is even and
+$\binom n2=\binom m2+mt+\binom t2$.
+
+The remaining required decrease
+\[
+          D_Y=(bh+\delta_b-w_H+a-2\kappa)/2
+\]
+is even by this congruence and the choice of $\kappa$.
+Since $bh=w_*+100h^{3/2}+O(h)$, the loss bound gives
+$40h^{3/2}\le D_Y\le60h^{3/2}$ for large $h$.
+Thus $b^{3/2}\le D_Y\le C(b)$, and the second progression
+fits the length reserved earlier since
+$U_{\lceil200\sqrt h/\omega\rceil}(b)/h^{3/2}\to200$.
+
+Finally select the required products for $Y$ and complete
+its positions to make the overlap exactly $\kappa$. To check
+space, discard the $O(\sqrt h)$ reserved positions for these
+last choices. Outside $R_1$, the remaining numbers to select
+inside and outside the main position set of $X$, divided by
+$h$, tend respectively to
+\[
+            (\alpha_0-\gamma)\omega,\qquad
+            (1-\alpha_0)\omega .
+\]
+The available fractions tend to $\alpha_0-\gamma$ and
+$1-\alpha_0$. Both comparisons are strict. This gives the
+two cardinalities $m,w_H$ exactly by \eqref{pair1} and
+\eqref{pair2}. Equations~\eqref{exactloss} and
+\eqref{target} now give the prescribed $D$.
+\end{proof}

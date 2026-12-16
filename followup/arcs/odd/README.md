@@ -2,6 +2,8 @@
 
 [Lean theorem in Mathlib terminology](lean/OddStandard.lean) · [Kernel replay](lean/replay.txt) · [Seven-page paper](Odd-secants.pdf) · [中文导读](zh.md) · [Original conjecture, page 6](https://arxiv.org/pdf/1303.4117#page=6)
 
+The [paper on prescribed pairs](joint/Joint.pdf) constructs point sets of prescribed size and odd-line count throughout an interior range. It also gives the fourth-power correction to the number of small minima. [Checks](joint/README.md) · [中文导读](joint/zh.md).
+
 The [last large jump](transition/Transition.pdf) occurs at $2q^{3/2}+\sqrt2\,q^{5/4}+O(q)$ for even inputs up to $q^2/4$, using the threshold $q/2$ on the output. The paper also gives a decision rule in prime order for all but $O(q^{3/2})$ of the $q^2+q+2$ inputs. These are paper proofs. [Programs and proof guide](transition/README.md) · [中文导读](transition/zh.md).
 
 The [paper on consecutive blocks](bands/Blocks.pdf) determines entire intervals of even arguments near odd multiples of $q$. [Theorem 2 in Lean](lean/AxisStandard.lean) gives the transition test by even sums. The divisor recurrence and the positive proportion of inputs for prime and prime square orders use separate paper proofs. [Formulas and programs](bands/README.md) · [Kernel replay](lean/blocks_replay.txt) · [中文导读](bands/zh.md).
