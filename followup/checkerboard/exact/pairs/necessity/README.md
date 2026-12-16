@@ -43,4 +43,4 @@ Thus all the mass is in the closed rectangles $[0,2t]\times[1-2t,1]$ and $[2t,1]
 
 Use Lean 4.19.0 with Mathlib v4.19.0. With that search path set, run `python verify.py` here, or run `lake env python /absolute/path/to/verify.py` in a built Mathlib checkout. The driver builds all four modules in a fresh directory and [replays the proof terms](PairedReview.lean) against the library environment.
 
-The Lean theorems here establish **necessity and the equality constraint**. The constructive converse for all parameters has its own [two exact checks](../README.md). The [separate 21-segment formalization](../../lines) proves existence at the specific checkerboard parameters.
+The Lean theorems here establish **necessity and the equality constraint**. The [full Lean proof](../lean) includes the constructive converse for all parameters. It complements the [two exact arithmetic checks](../README.md). The [separate 21-segment formalization](../../lines) proves existence at the specific checkerboard parameters.

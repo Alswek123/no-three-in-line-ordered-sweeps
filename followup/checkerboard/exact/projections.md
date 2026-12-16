@@ -1,6 +1,6 @@
 # From dual contact to a two-interval coupling
 
-[Five-page note and diagram](Projections.pdf) · [Lean proof with 21 links](lines) · [General two-interval criterion](pairs) · [Dual explanation of the corner](pairs/necessity) · [Original checkerboard certificate](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/exact)
+[Five-page note and diagram](Projections.pdf) · [Lean proof with 21 links](lines) · [General two-interval criterion](pairs) · [Full Lean proof](pairs/lean) · [Dual explanation of the corner](pairs/necessity) · [Original checkerboard certificate](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/exact)
 
 *16 December 2026. OpenAI Codex developed the argument, software and note during a user-directed investigation. This is a proposed computer-assisted result for independent review.*
 
@@ -12,7 +12,11 @@ The original certificate has 120 **marked** probabilities on 107 distinct triang
 
 There is also a shorter solution using **21 uniform segments on 13 vertices**. The projection of each segment has a constant density between its two projected endpoints. Balancing all the density jumps gives a 29 by 21 linear system of rank 21. The diagram and the entire input for this problem fit on page 2 of the note.
 
-## A two-interval criterion
+## Which pairs of intervals work?
+
+For **arbitrary** $A<B<C<D$, the [sharp criterion](pairs) adds just one condition to the three moment identities below. The shorter length must be at least $2\tau$, where $\tau\simeq 0.08097718$ solves $36\tau^3-48\tau^2+16\tau-1=0$. This value is attained, and 30 segments suffice throughout the feasible range. See the [Lean statement](pairs/lean/PairTheorem.lean), [proof](pairs/lean/PairFinal.lean) and [reproduction instructions](pairs/lean).
+
+## Special case with the gap containing zero
 
 Let $A<B\le 0\le C<D$. Let $H$ be Lebesgue measure of density one on $[A,B]\cup[C,D]$. There are random variables $T,V$, each uniform on $[0,1]$, such that
 
@@ -46,6 +50,6 @@ For the five lists a coordinate such as `-4+D` means $D-4/n$. The vertices are l
 
 ## Scope
 
-The [original Lean theorem](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/lean) uses the 120 marked triangles and replaces the spherical part with four segments. A [second Lean proof](lines) substitutes the 21 segments for the triangle terms and retains the four central segments. The [replay log](lines/replay.txt) covers both the continuous projection identities and the original fractional limit theorem. The spline rank argument and the general sufficiency proof in the [two-interval criterion](pairs) use separate exact computations. A segment collapses to an atom under a perpendicular projection. Use these measures for the four given directions only. The all-direction integer conjecture remains open in this work.
+The [original Lean theorem](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/4a87d24e66953dde4123df845c6bd87b8045cea1/followup/checkerboard/lean) uses the 120 marked triangles and replaces the spherical part with four segments. A [second Lean proof](lines) substitutes the 21 segments for the triangle terms and retains the four central segments. The [replay log](lines/replay.txt) covers both the continuous projection identities and the original fractional limit theorem. The spline rank argument uses separate exact computations. The [full two-interval criterion](pairs/lean) now has a Lean proof in addition to the two arithmetic checks. A segment collapses to an atom under a perpendicular projection. Use these measures for the four given directions only. The all-direction integer conjecture remains open in this work.
 
 The PDF combines [TwoBands.tex](TwoBands.tex) and [Profiles.tex](Profiles.tex). To regenerate its figure, run [diagram.py](diagram.py) with ReportLab installed, then compile the two TeX files and concatenate their PDFs in that order.
