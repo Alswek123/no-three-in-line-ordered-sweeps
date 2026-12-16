@@ -1,0 +1,85 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking Cubics
+Checking Field
+Checking Reduction
+Checking Powers
+Checking Aggregation
+Checking Data
+Checking Finite
+'Board.countOK' does not depend on any axioms
+'Board.scaleOK' does not depend on any axioms
+'Board.totalOK' does not depend on any axioms
+'Board.supportOK' does not depend on any axioms
+'Board.axisXOK' does not depend on any axioms
+'Board.axisYOK' does not depend on any axioms
+'Board.diagOK' does not depend on any axioms
+Checking Primal
+Checking Moments
+'Board.rootExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Board.allMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Slices
+Checking Simplex
+Checking Uniqueness
+Checking Mixture
+'Board.continuous_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RankNorm
+Checking RankSpecialize
+Checking RankCalc
+Checking RankInverse
+Checking RankAttach
+Checking RankMatrix
+Checking RankLift
+Checking RankWeights
+Checking RankProduct01
+Checking RankProduct02
+Checking RankProduct03
+Checking RankProduct04
+Checking RankProduct05
+Checking RankProduct06
+Checking RankProduct07
+Checking RankProduct08
+Checking RankProduct
+'Board.Rank.verified' depends on axioms: [propext]
+Checking RankFinal
+'Board.Rank.full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Board.Rank.unique_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Board.Rank.indispensable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying against a fresh library environment
+Replayed Cubics (121 declarations)
+Replayed Field (43 declarations)
+Replayed Reduction (39 declarations)
+Replayed Powers (36 declarations)
+Replayed Aggregation (36 declarations)
+Replayed Data (122 declarations)
+Replayed Finite (14 declarations)
+Replayed Primal (23 declarations)
+Replayed Moments (35 declarations)
+Replayed Slices (15 declarations)
+Replayed Simplex (6 declarations)
+Replayed Uniqueness (20 declarations)
+Replayed Mixture (25 declarations)
+Replayed RankNorm (16 declarations)
+Replayed RankSpecialize (18 declarations)
+Replayed RankCalc (52 declarations)
+Replayed RankInverse (3 declarations)
+Replayed RankAttach (6 declarations)
+Replayed RankMatrix (29 declarations)
+Replayed RankLift (17 declarations)
+Replayed RankWeights (11 declarations)
+Replayed RankProduct01 (10 declarations)
+Replayed RankProduct02 (10 declarations)
+Replayed RankProduct03 (10 declarations)
+Replayed RankProduct04 (10 declarations)
+Replayed RankProduct05 (10 declarations)
+Replayed RankProduct06 (10 declarations)
+Replayed RankProduct07 (10 declarations)
+Replayed RankProduct08 (10 declarations)
+Replayed RankProduct (12 declarations)
+Replayed RankFinal (3 declarations)
+Local modules 31, kernel declarations 782, unsafe/partial compiler auxiliaries skipped 16593
+Checked Board.continuous_projections, axioms #[propext, Quot.sound, Classical.choice]
+Checked Board.Rank.verified, axioms #[propext]
+Checked Board.Rank.full_rank, axioms #[propext, Quot.sound, Classical.choice]
+Checked Board.Rank.unique_weights, axioms #[propext, Quot.sound, Classical.choice]
+Checked Board.Rank.indispensable, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the marked profiles
