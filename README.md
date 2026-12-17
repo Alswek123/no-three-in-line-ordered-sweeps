@@ -2,6 +2,12 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Unique directions and gap ratios for collinear triples
+
+[Statement and replay](followup/separation/) · [15-page note](followup/separation/Separation.pdf) · [中文说明](followup/separation/zh.md) · [Finite Lean theorem](followup/separation/lean/FareyGrid.lean)
+
+In the ordinary square $(2-o(1))n$ points suffice to attain the sharp leading constant with at most one collinear triple per direction. A separate construction achieves the same size with at most one per gap ratio. On either checkerboard colour $(\alpha-o(1))n$ points suffice if every triple must have at least one unique label. All constructions keep the four basic directions free of triples and forbid four on any line. These variants still permit triples. The finite separation theorem has a Lean proof. The sampling and angular computation are outside Lean.
+
 ## Exactly 20 points on the discrete torus of side 27
 
 [Proof and Lean files](followup/torus/twentyseven/) · [15-page PDF](followup/torus/twentyseven/TwentySeven.pdf) · [中文导读](followup/torus/twentyseven/zh.md) · [Kernel replay](followup/torus/twentyseven/lean/audit.txt)

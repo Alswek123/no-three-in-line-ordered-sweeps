@@ -1,0 +1,5 @@
+part 8 of 22
+mass 96800000/48400000
+D 8 N 1024 count 1088
+accepted 1088 max 5543682763023603 digest 12269496908379850035 remaining 0
+PASS triangles 1088 leaves 1088

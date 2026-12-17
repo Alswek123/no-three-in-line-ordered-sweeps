@@ -1,0 +1,31 @@
+"""Compute or reproduce every angular inequality for r22.dat."""
+import os,sys,subprocess,time,hashlib
+from pathlib import Path
+base=Path(__file__).resolve().parent
+table=base/'r22.dat'
+digest='27029e5502e7fd05e9b50704941a3d97fbc21bfb0ce612883a0a186060e202e9'
+parts=22
+d0=8
+n0=1024
+
+def run(exe,threads,folder,start=21,stop=0):
+ if hashlib.sha256(table.read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=digest: raise ValueError('wrong table')
+ folder=Path(folder)
+ folder.mkdir(exist_ok=True,parents=True)
+ t0=time.perf_counter()
+ for j in range(start,stop-1,-1):
+  begin=time.perf_counter()
+  cmd=[str(Path(exe).resolve()),str(table),str(threads),str(d0),str(n0),'8192',str(parts),str(j)]
+  print(time.strftime('%Y-%m-%d %H:%M:%S'),"begin",j,flush=True)
+  opts={'creationflags':subprocess.BELOW_NORMAL_PRIORITY_CLASS} if sys.platform=='win32' else {}
+  with subprocess.Popen(cmd,text=True,stdout=subprocess.PIPE,**opts) as p:
+   results=[]
+   for line in p.stdout:
+    print(line.strip(),flush=True)
+    results.append(line.strip().split(" elapsed ")[0])
+   rc=p.wait()
+   if rc!=0 or not results or not results[-1].startswith("PASS triangles"):
+    raise RuntimeError((j,rc))
+  (folder/f'sector{j:02d}.txt').write_bytes(('\n'.join(results)+'\n').encode('ascii'))
+  print(time.strftime('%Y-%m-%d %H:%M:%S'),"complete",j,round(time.perf_counter()-begin,2),"total",round(time.perf_counter()-t0,2),flush=True)
+if __name__=='__main__':run(sys.argv[1],int(sys.argv[2]),sys.argv[3],*map(int,sys.argv[4:]))

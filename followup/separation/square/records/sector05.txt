@@ -1,0 +1,5 @@
+part 5 of 22
+mass 96800000/48400000
+D 8 N 1024 count 704
+accepted 704 max 2608771454150218 digest 15388038148727895698 remaining 0
+PASS triangles 704 leaves 704

@@ -1,0 +1,5 @@
+part 7 of 22
+mass 96800000/48400000
+D 8 N 1024 count 960
+accepted 960 max 4898231393406070 digest 11418881612728450671 remaining 0
+PASS triangles 960 leaves 960

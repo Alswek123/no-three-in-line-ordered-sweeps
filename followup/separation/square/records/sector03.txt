@@ -1,0 +1,5 @@
+part 3 of 22
+mass 96800000/48400000
+D 8 N 1024 count 448
+accepted 448 max 8781737630 digest 8781737630 remaining 0
+PASS triangles 448 leaves 448

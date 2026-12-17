@@ -1,0 +1,94 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking FareyBase
+Checking FareyPairs
+Checking FareyCode
+Checking FareyBlock
+Checking FareyShift
+Checking FareyBins
+Checking FareyCover
+Checking FareyDelete
+Checking FareyCost
+Checking FareyFour
+Checking FareyFinal
+Checking FareyLarge
+Checking FareySmall
+Checking FareyKeep
+Checking FareyRare
+Checking FareyTheorem
+Checking FareyLabels
+Checking FareyGrid
+Checking FareyAngle
+Local modules 19, kernel declarations 255, unsafe/partial compiler auxiliaries skipped 125
+Replayed Separation.apart_swap, axioms #[propext, Quot.sound]
+Replayed Separation.couples_mem, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.count_inj, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.couples_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.split_vec, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Separation.on_ray, axioms #[propext, Quot.sound]
+Replayed Separation.distances, axioms #[propext]
+Replayed Separation.code_of_collinear, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.coded_det, axioms #[Quot.sound, propext]
+Replayed Separation.block_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.block_mem, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.loose_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.tight_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.piece_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.pool_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.pool_mem, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.six_size, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.five_size, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.six_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.five_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.six_cover, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.five_cover, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.avoidance, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.trim_sub, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.trim_cost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.trim_works, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.hit_mean, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.price, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.expected_cost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.extraction, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.same_line, axioms #[propext, Quot.sound]
+Replayed Separation.two_kinds, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.combined, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.price_log, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.logarithmic_extraction, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.realize, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.same_height, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.apart_bound, axioms #[propext, Quot.sound]
+Replayed Separation.Good.product, axioms #[propext]
+Replayed Separation.gap_estimates, axioms #[propext, Quot.sound]
+Replayed Separation.large_unique, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.smallBlock_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.small_size, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.small_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.small_cover, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.wide_delete, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.keep_sub, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.keep_valid, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.wide_cost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.keep_cost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.tall, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Separation.short_forces_tall, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Separation.Far.unique, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.Far.dichotomy, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.Far.directions, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.Far.shapes, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.one_label_unique, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.direction_case, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.shape_case, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.Triple.reduced, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.match_code, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.dir_code, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.raw_cases, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.Rare.label, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.all_directions, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.all_ratios, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.grid_labels, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Separation.volume_le, axioms #[propext]
+Replayed Separation.gap_le, axioms #[propext, Quot.sound]
+Replayed Separation.global_gap, axioms #[propext, Quot.sound]
+Replayed Separation.incident_gap, axioms #[propext, Quot.sound]
+Replayed Separation.incident_labels, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the determinant separation of collinear triples

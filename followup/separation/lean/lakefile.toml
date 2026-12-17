@@ -1,0 +1,13 @@
+name = "fareyangleProof"
+version = "0.1.0"
+defaultTargets = ["FareyAngleProof"]
+moreLeanArgs = ["-s", "32768"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "FareyAngleProof"
+roots = ["FareyBase", "FareyPairs", "FareyCode", "FareyBlock", "FareyShift", "FareyBins", "FareyCover", "FareyDelete", "FareyCost", "FareyFour", "FareyFinal", "FareyLarge", "FareySmall", "FareyKeep", "FareyRare", "FareyTheorem", "FareyLabels", "FareyGrid", "FareyAngle"]

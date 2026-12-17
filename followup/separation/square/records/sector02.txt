@@ -1,0 +1,5 @@
+part 2 of 22
+mass 96800000/48400000
+D 8 N 1024 count 320
+accepted 320 max 0 digest 0 remaining 0
+PASS triangles 320 leaves 320
