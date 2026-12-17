@@ -2,6 +2,12 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Counting legal sets in an arbitrary pool
+
+[Manuscript and computation](followup/count/ranks/) · [22-page proof](followup/count/ranks/Ranks.pdf) · [中文说明](followup/count/ranks/zh.md) · [Finite inequalities in Lean](followup/count/ranks/lean/)
+
+For an arbitrary pool of $O(nr)$ sites with $r\to\infty$ and $r\le n$, the proposed upper bound on the total number of sets with no three in line is $r^{1.075n}$ eventually. Sets of one colour have bound $r^{0.788n}$, improving to $r^{0.697n}$ near size $\alpha n$. Pages 19–20 give a probability bound for independent rows. These are counting estimates and leave the maximum-size conjecture open. The asymptotic arguments remain subject to review.
+
 ## General position in a random permutation
 
 [Statement and checks](followup/count/random/) · [35-page manuscript](followup/count/random/Shuffle.pdf) · [中文说明](followup/count/random/zh.md) · [Lean statements](followup/count/random/lean/ShuffleProblem.lean)

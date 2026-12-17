@@ -1,0 +1,56 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking InfoLoss
+Checking UniformFamily
+Checking TwoDraws
+Checking Average
+Checking Marked
+Checking LineRisk
+Checking Atlas
+Checking Blocked
+Checking RankClip
+Checking RankCubes
+Checking RankCharge
+Checking RankLayers
+Checking RankLine
+Checking RankLift
+Checking RankCycle
+Checking RankInput
+Checking RankLocal
+Checking RankBernstein
+Checking RankFlow
+Checking RankFamily
+Checking RankCombine
+Checking RankSize
+Checking RankMain
+Local modules 23, kernel declarations 360, unsafe/partial compiler auxiliaries skipped 154
+Replayed Reveal.Family.all_entropy, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Family.symmetry, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Atlas.legal.reject, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Atlas.legal.only, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.PairLaw.identity, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.cap_small, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.cap_large, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.tangent, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.deleted, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.shrink, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.cap_drop, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.stack_cube, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.threshold_prefix, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.lift_charge, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.cut_cube, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.line, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.paid_line, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.Menu.use_cube, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.local_charge, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.falling, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.adaptive_loss, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.recent_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.weighted_reveal, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.whole_cell, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.cubic_minor, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.flow, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.begin_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.step_reward, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.finite_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Ranked.controlled_count, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the ranked counting bounds and polynomial certificates

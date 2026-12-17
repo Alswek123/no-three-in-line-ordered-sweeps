@@ -1,0 +1,3 @@
+P lower x 10^12 645523864341 nonconstant norm <= 8 / 10^14
+G upper x 10^12 645527572931 I lower x 10^10 25820657889
+PASS I_* > 2.5820657

@@ -1,0 +1,576 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Counting sets with no three in line},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} NO THREE IN LINE\enspace /\enspace #1}\hfill{\footnotesize\sffamily 17 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\card}[1]{\lvert #1\rvert}
+
+\newcommand{\pg}[1]{\footline{#1}{\thepage\enspace of\enspace 22}\newpage}
+\newcommand{\smallnote}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\step}[1]{\par{\color{Rust}\bfseries #1}\enspace}
+\newcommand{\cl}[1]{\medskip\noindent{\color{Teal}\rule{2pt}{12pt}}\enspace{\sffamily\bfseries\color{Navy}#1}\par}
+\newcommand{\boxx}[1]{\par\medskip\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\hspace{3pt}\parbox{\dimexpr\linewidth-6pt\relax}{\color{Navy}#1}\vspace{3pt}}}\par\medskip}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\II}{\mathcal I}
+\newcommand{\R}{\mathbb R}
+\newcommand{\J}{\mathcal J}
+\newcommand{\N}{\mathcal N}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\half}{\tfrac12}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\newcommand{\ab}[1]{\lvert #1\rvert}
+\newcommand{\su}{\textstyle\sum}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\vn}{\varphi_n}
+\newcommand{\here}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/848f31655cb5e11ec0efd992ef00576840a98710/followup/}
+\newcommand{\earlier}[2]{\href{\here#1}{#2}}
+\newcommand{\sourcefour}{\href{https://rstation.ai/problems/no_three_in_line/papers/4}{rStation paper 4}}
+\newcommand{\sourcethree}{\href{https://rstation.ai/problems/no_three_in_line/papers/3/v3}{rStation paper 3}}
+\newcommand{\sw}{\href{https://arxiv.org/pdf/2612.12629v1\#page=2}{Prellberg's sweep}}
+\newcommand{\ch}{\href{https://arxiv.org/pdf/2605.09215v2\#page=9}{Prellberg's Conjecture 2}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\linespread{1.253}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\Ilo}{I_0}
+\newcommand{\db}{D_t}
+\newcommand{\abq}{A_t}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\ra}{\rightarrow}
+\newcommand{\pmax}{\mathcal P}
+\newcommand{\gggcost}{\mathcal G}
+\begin{document}
+
+\pdfbookmark[1]{Counting sets with no three in line}{title}
+{\footnotesize\sffamily\bfseries\color{Teal} DISCRETE GEOMETRY\enspace /\enspace ENTROPY}
+\hfill{\footnotesize\sffamily 17 December 2026}\par
+\vspace{8mm}
+{\fontsize{27}{32}\selectfont\bfseries\color{Navy}
+Counting sets with\\ no three in line\par}
+{\color{Teal}\rule{\linewidth}{0.95pt}}\par
+{\large\color{Navy}An entropy bound from truncated predictions\par}
+\vspace{4mm}
+How many ways can we select points in a square grid so that each line meets the selection at most twice? The chosen points can form a rare family even if the largest possible number of points is unchanged.
+
+\boxx{For the $n$ by $n$ integer grid our bound for the number of such sets, summed over all sizes, is
+\[
+                            n^{1.075n}
+\]
+for all sufficiently large $n$. Requiring one checkerboard colour reduces the exponent to $0.788n$. For single-colour sets of size close to the four-direction upper bound it drops to $0.697n$.}
+
+The argument applies to an arbitrary pool of $O(nr)$ candidate sites. As long as $r\to\infty$ and $r\le n$, replace the base $n$ in these powers by $r$. The estimates allow $r$ to grow arbitrarily slowly.
+
+\head{Idea.} After a random portion of a set has been exposed, cap the predicted probability of each possible next point at a common level. Varying that level produces a curve. Its area bounds entropy. Its decrease measures choices lost when one more point is revealed.
+
+\head{Scope.} A numerical upper bound on the number of sets leaves open the possibility of a single example. In particular these results neither prove nor refute \ch.
+
+\vfill
+{\small\color{Navy}Research directed by Alswek. OpenAI Codex developed the argument, code, formalization and text. This research draft is offered for independent review. Page 21 specifies the verification scope.\par}
+\pg{Overview}
+\topline{01\enspace / Statements}{Four counting bounds}
+Sites are pairs of integers in $\{0,\ldots,n-1\}^2$. Call a set \emph{legal} if no three distinct points are collinear over the reals. A colour is specified by the parity of the sum of the coordinates. Let
+\[
+ \alpha=1.5768233968738\ldots
+\]
+be the middle root of $401z^3-1744z^2+2240z-768$. By the \earlier{checkerboard/octagon/Octagon.pdf}{four-direction bound}, a legal set of one colour has size at most $\alpha n+1.7/n$.
+
+\head{Theorem 1.} Fix $C>0$, $1<r\le n$, $r\to\infty$, and any pool of at most $Cnr$ sites. The pool may be chosen adversarially. The following are upper bounds for the numbers of legal subsets, valid for all sufficiently large $n$.
+\[
+\renewcommand{\arraystretch}{1.42}
+\begin{array}{lr}
+\text{All subsets that are legal}&r^{1.075n}\\
+\text{Legal subsets of size at most }n&r^{0.794n}\\
+\text{Legal subsets of one colour}&r^{0.788n}\\
+\text{Legal subsets of one colour and size }\ge(\alpha-\eps_n)n
+      &r^{0.697n}
+\end{array}
+\]
+Here $\eps_n\ge0$ is any sequence tending to zero. Either colour may be used. The second row includes all legal permutation plots in the pool. Taking $r=n$ gives the full board bounds.
+
+\head{Theorem 2.} Suppose each row produces at most $D$ random points, with arbitrary dependence within each row. Rows are independent. Every site has probability at most $C/r$ of appearing. For fixed $C,D$ and $r\to\infty$ as in Theorem 1, the probability that their union \emph{contains} a legal set of one colour of size at least $(\alpha-\eps_n)n$ is eventually at most
+\[
+                                  r^{-0.091n}.
+\]
+There is no assumption of a small deterministic pool in this statement. A resampling argument on page 19 supplies one.
+
+\smallnote{The conclusions are uniform along sequences satisfying these hypotheses. The proof gives no useful numerical threshold on $n$. All logarithms are natural.}
+\pg{Counting and random rows}
+\topline{01\enspace / Statements}{The general entropy estimate}
+Consider a nonempty family $\A$ of legal $m$-subsets from the pool, with $m/n\to c>0$. Set $d=1$ on the ordinary board and $d=2$ if a particular colour is prescribed. Use a lower bound $\Ilo$ from a projection test on the allowed region, as specified on pages 9--10. In particular $\Ilo=2.582$ works everywhere. Write
+\[
+               K\le \frac{dc^2\Ilo}{\pi^2},\qquad K>0 .
+\]
+
+\head{Rank weights.} Take $0=q_0<q_1<\cdots<q_N=1$. For $q_{i-1}<q\le q_i$ let $W(t,q)=w_i(t)$, $0\le t\le1$. We require $w_1\ge\cdots\ge w_N\ge0$, all continuous and piecewise affine on a finite time partition, with $w_i(1)=0$. Put
+\[
+ D_t(q)=\int_0^q W(t,u)\,\dd u,\qquad
+ A_t(q)=\int_0^q W(t,u)^{1/3}\,\dd u .
+\]
+
+\boxx{\textbf{Theorem 3.} If for all $q\in[0,1]$ and all interior times of the partition
+\[
+      q+\partial_t D_t(q)\ \le\ 6Kt A_t(q)^3 ,                       \tag{1}
+\]
+then $\displaystyle\limsup\frac{\log\card{\A}}{m\log r}\le D_0(1)$.}
+
+Here $t$ is the fraction exposed. The rank $q$ indexes the mass remaining after clipping the next-point prediction. A whole range of probability cutoffs is used at each time. The slope integral and the ranks serve different roles.
+
+\head{Route through the proof.} Pages 4--8 convert losses of conditional entropy into tests on single lines. Pages 9--11 sum these over directions and time. Pages 12--18 construct the weights and geometric certificates. The near-extremal row of Theorem 1 uses the more restrictive support on page 16. The proof permits a uniform $o(n)$ exceptions to that support in each member.
+\pg{The control inequality}
+\topline{02\enspace / Clipping}{One curve for each prefix length}
+Draw a member uniformly from $\A$ and reveal its points in a uniform random order. For $0\le j<m$ let $p_j$ be the conditional law of the next site given the first $j$ sites. It depends only on their set. Put $L=\log r$ and
+\[
+    c_z=\frac{r^{-z}}{n},\qquad
+    B_j(z)=\E\sum_x \min\{p_j(x),c_z\},\qquad z\ge0 .              \tag{2}
+\]
+The expectation averages over prefixes. Each $B_j$ is continuous, decreasing in the weak sense and at most one. It tends to zero at infinity. By exchangeability the expected next marginal after one further revelation equals the current marginal. Concavity of $p\mapsto\min(p,c_z)$ gives $B_{j+1}(z)\le B_j(z)$ for $j+1<m$.
+
+\begin{center}\includegraphics[width=.94\linewidth]{Clipped.pdf}\end{center}
+\smallnote{All 104 legal six-sets on the even colour of a five by five grid, with $r=5$. The curves are averages over all reachable prefixes. The example uses no sampling.}
+
+\head{The entropy bill.} Write $\En(p)=-\sum p\log p$. For $p\le1/n$ the area of $\min(p,c_z)$ is $p(1-\log(np))/L$, interpreted by continuity at zero. Larger atoms still give at least $-p\log(np)/L$. Since $\sum_j\E\En(p_j)=\log\card{\A}+\log(m!)$, Stirling's formula gives
+\[
+ \frac{\log\card{\A}}{mL}\le
+       \frac1m\sum_{j=0}^{m-1}\int_0^1 B_j(z)\,\dd z+o(1).          \tag{3}
+\]
+Indeed $m/n\to c>0$, and the tail beyond one is at most $C/L$ per curve by the bound $Cnr$ on the number of sites.
+\pg{The retained mass}
+\topline{02\enspace / Clipping}{What is lost when a point disappears?}
+For $a>0$ let
+\[
+ F_a(p)=
+ \begin{cases}
+ 0 & p=0,\\
+ p(1+\log(a/p)) & 0<p\le a,\\
+ a & p\ge a .
+ \end{cases}
+\]
+For $p>0$ its derivative is $\max\{0,\log(a/p)\}$, so the function is concave. Its tangent at $p$ has intercept $\min(p,a)$. Also
+\[
+                \int_y^\infty\min(p,c_z)\,\dd z=F_{c_y}(p)/L.
+\]
+For each rank $q_i$ choose $y_i\ge0$ with $B_j(y_i)=\min(q_i,B_j(0))$, taking zero if $q_i\ge B_j(0)$. This choice depends on $j$ and the entire distribution of prefixes. Write $a_i=c_{y_i}$, which may be taken nondecreasing in $i$.
+
+\head{A useful variational identity.}
+\[
+ \int_0^\infty \min(q_i,B_j(z))\,\dd z
+      =q_i y_i+\frac1L\E\sum_x F_{a_i}(p_j(x)).                    \tag{4}
+\]
+Indeed split the integral at $y_i$. The right side, with any other split and its associated cutoff, gives an upper bound. In particular the same split can be retained to bound the next curve.
+
+\head{Consequence.} Given the prefix, write $p=p_j$ and let $p_y$ be the next law after revealing $y$. At a site $x$, the Jensen gap for $F_{a_i}$ is the average of the differences between the tangent at $p(x)$ and the actual value at $p_y(x)$. Each difference is nonnegative. When $p_y(x)=0$ the difference is exactly $\min(p(x),a_i)$. If $p(x)=0$, all children of positive probability also assign zero to $x$.
+
+For instance, when $p=3a$ the function is locally constant and the whole intercept $a$ is spent if the child probability vanishes. If $p=a/4$ the cost of that deletion is instead $a/4$. Using the same scale for these two changes would lose the dependence on the cutoff.
+
+\boxx{One may therefore charge a lost atom at every cutoff, with no double counting between cutoffs once their nonnegative coefficients are fixed.}
+\pg{A clipped entropy}
+\topline{02\enspace / Clipping}{A pair blocked by a past point}
+Fix a time $t$. In this part suppress $t$ on the weights and write $w_{N+1}=0$, $v_i=w_i^{1/3}$ and $\Delta w_i=w_i-w_{i+1}$, similarly for $v$. Define
+\[
+        T_j(t)=\int_0^\infty D_t(B_j(z))\,\dd z,\qquad
+        \omega(p)=\sum_i\Delta w_i\min(p,a_i).
+\]
+Here $\omega(p)$ denotes a charge function, with $d$ reserved for the board factor. We have $D_t(q)=\sum_i\Delta w_i\min(q,q_i)$. Thus (4) and its next-step inequality give
+\[
+ T_j(t)-T_{j+1}(t)\ge
+ \frac1L\E\sum_{y:p_j(y)>0}p_j(y)
+     \sum_{x:p_y(x)=0}\omega(p_j(x)).                                  \tag{5}
+\]
+
+To see this directly, take the difference in (4) between consecutive prefixes, using the old split for both. The terms $q_i y_i$ cancel. Conditional on the present prefix, summing the child tangent estimates over sites and weighting by $p_j(y)$ gives (5) after multiplication by $\Delta w_i$ and summation.
+
+\head{A unique witness.} Consider two distinct candidates $x,y$ with positive next probabilities. If their line contains a past point, revealing $y$ makes $x$ impossible. There cannot be two such past points, since then $x$ itself would be impossible. A pair also determines only one line. Hence any collection of directions can be used in (5), summing the charges over all past witnesses.
+
+\head{Moving one step back.} Take $1\le j\le m-2$. By symmetry among the $j$ past points the expected sum over witnesses is $j$ times the contribution of the last one. Now condition on the first $j-1$ sites. Put $p=p_{j-1}$, let $u$ be the last witness, and write $p_u$ for the next law after $u$. For a tested line, the expression before taking expectation and multiplying by $j/L$ becomes
+\[
+          \sum_{u,y,x\ {\rm distinct\ on\ the\ line}}
+                     p(u)\,p_u(y)\,\omega(p_u(x)).                     \tag{6}
+\]
+A child of weight zero contributes zero. The cutoffs $a_i$ continue to be those of $B_j$, which is essential here.
+\pg{Charging the last witness}
+\topline{03\enspace / Local estimate}{Three roles on the same line}
+Use $\eta=1/L$ for large $n$. A pair of distinct sites is good if the joint prediction after $j-1$ revelations satisfies
+\[
+             p(u)p_u(y)\ge(1-\eta)p(u)p(y).
+\]
+This is symmetric. Write $I_i=\E\En(p_i)-\E\En(p_{i+1})$. By the entropy chain rule, $I_{j-1}$ is the expected divergence of the joint prediction from $p\otimes p$. The expected product mass of bad distinct pairs is at most $4 I_{j-1}/\eta^2$, by $s\log s-s+1\ge\eta^2/4$ for $0\le s<1-\eta$. Also $\sum I_i\le2\log n$. We will sharpen this last estimate on page 11 for slow $r$.
+
+In detail, if $P$ is the joint prediction and $\sigma=P/(p\otimes p)$ on the product support, the conditional divergence equals the integral of $\sigma\log\sigma-\sigma+1$ against the product. The function decreases up to one. At $1-\eta$ its value is at least $\eta^2/2$ by integrating the second derivative $1/\sigma$. A pair containing a site of zero probability contributes no mass.
+
+\head{A further cutoff.} Give a line a cap $h\le1/n$. Define
+\[
+ \ell_x=\min(p(x),h),\quad b_x=\sum_i\Delta v_i\min(\ell_x,a_i),
+ \quad d_x=\omega(\ell_x).
+\]
+Then $0\le b_x\le v_1\ell_x$ and $b_x^3\le \ell_x^2 d_x$. Indeed the successive increments of $\min(\ell_x,a_i)$ starting at zero sum to $\ell_x$, since $a_N=1/n$. Multiply these increments by $v_i$ or $v_i^3$ and sum by parts. Jensen's inequality gives the claim.
+
+\head{Symmetrization.} Keep triples in (6) whose three pairs are good. The summand is at least $(1-\eta)^2\ell_u\ell_y d_x$ since $\min(sp,a)\ge s\min(p,a)$ for $0\le s\le1$. Averaging over cyclic rotations and applying the arithmetic--geometric mean inequality gives a lower bound of
+\[
+                      (1-\eta)^2 b_u b_y b_x .
+\]
+For example $\ell_u\ell_y d_x$ comes from $p(u)p_u(y)\omega(p_u(x))$, with factors $1-\eta$ on the second prediction and on the charge. The other two assignments use the other pair comparisons. Multiplying the three lower products contains exactly $\prod_{s\in\{x,y,u\}}\ell_s^2 d_s$. The conclusion concerns the sum over all three rotations. It need not hold with the same assignment of the charged site.
+
+\smallnote{The cube root in the definition of $A_t$ on page 3 comes from this step.}
+\pg{Symmetry and the cube root}
+\topline{03\enspace / Local estimate}{A cubic inequality with errors}
+Let $M_\ell=\sum_{x\in\ell} b_x$ for a tested line $\ell$. Write $E_\ell$ for the sum of $b_x b_y$ over ordered pairs on the line that either repeat a site or are bad. The sum of the good triple products is nonnegative and at least $M_\ell^3-3M_\ell E_\ell$, by the union bound over positions of an excluded pair.
+
+\head{Linearizing.} For every test value $u_\ell\ge0$, (6) is at least
+\[
+  (1-\eta)^2\left(3u_\ell^2 M_\ell-2u_\ell^3-6u_\ell E_\ell\right). \tag{7}
+\]
+If $M_\ell\le2u_\ell$ this follows from the tangent bound for a cube. Otherwise multiply the estimate $M_\ell^3-3M_\ell E_\ell$ by $u_\ell/M_\ell\le1$ and use $(M_\ell-u_\ell)(M_\ell-2u_\ell)\ge0$. The linear term is useful because we may now average over prefixes.
+
+\head{Keeping the right total mass.} Use $h=c_\rho$ for the whole group of directions under consideration. The average of the new site masses satisfies
+\[
+\begin{aligned}
+ \E\sum_x b_x
+ &=\sum_i\Delta v_i B_{j-1}(\max(\rho,y_i))\\
+ &\ge\sum_i\Delta v_i B_j(\max(\rho,y_i))\\
+ &=\sum_i\Delta v_i\min(B_j(\rho),q_i)
+   = A_t(B_j(\rho)).
+\end{aligned}\tag{8}
+\]
+The third line uses $B_j(y_i)=\min(q_i,B_j(0))$ and $\rho\ge0$. Using $B_{j-1}$ on the first line also accounts for the position of the witness in the order.
+
+Each choice of $h$ applies to the same left side of (5) through its own disjoint set of lines. Using the same pair twice would invalidate the estimate. The uniqueness on page 6 is the reason one can add the inequalities, including when the cutoffs differ.
+
+\boxx{We can choose a different cutoff for each group of directions. This lets us use a dense prediction on short lines as well as a sparse prediction on long lines.}
+\pg{The linear test}
+\topline{04\enspace / Directions}{The primitive normals}
+Use centred coordinates $X=(i+1/2)/n-1/2,\ Y=(j+1/2)/n-1/2$ on $J^2$, where $J=[-1/2,1/2]$. Take four charts with primitive normals
+\[
+          N=(b,\pm a),\quad(\pm a,b),\qquad 0<a<b,\quad(a,b)=1 .
+\]
+In each chart choose the same normalization $D=b$ or $D=a+b$. The offset $w=N\cdot(X,Y)/D$ lies on a translate of the mesh $\sigma=e/(nD)$. Here $e=2$ for one colour when $a,b$ are both odd and $e=1$ otherwise. Indeed $(1,1),(1,-1)$ span the difference lattice of a colour.
+
+Write $s=a/b$ for $D=b$ and $s=a/(a+b)$ otherwise. Integrate over $S=[0,1]$ or $[0,1/2]$ respectively. For any function $f$ of bounded variation,
+\[
+ \sum_{0<a<b\le R,\ (a,b)=1}\frac{e^2}{D^2}f(s)
+       =\frac{6d}{\pi^2}\log R\int_S f(s)\,\dd s+O_f(1).         \tag{9}
+\]
+For $D=b$, summing without the gcd constraint gives the harmonic sum times the integral with bounded error. Restricting both entries to odd integers gives one quarter of its coefficient. M\"obius inversion multiplies the unrestricted coefficient by $6/\pi^2$, and the odd coefficient by $8/\pi^2$ since only odd common divisors occur. Errors are bounded by a constant times $\sum_{k\ge1}(1+\log k)/k^2$. For one colour add three times the both-odd sum. The second normalization follows by replacing $f(t)$ by $f(t/(1+t))/(1+t)^2$.
+
+For instance on one colour a normal $(3,1)$ sees only one parity of offsets, while $(2,1)$ sees both. A squared spacing is needed in (9). Relative to an ordinary board the coefficient therefore changes from $6/\pi^2$ to $(6+3\cdot2)/\pi^2$.
+
+\head{Projection tests.} In chart $i$ take bounded nonnegative $g_i(s,w)$ on $S\times J_D$, with $J_D=[-1,1]$ or $J$ respectively. We use only tests with uniformly bounded variation of $g_i^3$ in the offset and of the angular functions in the next display. Piecewise linear or polynomial tables below have these properties, including those obtained by taking positive parts and square roots.
+\pg{Spacing and parity}
+\topline{04\enspace / Directions}{Testing a band of heights}
+Let $w_i(s,P)$ here denote the offset of the point $P$ in chart $i$. Set
+\[
+ \pmax(P)=\sum_i\int_S g_i(s,w_i(s,P))^2\,\dd s,\qquad
+ \gggcost=\sum_i\int_S\int_{J_D}g_i(s,w)^3\,\dd w\,\dd s.
+\]
+Suppose $\pmax\ge P_0>0$ throughout the allowed region and $\gggcost\le G_0$ with $G_0>0$. Use $\Ilo=P_0^3/G_0^2$ or any smaller positive value.
+
+Split $[0,1]$ into a fixed number of equal intervals of length $\Delta$. For upper endpoint $z$, use $r^{z-\Delta}<b\le r^z$ and $b\ge L^6$. Fix $\delta>0$, take $h=c_{z+\delta}$ and set $u_\ell=\lambda\sigma g_i(s,w_\ell)$, where $\lambda$ is nonnegative and bounded. Write $B=A_t(B_j(z+\delta))$.
+
+\head{Main terms.} Formula (9), applied at each site, and (8) give
+\[
+ \E\sum_\ell u_\ell^2 M_\ell\ge
+       \frac{6dL\Delta}{\pi^2n^2}\lambda^2 P_0 B-o(L/n^2).
+\]
+Exceptions contribute $o(1)$ mass since $b_x\le v_1p(x)$ and the unconditional next site is uniform in a random member. Including all offsets on the mesh gives
+\[
+              \sum_\ell u_\ell^3\le\frac{6dL\Delta}{\pi^2n^2}
+                             \lambda^3G_0+o(L/n^2).
+\]
+Indeed for one direction the sum is at most $\lambda^3\sigma^2\int_{J_D} g_i(s,w)^3\,\dd w+O(\sigma^3)$ by the bounded variation estimate for Riemann sums. The last error sums to $O(n^{-3})$ using at most $4b$ normals at height $b$. Omitting $b<L^6$ costs $O(\log L/n^2)$. With $\lambda=P_0 B/G_0$ the combined bracket $3\lambda^2P_0B-2\lambda^3G_0$ equals $\Ilo B^3$ for the maximal stated $\Ilo$.
+
+\head{The error in (7).} Repetitions contribute $O(r^{-\delta}L/n^2)$. In each direction, $b_x=O(r^{-\delta}\sigma)$ and $\sum_x b_x=O(1)$, so that
+\[
+ \sum_{\ell\ \mathrm{in\ one\ direction}}
+             u_\ell\sum_{x\in\ell} b_x^2=O(r^{-\delta}\sigma^2).
+\]
+Now sum (9). For distinct bad pairs use $u_\ell=O(1/(nL^6))$ and $b_x\le v_1 p(x)$. Each pair has at most one line. By page 7 their expected contribution to $\sum_\ell u_\ell E_\ell$ is $O(I_{j-1}/(nL^6\eta^2))$.
+\pg{Uniform geometric bound}
+\topline{04\enspace / Directions}{Closing the entropy estimate}
+Put $t_j=j/m$. With weights at $t_{j+1}$, summing (7) over bands, multiplying by $j/L$ and using page 10 gives
+\[
+ T_j(t_{j+1})-T_{j+1}(t_{j+1})
+ \ \ge\ \frac{6Kt_j}{m}\int_0^1 A_{t_{j+1}}(B_j(z))^3\,\dd z-e_j. \tag{10}
+\]
+In the final transition take $B_m=0$. We can choose nonnegative errors satisfying
+\[
+             \limsup_{n\to\infty}\sum_{j=0}^{m-1} e_j=O(\delta+\Delta).
+\]
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item The right sum for a bounded decreasing integrand shifted by $\delta$ loses $O(\Delta+\delta)$. We used $j d\Ilo/(\pi^2 n^2)=(t_j/m)(dc^2\Ilo/\pi^2+o(1))$.
+\item Take the trivial nonnegative drop when $j=0$ or $m-j\le m/L+2$. Each missing right side costs $O(1/m)$. For the other steps the $I_{j-1}$ sum is $O(L+\log L)$, since $\En(p_i)\ge\log(m-i)$ from the bound $p_i(x)\le1/(m-i)$, and $\En(p_0)\le\log(Cnr)$. The total bad-pair error is therefore $O((L+\log L)/(L^7\eta^2))=o(1)$.
+\item For fixed $\delta$ and $\Delta$ all geometric $o(L/n^2)$ errors are uniform in $j$. After multiplication by $j/L$ their sum is $o(1)$. The factor $(1-\eta)^2$ in (7) costs $O(\eta)$ in total since the main terms are bounded by a constant times $1/m$ per step.
+\end{itemize}
+Integrate (1) over $t_j\le t\le t_{j+1}$ with $q=B_j(z)$ and over $0\le z\le1$. Uniform continuity permits the right side of (10) up to $e_j+o(1/m)$. The time difference of the two $D$ integrals can be extended to all $z\ge0$ with error $O(1/(mL))$ by the uniform time Lipschitz bound on $W$. This gives
+\[
+ \frac1m\int_0^1 B_j(z)\,\dd z + T_j(t_{j+1})-T_j(t_j)
+       \le T_j(t_{j+1})-T_{j+1}(t_{j+1})+e_j+o(1/m).
+\]
+Cancel the intermediate value to obtain
+\[
+ \frac1m\int_0^1 B_j(z)\,\dd z\le T_j(t_j)-T_{j+1}(t_{j+1})+e_j+o(1/m).
+\]
+Sum, use $T_0(0)\le D_0(1)+O(1/L)$ and (3), then send $\delta,\Delta$ to zero. This proves Theorem 3.
+\pg{The time telescope}
+\topline{05\enspace / Rank weights}{An analytic power saving}
+A simple choice already improves the leading exponent for any fixed $c>0$. For $q$ on a partition with right endpoints $q_i$, set
+\[
+      w_i(t)=\int_t^1\exp\bigl(-9Kq_{i-1}^2(v^2-t^2)\bigr)\,\dd v .
+\]
+These values are nonnegative and nonincreasing in $i$. Their derivatives satisfy
+\[
+                    1+w_i'(t)=18Ktq_{i-1}^2 w_i(t).
+\]
+On the interior of the $i$th rank interval we have
+$A_t(q)\ge q w_i(t)^{1/3}$ and hence
+\[
+  \partial_q \bigl(6Kt A_t(q)^3\bigr)
+             =18Kt A_t(q)^2 w_i(t)^{1/3}
+             \ge 1+w_i'(t).
+\]
+Integration gives (1). The proof on page 11 works unchanged with continuously differentiable time functions. Taking finer rank partitions gives
+\[
+ \limsup\frac{\log\card{\A}}{m\log r}
+       \ \le\ \int_0^1\int_0^1 \exp(-9Kq^2t^2)\,\dd t\,\dd q<1.
+\]
+One can take $g_i=1$ with $D=a+b$ on page 9, giving $\Ilo=2$. Thus the strict saving uses no numerical input.
+
+\head{Covering a range of sizes.} Suppose (1) holds at $K_0$ for $c_0$. For $c=\rho c_0$, $0<\rho\le1$, use $W(t,\rho q)$ and $K=\rho^2K_0$. Both cumulative integrals become their old values at $\rho q$ divided by $\rho$. This gives (1) and
+\[
+                  cD_0^{\rm new}(1)=c_0D_0(\rho)\le c_0D_0(1).
+\]
+If $m=o(n)$, the bound $\binom{Cnr}{m}\le(\ee Cnr/m)^m$ with the pool size rounded down gives $\log\card{\A}=o(n\log r)$. Thus one may maximize over sizes by taking subsequences. Summing over the at most $2n+1$ sizes and the two possible colours costs only $o(n\log r)$.
+\pg{A proof without tables}
+\topline{05\enspace / Rank weights}{An explicit calculation}
+For sharper savings we use $N=192$ equal rank intervals, $T=3000$ equal time intervals and $W(1,\cdot)=0$. The weights are constructed backwards. To understand the design, differentiate a putative equality in (1) with respect to rank. This suggests
+\[
+             \partial_t W = 18Kt\,W^{1/3} A_t(q)^2-1 .
+\]
+This differential equation motivates the update. The proof tests the resulting piecewise functions directly.
+
+\begin{center}\includegraphics[width=.94\linewidth]{RanksPlot.pdf}\end{center}
+\smallnote{Heights of $W(t,q)$ for $K=1.86$. Adjacent values are joined for visibility. The proof uses constant weights on each rank interval.}
+
+\head{Results of the check.} All strict comparisons below are made with rational numbers. The last column bounds $c_0D_0(1)$.
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{lrrrr}
+ &d&c_0&K_0&\text{upper bound}\\
+\text{Ordinary}&1&2&1.046445&1.074919\\
+\text{Through size }n&1&1&0.261611&0.793081\\
+\text{One colour}&2&1.5768234&1.300925&0.787836\\
+\text{Contact region}&2&\alpha&1.86&0.696520
+\end{array}
+\]
+For the last row we may multiply by $1.5768234$ for the upper bound. The first three use $\Ilo=2.582$, with $\pi<355/113$. The contact row uses (11) on page 17. Page 12 and the strict margins now give Theorem 1, subject to the two geometric checks.
+\pg{Table of coefficients}
+\topline{05\enspace / Rank weights}{Checking between all grid points}
+Fix one time interval $[t_0,t_1]$. The weights at the endpoints are nonnegative, nonincreasing in rank, and linearly interpolated in time. Choose rational $a_i$ with $0\le a_i^3\le\min(w_i(t_0),w_i(t_1))$ and put
+\[
+ S_i=\sum_{j\le i} a_j,\quad H_i=1+T(w_i(t_1)-w_i(t_0)),
+ \qquad H_{<i}=\sum_{j<i}H_j.
+\]
+For $q=(i-1+x)/N$, $0\le x\le1$, the two sides of (1), multiplied by $N$, are bounded as follows. The left is $H_{<i}+x H_i$. The right is at least $6Kt_0(S_{i-1}+xa_i)^3/N^2$.
+
+\head{First check.} The code in \tx{rankeuler.py} verifies $a_i^3\le2$ and
+\[
+   H_i\le \frac{6Kt}{N^2}\big(S_i^3-S_{i-1}^3-6\big)
+\]
+at the stricter time endpoint. This implies the desired cumulative inequality since
+\[
+ \begin{split}
+ (1-x)S_{i-1}^3+x S_i^3-(S_{i-1}+x a_i)^3
+ &\le 3S_i a_i^2 x(1-x)\\
+ &\le 6i x(1-x)\le 6(i-1+x).
+ \end{split}
+\]
+Use the actual $t$ on both sides during this summation.
+
+\head{Second check.} The observer in \tx{check.py} takes just the endpoint weights, finds new lower roots by integer Newton iteration, and tests the four Bernstein coefficients. With $s=S_{i-1}$, $u=S_i$ and $k=0,1,2,3$, these comparisons are
+\[
+       H_{<i}+\frac{k}3 H_i\le\frac{6Kt_0}{N^2}\,s^{3-k}u^k .
+\]
+Multiplication by $\binom3k(1-x)^{3-k}x^k$ and summation proves (1) everywhere. A floating initial estimate in the first integer root finder is followed by exact inequalities. All weight nodes are multiples of $10^{-18}$.
+\pg{Two verifications of the same rank table}
+\topline{06\enspace / Geometry}{A test on the whole grid}
+We recall the \earlier{count/uncapped.md}{uncapped projection certificate}. Use $D=a+b$ and $S=[0,1/2]$. Write $p_s$ for the even polynomial on the corresponding angular bin of \tx{geometry/dualcube.dat}. With $w$ the offset in $J$ use the same test in all four charts,
+\[
+                         g_i(s,w)=\sqrt{\max(0,p_s(2w))}.
+\]
+Define
+\[
+ P(X,Y)=\frac14\int_0^{1/2}\sum_i p_s(2 w_i(s,(X,Y)))\,\dd s,
+ \qquad
+ G=\int_0^{1/2}\int_0^1 \pos{p_s(z)}^{3/2}\,\dd z\,\dd s .
+\]
+In the notation of page 10, $\pmax\ge4P$ and $\gggcost=4G$. The factor four in $\gggcost$ uses both evenness and the substitution $z=2w$. The ratio supplied by this table is $4(\inf P)^3/G^2$.
+
+\head{Reproduction.} Each row gives coefficients of $T_0,T_2,\ldots,T_{120}$ in the Chebyshev basis, scaled by $10^{18}$. The 144 bins have endpoints $i^2/(2\cdot144^2)$. The checker integrates the coefficients in the ordinary power basis. On the normalized square each nonconstant monomial has absolute value at most one, so subtracting the sum of absolute nonconstant coefficients gives a lower bound at every point.
+
+For $G$ the code converts each polynomial to Bernstein form and subdivides the interval in nine binary steps. The Bernstein basis functions on each span are nonnegative, sum to one and have equal integrals. Apply convexity of $u\mapsto\pos{u}^{3/2}$ to the control values and round square roots upwards by integer arithmetic.
+
+\boxx{Running \tx{python -B -S geometry/dualcube.py} gives $P\ge0.645523864341$ and $G\le0.645527572931$. The checker also compares its exact ratio to $2.5820657$. The first three rows on page 13 only require $2.582$.}
+\pg{Whole-square normalization}
+\topline{06\enspace / Geometry}{The near-extremal region}
+On a prescribed colour write $x=X+Y$, $y=X-Y$, $p=\max(|x|,|y|)$ and $q=\min(|x|,|y|)$ locally on this page. The diamond has $p+q\le1$. Put $l=\alpha/2$ and $h=(342-438\tau-40\tau^2)/1203$, where $\tau$ is the positive root of $\tau^3+12\tau^2+24\tau-18=0$. Define
+\[
+ a=l/2-h,\quad b=l/2+h,\quad f=l-h/2,\quad e=l+h/2,\quad g=1-l+h.
+\]
+Take the union of the following two closed regions.
+\begin{align*}
+ &a\le q\le p\le b,\qquad f\le p+q\le e ,\\
+ &b\le p\le l,\quad q\le a,\quad g\le p-q\le f,\quad
+                       (p+q\le f\ \text{ or }\ p+q\ge e) .
+\end{align*}
+In the second row the last disjunction is imposed in addition to all the earlier inequalities.
+
+\begin{center}\includegraphics[width=.88\linewidth]{Mask.pdf}\end{center}
+\smallnote{The first region is rust. The two portions of the second region are teal and navy. A change of coordinates preserves collinearity.}
+
+\head{Input from the four-direction problem.} By \earlier{checkerboard/octagon/Polygons.pdf}{the contact estimate, page 3}, the number of points of any legal single-colour $m$-set outside these regions is bounded by
+\[
+             48+\sqrt{384000\,n(\alpha n+1.7/n-m)} .
+\]
+This is $o(n)$ when $m/n\to\alpha$. The input uses just row, column and diagonal capacities, so it applies before testing any other directions. We now build a stronger projection test restricted to these regions.
+\pg{The sixteen polygons}
+\topline{06\enspace / Geometry}{A projection certificate on the polygons}
+Take $D=b$ in the notation for a primitive normal on page 9 and set $s=(1-a/b)/2$. On $0\le s\le1/2$ take 72 equal bins. In bin $j$ use the even linear interpolant $Q_j$ on knots $k/297,\ 0\le k\le297$, with values from \tx{geometry/contact.dat} divided by $10^6$. Put $g_i=\sqrt{Q_j}$ as a function of offset. The four offsets up to sign are
+\[
+        \mathcal W=\big((1-s)x\pm s y,\ (1-s)y\pm s x\big).
+\]
+For $Q_s=Q_j$ in bin $j$, put
+\[
+ P=\frac12\int_0^{1/2}\sum_{w\in\mathcal W}Q_s(w)\,\dd s,
+ \qquad G=2\int_0^{1/2}\int_0^1 Q_s(w)^{3/2}\,\dd w\,\dd s.
+\]
+The substitution from $a/b$ has Jacobian two. Thus $\pmax=4P$ and $\gggcost=8G$. We use the bounds
+\[
+    P\ge 3.683500,\qquad G<3.678756,\qquad
+    \frac{2\alpha^2(3.683500)^3}{\pi^2(3.678756)^2}>1.86 .         \tag{11}
+\]
+The last step uses $\alpha>1.5768233968738$ and $\pi<355/113$. It proves the $K$ comparison required in the last row on page 13.
+
+\head{Cost.} On each knot span, one checker subdivides into 64 pieces and uses upper trapezoids by convexity. A second calculation uses
+\[
+ \int_0^1 ((1-t)u+t v)^{3/2}\,\dd t
+       =\frac{2(v^{5/2}-u^{5/2})}{5(v-u)}\qquad (v>u\ge0)
+\]
+after ordering the endpoints, with the constant case treated directly. Both use outward integer square roots. The script \tx{contact.py} also encloses the geometric thresholds using rational bracketing of $\tau$. The minimum of $P$ requires a separate computation.
+\pg{Two evaluations of the cost}
+\topline{06\enspace / Geometry}{Covering every point}
+The two C++ checks start from different tilings of $0\le y\le x,\ x+y\le1$. They discard triangles only when simple coordinate bounds exclude the enlarged regions of page 16. Each undecided triangle is split into four by joining the three side midpoints. All angular bins and charts are counted with multiplicity.
+
+\head{Hinges.} \tx{supports.cpp} divides squares of mesh $1/128$ by both diagonals. On a triangle and one bin each signed knot coordinate $297w$ is affine separately in the spatial and angular variables. Its extrema are among six endpoint values. Extend the first affine span on this range and add each interior slope jump times $(297w-k)_+$. For a negative jump, convexity of the positive part allows interpolation of its three vertex integrals before multiplication by the negative jump. For a positive jump use
+\[
+     (297w-k)_+\ \ge\ (297w-k)\one_{\{297w_{\rm centroid}>k\}} .
+\]
+The indicator depends only on angle. Its interval has rational endpoints. The resulting lower function is affine in the triangle. Round its vertex terms down, with upper rounding of positive parts before a negative multiplication. Take the least vertex result after summing all bins.
+
+\head{Chord defects.} \tx{tiles.cpp} starts on $0\le v\le u\le1$ with $u=x+y,\ v=x-y$, dividing squares of mesh $1/160$ by alternating diagonals. Subdivide each angular bin. On a subinterval use the two endpoints and three spatial vertices. Their product weights have the right mean for $297w$. For a positive slope jump at $k$ inside the six-value range $[l,h]$, subtract the jump times
+\[
+                          (h-k)(k-l)/(h-l).
+\]
+This is the largest difference between the endpoint chord and the positive part. Concave jumps require no deduction. Integrating gives trapezoid weights and an affine lower bound with a common error.
+
+\smallnote{The first computation accepted 102,272 leaves, the second 178,931. Each proves the first inequality in (11). See the geometry directory for scaling, range checks and commands. The programs share the table, use integer arithmetic and are outside Lean.}
+\pg{Two spatial enclosures}
+\topline{07\enspace / Applications}{Independent rows with arbitrary supports}
+We prove Theorem 2. Use $R=\lfloor r\rfloor$. Generate $R$ independent replicas of the random output of each row, independently between rows. After seeing the replicas choose one uniform index in each row, independently. This has precisely the required law.
+
+Let $N_{ix}$ count how many replicas of row $i$ contain site $x$ and let $M_i=\max(1,\max_x N_{ix})$. With $p_{ix}$ the original incidence probability, $N_{ix}$ is binomial with parameters $R,p_{ix}$. There is no independence requirement between sites in a row. Since $p_{ix}\le C/r$ and $\sum_x p_{ix}\le D$,
+\[
+ \E(2^{M_i})\le 2+\sum_x\big((1+p_{ix})^R-1\big)
+       \le 2+\ee^C R D.
+\]
+Consequently $\E M_i=O_{C,D}(\log R)$.
+
+\head{Condition on the replicas.} Their union is a pool of size at most $Dnr$. For any specified legal target of size $m$, at least $m/2$ rows are occupied. In each such row the probability that all target sites occur is at most $M_i/R$, by keeping just one of the required sites. Thus conditional containment has probability at most $R^{-m/2}\prod_i M_i$.
+
+\head{Count the targets after seeing the pool.} By Theorem 1 there are at most $r^{0.697n}$ possible targets of one colour of size at least $(\alpha-\eps_n)n$. A union bound and independence of the $M_i$ over rows give
+\[
+ \begin{aligned}
+ \pr(\text{contains a target})
+ &\le r^{0.697n}\,R^{-(\alpha-\eps_n)n/2}\prod_i\E M_i\\
+ &\le r^{-(\alpha/2-0.697-o(1))n}\le r^{-0.091n}
+ \end{aligned}
+\]
+eventually. This argument only uses the conditional upper bound on the number of targets, so the pool can depend on all the replicas at once.
+\pg{Why an arbitrary pool matters}
+\topline{07\enspace / Applications}{What the probability bound means}
+\head{Small changes to prescribed rows.} Suppose a board has at most two points in each row. Independently translate each row horizontally by one of $R\to\infty$ uniformly chosen distinct even amounts. Assume all positions stay on the board. A site has incidence probability at most $2/R$. Theorem 2 applies with $r=R$. Even if deletions are allowed after seeing all translations, retaining a legal single-colour set of size $(\alpha-o(1))n$ has probability at most $R^{-0.091n}$ eventually.
+
+If the shifts need padding of $o(n)$ columns, enlarge to a square of side $n+o(n)$ with extra empty rows. The same exponent $0.091$ works. A common translation of all rows preserves every collinearity and falls outside the independence hypothesis.
+
+\head{A cost for correlated choices.} Let $Q$ be any reference law satisfying Theorem 2. Let $P$ be any competing law on the same finite space, and let $E$ denote the near-extremal event. The log-sum inequality on $E$ and its complement yields
+\[
+ \KL(P\Vert Q)\ge P(E)\log(1/Q(E))-\log 2
+                  \ge 0.091\,P(E)n\log r-\log 2 .
+\]
+An event of positive $P$-probability but zero $Q$-probability makes the divergence infinite. When $Q$ is the product of the row marginals of $P$, this measures the entropy lost through dependence between rows. The hypothesis that the marginal probabilities are diffuse is essential.
+
+\head{One point per row.} Under the same marginal bound, suppose each row produces exactly one point independently. A legal full output uses all $n$ rows. The second row of Theorem 1 and the same replica argument bound its probability by $r^{-(0.206-o(1))n}$. This last statement allows both colours at once.
+
+\boxx{These estimates control specified sources of randomness. They leave open constructions using a deliberate relation across many rows.}
+\pg{Consequences and scope}
+\topline{08\enspace / Verification}{What is formally checked}
+\head{Lean 4.19.0 with Mathlib.} The directory \tx{lean} contains the finite arguments. A family consists of distinct sets of a common size. The line system is a finite list of sets such that any distinct pair belongs to at most one line. The input condition forbids three distinct selected sites on one listed line.
+
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item \tx{RankClip}, \tx{RankCharge} and \tx{RankLift} give the tangent gap at a lost atom and the nonnegative weighted sum of such gaps. The retained-mass curves decrease under revelation.
+\item \tx{RankFamily} applies this to the uniform family and counts each witness at most once. \tx{RankInput}, \tx{RankLocal} and \tx{RankCombine} establish the finite inequality through (7), including the three-role comparison and the factor for all possible past witnesses.
+\item In \tx{RankMain} the theorem named \tx{Reveal.Ranked.finite\_count} in Lean bounds the actual log family size with its factorial correction. The theorem \tx{controlled\_count} sums finite step bounds with stated hypotheses on the scores and errors.
+\item \tx{RankBernstein} proves the interpolation implications used on page 14. Python evaluates their numerical premises.
+\end{itemize}
+The clean rebuild used 23 local modules. Kernel replay included 360 declarations and skipped 154 unsafe or partial compiler auxiliaries. The 30 named checks in \tx{audit.txt} use only the ordinary axioms listed there. The audit program is separate from the proofs.
+
+\head{Outside Lean.} The integral identities, passage to asymptotics, projection bounds, numerical tables, previous geometric inputs and probability corollaries require their own review. No theorem in the supplied Lean modules directly asserts the four asymptotic exponents on page 2.
+
+\smallnote{The optional script \tx{small.py} visits every prefix of the 104 and 1,236 sets in two small examples. It checks the next-law average, clipping inequality and witness uniqueness exactly. The displayed logarithmic potential differences use floating point.}
+\pg{Verification boundary}
+\topline{08\enspace / Verification}{Context and reproduction}
+\head{Counting work.} See \href{https://rstation.ai/problems/no_three_in_line/papers/143}{rStation manuscript 143} and \href{https://rstation.ai/problems/no_three_in_line/papers/144}{radon\_spectrist, manuscript 144, version 1, 15 December 2026}. The latter gives a power saving of the form $n^{(2-c')n}$ for sets of size $2n$ and related bounds for all sizes and permutation plots. The results here give explicit coefficients by a different argument and permit arbitrary pools with $O(nr)$ sites. We make no claim of priority.
+
+\head{Earlier arguments in this project.} The \earlier{count/sparse.md}{sublinear count} uses the entropy of two future draws. The \earlier{count/cutoffs.md}{height cutoff note} uses a moving threshold for one test. The present calculation couples all retained masses by (4), takes cube roots of the weights in (7), and uses different caps for different ranges of heights. The \earlier{count/random/Shuffle.pdf}{random permutation manuscript} treats a different regime in which the retained size is sublinear.
+
+\head{Geometry.} Thomas Prellberg, \href{https://arxiv.org/abs/2605.09215}{\emph{No-three-in-line sets on the checkerboard grid}}, version 2, page 9. For the specific inputs from this project see \earlier{checkerboard/octagon/Polygons.pdf}{the sixteen polygons}, pages 2--3, and the \earlier{count/random/energy/README.md}{projection estimate}. These links use a fixed earlier repository revision.
+
+\head{Replaying the checks.} In this directory use Python 3.10 or later with assertions enabled. The numerical checks need no third-party Python packages.
+\begin{verbatim}
+python -B -S check.py
+python -B -S geometry/dualcube.py
+python -B -S geometry/contact.py
+python -B -S small.py
+\end{verbatim}
+For the two spatial checks compile the programs in \tx{geometry} as described in its README. The finite formalization has separate instructions. Regenerating the optional figures requires ReportLab.
+
+\smallnote{Research directed by Alswek. Mathematical development, software and manuscript by OpenAI Codex. Independent verification is invited, particularly of the conditional probability comparisons in (5)--(8) and the geometric normalizations.}
+\footline{References and commands}{22\enspace of\enspace 22}
+\end{document}
