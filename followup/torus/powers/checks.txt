@@ -1,0 +1,33 @@
+PASS p= 2 a=1 b= 1 torus=2x2 sites=4 directions=3
+PASS p= 2 a=2 b= 3 torus=8x4 sites=8 directions=8
+PASS p= 2 a=3 b= 5 torus=32x8 sites=16 directions=20
+PASS p= 2 a=4 b= 7 torus=128x16 sites=32 directions=48
+PASS p= 2 a=5 b= 9 torus=512x32 sites=64 directions=112
+PASS p= 2 a=6 b=11 torus=2048x64 sites=128 directions=256
+PASS p= 2 a=7 b=13 torus=8192x128 sites=256 directions=576
+PASS p= 2 a=8 b=15 torus=32768x256 sites=512 directions=1280
+PASS p= 2 a=9 b=17 torus=131072x512 sites=1024 directions=2816
+PASS p= 3 a=1 b= 2 torus=9x3 sites=6 directions=6
+PASS p= 3 a=2 b= 5 torus=243x9 sites=18 directions=30
+PASS p= 3 a=3 b= 8 torus=6561x27 sites=54 directions=126
+PASS p= 3 a=4 b=11 torus=177147x81 sites=162 directions=486
+PASS p= 3 a=5 b=14 torus=4782969x243 sites=486 directions=1782
+PASS p= 5 a=1 b= 2 torus=25x5 sites=10 directions=10
+PASS p= 5 a=2 b= 5 torus=3125x25 sites=50 directions=90
+PASS p= 5 a=3 b= 8 torus=390625x125 sites=250 directions=650
+PASS p= 5 a=4 b=11 torus=48828125x625 sites=1250 directions=4250
+PASS p= 7 a=1 b= 2 torus=49x7 sites=14 directions=14
+PASS p= 7 a=2 b= 5 torus=16807x49 sites=98 directions=182
+PASS p= 7 a=3 b= 8 torus=5764801x343 sites=686 directions=1862
+PASS p=11 a=1 b= 2 torus=121x11 sites=22 directions=22
+PASS p=11 a=2 b= 5 torus=161051x121 sites=242 directions=462
+PASS p=13 a=1 b= 2 torus=169x13 sites=26 directions=26
+PASS p=13 a=2 b= 5 torus=371293x169 sites=338 directions=650
+PASS p=17 a=1 b= 2 torus=289x17 sites=34 directions=34
+PASS p=17 a=2 b= 5 torus=1419857x289 sites=578 directions=1122
+PASS p=19 a=1 b= 2 torus=361x19 sites=38 directions=38
+PASS p=19 a=2 b= 5 torus=2476099x361 sites=722 directions=1406
+PASS p=23 a=1 b= 2 torus=529x23 sites=46 directions=46
+PASS p=23 a=2 b= 5 torus=6436343x529 sites=1058 directions=2070
+PASS 31 constructions and 15646484 site-direction evaluations
+These finite tests check witnesses only. The Lean proof covers all parameters.

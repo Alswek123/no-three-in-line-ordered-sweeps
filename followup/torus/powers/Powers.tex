@@ -1,0 +1,426 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Least periods at prime-power widths},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.9pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} DISCRETE TORI\enspace /\enspace #1}\hfill{\footnotesize\sffamily 17 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\skt}{https://arxiv.org/pdf/1901.09012v2}
+\newcommand{\sx}[2]{\footline{#1}{#2\enspace of\enspace 8}}
+\newcommand{\smallnote}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\sig}{\sigma}
+\newcommand{\ord}{\operatorname{ord}_p}
+\newcommand{\sm}{\smallskip}
+\newcommand{\pk}{\mathcal P}
+\newcommand{\ui}{\mathbf u}
+\newcommand{\dx}{\Delta X}
+\newcommand{\dy}{\Delta Y}
+\newcommand{\step}[1]{\par{\color{Rust}\bfseries #1}\enspace}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.215}
+\begin{document}
+\topline{01\enspace The theorem}{Least periods at prime-power widths}
+\smallnote{No three in line on a discrete torus\enspace$\cdot$\enspace Research directed by Alswek.\\
+OpenAI Codex developed the arguments, formalization, tests and text.}
+
+Let $\tau_{m,n}$ be the maximum number of sites on the discrete torus
+$\Z/m\Z\times\Z/n\Z$ with no three on a projected lattice line.
+For a prime $p$ and $a\ge1$, fix the width $g=p^a$ and vary $n$.
+How soon can all $g$ rows contain two sites each?
+For example, with nine rows this first happens at $n=243$.
+
+\head{Theorem.}
+There is an exponent $e=e(p,a)$ such that for every positive $n$,
+\[
+ \boxed{\qquad \tau_{p^a,n}=2p^a\quad\Longleftrightarrow\quad p^e\mid n.\qquad}
+\]
+The positive periods of $n\mapsto\tau_{p^a,n}$ are precisely the multiples
+of $p^e$. The following values and bounds hold.
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{lll}
+\hline
+Width & Exponent $e$ & Examples of least periods \\ \hline
+$2^a$ & $2a-1$ & $4\mapsto 8$, $8\mapsto 32$, $16\mapsto128$ \\
+$p$, odd & $2$ & $3\mapsto9$, $5\mapsto25$\\
+$p^2$, odd & $5$ & $9\mapsto243$, $25\mapsto3125$\\
+$p^a$, odd, $a\ge3$ & $2a\le e\le 3a-1$ & $27\mapsto 3^e$, $6\le e\le8$\\
+\hline
+\end{tabular}
+\end{center}
+
+\head{Prior work.} Skotnica proved periodicity and gave the upper bound
+$(a-1)p+2$ on the exponent. His seminar materials also give attainment
+at $2^{2a-1}$ for binary widths. We prove the matching binary lower
+bound, give an odd-prime construction improving the stated upper bound
+when $p\ge5$ and $a\ge2$, and determine the exact exponent at odd prime
+squares. See page 8 for references.
+
+\head{How the argument works.}
+Full occupancy forces a graph in which rows that are close have even
+closer first coordinates in the $p$-adic metric. A pair that agrees on exactly
+$j$ low row digits uses up $p^j$ choices of direction through a point.
+This gives the lower bound. When $g=p^2$ and $p$ is odd, the count still
+allows the exponent $4$. A parity argument on two
+nested sets of points rules it out.
+
+\sx{Statement and comparison}{1}
+\newpage
+\topline{02\enspace Structure}{Full occupancy forces a graph}
+
+We use $X$ for the coordinate modulo $p^b$ and $Y$ for the row modulo
+$g=p^a$. Swapping coordinates preserves the problem. A line is the image
+of $w+\Z(u,v)$, where $\gcd(u,v)=1$. We may test all translates of
+cyclic subgroups. Every nonzero step is an integer multiple of a
+primitive step, and a zero step gives a singleton. A set meeting each
+line in at most two sites is called a \emph{cap}.
+
+A full cap has $2g$ sites. Lines of constant $X$ and of constant $Y$
+show that $b\ge a$ and there must be at least two distinct $X$ values.
+
+\head{Lemma 1.} Every full cap contains a cap of the form
+$\{(F(y),y):0\le y<g\}$ in which for $0\le j<a$,
+\[
+       y\equiv y'\pmod{p^j}\quad\Longrightarrow\quad
+       F(y)\equiv F(y')\pmod{p^{j+1}}.                         \tag{1}
+\]
+We call such a graph strictly contracting.
+
+\head{Proof.} Use canonical integer representatives. Let $d<b$ be
+maximal such that all $X$ values agree modulo $p^d$.
+Partition the cap by $X\bmod p^{d+1}$. Fix a site $P$ in one class.
+Through it, use the $g$ steps
+\[
+                         (p^d,t),\qquad t\in\Z/g\Z .
+\]
+For each site $Q$ outside the class, $h=(X_Q-X_P)/p^d$ is a unit
+modulo $g$. The congruence $ht\equiv Y_Q-Y_P\pmod g$ gives a step
+that reaches $Q$ at parameter $h$. A label $t$ cannot reach two
+different neighbours. There are at most $g$ sites outside the class.
+
+Each class therefore has at least $g$ sites. There are at least two
+classes, so there are exactly two, of size $g$. Every label is used to
+reach the opposite class. Within either class two rows cannot be equal,
+since $t=0$ would reach the second site in that row. Thus each class
+is a graph over all rows.
+
+For a pair within a class let $j$ be the exponent of $p$ in
+$Y_Q-Y_P$. If $p^{j+1}$ failed to divide $X_Q-X_P$, then $h$ above
+would be an integer with $\gcd(h,g)\mid p^j$. The same congruence
+would have a solution, already used by the opposite class. This proves
+(1). \hfill$\square$
+
+\sx{Extracting one graph}{2}
+\newpage
+\topline{03\enspace Lower bound}{The number of directions a pair needs}
+
+Write $b=a+k$ and fix a site $P$ of the graph in Lemma 1. Use the
+following families of labelled steps through $P$, with all parameters
+taken modulo $g$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{lll}
+\hline
+Range & Step & Restriction\\ \hline
+$1\le l<k$ & $(p^l,t)$ & $p\nmid t$\\
+$k\ge1$ & $(p^k t,1)$ & all $t$\\
+$k=0$ & $(t,1)$ & $p\mid t$\\ \hline
+\end{tabular}
+\end{center}
+There are $[k(p-1)+1]p^{a-1}$ labels in total.
+A single label can reach at most one neighbour of $P$.
+
+\head{Lemma 2.} Let $\dx,\dy$ be the displacements from $P$ to another
+site of the graph. If $p^j\Vert\dy$, this neighbour uses at least $p^j$
+labels. Here $0\le j<a$, and (1) gives $p^{j+1}\mid\dx$.
+
+\step{First case.} Suppose $p^{j+k}\nmid\dx$. Write
+$\dx=p^{j+l}w$ with $1\le l<k$ and $p\nmid w$.
+Taking line parameter $\dx/p^l$ gives the condition
+\[
+                         w t\equiv\dy/p^j\pmod{p^{a-j}}.
+\]
+Its unique unit solution modulo $p^{a-j}$ has $p^j$ lifts modulo $g$.
+
+\step{Second case.} If $p^{j+k}\mid\dx$, take line parameter $\dy$
+with step $(p^kt,1)$. The necessary congruence is
+\[
+                 (\dy/p^j)t\equiv\dx/p^{j+k}\pmod{p^{a-j}}.
+\]
+Again there are $p^j$ lifts. For $k=0$ they are all divisible by $p$
+by (1). \hfill$\square$
+
+\head{Summing over the rows.} For each $j$, there are exactly
+$(p-1)p^{a-j-1}$ neighbours of that order. Their labels are disjoint,
+so
+\[
+       a(p-1)p^{a-1}\ \le\ [k(p-1)+1]p^{a-1}.
+\]
+Thus $k\ge a-1$ for $p=2$ and $k\ge a$ for odd $p$.
+In particular $b\ge 2a-1$ and $b\ge2a$, respectively.
+
+\head{Example.} At width $9$ each of the six rows at order zero uses
+one label and each of the two rows at order one uses three.
+Twelve labels are needed. At $b=3$ there are only nine. At $b=4$
+there are fifteen, which leaves the case on page 5.
+
+\sx{Counting through a single point}{3}
+\newpage
+\topline{04\enspace Construction}{Two copies of a digit graph}
+
+Set $s=2$ for $p=2$ and $s=3$ for odd $p$. Put $b=sa-1$. Write
+$y=\sum_{j=0}^{a-1}p^jy_j$ with $0\le y_j<p$. Our full cap consists of
+\[
+    (\,\epsilon+F_a(y)\bmod p^b,\ y\,),\qquad
+    F_a(y)=\sum_{j=0}^{a-1} p^{sj+1}(y_j^2+p y_j),\qquad \epsilon=0,1 .
+\]
+The two graphs differ modulo $p$, and each satisfies (1) by inspection.
+For $p=3,\ a=2$ the first graph, in row order starting at zero, has
+$X$ coordinates $0,12,30,81,93,111,81,93,111$ modulo $243$.
+
+\head{A useful obstruction.} For any three sites $P,Q,R$ on a common
+line there are integers $u,v$ congruent to $\dy_Q,\dy_R$ modulo $g$
+such that, taking displacements from $P$,
+\[
+                         \dx_R u\equiv\dx_Q v\pmod{p^b}.
+\]
+Indeed, use the actual second-coordinate displacements along the step
+before reduction. If $p^j\Vert\dy_Q$ with $j<a$, $j+i\le b$ and
+$p^{j+i}\mid\dx_Q$, then $p^i\mid\dx_R$. Using $i=1$ with two sites
+of the same graph forces the third onto that graph.
+
+\head{One graph is a cap.} Induct on $a$. If the three low digits are
+distinct then $p$ is odd and $b\ge2$. Divide the displayed congruence
+by $p$ and reduce modulo $p$. This would make three points
+$(t^2,t)$ with distinct $t$ collinear over $\F_p$, which is impossible
+since the slope between two such digits is their sum.
+
+Otherwise choose the pair $P,Q$ with equal low digit. Then $a\ge2$,
+$j\ge1$ and $p^{sj+1}\mid\dx_Q$. Since $sj+1\ge j+s$ and
+$j+s\le b$, the obstruction with $i=s$ forces $\dx_R\equiv0\bmod p^s$.
+The low digit is determined by $F_a(y)\bmod p^s$. Indeed for distinct
+digits $t,w$, the difference after dividing by $p$ is congruent to
+$(t-w)(t+w+p)$ modulo $p^{s-1}$. The second factor is $3$ for $p=2$,
+and lies strictly between $0$ and $3p\le p^2$ otherwise.
+
+All three low digits agree. Remove their common contribution and divide
+$X$ by $p^s$ and $Y$ by $p$. These points form a triple for $a-1$.
+Collinearity descends since a cyclic subgroup intersects the rectangular
+subgroup $p^s\Z/p^b\Z\times p\Z/p^a\Z$ in a cyclic subgroup.
+This contradicts induction. \hfill$\square$
+
+\sx{An explicit full cap}{4}
+\newpage
+\topline{05\enspace Odd squares}{A site using all terminal directions}
+
+Suppose $p$ is odd and a full cap exists at $a=2,\ b=4$. The graph
+$S$ of Lemma 1 has $p^2$ sites. For a site $P$ define three subsets
+using differences from $P$.
+\[
+ \begin{aligned}
+ G_P&=\{Q\in S:p^2\mid\dx_Q\},\\
+ B_P&=\{Q\in S:p\mid\dy_Q\},\\
+ C_P&=\{Q\in B_P:p^3\mid\dx_Q\}.
+ \end{aligned}
+\]
+By (1), $C_P\subseteq B_P\subseteq G_P$. Write $m=|G_P|$ and $t=|C_P|$.
+Every $B_P$ has size $p$. Since $G_P$ is a union of such classes,
+$p\mid m$.
+
+There are two families of labels through $P$. We call $(p,u)$ with
+$u$ a unit modulo $p^2$ a near direction, and $(p^2u,1)$ with
+$u$ arbitrary modulo $p^2$ a terminal direction. Lemma 2 gives
+the following counts of required labels.
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{lrrl}
+\hline
+Neighbours & Number & Labels per site & Family \\ \hline
+$S\setminus G_P$ & $p^2-m$ & $1$ & Near\\
+$B_P\setminus C_P$ & $p-t$ & $p$ & Near\\
+$G_P\setminus B_P$ & $m-p$ & $1$ & Terminal\\
+$C_P\setminus\{P\}$ & $t-1$ & $p$ & Terminal\\ \hline
+\end{tabular}
+\end{center}
+Consequently
+\[
+ \begin{aligned}
+  N_P &=p^2-m+p(p-t)\le p^2-p,\\
+  H_P &=m-p+p(t-1)\le p^2,\qquad N_P+H_P=2p^2-2p .
+ \end{aligned}
+\]
+Both counts are multiples of $p$.
+
+\head{Parity.} In a fixed direction, every line contains at most two
+sites. If every site of a set has a partner in that set in this direction,
+the set has even size. Since $|S|$ is odd, some $P$ has no partner
+in direction $(p,1)$. Then $N_P\le p^2-2p$, forcing $H_P=p^2$.
+
+Call such a point \emph{tight}. Every terminal direction through it has
+a partner. Also $t\ge2$ and $m>p$, using $m\le p^2$ and $t\le p$.
+Every member of $C_P$ has the same $G_P,C_P$, hence is tight as well.
+
+\sx{A refinement at exponent four}{5}
+\newpage
+\topline{06\enspace Odd squares}{Two incompatible parity conditions}
+
+For $u\bmod p$ consider the set of points
+\[
+          L(P,u)=\{Q\in S:\dx_Q\equiv p^2 u\dy_Q\pmod{p^3}\}.
+\]
+For each $w\bmod p^2$ with $w\equiv u\bmod p$, the actual terminal
+line through $P$ has equation $\dx_Q\equiv p^2 w\dy_Q\bmod p^4$.
+It lies in $L(P,u)$. Any point of $L(P,u)$ can replace $P$ in its
+definition without changing the set.
+
+We have $C_P\subseteq L(P,u)\subseteq G_P$. Within $L(P,u)$ the
+points with $p\mid\dy_Q$ are exactly $C_P$. Each other point determines
+a unique lift $w$ of $u$ since $\dy_Q$ is invertible modulo $p^2$.
+As each lift accommodates only one neighbour,
+\[
+                         |L(P,u)|\le p+|C_P| .                   \tag{2}
+\]
+A pair in $C_P$ sharing one lift shares all $p$ lifts of that residue,
+because both sides of the line equation still agree when $w$ changes
+by $p$. In that case $L(P,u)=C_P$, as a point outside $C_P$ would
+cause a triple on its unique lift.
+
+\step{An even cell.}
+Fix a tight $P$ from page 5. Take $Q\in C_P\setminus\{P\}$ and a
+terminal direction joining them. Such a direction exists by Lemma 2.
+For its residue $u$ we have $L(P,u)=C_P$. All points of $C_P$ are tight.
+In this fixed direction they must find their partners in $C_P$. Thus
+$t=|C_P|$ is even.
+
+\step{A second pairing.}
+Take $R\in G_P\setminus B_P$, possible since $m>p$, and use the residue
+$v$ of the terminal direction joining it to $P$. Write $L=L(P,v)$.
+No lift can join $P$ to another member of $C_P$, since that would give
+$L=C_P$. Tightness at $P$ now gives $p$ distinct exterior points in $L$.
+By (2), $|L|=p+t$.
+
+For any $A\in L$, (2) based at $A$ gives $|C_A|\ge t$. Also $G_A=G_P$,
+so $H_A\ge H_P=p^2$. Hence every point of $L$ is tight. One fixed
+lift of $v$ pairs all of $L$, forcing $p+t$ even. This contradicts odd
+$p$. Pages 3 and 4 now give $e(p,2)=5$ for odd $p$. \hfill$\square$
+
+\sx{Exclusion of a full cap at exponent four}{6}
+\newpage
+\topline{07\enspace From powers to all lengths}{Why the first full length is the period}
+
+For a fixed width $g=p^a$ let $\sig(n)=\tau_{g,n}$. Page 4 ensures
+that there is a least exponent $e\ge0$ with $\sig(p^e)=2g$.
+Here we give the short reduction to arbitrary positive lengths.
+
+\head{Divisibility.} If $d\mid n$, a cap on length $d$ lifts to length
+$n$ by choosing representatives. Three collinear representatives would
+project to three distinct collinear sites. Thus $\sig(d)\le\sig(n)$.
+
+\head{Coprime factors.} Write $n=p^r c$ where $p\nmid c$. The Chinese
+remainder theorem identifies the group with
+\[
+                  (\Z/p^r\Z\times\Z/p^a\Z)\ \times\ \Z/c\Z.
+\]
+The product of any cyclic subgroup of the first factor with the whole
+last factor is cyclic because the orders are coprime. Consequently if
+three points project into a cyclic coset in the first factor, the three
+original points lie in a cyclic coset. This holds with repetitions in
+the projection. In particular, for a cap of size at least three, the
+projection must be injective. A repeated pair and any third point would
+project to at most two distinct sites, which always lie on a cyclic coset.
+
+The projected sites now form a cap. For caps of size at most two the
+upper bound also holds because the first factor has at least two sites.
+Together with divisibility this proves $\sig(n)=\sig(p^r)$ for all $r\ge0$.
+
+\head{The threshold.} We obtain
+\[
+     \sig(n)=\sig\big(p^{\min(r,e)}\big),\qquad
+     \sig(n)=2g\quad\Longleftrightarrow\quad p^e\mid n .
+\]
+Indeed, if $r\ge e$, divisibility and the row bound force equality
+with $2g$. If $r<e$, minimality rules out that value.
+
+\head{All periods.} Adding a positive multiple of $p^e$ preserves the
+truncated valuation, so it preserves $\sig$. Conversely, if $d>0$ is
+a period then $\sig(p^e+d)=\sig(p^e)=2g$. Therefore $p^e\mid d$.
+
+For example, at width $9$ every multiple of $243$ gives $18$ sites,
+while even an arbitrarily large length divisible by $81$ but not $243$
+gives fewer. The theorem does not specify every submaximal value.
+
+\sx{Reduction by the Chinese remainder theorem}{7}
+\newpage
+\topline{08\enspace Verification}{How to check the theorem}
+
+\head{Formal statements.}
+The Lean sources use canonical representatives, with the variable
+length in the first coordinate. The maximum requires an upper bound
+and an attaining cap. The equivalence between line conventions is
+\tx{TorusSix.line\_iff}. The other names below are in
+\tx{TorusPower}.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{ll}
+\hline
+Theorem & Meaning \\ \hline
+\tx{full\_graph} & A strictly contracting subgraph of a full cap\\
+\tx{necessary} & Counting bound on $k$\\
+\tx{fill} & Digit construction and lifting to larger powers\\
+\tx{dyadic}, \tx{binary\_period} & Binary threshold and least period\\
+\tx{odd\_period} & Bounds and divisibility for odd primes\\
+\tx{Square.impossible} & Parity contradiction of pages 5--6\\
+\tx{odd\_square\_all} & Criterion for all positive lengths at width $p^2$\\
+\tx{odd\_square\_periods} & All positive periods at that width\\
+\tx{odd\_square\_period} & Least period $p^5$ for every odd prime\\
+\hline
+\end{tabular}
+\end{center}
+
+\head{Replay.} With Lean and Mathlib 4.19.0 and the library dependencies
+built, start in \tx{lean/} and run \tx{lake env python -B -S verify.py}.
+The recorded run rebuilt 28 proof modules in a temporary directory,
+replayed 384 kernel declarations and checked the axiom sets of
+36 theorems. It skipped 144 unsafe or partial compiler auxiliaries.
+The only permitted axioms for the targets were \tx{propext},
+\tx{Classical.choice} and \tx{Quot.sound}.
+
+\head{Finite checks.} Run \tx{python -B -S test.py} at the top of this
+package to test 31 digit constructions by direct counts in direction
+classes. These checks are separate from the proof. The README gives
+the full instructions.
+
+\head{References.}
+M.~Skotnica, \emph{No-three-in-line problem on a torus: periodicity},
+\href{https://doi.org/10.1016/j.disc.2019.111611}{Discrete Mathematics
+342 (2019), 111611}. See
+\href{\skt\#page=2}{arXiv:1901.09012v2, Theorems 3--5}
+and the binary construction result in his
+\href{https://kam.mff.cuni.cz/~dsemweb/1920/skotnica.handout.pdf\#page=2}{seminar handout, p.~2}.
+
+\smallnote{This is a research draft without independent human review.
+Formal verification does not establish priority. The question here
+concerns finite tori. The planar checkerboard conjecture remains open
+in this work.}
+\sx{Reproduction and sources}{8}
+\end{document}

@@ -1,0 +1,67 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking TorBasic
+Checking TorPrimitive
+Checking PowBasic
+Checking PowViews
+Checking PowGraph
+Checking PowRoots
+Checking PowRoom
+Checking PowLayers
+Checking PowLower
+Checking PowScale
+Checking PowDigits
+Checking PowSplit
+Checking PowSingle
+Checking PowDouble
+Checking PowUpper
+Checking PowThreshold
+Checking PowScore
+Checking PowReduce
+Checking PowPeriod
+Checking SqBase
+Checking SqBands
+Checking SqCost
+Checking SqHit
+Checking SqFar
+Checking SqTight
+Checking SqBeam
+Checking SqEven
+Checking SqPeriod
+Local modules 28, kernel declarations 384, unsafe/partial compiler auxiliaries skipped 144
+Replayed TorusSix.line_iff, axioms #[propext, Classical.choice, Quot.sound]
+Replayed TorusSix.cap_iff, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.full_graph, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.room_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.Graph.budget, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.necessary, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.binary_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.odd_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.pull_back, axioms #[propext, Quot.sound]
+Replayed TorusPower.obstruction, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.no_collision, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.single, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.double_cap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.fill, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.dyadic, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.odd_threshold, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.cut, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.Threshold.which, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.Threshold.periods, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.binary_periods, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.binary_period, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.odd_period, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.Square.parity, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.Square.lower_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.Square.tight_exists, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.Square.beam_ub, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.Square.beam_lb, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.Square.even_cell, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.Square.even_beam, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.Square.impossible, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.no_four, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.odd_square_full, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.odd_square_threshold, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.odd_square_all, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.odd_square_periods, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusPower.odd_square_period, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the prime power and prime-square period statements

@@ -1,0 +1,13 @@
+name = "sqperiodProof"
+version = "0.1.0"
+defaultTargets = ["SqPeriodProof"]
+moreLeanArgs = ["-s", "32768"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "SqPeriodProof"
+roots = ["TorBasic", "TorPrimitive", "PowBasic", "PowViews", "PowGraph", "PowRoots", "PowRoom", "PowLayers", "PowLower", "PowScale", "PowDigits", "PowSplit", "PowSingle", "PowDouble", "PowUpper", "PowThreshold", "PowScore", "PowReduce", "PowPeriod", "SqBase", "SqBands", "SqCost", "SqHit", "SqFar", "SqTight", "SqBeam", "SqEven", "SqPeriod"]

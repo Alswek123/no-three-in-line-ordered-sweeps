@@ -2,6 +2,10 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Least periods at prime-power widths, 17 December 2026
+
+On a discrete torus the least period at width $2^a$ is $2^{2a-1}$. At every odd prime square $p^2$ it is $p^5$. More generally for odd primes and width $p^a$ the least period is $p^e$ with $2a\le e\le 3a-1$. The [proof](followup/torus/powers/Powers.pdf) gives an explicit construction and uses parity to rule out exponent four at odd squares. [Prior results and Lean sources](followup/torus/powers) · [中文导读](followup/torus/powers/zh.md) · [Kernel replay](followup/torus/powers/lean/audit.txt)
+
 ## Width six on a discrete torus, 17 December 2026
 
 For every $k\ge1$ we prove $\tau_{6,3\cdot2^k}=8$, answering the conjecture in [Skotnica, p. 4](https://arxiv.org/pdf/1901.09012v2#page=4). The same argument gives [all values and the least period 108](followup/torus/six/Six.pdf) for width six. The [Lean proof](followup/torus/six) covers all positive sizes with the projected primitive line definition. [中文导读](followup/torus/six/zh.md) · [Kernel replay](followup/torus/six/lean/audit.txt)
