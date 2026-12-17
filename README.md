@@ -2,6 +2,12 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Near-linear degree lower bounds for no three in line
+
+[Paper](followup/lifts/windows/Windows.pdf) · [Reproduction](followup/lifts/windows/README.md) · [中文导读](followup/lifts/windows/zh.md)
+
+Through degree $2\lfloor n/(\log n)^6\rfloor$, sums of squares still admits the leading coefficient $2$ on the full square and $\alpha$ on a single colour. Sparse subsets give an actual gap. The relaxed optimum stays near half the sites from degree four onward through this range, while the true optimum is a vanishing fraction. The integer conjecture on the entire colour remains open. See the paper for the degree convention, prescribed marginals and restrictions on proof systems.
+
 ## A parity split for the checkerboard problem
 
 [Paper](followup/mono/parity/Parity.pdf) · [Reproduction](followup/mono/parity/README.md) · [中文导读](followup/mono/parity/zh.md)

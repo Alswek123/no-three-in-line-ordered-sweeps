@@ -1,0 +1,5 @@
+PASS rational cutoffs
+PASS Petersen rows 121 classes 61 histogram [(1, 16), (2, 30), (3, 15)] nonzero 271 shifts 5000 small cuts 26
+PASS signed triples 32
+PASS good rotations 210 ordered pairs 43264 wide 23616 multiplications 146048
+PASS pruning 2 rounds, retained [0, 1]

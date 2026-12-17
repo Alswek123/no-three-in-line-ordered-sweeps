@@ -1,0 +1,1028 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Near-linear degree lower bounds for no three in line},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.5pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} NO THREE IN LINE\enspace /\enspace #1}\hfill{\footnotesize\sffamily 17 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\card}[1]{\lvert #1\rvert}
+
+\newcommand{\pg}[1]{\footline{#1}{\thepage\enspace of\enspace 42}\newpage}
+\newcommand{\smallnote}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\step}[1]{\par{\color{Rust}\bfseries #1}\enspace}
+\newcommand{\cl}[1]{\medskip\noindent{\color{Teal}\rule{2pt}{12pt}}\enspace{\sffamily\bfseries\color{Navy}#1}\par}
+\newcommand{\boxx}[1]{\par\medskip\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\hspace{3pt}\parbox{\dimexpr\linewidth-6pt\relax}{\color{Navy}#1}\vspace{3pt}}}\par\medskip}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\II}{\mathcal I}
+\newcommand{\R}{\mathbb R}
+\newcommand{\J}{\mathcal J}
+\newcommand{\N}{\mathcal N}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\half}{\tfrac12}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\newcommand{\ab}[1]{\lvert #1\rvert}
+\newcommand{\su}{\textstyle\sum}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\vn}{\varphi_n}
+\newcommand{\here}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/21b58e84079031e9d7771982b365d2c307b2628c/followup/}
+\newcommand{\earlier}[2]{\href{\here#1}{#2}}
+\newcommand{\problem}{\href{https://arxiv.org/pdf/2605.09215v2\#page=9}{Prellberg's Conjecture 2}}
+\newcommand{\dens}{\earlier{checkerboard/wide/solid.md}{bounded optimal profile}}
+\newcommand{\limitlp}{\earlier{checkerboard/lean/README.md}{four-direction limit}}
+\newcommand{\RefX}{\href{https://www.sumofsquares.org/public/lec03-2_lowerbounds_csp.html}{3-XOR lecture}}
+\newcommand{\RefP}{\href{https://www.sciencedirect.com/science/article/pii/0097316589900745}{Pippenger--Spencer theorem}}
+\newcommand{\RefL}{\href{https://homepages.math.uic.edu/~mubayi/papers/hypindfinal4.pdf\#page=17}{Duke--Lefmann--R\"odl bound}}
+\newcommand{\ddt}{\operatorname{det}}
+\newcommand{\sn}{\operatorname{sgn}}
+\newcommand{\SoS}{\operatorname{SoS}}
+\newcommand{\mE}{\widetilde{\mathbb E}}
+\newcommand{\Uu}{\mathcal U}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Xx}{\mathcal X}
+\newcommand{\Va}{\operatorname{Var}}
+\newcommand{\bd}{\partial}
+\newcommand{\db}{\mathbin{\triangle}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\charac}{\chi}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\col}{\mathcal C}
+\newcommand{\Mi}{\mathcal M}
+\newcommand{\test}{\mathcal B_n}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\plan}{\mathcal P}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\high}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\So}{\mathcal S}
+\newcommand{\astp}{\alpha}
+\newcommand{\bnd}{\partial}
+\newcommand{\mt}{\mathcal T}
+\newcommand{\prb}{\mathbb P}
+\newcommand{\Ent}{D}
+\newcommand{\br}{\mathcal B}
+\newcommand{\Draw}{\mathcal Q}
+\newcommand{\Rng}{\mathcal R}
+\newcommand{\lowergoal}{\gamma}
+\newcommand{\setb}{\{0,\ldots,n-1\}^2}
+\newcommand{\slot}{\mathcal I}
+\newcommand{\hs}{\hspace{2pt}}
+\newcommand{\HHt}[1]{\vspace{0.8mm}{\sffamily\bfseries\color{Navy}#1}\par}
+\newcommand{\citea}[2]{\textsf{\href{#1}{#2}}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\linespread{1.29}
+\begin{document}
+\pdfbookmark[1]{Near-linear degree lower bounds for no three in line}{title}
+{\footnotesize\sffamily\bfseries\color{Teal} DISCRETE GEOMETRY\enspace / \enspace PROOF COMPLEXITY}
+\hfill{\footnotesize\sffamily 17 December 2026}\par
+\vspace{6mm}
+{\fontsize{26}{30}\selectfont\bfseries\color{Navy}
+Near-linear degree lower bounds\\ for no three in line\par}
+{\color{Teal}\rule{\linewidth}{0.95pt}}\par
+{\large\color{Navy}The full square, a single colour and sparse sets of sites\par}
+\vspace{3mm}
+
+How many points can we select from the $n$ by $n$ integer grid if every line may contain at most two? On a single checkerboard colour the conjectured leading coefficient is $\alpha=1.5768233968738\ldots$. On the full square the row bound gives $2$.
+
+\boxx{\textbf{Main result.} At degree $2\lfloor n/(\log n)^6\rfloor$ the sums-of-squares relaxation still has leading coefficients $\alpha$ and $2$, respectively. It admits exact integral size equations approaching those values. We also prescribe all first moments and impose products of inequalities.}
+
+\head{A gap on a sparse input.}
+There are sets $U$ of $\Theta(n)$ sites on a single colour, with at most three on any line, on which the true maximum is
+\[
+             \Theta\!\left(n\sqrt{\frac{\log\log n}{\log n}}\right).
+\]
+From degree four through the degree above, the relaxed maximum is $(1/2+o(1))|U|$. We prove both sides of this estimate.
+
+\head{Method.} Independent random rotations assign sites to small groups. We make two balanced choices per group and encode each remaining triple by a parity equation. A counting argument on the lattice controls short dependencies. A separate entropy estimate rules out first moments above one half on a positive fraction of the sparse input.
+
+\head{Reading guide.} Pages 2--5 state the results and scope. Pages 6--10 build the algebraic certificate. Pages 11--30 supply the geometry and recover exact moments. Pages 31--35 prove the gap. Pages 36--40 cover proof length, refinements, a worked example and verification.
+
+\smallnote{Research directed by Alswek. OpenAI Codex developed this argument and its verification files. This is a proposed proof for review. Parts have Lean proofs. The asymptotic theorems have no end-to-end formal or independent verification. The integer question in \problem{} remains open here.}
+\pg{Overview}
+\topline{01\enspace / Statements}{The exact Boolean formulation}
+Let $G\subseteq\setb$. A subset is \emph{legal} if no three distinct sites in it are collinear over the reals. Write $\alpha_{\rm int}(G)$ for its largest possible size. Put $N=\sum_{i\in G}x_i$ and $x_A=\prod_{i\in A}x_i$. Use the equations
+\[
+ x_i^2=x_i,\qquad x_A=0\quad(A\text{ a collinear triple}).       \tag{1}
+\]
+Our base inequalities have left sides
+\[
+ x_i,\quad 1-x_i,\quad 2-\sum_{i\in G\cap l}x_i                 \tag{2}
+\]
+and right side zero. Include every line $l$ through two sites of $G$. Other lines give redundant conditions.
+
+\head{Degree.}
+For even $r\ge2$ a degree-$r$ pseudoexpectation $\mE$ is a real linear functional on polynomials of degree at most $r$. It sends $1$ to $1$ and annihilates each equation, written with right side zero, times every polynomial within the degree budget. It obeys
+\[
+                   \mE\left[f^2 H_1\cdots H_j\right]\ge0         \tag{3}
+\]
+whenever $2\deg f+j\le r$. Each $H_i$ is an allowed affine inequality. Repetitions and the empty product are included. This is the preordering version. A proof for (3) also covers tests with a single inequality. Additional equations and inequalities will be specified explicitly.
+
+\head{Objective.}
+Let $\SoS_r(G)$ be the maximum of $\mE N$ with just (1)--(3). We also consider the feasibility test with $N=m$ as a further equation. The latter implies $\mE N=m$. Conversely, a prescribed expectation alone does not impose a size equation.
+
+\head{Notation.}
+Throughout, logs are natural, $L=\log n$, $d=\lfloor n/L^6\rfloor$ and $D=20d$. Implicit constants can depend on all fixed tolerances. Statements for large $n$ have no practical threshold here.
+\pg{Model and degree}
+\topline{01\enspace / Statements}{Profiles and sparse inputs}
+\step{Theorem A.}
+Fix $C,\rho,\eta,\varepsilon>0$. For all sufficiently large $n$, on any $G$ take masses satisfying
+\[
+ 0\le p_i\le C/n,\qquad \sum_{i\in G\cap l}p_i\le2-\varepsilon
+ \quad\text{for every }l,\qquad \sum_i p_i=m\in\Z,\quad m\ge\rho n.
+\]
+There is a degree-$2d$ pseudoexpectation with $N=m$ as an equation and $\mE x_i=p_i$ for every site. In addition to (2), the same functional satisfies (3) with all the inequalities
+\[
+              \eta n + \sum_{i\in G}a_i(x_i-p_i)\ge0,
+                      \qquad a\in[-1,1]^G.                       \tag{4}
+\]
+One product may use several different weight vectors. If the size equation is omitted, the integrality and lower bound on $\sum p_i$ are unnecessary.
+
+\step{Theorem B.}
+Use $b=2$ for the full square and $b=\alpha$ for either fixed colour. Fix $\beta$ strictly between zero and $b$. For all large $n$ there are subsets $U$ of the indicated board with $|U|=2\lfloor\beta n\rfloor$ and at most four sites on any line. If $\beta<3b/4$, the bound four may be replaced by three. We have
+\[
+ \begin{split}
+ \alpha_{\rm int}(U)&=\Theta(n\sqrt{\log L/L}),\\
+ \SoS_r(U)&=|U|/2+o(n) \qquad(4\le r\le 2d,\ r\text{ even}).
+ \end{split}                                                      \tag{5}
+\]
+The lower bound at degree $2d$ holds with the exact size equation $N=|U|/2$ and all first moments $1/2$. For the upper bound even the empty product in (3) suffices at degree four. The equations (1) are still used.
+
+\head{Scope.}
+Theorem B gives a genuine integrality gap on restricted inputs. Theorem A makes no assertion about the existence or size of a gap on an entire board.
+\pg{Theorems A and B}
+\topline{01\enspace / Statements}{Consequences on entire boards}
+Let $G$ be the whole square or the sites with $i+j$ of one prescribed parity. In the latter case use the middle real root $\alpha$ of
+\[
+                 401z^3-1744z^2+2240z-768=0 .
+\]
+
+\boxx{Uniformly for even $2\le r\le 2d$ we have
+\[
+                  \SoS_r(G)=(b+o(1))n .
+\]
+For each fixed $0<\beta<b$, the equation $N=\lfloor\beta n\rfloor$ is feasible at all these degrees for all large $n$.}
+
+\head{Upper bound.}
+The first moments satisfy the fractional capacities. Use rows in the full square and the \limitlp{} on a single colour. These and the next profile are the only earlier checkerboard results needed here.
+
+\head{Lower bound.}
+On the square use masses $2/n$. On one colour use the \dens{} on the unit square. It has mass $\alpha$ and is a finite sum of nonnegative affine densities restricted to triangles. For every primitive normal $(a,b')$ its projection density is at most $s=1+((a+b')\bmod 2)$. Set each summand to zero on its own boundary. Lower semicontinuity of the resulting chord integrals extends the bound to every offset.
+
+At the chosen cell centres multiply the density by $2/n$. Parametrize a chord by the vector $(b',-a)$. The integral in this parameter is the projection density and the spacing on our colour is $s/n$. The variation along every line is uniformly bounded by a constant for this finite sum. Interval quadrature gives a line sum at most $2+O(1/n)$, uniformly. Summing along rows, then using the bounded variation of the row integrals, gives total mass $\alpha n+O(1)$.
+
+Scale down to the indicated integer target. The resulting masses have fixed slack and Theorem A applies. Taking $\beta$ up to $b$ proves the result. A single colour is always fixed before this construction.
+\pg{Application to Prellberg's problem}
+\topline{01\enspace / Statements}{How many monomials are needed?}
+We count distinct \emph{supports} of ordinary monomials in the variables $x_i$, forgetting positive exponents. No complementary variables or new variables are introduced. Work modulo the Boolean equations.
+
+\step{Theorem C.}
+On either entire board of page 4, take $m=\lfloor\beta n\rfloor$ with $0<\beta<b$. Any real certificate
+\[
+  -1=\sum_j f_j^2 \prod_{\nu=1}^{r_j} H_{j\nu}
+                 +\sum_i q_i g_i,\qquad r_j\le d,                \tag{6}
+\]
+with (2) for the $H$'s and collinear triples and $N-m$ for the equations $g_i$, uses at least
+\[
+                       \exp(\Omega(n/L^5))
+\]
+distinct supports in the $f_j$ and $q_i$ together. Individual degrees are unrestricted. The same lower bound holds across all lines of a polynomial calculus refutation of the equations over any field of characteristic different from two.
+
+\head{Meaning on the whole board.}
+If the size is attainable, there is no such certificate. The assertion is conditional on a refutation existing. In particular if the conjectured leading coefficient were too high, a refutation of a fixed smaller target in these systems would face the stated size bound.
+
+\head{Unconditional examples.}
+For the $U$ of Theorem B and each fixed $0<\lambda<1$, use $m=\lfloor\lambda |U|/2\rfloor$. This size is impossible for all sufficiently large $n$. Both size conclusions hold there with $\exp(\Omega(n/L^6))$ in place of the displayed bound. For calculus, unsatisfiability here refers to characteristic zero or characteristic greater than $|U|$. Small odd characteristic can change the size equation.
+
+\head{Convention.}
+Polynomial calculus starts from the equations with zero on the right, uses linear combinations and multiplication by a variable and derives $1$. Boolean reduction at any step is free. These claims concern expanded monomial supports. We give no bound on arithmetic circuit size. See pages 36--37 for the arguments.
+\pg{Theorem C}
+\topline{02\enspace / Reduction}{Two choices per group}
+Partition the active sites into disjoint pairs of sets $(U_g^+,U_g^-)$. All sets are mutually disjoint. A choice of $y_g=\pm1$ keeps exactly one set in each pair. We will arrange
+\[
+       |U_g^+|=|U_g^-|,\qquad \sum_g|U_g^+|=m .
+\]
+An active site of sign $b$ in group $g$ then has $x_i=(1+b y_g)/2$, and all other sites have $x_i=0$. The size equation holds identically.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(362,108)(0,0)%
+{\color{Pale}\put(8,61){\rule{98pt}{28pt}}\put(132,24){\rule{98pt}{28pt}}\put(256,61){\rule{98pt}{28pt}}}%
+{\color{Teal}\linethickness{.6pt}\multiput(8,24)(124,0){3}{\framebox(98,65){}}\multiput(8,56)(124,0){3}{\line(1,0){98}}}%
+\multiput(15,70)(124,0){3}{$+$}\multiput(15,34)(124,0){3}{$-$}%
+\put(52,96){$u$}\put(176,96){$v$}\put(300,96){$w$}%
+\multiput(42,74)(124,0){3}{\color{Navy}\rule{5pt}{5pt}}\multiput(77,74)(124,0){3}{\color{Navy}\rule{5pt}{5pt}}%
+\multiput(42,37)(124,0){3}{\color{Navy}\rule{5pt}{5pt}}\multiput(77,37)(124,0){3}{\color{Navy}\rule{5pt}{5pt}}%
+{\color{Rust}\linethickness{1.1pt}\put(71,69){\framebox(17,15){}}\put(160,32){\framebox(17,15){}}\put(284,69){\framebox(17,15){}}}%
+\put(8,3){\small Three marked sites would survive at $(+,-,+)$. Require $y_u y_v y_w=+1$.}%
+\end{picture}
+\end{center}
+Each box lists the options of one group. Sites marked in rust represent a single collinear triple.
+
+\head{Two kinds of lines.}
+On some lines every sign choice keeps at most two sites. On each remaining line there will be exactly three active sites, in distinct groups $e=\{u,v,w\}$. If their signs are $a,b,c$, impose
+\[
+                        \prod_{g\in e}y_g=s_e=-abc .              \tag{7}
+\]
+This forbids all three sites being selected. It also forbids selecting exactly one. We use this stronger condition only in truncated moments.
+
+\head{The requirement.}
+The triples on group labels must form a simple linear hypergraph (any two edges meet at most once). For every nonempty family $F$ of at most $8D$ edges we will have
+\[
+                          9|F|<5|\bigcup F|.                     \tag{8}
+\]
+No global solution of (7) is required. The next two pages explain why this local count is enough.
+\pg{Reduction to parity equations}
+\topline{02\enspace / Reduction}{A positive character matrix}
+We give the parity argument in the form used here. Compare the work of Grigoriev and Schoenebeck and the \RefX. Let $\bd F$ be the set of labels occurring an odd number of times in $F$. Every label in $\bigcup F$ outside $\bd F$ occurs at least twice. Thus (8) implies
+\[
+            |\bd F|\ge2|\bigcup F|-3|F|>3|F|/5 .                \tag{9}
+\]
+
+For any subset $S$ of labels define $\chi_S=\prod_{i\in S}y_i$. Products of characters take symmetric differences of supports, using $y_i^2=1$. Set
+\[
+ \psi(S)=
+ \begin{cases}
+       \prod_{e\in F}s_e &\text{if }\bd F=S\text{ for some } |F|\le4D,\\
+       0 &\text{otherwise}.
+ \end{cases}                                                     \tag{10}
+\]
+Two such representatives have symmetric difference of size at most $8D$ and empty boundary, hence agree. Moreover, a family of size at most $8D$ with boundary of size at most $2D$ already has size at most $4D$. This follows directly from (9), including the empty case separately.
+
+\head{Multiplication.}
+If $\psi(X),\psi(Y)\ne0$ and $|X\db Y|\le2D$, their representatives compose by symmetric difference. The two observations above give
+\[
+                  \psi(X\db Y)=\psi(X)\psi(Y).                  \tag{11}
+\]
+In particular $\psi(S\db e)=s_e\psi(S)$ whenever both arguments have size at most $2D$. If only the left side is known nonzero, apply (11) in reverse. Also $\psi(\varnothing)=1$ and $\psi(\{i\})=0$, since a nonempty representative of a singleton would have just one edge.
+
+\head{Positivity.}
+On supports $|X|,|Y|\le D$, having $\psi(X\db Y)\ne0$ defines an equivalence relation, by (11). On each class fix one member $Z$. Entries factor as $\psi(X\db Z)\psi(Z\db Y)$, so each block is a positive rank-one matrix. This proves positivity on squares through degree $2D$. Write $\Psi(\chi_S)=\psi(S)$ and extend linearly.
+\pg{The parity functional}
+\topline{02\enspace / Reduction}{Line capacities and products}
+We use the sign substitution of page 6 throughout. The characters are a basis of functions on the sign cube, by orthogonality. Thus every identity on that cube holds inside $\Psi$, even before using (7).
+
+\head{One triple.}
+Let $X,Y,Z$ be its three site indicators. With (7), their sum is zero or two. We have
+\[
+           XYZ=0,\qquad 2-X-Y-Z=2(1-X)(1-Y)(1-Z).              \tag{12}
+\]
+For either equality the difference $q$ vanishes on $\chi_e=s_e$, so $\chi_e q=-s_e q$ identically on the cube. In a product with other factors, (11) therefore kills the difference whenever the character supports before and after shifting fit in $2D$. This proves (12) with multipliers. A line legal on every sign choice has all its triple products identically zero.
+
+\head{Affine factors.}
+Every affine function $r+\sum b_g y_g$ nonnegative on the entire cube has $r\ge\sum|b_g|$. It is a nonnegative combination of $1$ and indicators $(1\pm y_g)/2$. This applies to box constraints and to every capacity legal on all sign choices.
+
+\head{Products.}
+Use (12) to replace each remaining capacity by twice a product of three indicators. Distribute all the nonnegative combinations. Every indicator product is idempotent, so multiplying a square by it gives another square. The preceding page proves (3).
+
+For later use, allow $\deg f\le d$, up to $2d$ base factors, and a further $2d$ affine factors nonnegative on the sign cube. Even after replacing each base factor by three indicators the square root has degree at most $d+6d+2d=9d\le D$. In any replacement the entire product has degree at most $2d+6d+2d$ and a shift adds at most three. These are within $2D$. The same check applies to (1) with its multipliers. The choice $D=20d$ leaves ample room.
+
+\smallnote{In particular $\Psi(x_i)=1/2$ at every active site. Inactive sites have first moment zero.}
+\pg{Why the substitution preserves feasibility}
+\topline{03\enspace / Mixtures}{Controlling every linear test}
+Different weights in (4) can have different exceptional events. We want a single probability law that works for all of them. The following finite observation is useful even when the probabilities of individual outcomes are arbitrarily small.
+
+\step{Lemma 1.}
+Let $v_\omega\in\Z^r$ have coordinates bounded by $M\ge1$ in absolute value, with $r\ge1$, on a finite probability space with weights $p_\omega$. Put
+\[
+     B=r! M^r,\quad Q=2B,\quad k=\lfloor\log_2(Q^r B)\rfloor+1 .
+\]
+For every $K>0$ one can retain a set $S$ of mass at least $1-2rk/K$ such that for every real linear form $b$ and every $w\in S$,
+\[
+        |b(v_w)|\le K\sum_{u\in S}p_u|b(v_u)| .                 \tag{13}
+\]
+
+\head{Proof.}
+When (13) fails, delete all current $u$ with $2r|b(v_u)|>|b(v_w)|$. Their total mass is at most $2r/K$. Allow as columns all retained vectors and the $r$ unit vectors, always keeping the unit vectors available. Give a square array of these columns score $Q^j$ times the absolute determinant, with $j$ the number of columns from retained outcomes. Keep the two types of columns distinct even if their entries coincide. Maximum score lies between $1$ and $Q^rB$.
+
+Consider an array of maximum score \emph{after} a deletion. Expand $v_w$ in this basis. If a unit column has nonzero coefficient, replacing it by $v_w$ gives nonzero integer determinant. The old maximum was therefore at least $Q^{j+1}$, twice the new maximum or more.
+
+Otherwise only retained columns occur in the expansion. Applying $b$, at least one coefficient has absolute value at least two. Replacing the corresponding column by $v_w$ multiplies the absolute determinant by that factor, leaving $j$ unchanged. Again the maximum has fallen by at least a factor of two. Fewer than $k$ deletions are possible. \hfill$\square$
+\pg{A finite pruning lemma}
+\topline{03\enspace / Mixtures}{One functional for all weights}
+Consider a distribution of instances of page 6 satisfying (8), with exactly $m$ sites selected for every sign choice. For each fixed $a\in[-1,1]^G$ suppose
+\[
+ \pr\{\exists\, y\text{ on the sign cube},\ |a\cdot(x(y)-p)|>\eta n/2\}
+                    \le \exp(-c n),                              \tag{14}
+\]
+with $c>0$ independent of $a$. Assume $0<\eta\le1$ and $\sum p_i=m\le2n$.
+
+Use the vector of all multilinear site moments through degree $4d$ of each $\Psi$, multiplied by $2^{4d}$. These are integers by (10) and the substitution, with absolute value at most $2^{4d}$ by the triangle inequality. The dimension $r$ has $\log r=O(d\log n)$. With $K=\exp(n/L)$ in Lemma 1 we lose at most $\exp(-n/(2L))$ probability, since $\log(rk)=O(d\log n)$. We may combine outcomes with the same finite configuration. Write $S$ for the retained outcomes.
+
+\head{Apply (13).}
+Fix a square $f^2$ with $\deg f\le d$ and any product $H$ of up to $2d$ base factors. Its value $F=\Psi(f^2 H)$ is nonnegative by page 8 and is one linear readout. For a product of $j\le2d$ further factors (4), the union of their events in (14) has probability at most $j\exp(-cn)$. By (13) it accounts for at most $Kj\exp(-cn)$ of the total retained $F$-weight.
+
+Off these events the new value is at least $(\eta n/2)^j F$. Its absolute value everywhere is at most $(5n)^j F$. Indeed for a factor $P$ use the nonnegative affine functions $P-\eta n/2$ in the first claim, and $5n\pm P$ in the second. In the latter expand each $P$ as half the difference. Taking absolute values replaces the difference by the sum. All tests fit the budget on page 8.
+
+Since $(1+(10/\eta)^{2d})\,2dK\exp(-cn)=o(1)$, the normalized retained mixture works for \emph{every} product. No net of weight vectors is needed.
+\head{Why pruning is needed.}
+A square can vanish on almost the whole sample. The absolute probability of an exceptional event then says little about how much of that square it captures. The determinant bound instead controls its share of the \emph{actual} weight on the retained sample. This works even if the total weight is zero, since in that case every retained outcome of positive probability has value zero.
+\pg{Transferring positivity to a mixture}
+\topline{04\enspace / Construction}{Building the two options}
+Here is the probabilistic statement we will prove. We use $q$ for a profile we may perturb later. All sites of the board outside $G$ carry mass zero.
+
+\step{Lemma 2.}
+Fix the constants in Theorem A and take $q$ satisfying its assumptions with every positive entry at least $n^{-5}$. For every sufficiently small fixed $\delta>0$ there is a distribution of configurations as on page 6, satisfying (8), with $2m$ active sites and
+\[
+ \begin{split}
+   (1-10\delta)q_i &\le \pr(i\text{ active})/2\le(1+10\delta)q_i,\\
+   \pr\{\exists y,\ |a\cdot(x(y)-q)|>40\delta n\}
+     &\le\exp(-c_\delta n)\qquad\text{for each }a\in[-1,1]^G .
+ \end{split}                                                       \tag{15}
+\]
+All lines contain at most four active sites. If $\sum_{i\in l}q_i\le3/2-\varepsilon$ on each line, three suffice. In both versions the number of active triples at each site is $O(\log n)$.
+
+\head{Plan.}
+We use many independent small random sets called windows. First assign all lines of bounded height to windows and find several disjoint matchings inside each window. Matchings control the low lines. Next consider the other triples. Putting many windows in each group helps equalize the two options. The cost is that the same group can appear at several different sites of a configuration. Pages 18--27 count exactly this kind of occurrence. We discard exceptional groups, balance the sizes and prove (15) on pages 28--29.
+
+\head{Direction convention.}
+For distinct sites $x,y$, divide $y-x$ by the gcd of its coordinates. The maximum absolute coordinate of the resulting primitive step, taken up to sign, is $h(xy)$. There are $O(h)$ directions of height $h$, each with $O(n/h)$ sites on a line meeting the board when $h\le n$. Each site therefore belongs to $O(n^2L)$ triples. A primitive normal gives the same height.
+\pg{What the random construction must supply}
+\topline{04\enspace / Construction}{A window from one rotation}
+Choose a small loss tolerance $\tau\ll\delta\rho$ and a still smaller $\lambda>0$. Fix $H\ge2$ sufficiently large in terms of $C,\tau$. Call directions of height at most $H$ low, the others high. Let $K$ now denote the number of low directions. Choose a sufficiently large even integer $Z$ after all these choices. Set
+\[
+ \begin{gathered}
+      M=Z,\quad \Delta=Z^2,\quad R=Z^{10},\quad k_0=Z^{20K},
+            \quad B=Z^{300K},\\
+      t=\lfloor n/(Bk_0)\rfloor,\quad g=Bt,\quad k=n/g,\quad
+          w=R/g,\quad u=nw=kR .
+ \end{gathered}
+\]
+There are $g$ independent windows, eventually put into $t$ groups of $B$. All parameters on the first line are constants as $n$ grows. In particular $k_0\le k\le2k_0$ eventually.
+
+\head{One window.}
+Take $\omega,c_1,c_2$ independently uniform modulo one. Use all $(i,j)\in\Z^2$ with
+\[
+       \{\omega i+c_1\},\ \{\omega j+c_2\}\ \in[0,w).
+\]
+Make the window empty if $\nrm{z\omega}_{\R/\Z}<1/(Mn)$ for any $1\le z\le2n$. This costs probability at most $4/M$, even conditional on the two tests at one prescribed site, since then $\omega$ is still uniform. The final hit probability lies between $(1-4/M)w^2$ and $w^2$. This process is stationary under every integer translation.
+
+\head{Size.}
+For a retained rotation put $J=\{a\in\Z:|a|<n,\ \nrm{a\omega}_{\R/\Z}\le w\}$. The values modulo one are separated by at least $1/(Mn)$, so $|J|\le1+2Mu$. Coordinate differences of hits in an $n$-square belong to $J$. Hence each window contains at most $J_0=(1+4Mk_0R)^2$ sites there. The bound is uniform over all translates.
+\head{Why share the rotation?}
+If two sites are on the same low line, their two coordinates are related by a small integer linear form. Using the same $\omega$ in both coordinates preserves that relation modulo one. Thus only a bounded number of windows are likely to hit any one low line. Inside those windows a site can afford to ask for \emph{all} its low lines at once. The shifts remain independent so that the site test itself has probability $w^2$ before rejection.
+
+This correlation has a cost. Several high collinear sites in one window can survive much more often than independent hits would suggest. The next page exploits the common rotation a second time to control this cost.
+\pg{Parameters and separation}
+\topline{04\enspace / Construction}{Pairs and triples in one window}
+\head{Two hits.}
+For distinct $x,y$ of coordinate span below $n$, $h=h(xy)$, the probability that one window hits both is at most
+\[
+                   C_1(w^4+w^3\ind_{h\le Mu}/h).                 \tag{16}
+\]
+Write $y-x=l(a,b)$ with $\gcd(a,b)=1$ and $|a|=h$ after swapping axes. Given the first hit before rejection, $v=l\omega$ is uniform modulo one. We require $\nrm{av},\nrm{bv}\le w$. In the $h$ intervals from the first test, the second test permits $O(1+hw)$ centres since $b$ permutes residues modulo $h$. Each interval has length $2w/h$. If $2hw<1$, only the zero centre works, forcing $\nrm{l\omega}\le w/h$ and $h\le Mu$ by separation. This proves (16).
+
+\head{Three hits.}
+Fix a hit. Each nonaxial triple through it uses four nonzero coordinate differences $a,b,c,d\in J$ with $ad=bc$. Write $a^*$ for the nearest integer to $a\omega$ and similarly for the others. The integer
+\[
+              z=a^*d+ad^*-b^*c-bc^*
+\]
+has $|z|\le4nw$ and $|a^*d^*-b^*c^*-\omega z|\le2w^2$. Hence $z=0$ for large $n$ and $a^*d^*=b^*c^*$. Comparing roots in
+\[
+            (aX-a^*)(dX-d^*)=(bX-b^*)(cX-c^*)
+\]
+pairs the lifts $(a,a^*)$ and $(d,d^*)$ with the other two in equal rational directions, in one of two orders.
+
+In each direction the lifts are signed multiples $1,\ldots,m_j$ of a primitive pair, with $\sum m_j\le |J|$. For directions $i,j$, fix a reduced ratio of two multipliers of height $r$. There are $O(r)$ such ratios and $O(m_i m_j/r^2)$ choices giving it in both directions. Summing gives at most
+\[
+                  O(M^2 u^2\log(2Mu))                           \tag{17}
+\]
+triples per fixed site. All constants in (16)--(17) are absolute.
+\pg{Why rotations are useful}
+\topline{04\enspace / Construction}{Assigning complete lines}
+Let $a=4$ or $3$ according to the version of Lemma 2. Introduce
+\[
+                      r_i=\frac4a(1+\delta)q_i .
+\]
+All line sums of $r$ are at most two by the respective fixed slack if $\delta$ is small enough. Write $r_i\le C_0/n$ with $C_0$ fixed.
+
+Window $j$ is eligible for a low line $l$ if it hits a board site on $l$. For a primitive normal $(b,c)$ and level $z$, eligibility requires $\omega z+bc_1+cc_2$ within $2Hw$ of an integer. The probability is at most $4Hw$. Given the windows set
+\[
+   A_{jl}=\sum_{i\in W_j\cap l} \frac{r_i}{2gw^2}.
+\]
+Here and in the sampling steps we restrict windows $W_j$ to the board. We have $\E\sum_j A_{jl}\le1$ and $A_{jl}\le C_2 M/R$. Indeed a nonconstant coordinate on the line takes at most $1+2Mu$ values there, and $u=kR$.
+
+\head{Overload.} Reject the line if $\sum_j A_{jl}>1+\lambda$ or more than $10HR$ windows are eligible. Conditional on the entire contents of one window, the probability of rejection is at most
+\[
+                       O(\exp(-c_\lambda R/M)).
+\]
+The other terms are independent, the first sum has variance at most $C_2 M/R$ and the eligible count has mean at most $4HR$ for the other windows. The single fixed contributions are at most $C_2 M/R$ and one. Apply Bernstein's inequality, with $Z$ large. We only require a union bound over the $K$ lines at one site.
+
+\head{Assignment.} Independently for each unrejected line choose one eligible index $j$ with probabilities
+\[
+            \pi_{jl}=(1-2\lambda) A_{jl}+\lambda/(20HR),
+\]
+leaving the line idle with the remaining probability. The sum is at most $(1-2\lambda)(1+\lambda)+\lambda/2\le1$. A rejected line is idle.
+\pg{The bounded-height constraints}
+\topline{04\enspace / Construction}{A few disjoint matchings}
+A site $i$ in window $j$ can proceed only if all its $K$ low lines are assigned to $j$. Keep it in a preliminary pool by an independent coin of probability
+\[
+        \Delta\,\frac{(1-3\lambda)r_i}{g w^2\prod_{l\ni i}\pi_{jl}} . \tag{18}
+\]
+This is at most $C_3\Delta R^{K-2}/k=o_Z(1)$, with constants allowed to depend on $H,\lambda,C_0$. A site can proceed in at most one window. Given the windows, averaging (18) over assignments cancels the denominator product when the site is hit and none of its lines rejected. Otherwise the probability is zero.
+
+\head{Degree cutoff.}
+Remove sites from any low line with more than $D_0=\lfloor(2-\lambda)\Delta\rfloor$ preliminary sites. Condition on the windows and on one specified site proceeding and winning its coin. On a low line $l$ through it, each other candidate uses distinct remaining lines and fresh coins. Their trials are conditionally independent and the sum of their means is at most
+\[
+       \frac{2\Delta(1-3\lambda)A_{jl}}{\pi_{jl}}
+                 \le\frac{2\Delta(1-3\lambda)}{1-2\lambda}.
+\]
+The margin to $D_0$ is linear in $\Delta$. Bernstein's inequality gives conditional loss at most $K\exp(-c_\lambda\Delta)$ over all its lines.
+
+\head{Colouring.}
+Within each window take low lines as vertices and surviving sites as edges of a linear $K$-uniform hypergraph of maximum degree $D_0$ or less. Use $2\Delta$ matching colours, padding with empty classes. This follows from the \RefP{} for large $Z$. To reduce to its regular case, take copies indexed by $(i,j)\in[K]\times\F_p$, with prime $p>\max(K,D_0)$. For each vertex of deficit $f$ add edges on its copies $(i,j+ib)$ over all $i$, one edge for each $j\in\F_p$ and $1\le b\le f$. These make it $D_0$-regular with codegrees at most one. Restrict the colouring to one copy.
+\pg{Sparsification and edge colouring}
+\topline{04\enspace / Construction}{The cost of the first deletions}
+Choose $a$ distinct colours uniformly in each window, independently given the coloured pools. Split them into two options, each using at most two colours. Let $U_0$ be the union. Each low line belongs to a single window if used. Every option meets it at most twice.
+
+For high collinear sites the sets of low lines are disjoint. Given all windows, the probability that specified distinct sites on such a line occur in their specified preliminary pools is at most the product of $\Delta r_i/(gw^2)$, with all hits required. For sites in distinct windows, colour selection adds a factor $a/(2\Delta)$ per site. Overloads and deletions can only reduce these bounds.
+
+\head{Delete a minimum number of sites} to remove every high quadruple and every high triple using at most two windows. Call the result $U_1$. Every removed site is in a listed conflict. We bound the loss at a fixed site $i$.
+
+\step{Four windows.} After averaging hits and summing window indices, a specified quadruple costs at most $2^4\prod r_j$. The number through $i$ is $O(\sum_{h>H}h(n/h)^3)=O(n^3/H)$. This costs at most $O(C_0^3/H)r_i$.
+
+\step{Two windows.} A specified triple of height $h$ costs, by (16),
+\[
+ C_4\, \frac{\Delta^3 r_i}{n^2}
+      \frac{g^2 w^2(w^4+w^3/h)}{g^3 w^6}.
+\]
+Summing over $O(n^2/h)$ triples per height costs
+$O(\Delta^3(L/g+1/R))r_i$.
+
+\step{One window.} Use the fixed hit at $i$, then (17). The cost is at most
+\[
+   C_5\,g w^2\,\frac{\Delta r_i}{g w^2}
+        \left(\frac{\Delta}{n g w^2}\right)^2 M^2u^2\log(2Mu)
+   = O\!\left(\frac{\Delta^3 M^2\log(2Mu)}{R^2}\right) r_i .
+\]
+A quadruple using fewer than four windows already contains a listed triple. The last two estimates are arbitrarily small relative to $r_i$ by taking $Z$, then $n$, large.
+\pg{Pointwise loss on high lines}
+\topline{04\enspace / Construction}{Uniform control before grouping}
+Write $z(S)=\sum_{i\in S}z_i$ for any real site weights with $|z_i|\le1$. From pages 12--16, choosing the small parameters in the stated order gives
+\[
+ 2(1+\delta)(1-\tau)q_i\le \pr(i\in U_1)
+      \le\pr(i\in U_0)\le 2(1+\delta)q_i.                       \tag{19}
+\]
+Indeed the uncut first moment at $i$ is
+$g w^2\cdot\Delta(1-3\lambda)r_i/(g w^2)\cdot a/(2\Delta)$.
+The relative errors are the rejection and degree losses, $4/M$ and the three charges of page 16. There is no dependence on a positive lower bound for $q_i$.
+
+\head{Bounded differences.}
+Use independent inputs consisting of the windows, one seed for each low line and one array of seeds per window for coins and colouring choices. Take the colouring deterministically from its local pool, with local tie rules. Changing a window affects eligibility and assignment probabilities on at most $2KJ_0$ lines. Only the windows receiving one of those lines before or after the change, and the changed window itself, can have a different coloured pool. In particular a change in the probability list for a line need not affect every window on the list. Changing one line seed affects at most two windows. A local seed array changes only one.
+
+Thus both $z(U_0)$ and the minimum deletion count have bounded differences by constants. For the latter view sites as marked with their window and use the common intersection of two inputs. A feasible subset remains feasible on restriction. There are $O_H(n)$ independent inputs, since a low direction has $O_H(n)$ levels. Exposing inputs in sequence and using the bounded-increment martingale inequality gives exponential tails $\exp(-c n)$ at each fixed positive multiple of $n$.
+
+Taking $\tau$ small enough, (19) now gives, for each fixed $z$,
+\[
+    |z(U_1)-2(1+\delta)z\cdot q|\le\delta m/8                    \tag{20}
+\]
+except with probability $\exp(-c n)$. In particular this applies to size.
+\pg{Concentration before grouping}
+\topline{05\enspace / Arithmetic}{Two lines meeting at a site}
+We need a deterministic estimate before looking at groups. Work with differences of maximum norm at most $N_*=4n$, allowing translated endpoints outside the original board. For $x\ne y$ set
+\[
+ T(x,y)=\sum_{p\notin xy}\frac1{h(xp)h(yp)} .
+\]
+Here $xy$ denotes the full line. The sum can use all $p$ for which the three differences meet the size bound.
+
+\step{Lemma 3.}
+Uniformly, $T(x,y)\le n^{o(1)}$. There is a translation-invariant rule disallowing some terms such that the remaining sum is $O(L^{2.995})$ for every pair, and the mean discarded weight is $O(L^{-c})$ for some $c>0$ when $y-x$ is uniform in the difference box. At zero difference take both statistics zero.
+
+\head{Proof.}
+Group terms by the smaller-height direction, resolving ties by the first endpoint. Suppose it is the primitive direction $v$ of $xp$ of height $a$, and write $p=x+jv$, $z=y-x$. Then $k=|\det(z,v)|>0$. If $d'$ is the coordinate gcd of $y-p$, then $d'\mid k$ and $jv\equiv z\bmod d'$ specifies at most one residue of $j$ modulo $d'$.
+
+For dyadic $B'\le h(yp)<2B'$ with $B'\ge a/2$, a largest coordinate of $v$ confines $j$ to an interval of length $O(d'B'/a)$. Hence $O(B'/a)$ choices contribute $O(1/a^2)$ in weight at this $d',B'$. Also $k/(4a)\le d'B'\le N_*$. Writing $\tau_0(k)$ for the divisor count, the direction contributes at most
+\[
+ R_v(z)=C\,D_v(z)/a^2,\qquad
+ D_v(z)=\tau_0(k)(1+\log(2N_*a/k)).                             \tag{21}
+\]
+Use zero for $k=0$. Exchanging $x,y$ gives the same bound. The uniform conclusion follows by summing $\sum_v a^{-2}=O(L)$ and using $\tau_0(k)\ll_\gamma k^\gamma$ for every fixed $\gamma>0$. The latter follows prime by prime from $m+1\le p^{\gamma m}$ outside finitely many primes.
+\pg{A determinant on a ray}
+\topline{05\enspace / Arithmetic}{Uniform mixed divisor estimates}
+Average over uniform $z\in[-N_*,N_*]^2\cap\Z^2$. We claim, uniformly in directions of height at most $N_*$,
+\[
+   \E D_v^p\ll_p L^{2^p-1}\quad(p>1),\qquad
+   \E\prod_{i=1}^s D_{v_i}\le L^{s+o(1)}                        \tag{22}
+\]
+for fixed $s$ and distinct unoriented primitive directions.
+
+\head{One form.}
+Each nonzero $k$ has probability $O(1/(N_*a))$ by counting points on two lines. Write $\tau_0(j)^p=\sum_{d'\mid j}f(d')$ with $f$ multiplicative and $f(q^m)=(m+1)^p-m^p$ for primes $q$. Since $f\ge0$,
+\[
+   \sum_{j\le X}\tau_0(j)^p
+    \le X\prod_{q\le X}(1+(2^p-1)/q+O_p(q^{-2}))
+    \ll_p X(\log(2X))^{2^p-1}.
+\]
+Dividing $[1,2N_*a]$ into dyadic pieces from the top absorbs the logarithm in (21) by a convergent geometric sum with polynomial factors. This proves the first assertion. By H\"older every fixed mixed moment is at most a fixed power of $L$.
+
+\head{Small prime parts.}
+Put $\ell=\log L$, $Y=\exp(L\sqrt{\log\ell}/\ell)$, $\delta_0=1/(2s)$ and $\theta=(\log\ell)/(2\log Y)$. Except on a set of probability smaller than any power $L^{-A}$, all the nonzero determinants in the second estimate have $\log(2N_*a/k)\le\ell^2$ and their parts supported on primes at most $Y$ are at most $n^{\delta_0}$. For the first condition use the point probability. For the second, a nonzero determinant is divisible by $d'$ with probability $O(1/d')$. Summing over $Y$-smooth $d'>n^{\delta_0}$ costs at most
+\[
+ C n^{-\delta_0\theta}\prod_{q\le Y}(1-q^{\theta-1})^{-1}
+ \le\exp\!\left(-\tfrac12\delta_0\ell\sqrt{\log\ell}+O(\ell)\right).
+\]
+Indeed $\sum_{q\le Y}(q^\theta-1)/q\ll \theta Y^\theta\log Y=o(\ell)$. We use $\sum_{q\le X}(\log q)/q\ll\log X$ by counting factors in $\lfloor X\rfloor!$. Comparing with $\sum_q q^{-1-1/\log X}\le\log(1+\log X)$ by the Euler product gives $\sum_{q\le X}1/q\le\log\log X+O(1)$.
+\pg{Averaging over endpoint differences}
+\topline{05\enspace / Arithmetic}{Discarding exceptional terms}
+The exceptional part contributes less than any inverse power of $L$ to (22) by Cauchy--Schwarz. There are $O(\ell/\sqrt{\log\ell})$ prime factors above $Y$, counted with multiplicity. Thus outside the exceptional set
+\[
+            D_v(z)\le L^{o(1)}
+              \sum_{d'\le n^{\delta_0}}\ind_{d'\mid\det(z,v)} .
+\]
+Expand the product over $s$ directions. For fixed divisors the common modulus is at most $\sqrt n$. The probability in the box is bounded by a constant times the uniform probability modulo the common modulus. By the Chinese remainder theorem we may sum freely over prime exponents for an upper Euler product.
+
+\head{Local factors.}
+At prime $q$ a vector of exponents with maximum $m\ge1$ costs at most $q^{-m}$ since at least one form is primitive. Terms with $m\ge2$ sum to $O_s(q^{-2})$. Those with exactly one exponent one and the others zero cost $s/q$. Two or more ones with maximum one cost $O_s(q^{-2})$ unless $q$ divides $\prod_{i<j}|\det(v_i,v_j)|$. At such primes $O_s(1/q)$ suffices. The product of determinants is nonzero and polynomial in $n$ in size. The sum of reciprocals of its prime divisors is $O_s(1+\log\log L)$ by splitting at $L$. The Euler product is therefore at most $L^{s+o(1)}$, proving (22).
+
+\head{Two cutoffs.}
+Disallow terms with $R_v(z)>L^{2.99}$ in the smaller direction. At $p=2.1$ the mean lost is
+\[
+   \ll L^{2^p-1-2.99(p-1)}\sum_{a\ge1}a^{1-2p}
+          \ll L^{-0.001},\qquad 2^{2.1}<4.288 .
+\]
+Let $P=2\sum_v\min(R_v,L^{2.99})$. Then $\E P^r\le L^{2.99r+o(1)}$ for each fixed integer $r$. In a term with $s$ distinct directions bound repetitions by the cutoff, then use (22) and $\sum_v a^{-2}=O(L)$ at cost $L^{2s+o(1)}$, summing over the finitely many partitions. Disallow all remaining terms with $P>L^{2.995}$. Their mean weight is at most $L^{2.99r-2.995(r-1)+o(1)}$. Take $r=700$. This proves Lemma 3.
+\pg{Completing the junction estimate}
+\topline{06\enspace / Sparse triples}{Counting with group labels}
+Randomly permute the $g$ windows and take successive groups of $B$. First study the \emph{potential} sites in a group, the union of its windows before any assignments. For each ordered nonempty list $\mathbf z$ use the weight
+\[
+     K_j(z_1,\ldots,z_j)=\pr\{\text{one group hits all listed sites}\}.
+\]
+A group may use different sites for different incidences, or use the same site repeatedly. Distinct labels will always use distinct sites. Conditional on a fixed permutation the potential sets of different labels are independent.
+
+\head{Hypotheses used by the count.}
+There are $O(n)$ labels. For fixed labels the probability of any specified occurrence is bounded by the product of the corresponding list weights, one per label. Constants exponential in the number of incidences may also be included. The weights are nonnegative, stationary under common translation of a list and invariant under permutations of the list. We need
+\[
+ \begin{aligned}
+ K_1(x)&\le Cn^{-2},& K_2(x,x)&\le Cn^{-2},\\
+ K_2(x,y)&\le C(n^{-4}+n^{-3}\ind_{h(xy)\le H_0})
+                      &&(x\ne y),\\
+ \sum_{z:\,\nrm{z-z_1}_\infty<n}K_{j+1}(\mathbf z,z)&\le C K_j(\mathbf z)
+                      &&(j\ge1).
+ \end{aligned}                                                    \tag{23}
+\]
+Only lists of span below $n$ are used. Restrict the last sum accordingly. No bound on $j$ beyond the number of incidences being counted is required.
+
+For our windows (23) follows from (16), the fixed group size and the uniform size bound on an $n$-square. Use $H_0=\lceil2Mk_0R\rceil$ and cover the last box by four squares.
+
+\head{Occurrences.}
+An edge consists of three distinct labels, with one site per incidence, collinear on one line. We count families with distinct physical lines. All sites together must have coordinate span below $n$. The bounds through page 27 hold for these abstract weights, irrespective of how the sites were chosen.
+\pg{The assumptions behind the geometric count}
+\topline{06\enspace / Sparse triples}{Closing a path between two labels}
+Consider triples $(x,p,r)$ and $(y,q,s)$ on distinct lines. Endpoints $x,y$ are fixed. The junction label carries $p,q$, and the two outside labels carry $r,s$. These three labels are fresh. Count the extensions with weights $K_2(p,q)K_1(r)K_1(s)$, including the choices of labels.
+
+\head{Coincident junction sites.}
+If $p=q$, then $x\ne y$ and $p$ is off $xy$. There are $O(n^2/(h(xp)h(yp)))$ choices of $r,s$. Disallow the terms of Lemma 3. The cost of the remaining extensions is
+\[
+                  O(n^3 n^{-6} n^2 L^{2.995}).
+\]
+
+\head{Different junction sites.}
+The $n^{-4}$ term of (23) allows all $O(n^4L^2)$ choices, by choosing two triples from specified endpoints. This costs $O(n^{-1}L^2)$. For the $n^{-3}$ term write $q=p+tv$ with primitive $v$ of height at most $H_0$ and $t\ne0$. There are $O(n)$ possible displacements. Put $y'=y-tv$. Then $h(yq)=h(y'p)$.
+
+If $x\ne y'$ and $p$ is off $xy'$, use Lemma 3 again for these shifted endpoints, with its disallowances. When $x=y'$, the sum of $h(xp)^{-2}$ over $p$ is $O(n)$ by summing over heights. This happens at most once per direction $v$.
+
+If $x\ne y'$ and $p\in xy'$, the weight sum over $p$ is $O(n/h(xy')^3)$. If $x$ lies on the line through $y$ parallel to $v$, both physical lines coincide in this case, which is excluded. Otherwise the directions $xy'$ as $t$ varies are distinct, and $\sum_t h(xy')^{-3}=O(1)$. Including $r,s$, the total cost for the concentrated term is $O(n^3 n^{-7} n^3 L^{2.995})$.
+
+\boxx{The total allowed cost is $O(n^{-1} L^{2.995})$. Without disallowances it is $n^{-1+o(1)}$. Both bounds include $x=y$ when the endpoints are carried by the same old label.}
+\pg{The cost of closing two edges}
+\topline{06\enspace / Sparse triples}{Paying for the restrictions}
+The rule on page 22 applies to every path on five distinct labels, regardless of which window provides a hit. In the case $p\ne q$ disallow only when $h(pq)\le H_0$ and the shifted ordinary test disallows the term. The extra restriction on the diffuse part never increases its allowed cost.
+
+\head{Coincident sites.}
+Sum first over both endpoints. For the ordinary test there are $O(n^2)$ choices of the first endpoint and $O(n^2)$ differences, with discarded weight of mean $O(L^{-c})$. The other two sites contribute a factor $O(n^2)$ after accounting for their heights in the weight. Including the label choices and the probability bound, the expected number of disallowed occurrences is at most
+\[
+                   O(n^5 n^{-10}\,n^4 L^{-c} n^2)=O(nL^{-c}).
+\]
+
+\head{Shifted endpoints.}
+For each of $O(n)$ displacements use the same estimate in the enlarged difference box. The junction has two different sites at a cost $O(n^{-3})$, so we obtain
+\[
+                O(n^5 n^{-11}\,n\,n^4L^{-c}n^2)=O(nL^{-c}).
+\]
+These absolute upper bounds used a free translation of the shape, at cost $O(n^2)$. If one specified incidence is pinned at the origin, the corresponding bounds lose this factor. One can sum the displacement and the endpoint difference first. Specifying any one site fixes the translate.
+
+\head{A useful convention.}
+For every count in this section use shapes with one incidence fixed at zero, and multiply by $n^2$ only at the end for a board count. Replacing the pin by any other incidence is a bijection preserving every weight. For a list already present, appending one more site in the same label costs at most $C$ by (23). Thus even pinning an \emph{extra} site in any one of the used labels, with the other sites still on the board, is bounded by the shape count times $C$. This also works for a repeated site. This convention will control losses at rare sites.
+\pg{Expected number of disallowed paths}
+\topline{06\enspace / Sparse triples}{Parallel constraints on the labels}
+Before counting larger systems, charge every pair of triples on distinct physical lines sharing at least two labels. No disallowance is needed here.
+
+\head{Exactly two shared labels.}
+Use one shared label for endpoints $x,y$ and the other for $p,q$. A fixed first site, its label and its hit cost $O(n\cdot n^{-2})$. Summing the second endpoint in that label costs only a constant by (23). Use the untrimmed page 22 bound with three fresh labels. The total is $n^{-2+o(1)}$ for pinned shapes, or $n^{o(1)}$ on the board.
+
+\head{All three labels shared.}
+Arrange the roles so that $r\ne s$. At most one pair of corresponding sites coincides on two distinct lines. For the single label now carrying $r,s$, use $K_2(r,s)\le C n^{-3}$. This replaces the $C^2n^{-4}$ used for two separate labels at the cost of a factor $O(n)$, exactly offset by one fewer fresh label. The same bound holds.
+
+\head{Large degree.}
+Once the triple system on labels is linear, $j$ edges through a given label use $2j$ distinct other labels. The pinned expectation for such stars is bounded by
+\[
+                      \frac{C}{n}\,\frac{(C L)^j}{j!}.
+\]
+Choose the first centre incidence and use (23) for the others. For each edge, the other labels have $O(n^2)$ choices, two single hits cost $O(n^{-4})$, and there are $O(n^2L)$ choices of positions given the centre. Ordering the edges counts each star $j!$ times. Pin an extra centre site first if needed, or use an ordered first edge to define the translate.
+
+With $j=\lceil C' L\rceil$ for sufficiently large $C'$, even the unpinned bound is $O(n^{-5})$. We count only stars with distinct outside labels. Removing them along with the preceding pairs is enough to bound the maximum degree of any surviving linear system by $O(L)$.
+\pg{Repeated edges and large stars}
+\topline{06\enspace / Sparse triples}{Reducing a family of triples}
+Call a linear system of triples on labels \emph{thin} if $9|F|<5|\bigcup F|$ for every nonempty subfamily. A vertex is private if it belongs to just one edge. A nonempty thin family admits one of two reductions.
+
+\step{I.} Remove an edge with at least two private vertices.
+
+\step{II.} If I is unavailable, remove two edges meeting at a degree-two vertex, each with one private vertex.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(359,85)%
+{\color{Teal}\linethickness{.9pt}%
+\put(14,16){\rotatebox{45}{\rule{67.88pt}{.9pt}}}\put(62,64){\rotatebox{-45}{\rule{67.88pt}{.9pt}}}%
+\put(110,16){\line(-1,0){96}}%
+\put(177,16){\rotatebox{45}{\rule{62.23pt}{.9pt}}}\put(221,60){\rotatebox{-45}{\rule{62.23pt}{.9pt}}}%
+\put(265,16){\line(-1,0){88}}%
+\put(265,16){\rotatebox{45}{\rule{62.23pt}{.9pt}}}\put(309,60){\rotatebox{-45}{\rule{62.23pt}{.9pt}}}%
+\put(353,16){\line(-1,0){88}}}%
+{\color{Rust}\put(10,12){\rule{8pt}{8pt}}\put(58,60){\rule{8pt}{8pt}}\put(217,56){\rule{8pt}{8pt}}\put(261,12){\rule{8pt}{8pt}}\put(305,56){\rule{8pt}{8pt}}}%
+{\color{Navy}\put(106,12){\rule{8pt}{8pt}}\put(173,12){\rule{8pt}{8pt}}\put(349,12){\rule{8pt}{8pt}}}%
+\put(58,74){I}\put(260,74){II}\put(173,0){$x$}\put(261,0){$z$}\put(349,0){$y$}%
+\end{picture}
+\end{center}
+Each outlined triangle denotes one hyperedge. Rust marks the vertices lost on removal. The right-hand drawing uses two distinct surviving vertices $x,y$, as required by linearity.
+
+\head{Proof.}
+Suppose I is unavailable. Write $W$ for the vertices of degree at least two and $q_e=|e\cap W|$. Charge $q_e$ to every such vertex on $e$. As $q_e$ is two or three,
+\[
+        q_e^2+5(3-q_e)=9,\qquad
+        \sum_e q_e^2=9|F|-5\sum_e(3-q_e)<5|W|.
+\]
+Some vertex has charge at most four. It is in exactly two edges with $q_e=2$, as desired.
+
+\head{Counting parameter.}
+A connected family with $e$ edges and $v$ used vertices has $b=2e-v+1$ incidence edges beyond a spanning tree. Reduction I preserves $b$ except for the single-edge base case. Reduction II leaves one or two components. In the connected case the new excess is $b-1$. In the other case the two excesses sum to $b$.
+\pg{Combinatorial reductions}
+\topline{06\enspace / Sparse triples}{The cost of each independent cycle}
+For a fixed representative of a connected thin system with $e$ edges on $v$ vertices, count all occurrences using distinct group labels, distinct physical lines and only allowed paths. With one incidence pinned, we claim the sum of weight upper bounds is at most
+\[
+                C^e n^{-1-b} L^{e+0.995b},\qquad b=2e-v+1.       \tag{24}
+\]
+Fix one sequence of reductions. We count in reverse, using the list weights of (23) even if some restrictions are dropped for an upper bound.
+
+\head{One edge and reduction I.}
+A single edge costs $O(n^3 n^{-6} n^2 L)=O(n^{-1}L)$. To reattach an edge with two new labels, append an incidence to the old label at bounded cost. The two fresh labels and two new positions cost $O(n^2 n^{-4} n^2 L)=O(L)$.
+
+\head{II with connected remainder.}
+Append one incidence to each surviving endpoint label, again at bounded cost. Closing the path costs $O(n^{-1}L^{2.995})$ by page 22. This pays for two new edges and one more unit of excess.
+
+\head{II with two components.}
+Count the components separately with arbitrary pins. Retain disjoint label choices, bounding the sum by a product. Append an incidence to each endpoint label. We must now sum the relative translation of the two components.
+
+Choose two ordered triple shapes from the two endpoints in $O(n^4 L^2)$ ways. This fixes the sites $p,q$ carried by the new junction label relative to their respective components. For each displacement $q-p$ there is just one relative translation. By stationarity and (23),
+\[
+               \sum_{\nrm{z}_\infty<n}K_2(0,z)\le C n^{-2}.
+\]
+There are $O(n^3)$ choices for the three new labels and the two remaining single hits cost $O(n^{-4})$. The multiplier is therefore $O(nL^2)$. This combines the two powers $n^{-1-b_i}$ into $n^{-1-b}$ without losing an extra log. A final change of pin costs nothing. This proves (24).
+\pg{Induction on a fixed system}
+\topline{06\enspace / Sparse triples}{Removing all small violations}
+Set $T=8D$, $s=5.002$, $\lambda'=s/(2s-1)$. Count all connected thin systems with $e\le T$ and $e\ge\lambda' v$. Then $e\le s b$. For given $e,v$ there are at most $C^e e^b$ isomorphism types, where $e^b$ is the number of edges raised to power $b$. Encode the ordered rooted spanning tree of the incidence graph by a traversal and vertex types in $O(e)$ bits. There are at most $\binom{(v+e)^2}{b}\le(Ce)^b$ ways to give the remaining incidence edges in traversal numbering. One representative per type suffices.
+
+By (24) the expected board count, even multiplied by the number $3e$ of incidences per occurrence, is at most
+\[
+ n\sum_{b\ge1} C b^3
+      \left(C' L^{s+0.995}\frac{T}{n}\right)^b=O(n L^{-c})
+\]
+for some $c>0$. Here $s+0.995=5.997<6$. This strict margin is the reason for the fractional moment on page 20.
+
+\head{Short cycles.}
+Count also all loose cycles of each length from three through $30000$. Consecutive edges meet at distinct junctions and there are no other intersections. Each such cycle is thin, with $b=1$, and costs at most a fixed power of $L$ on the board by (24). A shortest cycle in the bipartite incidence graph of a linear triple system gives a loose cycle, since an additional intersection would shorten it.
+
+\head{After removing occurrences.}
+Remove the disallowed paths, pairs and stars from pages 23--24 and the systems just counted. Suppose a minimal nonempty violation $9e\ge5v$ with $e\le T$ remains. It is connected, contains a cycle and has $e>30000$. Every proper subfamily is thin. Remove one edge. Since
+\[
+             e-1>\lambda'(9e/5)\ge\lambda'v ,
+\]
+some remaining component meets the counted threshold, a contradiction.
+
+All these lists together cost $O(nL^{-c})$, or $O(n^{-1}L^{-c})$ with an extra specified hit pinned in any incident group by page 23. We have proved (8).
+\pg{The sparsity conclusion}
+\topline{07\enspace / Balancing}{Which groups to keep}
+One further list is needed. A high triple using three different original windows may use only one or two groups. Even before sampling, the expected count of these occurrences is at most
+\[
+        O(n^4L)\, O(g^2 B)\, w^6=O(L).
+\]
+Choose the first two windows in a common group and the third freely, with bounded ordering cost. With an extra pinned hit in one participating group this is $O(n^{-2}L)$ by the same change of pin. Triples using fewer than three original windows have already been removed from $U_1$.
+
+\head{Structural deletions.}
+From the potential sites alone choose a minimum set of whole groups meeting every occurrence on this list and pages 23--27. Work with a fixed tie rule. Its size has mean $O(nL^{-c})$. Conditional on the permutation, the groups of windows are independent and the minimum changes by at most one on changing one group. Indeed one can add that group to any old solution. Except with probability $\exp(-c' n)$ at most $\delta t/16$ groups are lost.
+
+If a specified $i\in U_1$ is lost here, its group occurs in some listed configuration and hits $i$. For all windows and the permutation fixed, the probability that this site reaches $U_1$ in that group is at most
+\[
+                     B\Delta r_i/(g w^2)=O(n q_i)
+\]
+by averaging the preliminary coins and assignments. The pinned bounds include \emph{every} possible choice of incident group. Multiplying gives loss $O(L^{-c})q_i$. This estimate does not assume independence of the list and site selection.
+
+\head{Option weights.}
+Independently swap the two options of each original window with probability $1/2$. Combine the like signs in each group. Before dropping any group, for each fixed $z$ as in (20), let $A_{jb}$ be the weight in group $j$, option $b$, and let $\bar A=z(U_1)/(2t)$. Conditional on $U_1$ and the original options, the random permutation and swaps give each $A_{jb}$ mean $\bar A$ and variance at most $2B J_0^2$. This follows by conditioning on the permutation, then using sampling without replacement for the window totals.
+\pg{Deletions and random swaps}
+\topline{07\enspace / Balancing}{Exact size on the entire sign cube}
+For each fixed $z$,
+\[
+   \E\sum_{j,b}|A_{jb}-\bar A|\le 3t J_0\sqrt B .
+\]
+This is arbitrarily small relative to $m$ since $J_0/(k_0\sqrt B)$ tends to zero with $Z$. Changing one swap or transposing two positions of the permutation changes the sum by $O(J_0)$. Expose the permutation one position at a time, coupling two conditional completions by transposing the proposed values, then expose the swaps. Bounded differences gives $\sum_{j,b}|A_{jb}-\bar A|\le\delta m/8$ except with probability $\exp(-c n)$.
+
+\head{Size test.}
+Use (20) for size and require it for global acceptance. Write $h=m/t$. Discard a group as irregular if either option size is outside $[(1+3\delta/4)h,(1+5\delta/4)h]$. Given any initial configuration satisfying the size test, even conditional on putting a specified original window in that group, its probability of irregularity is at most
+\[
+                     O(BJ_0^2/(\delta h)^2).
+\]
+One forced window shifts either mean by at most $2J_0$ and the same variance estimate up to a constant applies. Make this probability below $\delta^2/1000$. The number of irregular groups changes by at most two under a swap or transposition. Except with exponentially small probability at most $\delta t/16$ are irregular.
+
+\head{Trimming.}
+Condition on global acceptance, including the two group-count tests. There remain $t'\ge(1-\delta/8)t$ groups. Give their two options equal integer sizes, using $\lfloor m/t'\rfloor$ or $\lceil m/t'\rceil$ to total $m$. Since $h\ge\rho Bk_0$, for large $Z$ these sizes fit and uniform subsampling keeps each site with probability at least $1-3\delta$.
+
+Together (19), the two pointwise loss estimates and $q_i\ge n^{-5}$ on its support give the first line of (15). For the second, before any discards each sign vector has $z$-weight within $\delta m/8$ of $z(U_1)/2$ outside the above exception. Its size is at most $(1+2\delta)m$ using the same estimate for size. Deletions and trimming cost at most $2\delta m$. This proves (15). A low line uses one original window. Every remaining high triple satisfies the page 6 requirements and the degree bound follows from page 24. This proves Lemma 2.
+\pg{Proof of Lemma 2}
+\topline{07\enspace / Balancing}{Restoring the prescribed marginals}
+First suppose $p_i\ge n^{-4}$ when positive. Take a fixed small $\kappa>0$ preserving half the line slack under factors $1\pm\kappa$, with $2\kappa<\eta/4$. Choose $\delta$ so small that $40\delta<\eta/4$ and $20\delta<\kappa$.
+
+\head{Separate by an arbitrary score.}
+For an arbitrary real vector $b$, take a weighted median $u$ of $b_i$ with weights $p_i$. Set $\sigma_i$ equal to the sign of $b_i-u$ off ties and in $[-1,1]$ at ties so that $\sum_i p_i\sigma_i=0$. Apply Lemma 2 to
+\[
+                      q_i=(1+\kappa\sigma_i)p_i .
+\]
+It still sums to $m$, with positive entries at least $n^{-5}$. Equation (15) implies (14) centred at $p$ because $\sum_i |q_i-p_i|\le2\kappa n$. Apply page 10. The resulting first moments $\mu_i$ differ from $q_i$ by at most $12\delta q_i$ for all large $n$, since the pruning loss is exponentially small in $n/L$ and zero entries stay zero. Take also $\kappa<1/4$. Then
+\[
+ b\cdot(\mu-p)=\sum_i(b_i-u)(\mu_i-p_i)
+       \ge(\kappa-15\delta)\sum_i |b_i-u|p_i\ge0 .
+\]
+All these functionals lie in the convex hull of finitely many component moment vectors, with the same closed linear equality and positivity tests imposed on the mixture. This is compact and convex. Separation gives a feasible functional with first moments exactly $p$.
+
+\head{Tiny entries.}
+Round every positive entry below $2n^{-4}$ to zero or $2n^{-4}$, preserving its mean. Compensate the total change of at most $2n^{-2}$ at one entry originally at least $\rho/n$. The hypotheses persist with fixed relaxed constants. Apply the result with $\eta/2$ and mix. The shift in (4) is absorbed by the slack, using expansion in nonnegative constants.
+
+\head{Without an integer target.}
+Embed in a $2n$-square, adding a disjoint $n$-square of uniform masses with total in $[\varepsilon n/4,\varepsilon n/4+1)$ making the sum integral. It adds at most $\varepsilon/4+1/n$ to any line. Use half the tolerance, then restrict. Restricted capacities are sums of full capacities and omitted variables. This proves Theorem A.
+\pg{Proof of Theorem A}
+\topline{08\enspace / Sparse inputs}{Two predictions after a prefix}
+We now prove Theorem B. Use only the band $\test$ of directions of height in $[n^{0.70},n^{0.85}]$. Put $V_n=n\sqrt{\log L/L}$. We use two complementary observations about independent draws. First, too many sites force a triple even in this band. Second, the graph of pairs in those triples has a nearly nonnegative quadratic form on bounded scalar tests.
+
+\head{Entropy calculation.}
+Take $s$ independent draws of a finite law $q$ and condition on a symmetric event of positive probability. Let $D_*$ be minus the log of that probability. Conditional on the prefix of length $j$, let $p_j$ and $P_j$ be the next one- and two-draw laws. Both marginals of $P_j$ are $p_j$. Put
+\[
+    D_j=\E\KL(p_j\Vert q),\qquad I_j=\E\KL(P_j\Vert p_j\otimes p_j).
+\]
+The chain rule gives $D_*=\sum_{j=0}^{s-1}D_j$ and $D_{j+1}-D_j=I_j$. Indeed $I_j$ is also the mean relative entropy of $p_{j+1}$ with respect to $p_j$. Thus
+\[
+       D_*=sD_0+\sum_{j=0}^{s-2}(s-1-j)I_j .
+\]
+For some $s/3\le j\le2s/3$ we have $I_{j-1}+I_j=O(D_*/s^2)$, and $D_{j-1}+D_j=O(D_*/s)$ by monotonicity.
+
+\head{Tools.}
+The expected mass of draws with $p_j>M'q$ is at most $(D_j+1)/\log M'$ for $M'>1$, by $u\log u\ge-1/\ee$. Also
+\[
+  \sum(\sqrt P-\sqrt Q)^2\le\KL(P\Vert Q)
+\]
+by $-\log u\ge1-u$. This bounds $\E\nrm{p_j-p_{j-1}}_1$ by $2\sqrt{I_{j-1}}$ using Cauchy--Schwarz. If $P$ gives a set zero mass, that set has $Q$-mass at most $\KL(P\Vert Q)$. All the estimates can be averaged over the prefix.
+\pg{A conditioning identity}
+\topline{08\enspace / Sparse inputs}{A counting bound in a band of slopes}
+Take $s=\lceil A V_n\rceil$ independent uniform sites of the full square, $A>0$ fixed. Condition on distinct sites with no triple in $\test$. We claim that for some absolute $c>0$ and all sufficiently large $n$ depending on $A$,
+\[
+                         D_*\ge c s^3 L/n^2 .                    \tag{25}
+\]
+Assume $D_*\le s^3 L/n^2$, since otherwise we are done. Use $j$ from page 31 and $r_i=\min(p_i,n^{0.02}q)$ coordinatewise. The mean mass of $r_{j-1}$ tends to one.
+
+\head{Witnesses.}
+Let $T(x,y,z)$ indicate a tested triple of distinct sites. Under the actual next-pair law no pair completes a triple with the prefix. Under $r_j\otimes r_j$ the mean number of such completions is at most $2I_j$, since a tested line has at most two past sites. Exchangeability of the prefix and symmetry of its predictions give
+\[
+         2I_j\ge j\,\E\sum_{y,z}T(X_j,y,z)r_j(y)r_j(z)
+\]
+with $X_j$ the last exposed site. Replace both factors by $r_{j-1}$. At fixed $X_j,y$ the partner mass is $O(n^{-1.68})$ by the line length and clipping. The error inside the multiplier $j$ is $O(n^{-1.68}\sqrt{I_{j-1}})=o(L/n^2)$. Given the preceding prefix, replace the law of $X_j$ by $r_{j-1}$ for a lower bound.
+
+\head{Three independent draws.}
+With probability tending to one this last subprobability has mass at least $1/2$. In a direction of height $h$ there are at most $3nh$ lines. Lines with mass at least $1/(12nh)$ carry at least $1/4$ in total. On each, the atom bound $n^{-1.98}=o(1/(nh))$ leaves at least half its cubed mass on distinct triples. Thus each direction gives $\gg1/(nh)^2$. Summing gives $\gg L/n^2$, since each dyadic band $[H,2H)$ contains $\gg H^2$ primitive directions. Consequently $I_j\gg sL/n^2$, proving (25).
+\head{Counting directions.}
+For integral $H$ use vectors in $[H,2H)\times[1,H]$. The number with a common divisor greater than one is at most
+\[
+   \sum_{a=2}^H (H/a+1)(H/a)
+    \le (\pi^2/6-1)H^2+O(H\log H).
+\]
+Thus a positive fraction are primitive. There are $\Theta(L)$ disjoint dyadic ranges within the band. Every ordered triple occurs in only one direction.
+\pg{Entropy cost of avoiding triples}
+\topline{08\enspace / Sparse inputs}{A signed pair estimate}
+Consider $s=\Theta(n)$ independent copies of a random set of at most $J$ sites, with site probabilities at most $C/n^2$, for fixed $J,C$. Mark any sites active, with signs $\sigma_i\in\{\pm1\}$. Require distinct active sites, at most three per tested line, tested degree at most $C' L$, and each tested triple from three distinct draws.
+
+\step{Lemma 4.}
+With probability tending to one, simultaneously for these markings,
+\[
+  \sum_{\{i,j,k\}\ {\rm active\ tested}}
+       (\sigma_i\sigma_j+\sigma_i\sigma_k+\sigma_j\sigma_k)
+            \ge -o(nL).                                         \tag{26}
+\]
+For each fixed negative tolerance $-\gamma nL$ the probability of a violation is smaller than $\exp(-An)$ for every fixed $A$ eventually.
+
+\head{Proof.}
+Otherwise guess each mark independently from $0,\pm1$, and condition the independent marked draws on the symmetric violation. Along a subsequence the entropy cost is $O(n)$ since guessing costs at most $Js\log3$. Use page 31 with $I_j=O(1/n)$ and $D_j=O(1)$. The reference law $q$ includes the marks.
+
+Score the next two draws by their signed pairs completing a tested triple with a prefix witness. Use the two future signs only. The expected score under $P_j$ is at most $-c_\gamma L/n$ by symmetry, since each term in (26) has probability $2j/(s(s-1)(s-2))$ of being used. The score is bounded by $3J^2$ in absolute value for any possible pair of new draws and any such prefix. Its mean absolute value under the actual law is $O(L/n)$ by the degree bound.
+
+Set the score to zero if either future draw has $p_j>L^{1/3}q$. This loses $o(L/n)$ in expectation. Indeed the heavy probability is $o(1)$ on average. Given the prefix and one future draw, at most $O(J C' L)$ incidences can use that draw in any completed sample. The other future position is uniform among the remaining positions by conditional exchangeability. This bounds the expected absolute score given that first draw by $O(L/n)$, also for a heavy draw.
+\pg{Testing arbitrary signs}
+\topline{08\enspace / Sparse inputs}{Why the pair score cannot be negative}
+Write $Q_j=p_j\otimes p_j$ and let $F$ be the clipped score from page 33. Cauchy--Schwarz applied to the difference of square roots on page 31 gives
+\[
+  \E\sum |F|\,|P_j-Q_j|
+    \ll_J \sqrt{I_j\,\E\sum |F|(P_j+Q_j)}
+    \ll_J \sqrt{I_j\,\E\sum |F|P_j}+I_j .
+\]
+The last step follows by bounding the second absolute mean by the first plus the left side and solving the quadratic inequality. The error is $o(L/n)$.
+
+\head{Line squares.}
+Under $Q_j$ write $a_v$ for the expected sign at site $v$ in one future draw counted only if light, using zero for inactivity. Then
+$\sum |a_v|\le J$ and $|a_v|\le CL^{1/3}/n^2$. For a fixed prefix witness $u$ and a tested line $l$ through it, the contribution is
+\[
+           \left(\sum_{v\in l\setminus\{u\}}a_v\right)^2
+                 -\sum_{v\in l\setminus\{u\}}a_v^2 .
+\]
+Each $v\ne u$ occurs on at most one such line. Thus the whole score has product mean at least $-Js\sum_v a_v^2=-o(L/n)$. This contradicts page 33 and proves Lemma 4.
+
+\head{A band independence bound.}
+For a fixed set of $r=\lceil A V_n\rceil$ sites, the probability they occur from distinct draws is at most $(C_1/n)^r$ by the union bound over injections. By (25) the expected number of such sets without a tested triple is at most
+\[
+       \frac{n^{2r}}{r!}\exp(-c r^3L/n^2)(C_1/n)^r=o(1)
+\]
+for $A$ sufficiently large. Indeed $\log(n/r)\le\frac12\log L$ and $r^2L/n^2\ge A^2\log L$. Choosing one site per represented draw loses at most a factor $J$. Consequently with high probability any subset of the union avoiding just the tested triples has size $O(V_n)$.
+\pg{Completing the signed estimate}
+\topline{08\enspace / Sparse inputs}{The sharp one-half bound}
+Take $m=\lfloor\beta n\rfloor$ as in Theorem B. Use the profile of page 4 scaled to this size. Its line sums have fixed slack below two, or below $3/2$ in the three-site version. If needed, round tiny entries as on page 30 and use any one such profile. Use Lemma 2. The independent draws for pages 33--34 are the $g$ original windows, with $J=J_0$. A surviving site has a unique original window of selection. Every tested triple uses distinct windows for large $n$. The high probability conclusions hold together with the acceptance tests. Choose such an outcome $U$. The parity functional gives the stated lower bound and exact size.
+
+\head{Independence.}
+The \RefL{} gives a linear triple system of average degree $a$ on $v$ vertices an independent set of size $\gg v\sqrt{\log a/a}$ for large $a$. Bounded average degree gives a constant fraction by sampling and deleting. For the lower bound on $\alpha_{\rm int}(U)$ first keep a positive fraction avoiding all low triples, possible since each vertex has bounded low degree. The high triples are linear and have maximum degree $O(L)$. This proves the lower bound in (5). Page 34 gives the upper bound, even testing only the band. It follows also that every subset of $U$ of size at least $\xi n$ has $\Omega_\xi(nL)$ band triples. Otherwise the same independence theorem on its linear band system of average degree $o(L)$ contradicts page 34.
+
+\head{Degree four.}
+Let $p_i=\mE x_i$ for any feasible functional of degree four. If $\sum_i(p_i-1/2)_+$ is not $o(n)$, there is a set of linear size with $p_i\ge1/2+\xi$ for a fixed $\xi>0$. On its triples, sum the expectations of $[x_i(1-x_j-x_k)]^2$ cyclically. Equations (1) give $\sum_{\rm pairs}\mE x_ix_j\le\sum_i p_i/2$ per triple. Indeed the expansion gives $p_i-\mE(x_ix_j+x_ix_k)$ since the triple moment is zero. With $p_i=1/2+u_i$, the three covariances therefore sum to at most $-\sum_i u_i/2-\sum_{i<j} u_i u_j\le-3\xi/2$.
+
+Positivity on centred affine squares makes the covariance matrix a Gram matrix with vector norms at most one. Project the vectors onto a common vector of independent random signs in an orthonormal basis. Expected products are the covariances. For a projection $Z$ of a vector $v$, expanding gives $\E Z^4=3\|v\|^4-2\sum v_i^4\le3$. Clipping to $[-B',B']$ costs at most $3/(B')^2$ in mean square per projection, hence $O(1/B')$ per pair in mean by Cauchy--Schwarz. Choose $B'$ large, divide by $B'$ and round independently to signs preserving the means. The expected score is $-\Omega_\xi(nL)$ or smaller, contradicting (26). This proves Theorem B.
+\pg{Proof of Theorem B}
+\topline{09\enspace / Refutations}{Killing large monomials}
+The construction uses a small support inside a much larger ambient board. This gives size bounds without invoking a general size--degree trade-off.
+
+\head{Entire boards.}
+Take the profile and target of page 4, using the positive cutoff adjustment of page 30 if necessary. In the construction of Lemma 2 the probability that $r$ prescribed distinct sites are all present even in the union of potential windows is at most
+\[
+             2^r(g w^2)^{\lceil r/J_0\rceil}
+                             \le \exp(-c r \log n).
+\]
+Indeed, assign each site to a window that contains it. At least $\lceil r/J_0\rceil$ windows are needed. Choose one site in each of that many windows and sum over injections. The windows are independent. Therefore for any family of at most $\exp(c' d\log n)$ prescribed supports, for a sufficiently small fixed $c'>0$, we can choose one successful outcome avoiding every support of size $\ge d/2$ in the family. Avoiding a support means omitting at least one of its sites.
+
+\head{Restricted boards.}
+On the fixed $U$ of Theorem B retain whole groups independently with probability $(1+\lambda)/2$, where $\lambda$ is from page 5. Their contributions to size are bounded by $BJ_0$ each. With high probability they total at least the new target. The chance an $r$-site support survives is at most $((1+\lambda)/2)^{r/(BJ_0)}$. We may thus avoid all large supports in a prescribed family of size $\exp(c''d)$ for small enough $c''>0$. Trim both options of any retained groups equally until the desired total is exact. The old parity equations still suffice.
+
+\head{The static bound.}
+Apply the corresponding choice to the monomials inside the squares and in the multipliers of (6). Set all omitted variables to zero and reduce powers by $x^2=x$. Every remaining square root and multiplier has degree below $d/2$. After restriction each term of (6) has degree at most $2d$ and the Boolean identity persists. Applying the component functional from pages 7--8 gives $-1\ge0$, which proves the first part of Theorem C.
+\pg{Static algebraic certificates}
+\topline{09\enspace / Refutations}{Polynomial calculus in odd characteristic}
+The following argument also works in characteristic zero. Substitute the one surviving configuration of page 36, chosen for the supports occurring in all proof lines. Work over the given field with $x_i=(1+b_i y_g)/2$ at active sites and zero elsewhere. All proof lines have character expansions in supports of size below $d/2$. We allow one additional degree during a multiplication.
+
+\head{A linear map.}
+In the space with basis $\chi_S$ for $|S|\le D$ use the equivalence classes from page 7. Choose one representative $R$ per class and send
+\[
+                      \chi_S\longmapsto\psi(S\db R)\,e_{[S]},
+\]
+where $e_{[S]}$ is the corresponding formal basis vector. The signs in (10) are interpreted in the field. The kernel is spanned by
+\[
+                   \chi_S-\psi(S\db T)\chi_T,\qquad S\sim T .
+\]
+The same description holds on any subset of the basis by choosing representatives within that subset and using (11). Multiplying such a difference by a singleton character toggles the same label in both supports, keeping their difference unchanged. Hence multiplication by a site preserves the kernel whenever the enlarged supports fit the budget.
+
+\head{Initial equations.}
+The Boolean equations and $N-m$ vanish identically on the cube. For a collinear triple either its product vanishes identically or it is a polynomial $q$ supported on subsets of one edge $e$ and satisfies $\chi_e q=-s_e q$. Toggling $e$ on its terms multiplies their images by $s_e$ by (11). Thus its image is zero since two is invertible. These identities hold on formal character expansions because the sign transform is invertible over every such field.
+
+\head{Induction.}
+All linear combinations stay in the kernel, and the multiplication rule just proved applies after each restriction. The constant one has nonzero image. This contradiction proves Theorem C. In small odd characteristic the equation $N=m$ can admit other integer sizes modulo the characteristic. The argument makes no assumption that this modular system is inconsistent.
+\pg{Dynamic algebraic certificates}
+\topline{10\enspace / Interpretation}{Which parts determine the power six?}
+The proof used $L^{2.995}$ to close a path and $e\le 5.002b$ for the thin systems that we count. Their combined exponent is
+\[
+                    2.995-2+5.002=5.997.
+\]
+The gap below six absorbs fixed constants, even those in the geometric counts for large groups.
+
+\head{A refinement.}
+Let $\nu=\inf_{p>1}(2^p-1)/(p-1)$. The same arguments allow any fixed exponent $\gamma>3+\nu$ in $d=\lfloor n/L^\gamma\rfloor$. To see this, choose $p>1$ and exponents
+\[
+        \max\{2,(2^p-1)/(p-1)\}<u<v<\gamma-3 .
+\]
+Use cutoffs $L^u,L^v$ on page 20. The first loss is a negative power of $L$, as $\sum_a a^{1-2p}$ converges. Take any fixed integral moment $r>v/(v-u)$ for the second. The path cost uses $v$ instead of $2.995$. In (24) replace $0.995$ by $v-2$. Choose $s>5$ close enough that $s+v-2<\gamma$ and exclude loose cycles through a fixed length greater than $5(2s-1)/(s-5)$. All other estimates still apply, with the support bounds on pages 36--37 in terms of the new $d$. For example $\gamma=5.99$ works by taking $p=2.1$ and using $2^{2.1}<4.288$. We retain six in the main statements.
+
+\head{Local distributions.}
+On any set of at most $2d$ site variables, products of their selected or unselected indicators have nonnegative expectation by (3). They sum to one and marginalize consistently by $x_i+(1-x_i)=1$. They put zero probability on an internal collinear triple by (1). Thus the result also supplies a family of consistent ordinary probability laws on small restrictions.
+
+One cannot infer a joint law from these properties. Indeed on the sparse inputs in Theorem B, a joint law on legal sets would have expected size at most $O(V_n)$ while the prescribed first moments sum to $|U|/2$.
+\pg{Degree dependence and local consistency}
+\topline{10\enspace / Example}{Why a parity solution may stay local}
+Here is a finite example for the parity step alone. Put a sign variable on each of the fifteen edges of the Petersen graph. At every vertex require the product of the three incident signs to be $+1$, except at the top vertex where the product must be $-1$.
+
+\begin{center}
+\begin{minipage}[c]{.43\linewidth}
+\setlength{\unitlength}{1pt}
+\begin{picture}(178,170)%
+{\color{Teal}%
+\put(22,107){\rotatebox{36.076}{\rule{86.61pt}{.85pt}}}\put(71,56){\rotatebox{71.565}{\rule{66.41pt}{.85pt}}}\put(92,158){\rotatebox{-90.000}{\rule{39.00pt}{.85pt}}}%
+\put(22,107){\rotatebox{-71.980}{\rule{87.28pt}{.85pt}}}\put(59,95){\rotatebox{-35.838}{\rule{66.61pt}{.85pt}}}\put(22,107){\rotatebox{-17.969}{\rule{38.90pt}{.85pt}}}%
+\put(49,24){\rotatebox{0.000}{\rule{86.00pt}{.85pt}}}\put(71,56){\rotatebox{35.838}{\rule{66.61pt}{.85pt}}}\put(49,24){\rotatebox{55.491}{\rule{38.83pt}{.85pt}}}%
+\put(135,24){\rotatebox{71.980}{\rule{87.28pt}{.85pt}}}\put(92,119){\rotatebox{-71.565}{\rule{66.41pt}{.85pt}}}\put(113,56){\rotatebox{-55.491}{\rule{38.83pt}{.85pt}}}%
+\put(92,158){\rotatebox{-36.076}{\rule{86.61pt}{.85pt}}}\put(59,95){\rotatebox{0.000}{\rule{66.00pt}{.85pt}}}\put(125,95){\rotatebox{17.969}{\rule{38.90pt}{.85pt}}}}%
+\put(88.5,154.5){\color{Rust}\rule{7pt}{7pt}}%
+\put(18.5,103.5){\color{Navy}\rule{7pt}{7pt}}%
+\put(45.5,20.5){\color{Navy}\rule{7pt}{7pt}}%
+\put(131.5,20.5){\color{Navy}\rule{7pt}{7pt}}%
+\put(158.5,103.5){\color{Navy}\rule{7pt}{7pt}}%
+\put(88.5,115.5){\color{Navy}\rule{7pt}{7pt}}%
+\put(55.5,91.5){\color{Navy}\rule{7pt}{7pt}}%
+\put(67.5,52.5){\color{Navy}\rule{7pt}{7pt}}%
+\put(109.5,52.5){\color{Navy}\rule{7pt}{7pt}}%
+\put(121.5,91.5){\color{Navy}\rule{7pt}{7pt}}%
+\end{picture}
+\end{minipage}
+\begin{minipage}[c]{.54\linewidth}
+\head{No common assignment.}
+Multiplying the ten equations gives $1=-1$ because each variable occurs twice.
+
+\head{Positive through degree four.}
+For a set $F$ of equations its boundary is the edge cut of the corresponding vertex set. Every $F$ of size three through seven has at least five boundary edges.
+\end{minipage}
+\end{center}
+
+For $|S|\le4$ set $\psi(S)$ to the product of the signs of a representative $F$ of size at most two with $\partial F=S$, or zero if none exists. Representatives are unique since this graph is connected. Combining two gives at most four vertices. If their boundary has size at most four, their symmetric difference therefore has size at most two. The argument on page 7 applies with these cutoffs and $D=2$.
+
+\boxx{The character matrix on $1+15+105=121$ supports has 16 blocks of size one, 30 of size two and 15 of size three. Each block is a signed outer product. The rank is 61.}
+
+The accompanying finite test enumerates all $1024$ vertex subsets and checks all $5000$ equation shifts with both arguments of size at most four. It also verifies the block factors directly. This is an illustrative parity system. We make no claim that the diagram is an embedding of the collinearities of a board.
+\pg{A small consistency check}
+\topline{11\enspace / Verification}{What has been checked}
+The folder \tx{lean/} contains proofs for specific finite steps. The driver recompiles them in a temporary directory and replays the local declarations in a fresh environment built from the library imports. The report lists the named theorems and their axioms.
+
+\head{From sparsity to positivity.}
+\tx{WinParity} through \tx{WinClause} handle the symmetric difference of equation sets, boundary expansion, uniqueness, the sign kernel, quadratic positivity, multiplication by indicators, elimination of one forbidden triple and its capacity. The input to this part is the finite condition (8).
+
+\head{Mixtures.}
+\tx{WinVolume}, \tx{WinPivot} and \tx{WinPrune} prove the determinant argument with actual integer columns, up to the choice of any integer $k$ with $2^k>Q^rB$. \tx{WinProtect} applies the common estimate to exceptional sets. \tx{WinFactors}, \tx{WinProduct}, \tx{WinAffine} and \tx{WinTransfer} handle weighted products, assuming the stated bounds and a common readout of the base form.
+
+\head{Further lemmas.}
+\tx{WinLines} and \tx{WinLift} prove the alignment of lifted integer factors under the separation assumption, and a small-height cross-product identity. \tx{WinEar} checks the two reductions. \tx{WinBand} includes the pair-square and covariance bounds, as well as finite inequalities in the exponent calculation. \tx{WinCentre} proves the score comparison for given perturbations.
+
+\head{Outside the formalization.}
+The interpretation on grid polynomials, geometric counting, sampling estimates, concentration, entropy argument, assembly of the asymptotic results and proof-size conclusions require the written proof. The external theorems used here have not been formalized as part of this project.
+
+\smallnote{For finite examples run \tx{python -B -S check.py}. This checks the Petersen graph on page 39, the triple truth table, all nonzero rotations with denominator 211 at one window scale, two deletion steps and the rational cutoffs. These checks are separate from Lean and do not establish any asymptotic estimate.}
+\pg{Scope of verification}
+\topline{11\enspace / Context}{Relation to earlier work}
+\head{The checkerboard question.}
+Thomas Prellberg's \href{https://arxiv.org/pdf/2605.09215v2\#page=9}{\emph{No-three-in-line sets on the checkerboard grid}}, arXiv:2605.09215v2, separates the four-direction fractional question from the one-colour integer limit. The present argument treats the latter's relaxations. It uses two earlier results in this repository, the \limitlp{} and the \dens{}. The proof of Theorem A applies to any profile satisfying its hypotheses, independently of the value of $\alpha$.
+
+\head{Degree barriers.}
+The rStation manuscripts by \tx{radon\_spectrist} address the ordinary grid at \href{https://rstation.ai/problems/no_three_in_line/papers/130}{degree four} and at \href{https://rstation.ai/problems/no_three_in_line/papers/131}{each fixed degree}. Our earlier \earlier{lifts/logsos/README.md}{logarithmic-degree argument} also works on a prescribed colour and uses thinning and a perturbation of moments. Here we encode a system of parity equations after assigning whole lines. This lets us use the local geometry up to nearly linear sizes, impose an exact size equation and test many weighted objectives together.
+
+\head{Reused counting ideas.}
+The determinant-on-a-ray bound, the two-edge reduction and the tree encoding develop the earlier \earlier{mono/local/README.md}{local sparsity argument} and its \earlier{mono/local/junctions.md}{junction estimate}. We account for several sites per label, retain every height in the estimates and use a fractional moment of the divisor function. The conditional prediction method on pages 31--34 builds on our earlier \earlier{count/random/Shuffle.pdf}{random-permutation manuscript}, especially pages 9--11. We include the required band estimate here. The signed pair test uses clipped predictions and a sum of squares on lines.
+
+\head{Review.}
+The work above is cited to identify the inputs and differences. We make no claim of priority. The results on the sparse inputs are existential. The constants in the sampling proof are large and the argument does not produce a useful numerical starting size.
+\pg{Earlier inputs and distinctions}
+\topline{11\enspace / Sources}{External results and reading}
+\head{Hypergraph edge colouring.}
+N. Pippenger and J. Spencer, \href{https://www.sciencedirect.com/science/article/pii/0097316589900745}{\emph{Asymptotic behavior of the chromatic index for hypergraphs}}, Journal of Combinatorial Theory A 51 (1989), 24--42. Page 15 uses fixed uniformity, equal degree tending to infinity and codegree at most one. The theorem is used only to select a sufficiently large constant degree.
+
+\head{Independence.}
+R. A. Duke, H. Lefmann and V. R\"odl, \emph{On uncrowded hypergraphs}, Random Structures \& Algorithms 6 (1995), 209--212. See also the \href{https://homepages.math.uic.edu/~mubayi/papers/hypindfinal4.pdf\#page=17}{statement in Section 9} of A. Kostochka, D. Mubayi and J. Verstra\"ete, \emph{On independent sets in hypergraphs}. Page 35 uses the average-degree bound for linear triple systems. The triples on low lines can overlap in pairs, so we treat them separately.
+
+\head{Parity and sums of squares.}
+D. Grigoriev, \href{https://www.sciencedirect.com/science/article/pii/S0304397500001572}{\emph{Linear lower bound on degrees of Positivstellensatz calculus proofs for the parity}}, Theoretical Computer Science (2001). G. Schoenebeck, \href{https://schoeneb.people.si.umich.edu/papers/Lasserre.pdf}{\emph{Linear Level Lasserre Lower Bounds for Certain $k$-CSPs}}, FOCS 2008. See also the \RefX{} in \emph{Proofs, beliefs and algorithms through the lens of sum-of-squares}. We prove the parity statement used here directly.
+
+\head{Proof length.}
+For the general relation between size and degree see A. Atserias and T. Hakoniemi, \href{https://arxiv.org/abs/1811.01351}{\emph{Size-Degree Trade-Offs for Sums-of-Squares and Positivstellensatz Proofs}}, CCC 2019. Pages 36--37 use the support probabilities in our construction. The exact scope of the size measure is on page 5.
+
+\smallnote{This manuscript and the attached proofs and checks were generated by OpenAI Codex in a research project directed by Alswek. All errors in the argument remain open to correction. No endorsement by any cited author is implied.}
+\pg{References}
+\end{document}
