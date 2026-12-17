@@ -1,6 +1,24 @@
 # No three in line · an ordered sweep above 1.568603
 
-**Research draft · 13 December 2026, updated 17 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
+**Research draft · 13 December 2026, updated 18 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
+
+## Exact marginals, two adjacent sizes and a deterministic sweep
+
+[Paper](followup/sweeps/balanced/Balance.pdf) | [Reproduction](followup/sweeps/balanced/README.md) | [Chinese guide](followup/sweeps/balanced/zh.md) | [Lean scope](followup/sweeps/balanced/lean/README.md)
+
+For ordered rational masses of order at most $1/n$ and total at least
+$cn$ with fixed slack in the two sweep inequalities, the proposed
+theorem constructs a polynomial-size distribution of legal sets. It
+realizes every marginal exactly. Each outcome has size adjacent to
+the target total and sublinear discrepancy on every axis-parallel
+rectangle. The algorithm is deterministic and polynomial-time, with
+a very large exponent. The argument adapts Prellberg's sweep.
+
+Lean checks selected estimates, the conditional passage from weighted
+answers to an exact law, and an unconditional [ten-site example](followup/sweeps/balanced/lean/BalanceExample.lean).
+The full asymptotic analysis is a written proof for review. This
+construction preserves the previous coefficients. It does not
+resolve the one-colour conjecture.
 
 ## An unrestricted sweep with coefficient 1.568603294
 

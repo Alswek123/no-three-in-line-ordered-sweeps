@@ -1,0 +1,22 @@
+python -B -S paths.py
+sites 10 lines 24 high triples 4 products 136
+no_stops by_line=0 naive_decreases=1 paths=262 product_steps=43248 retired=0 turns=318
+smallest strict drop for the unmodified payout 1
+local by_line=3 by_pair=11 naive_decreases=1 paths=22 product_steps=2992 retired=1 turns=22
+smallest strict drop for the unmodified payout 1
+line by_line=12 naive_decreases=1 paths=162 product_steps=25976 retired=0 turns=191
+smallest strict drop for the unmodified payout 1
+early by_line=0 by_pair=10 naive_decreases=1 paths=8 product_steps=952 retired=11 turns=7
+smallest strict drop for the unmodified payout 1
+PASS full finite trees, all conditional checks, legal leaves and negative controls
+
+python -B -S mixture.py
+n 7 sites 10 total 17/4 small mass 1/100003 nested donor pairs 140
+reserve (0, 1, 4, 9) (0, 1, 4, 5, 9)
+price calls 113 113 94 116 116 58 94 108 114 total 926 max error row sum 1046611689983/5267555148996
+support 102 compressed 11 size probabilities 3/4 1/4
+rectangles 784 largest absolute discrepancy 2500059/1600048
+PASS exact prices, positive rational correction, compression and all site probabilities
+
+python -B -S check.py
+PASS 11 weighted sets, exact marginals, sizes, colour, determinants, Lean table, three negative controls

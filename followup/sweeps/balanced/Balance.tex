@@ -1,0 +1,1443 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Exact marginals for no-three-in-line sweeps},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10.6pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} NO THREE IN LINE\enspace /\enspace #1}\hfill{\footnotesize\sffamily 18 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\htg}{\operatorname{ht}}
+\newcommand{\aw}{\mathcal{A}}
+\newcommand{\ow}{\mathcal{O}}
+\newcommand{\ord}{\preceq}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\mm}{\mathbf m}
+\newcommand{\ww}{\mathbf w}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\slc}{\delta}
+\newcommand{\Thin}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\step}[1]{\par{\bfseries\color{Rust}#1}\enspace}
+\newcommand{\sig}{\sigma}
+\newcommand{\walk}{\href{https://arxiv.org/pdf/2612.12629v1\#page=2}{Prellberg's Theorem 2}}
+\newcommand{\paperWave}{\href{https://arxiv.org/pdf/2612.12629v1}{Prellberg's discrete wavefront paper}}
+\newcommand{\Ctwo}{\href{https://arxiv.org/pdf/2605.09215v2\#page=9}{Prellberg's Conjecture 2}}
+\newcommand{\old}[2]{\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/293d4feb72a1241dc851aebc1f07c90167043770/followup/#1}{#2}}
+\newcommand{\cgrid}{\old{mono/angle160/Sweep.pdf}{one-colour input}}
+\newcommand{\agrid}{\old{sweeps/ordinary160/Square.pdf}{ordinary input}}
+\newcommand{\sm}{\smallskip}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.36}
+\begin{document}
+\topline{01\enspace Result}{Exact marginals at two adjacent sizes}
+\Thin{Research directed by Alswek. OpenAI Codex developed the argument, checks and text. This draft adapts the sweep of Thomas Prellberg. Independent review is invited.}
+
+Give the sites of $G_n=\{0,\ldots,n-1\}^2$ nonnegative rational masses $m_i$.
+Order the positive sites. A set is \emph{legal} if it contains no three distinct collinear points. Write $m(B)=\sum_{i\in B}m_i$, $M=m(G_n)$, and
+\[
+ A_L(m)=m(L),\qquad
+ R_v(m)=\sum_{\substack{j<i<v\\j,i,v\ {\rm collinear}}}m_jm_i.
+\]
+Here $<$ is the given order. The tests run over every line $L$ and every positive site $v$.
+
+\head{Theorem 1.}
+Fix $c>0$, $K\ge 1$ and $0<\eps<1$. Suppose
+\[
+ M\ge cn,\quad m_i\le K/n,\quad
+ A_L(m)\le 2-\eps,\quad R_v(m)\le (1-\eps)\log n. \tag{1}
+\]
+For every sufficiently large $n$ there is a rational probability distribution on legal subsets $S$ of the positive sites with
+\[
+ \boxed{\quad
+ \Pr(i\in S)=m_i,\qquad
+ |S|\in\{\lfloor M\rfloor,\lceil M\rceil\}\quad} \tag{2}
+\]
+and, for some $\delta>0$ depending only on the fixed constants,
+\[
+ \big||S\cap B|-m(B)\big|=O(n^{1-\delta}) \tag{3}
+\]
+for every outcome of positive probability and every axis-parallel rectangle $B$. There is a deterministic algorithm producing such a list of at most $n^2+1$ sets and their weights in time polynomial in $n$ and the input bit length.
+
+\Thin{The construction is asymptotic. Its running time bound is far too large for ordinary numerical use. The proof is on pages 4--29. Selected local steps have Lean proofs.}
+\footline{The balanced rounding theorem}{1\enspace of\enspace 35}
+\newpage
+
+\topline{02\enspace Applications}{A law for each grid size}
+\head{Meaning of (2).}
+When $M$ is an integer, all sets on the list have exactly $M$ points. Otherwise exactly a fraction $M-\lfloor M\rfloor$ of the probability is on sets of the larger size. Each individual site receives its prescribed probability, including sites of arbitrarily small positive rational mass.
+
+\head{An application to one colour.}
+Restrict the input to either parity of $x+y$. Under the geometric bounds in the earlier \cgrid, Theorem 1 gives an algorithm constructing legal sets on that colour of size
+\[
+  1.148101801\,n+O(1).
+\]
+The law has the spatial profile of that calculation, with exact finite-grid inclusion probabilities. The geometric bounds cover all directions. They are separate computer-assisted claims.
+
+\head{An application to the whole grid.}
+The corresponding assertion with the \agrid\ has size
+\[
+  1.568603294\,n+O(1).
+\]
+Theorem 1 applies directly once the line and earlier-pair estimates for the input are supplied. We do not need to draw samples until a large legal set appears.
+
+\head{The question left open.}
+In \Ctwo, the proposed coefficient for the better colour is approximately $1.576823397$. This paper gives a way of realizing sufficiently spread out masses that pass two tests. The known one-colour input still falls short of the conjectured coefficient. In particular, the four-direction linear relaxation alone gives no right to use (2).
+
+\Thin{Page 29 also gives a version for inputs with no constant slack. Page 30 distinguishes the two grid applications and the separate checks on their numerical inputs.}
+\footline{Both colours separately}{2\enspace of\enspace 35}
+\newpage
+
+\topline{03\enspace Idea}{From a sweep to a distribution}
+\head{The starting point.}
+Under fixed slack, \walk\ yields a random legal set of expected size $M-o(n)$. Its proof gives uniform control at individual sites. With a little extra mass followed by thinning one can already deduce existence of exact marginals in that setting. The difficulty here is to prescribe the size and spatial control in every outcome, and to construct the distribution deterministically.
+
+\head{A change in the stopping rule.}
+A line that has used up its budget can stop its own remaining points. A pair of points whose updates overlap too often can stop just those two. To control the cost at $v$ we then pay for stops involving $v$. This makes estimates of fixed degree sufficient.
+
+\head{A change in the moment calculation.}
+We retain forecasts for points that have been stopped. To bound the effect of a first success on a long line, we use a special forecast that pays out only under a specified condition on previous selections. This lets us subtract the first moment in a square while keeping a valid bound after every trial. A product handles small directions separately.
+
+\head{A change in the objective.}
+We ask for a legal set in response to arbitrary site prices. For moderately sized prices a quadratic penalty gives enough control to enforce many count tests at once. For a very large price we insert one vertex and remove points involved in conflicts. Sorting and trimming then handle signed prices.
+
+\head{Exactness.}
+Repeated price responses approximate several nearby targets. Because the errors are small relative to their separation, the exact target is a positive rational combination of those averages. This last step is finite linear algebra.
+\footline{Changes to the random sweep}{3\enspace of\enspace 35}
+\newpage
+
+\topline{04\enspace Parameters}{What the rounding argument needs}
+All logarithms without a base are natural. Let $\ell=\lceil\log_2 n\rceil$. Fix an integer $K_0\ge 4K$ and take an integer $t$ with
+\[
+  \ell^2\le t,\qquad r=t^{128}\le n^{1/100}.
+\]
+Set $G=10^5(K_0+1)^2$. We first prove (2) with rectangle error $O(n/t)$ for any input satisfying
+\[
+ \begin{aligned}
+  M\ge cn,\qquad &0\le m_i\le K/n,\\
+  A_L(m)&\le 2-2/\ell,\qquad
+  R_v(m)\le\log n-2G\log r .
+ \end{aligned} \tag{4}
+\]
+All estimates are uniform for sufficiently large $n$. Constants may depend on $c,K,K_0$. The lower bound on $M$ is needed only for the construction of a balanced law.
+
+\head{The working input.}
+A single sweep will be run with rational masses $a_i$ in the induced order on a subset of the original support. Until page 20 assume only
+\[
+ a_i\le K_0/n,\quad A_L(a)\le 2-1/\ell,\quad
+ R_v(a)\le \log n-G\log r. \tag{5}
+\]
+Write $A_L=A_L(a)$ and use $a(B)=\sum_{i\in B}a_i$. Positive sites alone are on the list. Later we will use $a_i$ a little larger than $m_i$ on the sites retained. For example a factor $1+4/t$ is allowed since $t\ge\ell^2$ and both tests are monotone.
+
+\head{The guarantee for a single run.}
+We construct a computable upper estimate for the expected loss at a site $v$ whose initial value is at most $a_v t^{-64}$ for large $n$. The estimate works after either branch of every trial. The precise sense of an estimate is given on page 10.
+\footline{A quantitative form of the theorem}{4\enspace of\enspace 35}
+\newpage
+
+\topline{05\enspace Random experiment}{One trial per grid site}
+The height $h(L)$ of a grid line is the maximum absolute coordinate of its primitive integer step. Through any site there are at most $8h$ lines of height $h$ and at most $1+n/h$ grid sites on each such line, including the site itself. Hence $A_L\le 2K_0/h$ for $h\le n$. It suffices to track lines containing two or more grid sites. Call a line short for $h\le H=8K_0$ and long otherwise.
+
+\head{Initial state.}
+Each listed site is active with weight $W_v=1$. Put
+\[
+ \beta=r^{-16},\qquad T=n\beta/K_0.
+\]
+Choose a power of two $D$ with $D^{-1}\le n^{-4}\min_i a_i$ over the positive sites. An empty list needs no trials. On the turn of an active site $i$, let
+\[
+ p_i=D^{-1}\lfloor D a_i W_i\rfloor,\qquad
+ \Pr(X_i=1\mid\text{past})=p_i,\qquad X_i\in\{0,1\}.
+\]
+Select $i$ on success. For each active $v>i$ the pre-trial occupation of the line $L_{vi}$ through $v,i$ determines $b_{vi}$. Use 1 after one selection there, $1/2$ when the line is empty and short, and 0 otherwise. Simultaneously set
+\[
+  W_v\ \longleftarrow\ W_v\,\frac{1-b_{vi}X_i}{1-b_{vi}p_i}. \tag{6}
+\]
+No active site is on a line with two previous selections. Indeed (6) removes every remaining active site of that line at its second success.
+
+\head{Skipped turns.}
+At an inactive site put $p_i=X_i=0$ and do nothing. A tried site leaves the active list on its turn. All decisions about future sites use the information specified on the next page.
+\footline{The local update}{5\enspace of\enspace 35}
+\newpage
+
+\topline{06\enspace Budgets}{When to freeze individual sites}
+\head{A line account.}
+Let $F_L$ start at one and multiply by the factor in (6) for each trial on $L$, according to its current occupation. Maintain this product up to the second success, even if no later active site remains there. Denote its value before trial $i$ by $F_L(i)$. Stop further trials on $L$ when
+\[
+ S_L=\sum_{i\in L\ {\rm tried}}\frac{p_i}{F_L(i)}> A_L+r^{-2}. \tag{7}
+\]
+The sum includes the trial that causes the stop. All denominators in this definition are positive.
+
+\head{A pair account.}
+For $v\ne w$ accumulate
+\[
+ Q_{vw}=\sum_i p_i\,\ind\{b_{vi}b_{wi}>0\}, \tag{8}
+\]
+where $i$ is tried off $L_{vw}$ while both $v,w$ are active and later than $i$. If $Q_{vw}>r^{-8}$, stop both sites. The occupation and activity tests are made before the trial.
+
+\head{Freezing.}
+After all updates for a trial, remove future sites with zero weight, retire those at weight at least $T$, and stop any future active sites specified by (7) and (8). Use every applicable test, including simultaneous crossings. These sites never return. Other sites continue.
+
+Let $Z_v$ be the weight frozen at removal, retirement, a local stop or immediately before $v$'s own trial, whichever comes first. We also write $Z_v$ for the evolving weight before it freezes. It is a martingale, since each update (6) has conditional mean multiplier one. Thus
+\[
+ 0\le p_i\le\beta,\qquad 0\le Z_v\le 2T,\qquad \E Z_v=1 .
+\]
+The second inequality allows the final update, since $(1-\beta)^{-1}\le 2$ for large $n$.
+\footline{Local stopping rules}{6\enspace of\enspace 35}
+\newpage
+
+\topline{07\enspace Capacity}{Paying for a line}
+\head{Short lines.}
+If $N_L$ points have been selected and $N_L<2$, then
+\[
+ F_L=\frac{2-N_L}{2-S_L}.
+\]
+Indeed $b=1/(2-N_L)$ and increasing the numerator count by $X_i$ and the account by $p_i/F_L(i)$ gives (6). Before saturation $F_L\ge 1/2$. On a long line $F_L=1$ up to and including its first success. Thereafter, each failure subtracts $p_i/F_L(i)$ from $1/F_L$, so $1-S_L\le 1/F_L\le1$ before saturation.
+
+\head{Uniform bounds.}
+These formulas hold inductively. Each increment of $S_L$ is at most $2\beta$, hence through the last trial
+\[
+ S_L\le A_L+r^{-2}+2\beta.
+\]
+This keeps $2-S_L\ge 1/(2\ell)$ on short lines and $S_L\le 1/3$ on long ones. Before saturation $F_L\le4\ell$ on short lines and $F_L\le2$ on long ones. In particular, on a long line
+\[
+ \sum_{i\in L}p_i\le 2(A_L+r^{-2}+2\beta)=d_L\le2/3. \tag{9}
+\]
+Every $Q_{vw}$ is at most $2r^{-8}$ including the last increment.
+
+\head{A useful product.}
+On a short line, the product of $(1-p_i/2)^{-1}$ before the second success is at most $2F_L\le8\ell$. The first success costs the factor two and failures after it use $1/(1-p_i)$ in $F_L$. Since $(1-p/2)^3\le1-p$ for $0\le p\le1/2$, including even the second success gives
+\[
+ \prod_{i\in L}(1-p_i)^{-2}\le4(8\ell)^6. \tag{10}
+\]
+\footline{One-dimensional budgets}{7\enspace of\enspace 35}
+\newpage
+
+\topline{08\enspace Joint products}{Which factors are allowed}
+Alongside $Z_i$ use three kinds of nonnegative variables. Each starts at one, follows a specified sequence of updates, then stays at its final value. They are defined separately for each site and each required choice of line.
+
+\head{Omitting a line.}
+For $i\in L$, let $O_i^L$ follow the updates of $Z_i$ except those due to trials on $L$. Freeze it at the same time as $Z_i$. Before a trial at $i$ it is $W_i/F_L(i)$. If the site is removed owing to the second success on $L$, the omitted update leaves this variable unchanged. There is no division by zero. While active just before an update the variable is at most $2T$, and the last update at most doubles it. Thus $a_i O_i^L\le4\beta$.
+
+\head{Paying for a selection.}
+Let $B_i$ follow $Z_i$, replacing the final weight on a trial at $i$ with $W_i X_i/p_i$ if $p_i>0$. Otherwise keep the usual frozen weight, also on a skipped turn. Then
+\[
+         X_i\le a_iB_i\le 2.
+\]
+Indeed, when $p_i>0$, $p_i\le a_i W_i<p_i+D^{-1}\le2p_i$. On skipped turns $a_iZ_i\le2\beta$.
+
+\head{Paying for a first selection.}
+For $j<v$ on a long line $L_{jv}$ define $B_j^v$ by the same rule as $B_j$, with the additional condition that $L_{jv}$ must be empty immediately before $j$'s trial. Otherwise retain $Z_j$. Again $a_jB_j^v\le2$.
+
+All three variables are martingales. Skipped sites keep their frozen values. This matters for the lower estimates in the centred squares.
+\footline{Additional variables with the same mean}{8\enspace of\enspace 35}
+\newpage
+
+\topline{09\enspace One trial}{A computable product bound}
+Fix a product of factors from page 8 or $Z_i$ at distinct sites. At a trial, let $b$ be the number of later varying factors with a nonzero coefficient in (6), excluding omitted updates. If there is no payout at the current trial, the product of multipliers has conditional mean one for $b\le1$. For $b\ge2$ its value is at most $(1-p)^{-b}$. If a payout occurs, only success contributes and every later multiplier is then at most one. Consequently, after every trial, multiplying the evolving product by
+\[
+                  (1-p)^{b(b-1)} \tag{11}
+\]
+and retaining all earlier such discounts gives a nonnegative supermartingale.
+
+\head{The cost for one pair $v,w$.}
+They pay $(1-p)^{-2}$ together only off their joining line in (8), or on the line when neither factor omits it. Since $\prod(1-p_i)\ge1-\sum p_i$ for $p_i\in[0,1]$, a bound for their total cost is
+\[
+ D_{vw}=(1-2r^{-8})^{-2}
+ \begin{cases}
+  1 & \text{if one omits }L_{vw},\\
+  (1-d_{L_{vw}})^{-2} & \text{otherwise on a long line},\\
+  4(8\ell)^6 & \text{otherwise on a short line}.
+ \end{cases} \tag{12}
+\]
+These are fixed rational numbers. They are at most $\ell^{10}$ for large $n$. On long lines $D_{vw}=1+O(1/h(L_{vw})+r^{-2})$. In the omitted case $D_{vw}=1+O(r^{-8})$.
+
+\head{The resulting upper estimate.}
+Start (11) with the constant $\prod_{v<w}D_{vw}$ over the sites in the product. The final discounted product multiplied by this constant dominates the original terminal product on every path. No independence assumption between the sites was needed.
+\footline{A rational correction for dependence}{9\enspace of\enspace 35}
+\newpage
+
+\topline{10\enspace Estimators}{From products to decisions}
+An \emph{upper estimate} for a final quantity $Y$ is an adapted process $P$ with final value at least $Y$ on every path and conditional mean next value at most its present value. Its initial value is its \emph{cost}. We need only processes whose values are computable from the prefix. Costs add for sums of estimates and scale under multiplication by nonnegative constants. An estimate for $Y$ may be negative.
+
+\head{The deterministic choice.}
+Compute the value of a chosen sum of estimates on both possible continuations with positive probability. Keep one with value at most the present value, breaking ties in a fixed order. If $p=0$, only failure is possible. Induction gives a path with $Y$ at most the initial cost. No conditional probability of a remote event has to be evaluated.
+
+\head{Positive monomials.}
+Expand into products before applying page 9. If a site occurs more than once, keep one factor with its mass and replace extra factors by the bounds on pages 6 and 8. The bounds depend on the kind of factor. In particular, an extra $a_iZ_i$ costs at most $2\beta$, whereas an extra $a_iB_i$ costs at most two. In products marked by $Z_v$ the other sites will be distinct from $v$.
+
+\head{Negative terms.}
+For $0\le p\le 1$, two functions of a trial with values $f,s$ and $x,y$ on failure and success have conditional covariance
+\[
+              p(1-p)(f-s)(x-y).
+\]
+Thus products of nonnegative martingales whose updates are nonincreasing in the outcome are submartingales, by induction on the number of factors at a step. Their negatives give upper estimates. A payout can reverse monotonicity. On page 16 we check explicitly that the other factors at that trial are then constant.
+\footline{Choosing a branch}{10\enspace of\enspace 35}
+\newpage
+
+\topline{11\enspace Geometry}{Two pencils of lines}
+Fix distinct $v,w$. For $u=v,w$, write $h_{ui}=h(L_{ui})$. In each pencil through $u$ we may replace the heights of $O(1)$ whole lines by one. Denote the new heights by $d_{ui}$. Uniformly,
+\[
+       \sum_{i\notin L_{vw}}\frac{1}{d_{vi}d_{wi}}\le n^{o(1)}. \tag{13}
+\]
+Here the sum may run over the whole grid. The notation means $O_\eta(n^\eta)$ for each fixed $\eta>0$.
+
+\head{Proof.}
+By symmetry restrict to $d_{vi}=d\le d_{wi}$, and fix a line through $v$ with modified height $d$, different from $L_{vw}$. Write $i=v+ze$ with $e$ primitive of height at least $d$. The modified lines through $w$ account for $O(1)$ intersections, possible only for $d=1$.
+
+For the other sites let $g$ be the gcd of the coordinates of $i-w$. It divides the fixed nonzero integer $\det(e,v-w)$ of absolute value at most $2n^2$. In a shell $a\le\|i-w\|_\infty<2a$ we have $g<2a/d$. For a given $g$ the parameters $z$ are in one residue class modulo $g$, by primitivity of $e$. Their interval has length at most $4a/d$. Hence the sum of $1/d_{wi}$ for this shell and divisor is at most
+\[
+              (1+4a/(gd))\,g/a\le 6/d .
+\]
+There are $O(\log n)$ dyadic shells and $n^{o(1)}$ divisors. For the latter bound use $j+1\le p^{\eta j}$ for all sufficiently large primes $p$ and bound $(j+1)/p^{\eta j}$ by a constant for each smaller prime. Take $\eta$ arbitrarily small.
+
+Finally multiply by $1/d$ and sum over the $O(d)$ lines of each modified height. The remaining harmonic sum proves (13).
+\footline{A bound for two pencils of lines}{11\enspace of\enspace 35}
+\newpage
+
+\topline{12\enspace Stopping}{Large joint loads}
+Fix an ordered pair $v,w$. We estimate the loss marked by $Z_v$ if (8) crosses $q=r^{-8}$. For nonnegative increments $x_i\le q/4$ with sum at least $q$, the sum of $x_i x_j x_k$ over ordered distinct indices is at least $(q/2)^3$. Indeed, after excluding two terms at least $q/2$ remains. This applies since $p_i\le\beta$. Equivalently sum over $i_1<i_2<i_3$ and multiply by six.
+
+\head{Witnesses.}
+Use candidate trials $i<\min(v,w)$ off $L_{vw}$. For $u=v,w$, let $J_{ui}=1$ on a short line. On a long line let
+\[
+ J_{ui}=\sum_{x<i,\ x\in L_{ui},\ x\notin\{v,w\}} a_x B_x .
+\]
+A nonzero update on that long line requires an earlier success. Each increment is at most $a_i Z_i J_{vi}J_{wi}$. Expand the three groups and include the mark $Z_v$. There are at most ten distinct sites, so all pair discounts together cost at most $\ell^{450}=n^{o(1)}$.
+
+\head{Summing one group.}
+Take the trial indices in increasing order. Each trial site is new, even relative to all earlier witnesses. A repeated witness costs at most two. Replace by one the heights of the short lines and the lines to old sites in both pencils. The total witness cost on $L_{ui}$ is $O(1/d_{ui})$, using $A_L\le2K_0/h(L)$ for new witnesses. The two witness lists are disjoint since their lines meet only at $i$. Thus (13) bounds the sum per group by $n^{-1+o(1)}$, uniformly in the preceding choices.
+
+Multiplying three times and allowing $6(2/q)^3$ for the trigger gives cost $r^{24}n^{-3+o(1)}$ for this pair. Summing over $w$ costs at most $r^{24}n^{-1+o(1)}$ for site $v$.
+\footline{Off-line overlap stops}{12\enspace of\enspace 35}
+\newpage
+
+\topline{13\enspace Line sums}{Small and large directions}
+Fix $L\ni v$. Write $I=\{i\in L:i<v\}$, $A=\sum_{i\in I} a_i$ and $Y=\sum_{i\in I}a_iO_i^L$. If (7) stops $v$, then $Y>A+r^{-2}$, since the nonnegative frozen terms include all earlier tried contributions. Use $q=r^{-2}$.
+
+\head{Heights $h\le r^7$.}
+Take $q^{-2}Z_v(Y-A)^2$. In its expansion each distinct pair in $Z_v Y^2$ has an omitted joining line, including pairs with $v$. Apply (12) with relative error $O(r^{-8})$. On the diagonal use $a_i O_i^L\le4\beta$ for the duplicate. For the term $-2A Z_vY$ use page 10, since there is no indicator payout. The last term $A^2Z_v$ is a martingale. The resulting cost is at most
+\[
+  q^{-2}\left[(1+O(r^{-8}))A^2+O(\beta A)-2A^2+A^2\right].
+\]
+Summing over these lines through $v$, using $O(h)$ lines at height $h$ and $A=O(1/h)$, gives
+\[
+ O\big(r^4(r^{-8}\log r+\beta r^7)\big).
+\]
+
+\head{Heights $h>r^7$.}
+Use the ordered distinct triple estimate of page 12 on the terms $a_iO_i^L$. They are at most $4\beta\le q/4$. The cost per line with mark $Z_v$ is $O(q^{-3}A^3)$, since all joining lines are omitted. Summing costs
+\[
+                 O\Big(r^6\sum_{h>r^7}h^{-2}\Big)=O(r^{-1}).
+\]
+
+These estimates bound the total marked loss from line stops at $v$ by $O(1/r)$. We never sum this probability over all lines of the entire board to decide whether to cancel the sweep.
+\footline{Line stops at a marked site}{13\enspace of\enspace 35}
+\newpage
+
+\topline{14\enspace Retirement}{Where a large weight comes from}
+A site $v$ retires when its updated weight reaches $T$. Until that time its weight is the product of the corresponding line factors, because each update belongs to exactly one line through $v$. No line through $v$ has saturated when $v$ retires.
+
+\head{Short lines.}
+There are at most $8H^2$ of them at $v$, so together they contribute at most $8H^2\log(4\ell)$ to $\log Z_v$, by page 7.
+
+\head{Long lines.}
+Only trials after one success on the line can increase the weight. Each increase in the logarithm is at most
+\[
+ -\log(1-p_i)\le (1+2\beta)p_i.
+\]
+Define
+\[
+ I(\mathcal D)=\sum_{\substack{j<i<v,\ j,i,v\ {\rm collinear}\\
+                        h(L_{vi})\in\mathcal D}} X_j p_i,
+ \qquad
+ I_0=I((H,r]),\qquad I_1=I((r,\infty)).
+\]
+These nonnegative sums may include trials after a site freezes. On retirement,
+\[
+ \log n -16\log r-\log K_0
+ \le \log Z_v
+ \le 8H^2\log(4\ell)+(1+2\beta)(I_0+I_1). \tag{14}
+\]
+
+\head{Two separate issues.}
+The low part contains directions where the effect of a single selection can be large. There we use the predictable total on each line. In the high part a repeated index is cheap after summing over its partners. This makes a centred second moment effective even when $R_v(a)$ is close to $\log n$.
+\footline{Retirement of a large weight}{14\enspace of\enspace 35}
+\newpage
+
+\topline{15\enspace Low directions}{Paying for early selections}
+For $H<h\le r$, (9) implies $\sum_{i\in L}p_i\le C/h$ with $C=4K_0+6$. Let $J=\{j<v:H<h_{jv}\le r\}$ and set
+\[
+  Y=\sum_{j\in J} X_j/h_{jv},\qquad
+  B=\sum_{j\in J} p_j/h_{jv}.
+\]
+On every path, $I_0\le C Y$, because after each success the subsequent trial probabilities on its line sum to at most $C/h$. Also
+\[
+            B\le 8C\sum_{h\le r}h^{-1}\le 16 C\log r.
+\]
+
+\head{A conditional estimate.}
+As trials are processed, form the following product over terms already seen, using the current value of the mark.
+\[
+              \frac{Z_v}{r}\prod_{j\in J}
+                  \frac{1+X_j/h_{jv}}{1+p_j/h_{jv}}. \tag{15}
+\]
+This is a supermartingale. At trial $j$ the multiplier of the mark has mean one and value at most one on success. Thus its product with $1+X_j/h_{jv}$ has conditional mean at most $1+p_j/h_{jv}$. This also holds if the mark has already frozen.
+
+The logarithm of the product alone is at least $Y/2-B$, since $\log(1+x)\ge x/2$ for $0\le x\le1$ and $\log(1+x)\le x$ for $x\ge0$. Consequently (15), of cost $1/r$, pays at least $Z_v$ whenever
+\[
+                          Y\ge (32C+4)\log r.
+\]
+On every other path $I_0<C(32C+4)\log r$. The choice of branch uses the rational product in (15). Logarithms only justify its effect.
+\footline{A product for the lower heights}{15\enspace of\enspace 35}
+\newpage
+
+\topline{16\enspace High directions}{A centred comparison}
+Let $\mathcal P_v$ be the pairs $j<i<v$ on a common line through $v$ of height greater than $r$. Put
+\[
+ R=\sum_{(j,i)\in\mathcal P_v}a_ja_i,\qquad
+ U=\sum_{(j,i)\in\mathcal P_v} a_j a_i B_j^v Z_i.
+\]
+We have $I_1\le U$ pathwise. If $j$ succeeds after a previous selection on this line, $i$ cannot be tried and $X_jp_i=0$. If it is the first selection on the line, $a_jB_j^v\ge 1$ and $p_i\le a_i Z_i$.
+
+\head{The subtraction.}
+Consider the product $Z_vB_j^vZ_i$. Apart from a payout at $j$, all three factors at each trial are nonincreasing functions of the same binary outcome. At a payout the joining line was empty and long just before $j$'s trial. Therefore the updates of $Z_v,Z_i$ are both trivial, even if a stop subsequently freezes either value. The conditional mean of the product is then unchanged. Page 10 gives a submartingale starting at one.
+
+Consequently the term $-2R Z_v U$ has an upper estimate of cost exactly $-2R^2$. The last term in
+\[
+           Z_v(U-R)^2=Z_vU^2-2R Z_vU+R^2 Z_v \tag{16}
+\]
+has cost $R^2$. We will show that the first term has an upper estimate costing at most
+\[
+                      R^2+O(\ell^2/r).
+\]
+This cancellation is the reason for keeping frozen values and for choosing the first-selection rule in $B_j^v$. Paying out unconditionally at $j$ could reduce both later factors precisely on success.
+\footline{A signed second moment}{16\enspace of\enspace 35}
+\newpage
+
+\topline{17\enspace Second moment}{Crossing two lines}
+Expand $Z_vU^2$ using two ordered pairs, with the factor $Z_v$ at a fifth site. Apply page 9 after reducing duplicates.
+
+\head{All four endpoints distinct.}
+If all joining heights exceed $r$, the cost is at most $(1+O(1/r))$ times the product of the four masses. The sum of those products is at most $R^2$. Otherwise the two pairs are on different lines through $v$, and some endpoint $x$ of the first pair is joined to an endpoint $y$ of the second by a line of height at most $r$.
+
+Given the first pair, sum first over the partner of $y$. Its total mass is $O(1/h_{vy})$. The cost in masses of the second pair in this case, for one choice of endpoints, is at most
+\[
+   \frac{O(r)}{n}\sum_{y\notin L_{vx}}\frac{1}{h_{vy}h_{xy}}
+                     \le r n^{-1+o(1)}
+\]
+by (13). There are four endpoint choices. Even allowing $\ell^{100}$ for the pair costs and $R\le\log n$ for the first pair gives $r n^{-1+o(1)}$ overall.
+
+\head{A repeated endpoint.}
+Now both pairs are on the same line $L$ of height greater than $r$. Three distinct endpoints cost $O(A_L^3)$ in all on this line, since a duplicate factor with its mass costs at most two. Two distinct endpoints mean exactly the same ordered pair twice. One duplicate is of type $a_iZ_i$, so the cost is $O(\beta A_L^2)$. All distinct-site pair costs here are bounded. The sum over lines is
+\[
+         O\Big(\sum_{r<h\le n}h^{-2}+\beta\sum_{h\le n}h^{-1}\Big)
+                   = O(1/r+\beta\ell).
+\]
+Together these estimates prove the claimed cost for the first term of (16).
+\footline{Accounting for all coincidences}{17\enspace of\enspace 35}
+\newpage
+
+\topline{18\enspace Bookkeeping}{Converting failed tests to loss}
+\head{Retirement.}
+If $Y<(32C+4)\log r$ on page 15 and $U<R+1$ on page 16, (14) is impossible. In fact the right side of (14) is bounded by
+\[
+  8H^2\log(4\ell)+(1+2\beta)
+  \big(C(32C+4)\log r + \log n -G\log r+1\big).
+\]
+Here $\beta\log n=o(1)$, $\log(4\ell)\le\log r$ and
+$G> 8H^2+C(32C+4)+18+\log K_0$. On retirement at least one of (15) and (16) therefore pays $Z_v$ or more.
+
+\head{Skipped weight.}
+Sum the estimates on pages 12, 13, 15 and 16 for the fixed site. They are all nonnegative at the end. If a removal sets $Z_v=0$ we need no payment. We have an upper estimate $P_v$ for $Z_v\ind\{v\ {\rm skipped}\}$ of cost
+\[
+           O(\ell^2/r)+r^{24}n^{-1+o(1)}. \tag{17}
+\]
+The global bound $r\le n^{1/100}$ makes the second term negligible.
+
+\head{From weights to cardinality.}
+For site $v$, use $a_v(1-Z_v)$ and the martingale that is zero up to its turn and $p_v-X_v$ thereafter. Add $a_vP_v+D^{-1}$. At the end their sum dominates $a_v-X_v$. Indeed, at a trial $a_vZ_v-p_v\le D^{-1}$. At a skipped site the missing $a_vZ_v$ is covered by $a_vP_v$.
+
+By (17) and the precision on page 5, this upper estimate for $a_v-X_v$ costs at most $a_v/\sqrt r=a_v t^{-64}$ for all sufficiently large $n$. The estimate holds uniformly, even when $a_v$ is extremely small.
+\footline{A loss estimate at every site}{18\enspace of\enspace 35}
+\newpage
+
+\topline{19\enspace Count tests}{One sweep, many sets}
+For an arbitrary subset $B$ put $N_B=\sum_{i\in B}X_i$ and $A=a(B)$. For the square $N_B^2$, use the diagonal $X_i\le a_iB_i$ and, off the diagonal, page 9 on $a_iB_i a_j B_j$. Its upper estimate costs at most
+\[
+   A+A^2+\sum_{i\in B}a_i
+        \sum_{j\in B\setminus\{i\}}a_j(D_{ij}-1).
+\]
+For fixed $i$, the short joining lines contribute $O(\ell^{10})$ to the inner sum. Long lines contribute
+\[
+ O\Big(\sum_{h\le n} h\,h^{-1} h^{-1}+r^{-2}A\Big)
+     =O(\ell+r^{-2}A).
+\]
+For $(N_B-A)^2=N_B^2-A^2+2A(A-N_B)$, take the loss estimate on page 18 for the last term. Since $A\le 2n$, the total cost is at most
+\[
+                 O(n\ell^{10}+n^2t^{-64}). \tag{18}
+\]
+
+\head{Simultaneous tests.}
+Use any predetermined family $\mathcal B$ of $O(t^4)$ subsets and let $d=M/(100t)$, with $M\ge cn$ the original total. For
+\[
+             Z=\sum_{B\in\mathcal B}(N_B-a(B))^2/d^2
+\]
+the upper estimate costs $O(t^{-58})$. Indeed $t^{64}\ell^{10}\le n$ for large $n$. If $Z<1$, each discrepancy is less than $d$. The variable $Z$ here is a total test penalty, distinct from the marked weights $Z_v$.
+\footline{A finite list of count tests}{19\enspace of\enspace 35}
+\newpage
+
+\topline{20\enspace Pricing}{The effect of trimming}
+For the moment take the target to be $m$ in (4). Pages 24--25 explain why we will also use targets a little different from $m$. Given any rational prices $w_i$, sort the support so $w_1\ge\cdots\ge w_s$. This sorting is used only to choose tests and to trim the answer. Trials retain the original sweep order.
+
+Write $P_j$ for the first $j$ sites in price order, and let $k$ be the first index with $m(P_k)\ge M/4$. Seek a legal set $S$ of size at least $\lceil M\rceil$ with
+\[
+ |S\cap P_k|\le\lfloor M\rfloor,\qquad
+ |S\cap P_j|\ge m(P_j)\quad(k\le j\le s). \tag{19}
+\]
+Trim it to the first $\lfloor M\rfloor$ and $\lceil M\rceil$ selected sites in price order. Use the larger size with probability $\theta=M-\lfloor M\rfloor$. Let $u$ be the resulting mean incidence vector. Then
+\[
+       u(P_j)=\min(|S\cap P_j|,M).
+\]
+Indeed $|S\cap P_j|$ is an integer. All sites of $S\cap P_k$ are retained.
+
+\head{The price of the top part.}
+Put $f_i=\max(w_i-w_k,0)$. Besides (19) we require
+$\sum_{i\in S}f_i\ge\sum_i m_if_i$. These conditions give
+\[
+ w\cdot(u-m)=f\cdot(u-m)+
+        \sum_{j=k}^{s-1}(w_j-w_{j+1})\big(u(P_j)-m(P_j)\big)\ge0. \tag{20}
+\]
+The constant price $w_s$ cancels because $u$ and $m$ have equal totals. This identity allows prices of either sign. We call a response satisfying (20) a price response.
+\footline{Why the price question is enough}{20\enspace of\enspace 35}
+\newpage
+
+\topline{21\enspace Objectives}{How to force a good outcome}
+Use $a=(1+4/t)m$. In the family of page 19 include the prefix and rectangle tests specified on page 23. Suppose $\sum_i m_i f_i>0$, and normalize the $f_i$ so this sum is one. The required inequality is invariant under the normalization. First consider $\max_i f_i\le1$.
+
+\head{A quadratic penalty.}
+For $Y=\sum_i f_iX_i$, the cost of an upper estimate for $1-Y$ is at most
+\[
+      1-(1+4/t)+(1+4/t)t^{-64}.
+\]
+For $Y^2$ use $X_i^2=X_i$, $X_i\le a_iB_i$ and $D_{ij}\le\ell^{10}$, as on page 19. This costs at most
+\[
+             \sum_i f_i^2a_i+\ell^{10}\Big(\sum_i f_i a_i\Big)^2
+                         =O(\ell^{10}).
+\]
+Set $b=t^{-13}$. The combined upper estimate for
+\[
+                       1-Y+bY^2+Z/b \tag{21}
+\]
+has negative cost for large $n$. Indeed $\ell^{10}\le t^5$, and the test penalty costs $O(t^{-58})$ before multiplication by $1/b$.
+
+Choose branches by page 10. A negative value of (21) forces $Y>1$ and $Z<1$, since $bY^2-Y\ge-1/(4b)$. This is the required price inequality on the top part together with all count tests.
+
+\head{Zero top price.}
+If $\sum_i m_i f_i=0$, every $f_i$ on the support is zero. Use the count tests alone. Their total cost is below one. If instead the normalized maximum exceeds one, use the construction on the next page.
+\footline{Prices that can be spread out}{21\enspace of\enspace 35}
+\newpage
+
+\topline{22\enspace Exceptional vertex}{When one weight is enough}
+Let $v$ have normalized $f_v>1$. We will include it by force. Sweep with $a_i=(1+4/t)m_i$ at the other sites and omit $v$. Removing sites from the input leaves all tests (5) valid at the remaining sites.
+
+\head{How many points must be cleared?}
+Let
+\[
+         J_v=\sum_{\substack{i<j,\ i,j\ne v\\i,j,v\ {\rm collinear}}}X_iX_j.
+\]
+This counts all pairs through $v$, regardless of when $v$ would have been processed. Page 9 gives the upper cost
+\[
+           \ell^{10}\sum_{L\ni v} A_L^2/2 = O(\ell^{11}),
+\]
+using $O(h)$ lines of height $h$ and $A_L=O(1/h)$. This argument needs no hypothesis on the earlier-pair count at $v$.
+
+\head{The branch choice.}
+Use $Z+J_v/d$, where $Z$ is from page 19 on the reduced input. The cost is $O(t^{-58}+\ell^{11}/d)<1$. Thus all tests pass and $J_v<d$. Delete one endpoint from each counted pair and insert $v$. At most $J_v$ points are deleted, and every prohibited triple involving $v$ has been removed. The original points that remain form a subset of a legal set. The price on the top part is at least $f_v>1$.
+
+\head{A variant for later use.}
+One may run this same argument with a prescribed site and a smaller list of donors. The repair bound is unchanged. When the total original mass omitted from the sweep is at most one, each count target before repair changes by at most $1+4/t$. This observation will handle sites of arbitrarily small mass on page 24.
+\footline{Inserting a single prescribed site}{22\enspace of\enspace 35}
+\newpage
+
+\topline{23\enspace Uniformity}{Boxes and prefixes}
+\head{Prefix tests.}
+Include $\varnothing$, the full support, $P_k$ and the first price prefix reaching each positive multiple of $d$ up to $M$. There are $O(t)$ tests. Between consecutive checkpoints the mass difference is at most $d+K/n\le 2d$, by the overshoot bound at the right endpoint. At each checkpoint the final, untrimmed count differs from $(1+4/t)m(P_j)$ by at most $3d$. This allows $d$ for the sweep, $d$ for repairs and the possible insertion and omitted mass from page 22.
+
+By sandwiching any prefix between checkpoints, its error is at most $10d$. For $j\ge k$ the increment $4m(P_j)/t$ is at least $M/t=100d$. At $j=k$ we also have $m(P_k)\le M/4+K/n$. This proves (19) and leaves more than enough sites to keep even $\lfloor M\rfloor+1$ of them. The total number discarded when trimming is $O(n/t)$.
+
+\head{Rectangle tests.}
+Use a mesh on each coordinate of $\{0,\ldots,n\}$ with gaps at most $\lceil n/t\rceil$ and $O(t)$ endpoints. Include all half-open rectangles with endpoints on these meshes, so the entire family has $O(t^4)$ tests. Each tested count differs from the original mass by $O(n/t)$ after inflation, repairs and trimming.
+
+Every grid rectangle lies between two such tested rectangles whose difference is within four strips of width at most $\lceil n/t\rceil$. Their mass difference is $O(n/t)$ since $m_i\le K/n$. Monotonicity now gives the required bound for each individual outcome. The same mesh works for all choices of prices.
+\footline{Controlling all the required sets}{23\enspace of\enspace 35}
+\newpage
+
+\topline{24\enspace Restoration}{Giving tiny entries their chance}
+So far we have constructed one response to each price vector. We need a finite list with exactly the right average. Very small masses make a direct approximation inefficient. First remove them by reserving a small part of the law.
+
+\head{A separate outcome pair for each tiny entry.}
+Let $E=\{i:0<m_i<n^{-5}\}$ and $p=\sum_{i\in E}m_i\le n^{-3}$. For each $i\in E$ use page 22 with forced point $i$, sweeping only sites in the donor set $D_0=\{j:m_j\ge n^{-2}\}$. At most one unit of total mass was excluded. Require just the rectangle and total tests. After repair we have at least $\lfloor M\rfloor+1$ sites. Trim keeping $i$ in both outcomes, using weights $1-\theta,\theta$ for the two consecutive sizes starting at $\lfloor M\rfloor$.
+
+Let $u^i$ be this mean incidence vector. Its only site in $E$ is $i$, with inclusion probability one. In the final law give this pair total probability $m_i$. For the rest set
+\[
+        z=\sum_{i\in E} m_i u^i,\qquad
+        m'=\frac{m-z}{1-p}. \tag{22}
+\]
+The tiny entries now vanish. Non-donors outside $E$ have $z_j=0$. Donors satisfy $z_j\le p\le m_j/n$. It follows that $m'$ is nonnegative, has unchanged total $M$, and every positive entry is at least $n^{-5}$ for large $n$. Also $m'_j/m_j=1+O(1/n)$ on the remaining support.
+
+It suffices to find an exact law with target $m'$ on that support. All reserved sets were already legal and had the desired count bounds.
+\footline{The small coordinates}{24\enspace of\enspace 35}
+\newpage
+
+\topline{25\enspace Perturbation}{Room for a simplex}
+Let $D_1$ be the remaining support and $s=|D_1|$. In $\Q^{D_1}$ put $b=1/s$ and $\tau=n^{-7}$. Use the $s$ targets
+\[
+       m^{(j)}=m'+\tau(e_j-b\mathbf 1),\qquad j\in D_1. \tag{23}
+\]
+Each target has total $M$. Its entries are strictly positive and differ from $m'$ by relative error at most $n^{-2}$. Thus on $D_1$ all targets are within a multiplicative $1+O(1/n)$ of the original masses, in both directions.
+
+\head{Checking the assumptions.}
+For each target use the price construction of pages 20--23, with its own price ordering and prefix masses. For large $n$ the inflated masses on the sites used are bounded above by $(1+5/t)m_i$. This factor times $2-2/\ell$ is at most $2-1/\ell$. For pairs the inflation increases the bound in (4) by at most
+\[
+              \big((1+5/t)^2-1\big)\log n
+                         =O(\ell/t)=o(1).
+\]
+Thus (5) holds and the mass cap is also valid. The counts proof only uses the cap $O(1/n)$ on individual target entries. The original and perturbed totals on any rectangle differ by $O(1)$, including the removed tiny entries. Hence all returned sets have the required error against the original $m$.
+
+\head{What can now be queried.}
+Given a target in (23) and a rational $w$, we can return a mean vector $u$ of a pair of legal sets of the two sizes such that
+\[
+                      w\cdot(m^{(j)}-u)\le0. \tag{24}
+\]
+The two sizes can always be taken as $\lfloor M\rfloor$ and $\lfloor M\rfloor+1$. If $\theta=0$ the larger set has zero weight.
+\footline{Perturbations of equal total}{25\enspace of\enspace 35}
+\newpage
+
+\topline{26\enspace Averaging}{From weighted answers to columns}
+Fix a target $x=m^{(j)}$ and start with $w_0=0$. Obtain $u_{a+1}$ from (24) with prices $w_a$ and update
+\[
+                 w_{a+1}=w_a+x-u_{a+1}.
+\]
+The next call raises the price of sites that are underrepresented in the answers so far. Since every coordinate of $u_{a+1}$ and $x$ is in $[0,1]$,
+\[
+ \|w_{a+1}\|_2^2
+ =\|w_a\|_2^2+2w_a\cdot(x-u_{a+1})+\|x-u_{a+1}\|_2^2
+ \le\|w_a\|_2^2+s.
+\]
+Take the same number of calls at each target, for example
+\[
+                   N=16s^3 n^{14}.
+\]
+The average $A_{\cdot j}=N^{-1}\sum_{a=1}^N u_a$ has total $M$. Every coordinate error satisfies
+\[
+            |A_{ij}-m_i^{(j)}|\le\frac{\|w_N\|_2}{N}
+                \le\sqrt{s/N}=\frac{\tau}{4s}. \tag{25}
+\]
+Every column is accompanied by the actual list of legal sets used in its construction. Its internal probabilities sum to one.
+
+\head{Why several targets?}
+A single average could miss the exact vector by a small amount on one side. The shifts in (23) preserve the total and surround the desired centre in its affine hyperplane. The next step removes the remaining errors by changing only the weights of the columns.
+\footline{Approximation by equal-weight averages}{26\enspace of\enspace 35}
+\newpage
+
+\topline{27\enspace Elimination}{Exact marginals by rational arithmetic}
+Define $E_{ij}=(A_{ij}-m_i^{(j)})/\tau$. From (25), each column sums to zero and every row has absolute sum at most $1/4$. Solve
+\[
+                     (I+E)y=b\mathbf1 . \tag{26}
+\]
+Indeed, $\|Ez\|_\infty\le\|z\|_\infty/4$ implies trivial kernel, hence a unique rational solution. Summing the coordinates gives $\sum_jy_j=1$ and the same norm estimate gives
+\[
+       \|y\|_\infty\le 4b/3,\qquad y_i\ge b-\|y\|_\infty/4\ge 2b/3.
+\]
+Thus all column weights are positive. Equation (23) now yields
+\[
+  \sum_j y_j A_{\cdot j}
+    =m'+\tau\big((I+E)y-b\mathbf1\big)=m'.
+\]
+Multiply the resulting mixture by $1-p$ and add the reserved pairs from page 24. Equation (22) gives the exact marginal vector $m$. Every outcome of positive weight is legal, has one of the required sizes and obeys the rectangle estimates.
+
+\head{Reducing the list.}
+While more than $n^2+1$ sets have positive weight, find a nonzero affine dependence among their incidence vectors. Choose integer coefficients by clearing denominators and orient so some coefficient is positive. Subtract the dependence times the minimum of the ratios of weight to coefficient over positive coefficients. All weights stay nonnegative. At least one vanishes and both the mean and the total weight stay unchanged. The probabilities of the sizes follow from their mean.
+\footline{Removing the entire error}{27\enspace of\enspace 35}
+\newpage
+
+\topline{28\enspace Complexity}{Why a polynomial suffices}
+\head{One step.}
+All tests on a path use rational arithmetic. Enumerate the lines and incidence lists from the grid. The product estimates of pages 9--18 can be generated before the sweep. Each expanded term involves at most ten sites, with the sole exception of (15), a single running product per marked site. Duplicate choices and the reduction order can be fixed in advance. The number of tuples is polynomial. Each pricing call uses only polynomially many such terms and tests, on at most $n^2$ turns. The branch with smaller estimate can be chosen exactly.
+
+\head{Rounding and precision.}
+Choose the least power of two allowed on page 5. Its bit length is polynomial in the input length and $\log n$. Each new probability has this same denominator. A factor of (6) is a ratio of integers of $O(\log D)$ bits. Thus every evolving weight is a product of at most $n^2$ such fractions. Line accounts, joint discounts and the other quantities have polynomial bit length as sums and products of polynomially many numbers of this form. Rounding on page 5 avoids a repeated increase in precision from feeding a computed probability back into later weights.
+
+\head{Exact mixing.}
+Equation (25) uses polynomially many calls. The prices are sums of the fixed target and vectors with entries in $\{0,\theta,1\}$. They have polynomial bit length. Equations (22), (23) and (26) require only rational arithmetic and a linear solve of polynomial dimension. Clearing denominators and using determinant bounds gives polynomial bit lengths. The final affine dependencies may be chosen on at most $n^2+2$ columns by elimination, with integer coefficients of $O(n^2\log n)$ bits by the same bounds. Each elimination can multiply a common weight denominator by a single such coefficient. Only polynomially many eliminations occur.
+
+\Thin{The exponent in this algorithm is large. The result concerns computability in polynomial time and does not assert practical performance.}
+\footline{The computational model}{28\enspace of\enspace 35}
+\newpage
+
+\topline{29\enspace Slacks}{Strict and boundary cases}
+\head{Fixed slack.}
+Under (1), choose a fixed positive rational $\delta$ with
+\[
+        128\delta<1/100,\qquad 256G\delta<\eps.
+\]
+Take $t=\lfloor n^\delta\rfloor$. For sufficiently large $n$, $t\ge\ell^2$, the line test of (4) holds and $2G\log r\le\eps\log n$. The construction gives (2) with error $O(n/t)=O(n^{1-\delta})$ in each rectangle. This proves Theorem 1.
+
+\head{Boundary version.}
+Keep $M\ge cn$, $m_i\le K/n$ and allow instead
+\[
+             A_L(m)\le 2,\qquad
+             R_v(m)\le\log n+C_0\log\log n
+\]
+for fixed $C_0\ge0$. Set $t=\ell^2$ and choose a fixed integer $D_*>10(512G+C_0+1)$. Put
+\[
+          u=D_*\frac{\lceil\log_2\ell\rceil}{\ell},
+             \qquad \hat m=(1-u)m.
+\]
+For large $n$ we have $1/\ell\le u<1/2$, and
+$u\log n\ge (D_*/2)\log\ell$. Since $(1-u)^2\le1-u$ and $\log\log n\le\log\ell$, the earlier-pair bound for $\hat m$ is at most
+$\log n-512G\log\ell=\log n-2G\log r$. The line bound in (4) holds as well. Apply the construction with lower total $cn/2$.
+
+This gives exact marginals $\hat m$ and sizes adjacent to $\sum_i\hat m_i$. The loss in the total is $O(n\log\log n/\log n)$ and the rectangle errors relative to $\hat m$ are $O(n/\ell^2)$. This version does not give exact marginals at the original boundary vector.
+\footline{Completing the proof}{29\enspace of\enspace 35}
+\newpage
+
+\topline{30\enspace Consequences}{Checkerboard and full grid}
+\head{Site convention.}
+For $i=(x,y)$ use $p_i=((x+1/2)/n,(y+1/2)/n)$ in the unit square. For each of the two earlier inputs, $\rho$ is the height in the open cell containing $p_i$, in units of $10^{-5}$, and zero on cell boundaries. The continuous clock is affine on the two halves of each cell. Use increasing clock order, with a deterministic tie rule. These operations require only rational arithmetic.
+
+\head{One prescribed colour.}
+In the \cgrid\ take
+\[
+          m_i=\frac{73478515264}{51957118025}
+               \,\frac{\rho(p_i)}{n}
+\]
+on the prescribed colour and zero on the other. The earlier calculation counts the primitive directions in the parity sublattice. It gives the upper bounds in (1) with a fixed gap and $M=1.148101801\,n+O(1)$, for either prescribed colour.
+
+\head{The unrestricted square.}
+With the \agrid, use all sites and take
+\[
+          m_i=\frac{25097652704}{25097634175}
+               \,\frac{\rho(p_i)}{n}.
+\]
+Here the computation uses all primitive directions without the parity discount. It gives $M=1.568603294\,n+O(1)$ and the required fixed gaps.
+
+In each case the height and clock arrays are fixed for every $n$. Conditional on the respective geometric proof through the two inequalities, Theorem 1 constructs an exact law. Returning any positive-probability set gives a deterministic construction. The $O(1)$ in the total arises from counting grid sites inside the open cells. No particular finite starting size is asserted.
+\footline{Two applications with fixed slack}{30\enspace of\enspace 35}
+\newpage
+
+\topline{31\enspace Checks}{Finite examples}
+\head{Two small tests.}
+The script \tx{paths.py} enumerates four finite trial trees with artificial stopping thresholds on ten sites. It checks every conditional update of the factors and 73,168 product steps, the occupation constraints and the terminal means. There are 454 leaves counting the four runs separately.
+
+A useful negative control uses $(0,0),(3,1),(6,2),(9,3)$ in this order, with their line treated as long. Suppose the first point succeeded. At the second turn, using the ordinary payout for the second point and the marks of the third and fourth, the product drops from one to zero on both branches. Failure kills the payout and success saturates the line. This is why page 16 uses a first-selection payout.
+
+\head{A second board.}
+In \tx{mixture.py} take $(2a,2b)$ for $a,b\in\{0,1,2\}$, indexed by $3a+b$, and index 9 at $(6,0)$. The vector is
+\[
+  \frac{(9,7,9,7,6,7,8,8,7,0)}{16}
+              +\frac{e_9-e_0}{100003}.
+\]
+Its total is $17/4$. For this finite check we enumerate 140 nested pairs of donor sets to answer prices, take $\tau=1/8$ and stop each column at the tolerance (25). The 926 calls give a mixture of 102 sets. The uncorrected column average misses the target. Exact correction and compression leave eleven sets, listed in \tx{law.tsv}. The probabilities of sizes four and five are $3/4$ and $1/4$.
+
+\Thin{The tests exercise separate parts of the argument. Neither script instantiates the asymptotic hypotheses at these small sizes.}
+\footline{An exact example on one colour}{31\enspace of\enspace 35}
+\newpage
+
+\topline{32\enspace Example}{The eleven possible point sets}
+Take the ten positions labelled in the first panel. The bottom left corner is $(0,0)$ and the top right is $(6,6)$. Each remaining panel shows one outcome of the exact law on page 31. Divide the integer beneath it by $1600048$ to obtain its probability.
+
+\definecolor{BG}{RGB}{195,204,210}
+\definecolor{Soft}{RGB}{154,176,186}
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(439,350)
+\put(17,267){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 0}}
+\put(16.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(17,291){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 1}}
+\put(16.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(17,315){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 2}}
+\put(16.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(16.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,266.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(41,267){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 3}}
+\put(40.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(41,291){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 4}}
+\put(40.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(41,315){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 5}}
+\put(40.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(40.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,266.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(65,267){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 6}}
+\put(64.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(65,291){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 7}}
+\put(64.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(65,315){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 8}}
+\put(64.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(64.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,266.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(89,267){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 9}}
+\put(88.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(88.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(88.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(88.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(88.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(88.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(53,251){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries Sites}}
+\put(125,264){\color{Teal}\rule{6pt}{6pt}}
+\put(127.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(125,288){\color{Teal}\rule{6pt}{6pt}}
+\put(127.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(126.5,313.5){\color{Soft}\rule{3pt}{3pt}}
+\put(127.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(127.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,266.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(150.5,265.5){\color{Soft}\rule{3pt}{3pt}}
+\put(151.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(149,288){\color{Teal}\rule{6pt}{6pt}}
+\put(151.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(149,312){\color{Teal}\rule{6pt}{6pt}}
+\put(151.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(151.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,266.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(174.5,265.5){\color{Soft}\rule{3pt}{3pt}}
+\put(175.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(174.5,289.5){\color{Soft}\rule{3pt}{3pt}}
+\put(175.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(174.5,313.5){\color{Soft}\rule{3pt}{3pt}}
+\put(175.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(175.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,266.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(197,264){\color{Rust}\rule{6pt}{6pt}}
+\put(199.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(199.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(199.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(199.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(199.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(199.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(164,251){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 16}}
+\put(236,264){\color{Teal}\rule{6pt}{6pt}}
+\put(238.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(236,288){\color{Teal}\rule{6pt}{6pt}}
+\put(238.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(237.5,313.5){\color{Soft}\rule{3pt}{3pt}}
+\put(238.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(238.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,266.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(261.5,265.5){\color{Soft}\rule{3pt}{3pt}}
+\put(262.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(261.5,289.5){\color{Soft}\rule{3pt}{3pt}}
+\put(262.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(260,312){\color{Teal}\rule{6pt}{6pt}}
+\put(262.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(262.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,266.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(284,264){\color{Teal}\rule{6pt}{6pt}}
+\put(286.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(285.5,289.5){\color{Soft}\rule{3pt}{3pt}}
+\put(286.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(284,312){\color{Teal}\rule{6pt}{6pt}}
+\put(286.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(286.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,266.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(309.5,265.5){\color{Soft}\rule{3pt}{3pt}}
+\put(310.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(310.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(310.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(310.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(310.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(310.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(275,251){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 199974}}
+\put(347,264){\color{Teal}\rule{6pt}{6pt}}
+\put(349.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(348.5,289.5){\color{Soft}\rule{3pt}{3pt}}
+\put(349.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(347,312){\color{Teal}\rule{6pt}{6pt}}
+\put(349.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(349.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,266.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(372.5,265.5){\color{Soft}\rule{3pt}{3pt}}
+\put(373.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(372.5,289.5){\color{Soft}\rule{3pt}{3pt}}
+\put(373.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(371,312){\color{Teal}\rule{6pt}{6pt}}
+\put(373.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(373.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,266.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(396.5,265.5){\color{Soft}\rule{3pt}{3pt}}
+\put(397.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(395,288){\color{Teal}\rule{6pt}{6pt}}
+\put(397.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(396.5,313.5){\color{Soft}\rule{3pt}{3pt}}
+\put(397.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(397.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,266.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(420.5,265.5){\color{Soft}\rule{3pt}{3pt}}
+\put(421.525,278.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(421.525,290.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(421.525,302.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(421.525,314.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(421.525,326.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(421.525,338.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(386,251){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 99995}}
+\put(14,149){\color{Teal}\rule{6pt}{6pt}}
+\put(16.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(15.5,174.5){\color{Soft}\rule{3pt}{3pt}}
+\put(16.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(14,197){\color{Teal}\rule{6pt}{6pt}}
+\put(16.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(16.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,151.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(39.5,150.5){\color{Soft}\rule{3pt}{3pt}}
+\put(40.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(39.5,174.5){\color{Soft}\rule{3pt}{3pt}}
+\put(40.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(39.5,198.5){\color{Soft}\rule{3pt}{3pt}}
+\put(40.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(40.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,151.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(62,149){\color{Teal}\rule{6pt}{6pt}}
+\put(64.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(62,173){\color{Teal}\rule{6pt}{6pt}}
+\put(64.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(63.5,198.5){\color{Soft}\rule{3pt}{3pt}}
+\put(64.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(64.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,151.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(87.5,150.5){\color{Soft}\rule{3pt}{3pt}}
+\put(88.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(88.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(88.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(88.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(88.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(88.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(53,136){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 200014}}
+\put(125,149){\color{Teal}\rule{6pt}{6pt}}
+\put(127.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(126.5,174.5){\color{Soft}\rule{3pt}{3pt}}
+\put(127.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(126.5,198.5){\color{Soft}\rule{3pt}{3pt}}
+\put(127.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(127.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,151.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(149,149){\color{Teal}\rule{6pt}{6pt}}
+\put(151.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(149,173){\color{Teal}\rule{6pt}{6pt}}
+\put(151.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(150.5,198.5){\color{Soft}\rule{3pt}{3pt}}
+\put(151.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(151.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,151.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(174.5,150.5){\color{Soft}\rule{3pt}{3pt}}
+\put(175.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(173,173){\color{Teal}\rule{6pt}{6pt}}
+\put(175.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(174.5,198.5){\color{Soft}\rule{3pt}{3pt}}
+\put(175.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(175.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,151.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(198.5,150.5){\color{Soft}\rule{3pt}{3pt}}
+\put(199.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(199.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(199.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(199.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(199.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(199.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(164,136){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 99995}}
+\put(236,149){\color{Teal}\rule{6pt}{6pt}}
+\put(238.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(237.5,174.5){\color{Soft}\rule{3pt}{3pt}}
+\put(238.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(237.5,198.5){\color{Soft}\rule{3pt}{3pt}}
+\put(238.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(238.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,151.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(261.5,150.5){\color{Soft}\rule{3pt}{3pt}}
+\put(262.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(261.5,174.5){\color{Soft}\rule{3pt}{3pt}}
+\put(262.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(260,197){\color{Teal}\rule{6pt}{6pt}}
+\put(262.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(262.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,151.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(284,149){\color{Teal}\rule{6pt}{6pt}}
+\put(286.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(285.5,174.5){\color{Soft}\rule{3pt}{3pt}}
+\put(286.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(284,197){\color{Teal}\rule{6pt}{6pt}}
+\put(286.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(286.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,151.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(309.5,150.5){\color{Soft}\rule{3pt}{3pt}}
+\put(310.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(310.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(310.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(310.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(310.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(310.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(275,136){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 300017}}
+\put(348.5,150.5){\color{Soft}\rule{3pt}{3pt}}
+\put(349.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(347,173){\color{Teal}\rule{6pt}{6pt}}
+\put(349.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(347,197){\color{Teal}\rule{6pt}{6pt}}
+\put(349.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(349.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,151.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(371,149){\color{Teal}\rule{6pt}{6pt}}
+\put(373.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(371,173){\color{Teal}\rule{6pt}{6pt}}
+\put(373.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(372.5,198.5){\color{Soft}\rule{3pt}{3pt}}
+\put(373.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(373.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,151.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(396.5,150.5){\color{Soft}\rule{3pt}{3pt}}
+\put(397.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(396.5,174.5){\color{Soft}\rule{3pt}{3pt}}
+\put(397.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(396.5,198.5){\color{Soft}\rule{3pt}{3pt}}
+\put(397.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(397.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,151.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(420.5,150.5){\color{Soft}\rule{3pt}{3pt}}
+\put(421.525,163.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(421.525,175.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(421.525,187.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(421.525,199.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(421.525,211.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(421.525,223.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(386,136){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 199998}}
+\put(15.5,35.5){\color{Soft}\rule{3pt}{3pt}}
+\put(16.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(14,58){\color{Teal}\rule{6pt}{6pt}}
+\put(16.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(14,82){\color{Teal}\rule{6pt}{6pt}}
+\put(16.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(16.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,36.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(28.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(38,34){\color{Teal}\rule{6pt}{6pt}}
+\put(40.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(39.5,59.5){\color{Soft}\rule{3pt}{3pt}}
+\put(40.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(39.5,83.5){\color{Soft}\rule{3pt}{3pt}}
+\put(40.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(40.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,36.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(52.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(63.5,35.5){\color{Soft}\rule{3pt}{3pt}}
+\put(64.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(62,58){\color{Teal}\rule{6pt}{6pt}}
+\put(64.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(62,82){\color{Teal}\rule{6pt}{6pt}}
+\put(64.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(64.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,36.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(76.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(87.5,35.5){\color{Soft}\rule{3pt}{3pt}}
+\put(88.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(88.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(88.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(88.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(88.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(88.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(53,21){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 200022}}
+\put(126.5,35.5){\color{Soft}\rule{3pt}{3pt}}
+\put(127.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(125,58){\color{Teal}\rule{6pt}{6pt}}
+\put(127.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(126.5,83.5){\color{Soft}\rule{3pt}{3pt}}
+\put(127.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(127.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,36.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(139.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(150.5,35.5){\color{Soft}\rule{3pt}{3pt}}
+\put(151.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(149,58){\color{Teal}\rule{6pt}{6pt}}
+\put(151.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(149,82){\color{Teal}\rule{6pt}{6pt}}
+\put(151.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(151.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,36.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(163.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(173,34){\color{Teal}\rule{6pt}{6pt}}
+\put(175.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(174.5,59.5){\color{Soft}\rule{3pt}{3pt}}
+\put(175.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(174.5,83.5){\color{Soft}\rule{3pt}{3pt}}
+\put(175.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(175.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,36.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(187.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(198.5,35.5){\color{Soft}\rule{3pt}{3pt}}
+\put(199.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(199.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(199.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(199.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(199.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(199.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(164,21){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 100011}}
+\put(237.5,35.5){\color{Soft}\rule{3pt}{3pt}}
+\put(238.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(237.5,59.5){\color{Soft}\rule{3pt}{3pt}}
+\put(238.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(236,82){\color{Teal}\rule{6pt}{6pt}}
+\put(238.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(238.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,36.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(250.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(260,34){\color{Teal}\rule{6pt}{6pt}}
+\put(262.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(260,58){\color{Teal}\rule{6pt}{6pt}}
+\put(262.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(261.5,83.5){\color{Soft}\rule{3pt}{3pt}}
+\put(262.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(262.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,36.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(274.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(285.5,35.5){\color{Soft}\rule{3pt}{3pt}}
+\put(286.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(284,58){\color{Teal}\rule{6pt}{6pt}}
+\put(286.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(285.5,83.5){\color{Soft}\rule{3pt}{3pt}}
+\put(286.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(286.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,36.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(298.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(309.5,35.5){\color{Soft}\rule{3pt}{3pt}}
+\put(310.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(310.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(310.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(310.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(310.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(310.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(275,21){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 199998}}
+\put(348.5,35.5){\color{Soft}\rule{3pt}{3pt}}
+\put(349.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(348.5,59.5){\color{Soft}\rule{3pt}{3pt}}
+\put(349.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(348.5,83.5){\color{Soft}\rule{3pt}{3pt}}
+\put(349.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(349.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,36.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(361.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(371,34){\color{Teal}\rule{6pt}{6pt}}
+\put(373.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(372.5,59.5){\color{Soft}\rule{3pt}{3pt}}
+\put(373.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(371,82){\color{Teal}\rule{6pt}{6pt}}
+\put(373.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(373.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,36.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(385.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(395,34){\color{Teal}\rule{6pt}{6pt}}
+\put(397.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(396.5,59.5){\color{Soft}\rule{3pt}{3pt}}
+\put(397.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(395,82){\color{Teal}\rule{6pt}{6pt}}
+\put(397.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(397.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,36.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(409.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(420.5,35.5){\color{Soft}\rule{3pt}{3pt}}
+\put(421.525,48.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(421.525,60.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(421.525,72.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(421.525,84.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(421.525,96.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(421.525,108.525){\color{BG}\rule{0.95pt}{0.95pt}}
+\put(386,21){\makebox(0,0){\color{Navy}\footnotesize\sffamily\bfseries 8}}
+\end{picture}
+\end{center}
+{\color{Teal}\rule{6pt}{6pt}} Selected site\qquad
+{\color{Rust}\rule{6pt}{6pt}} Selected site 9\qquad
+{\color{Soft}\rule{3pt}{3pt}} Other candidate
+
+\head{Reading the law.}
+Site 9 occurs only in the first outcome. Its total weight is $16/1600048=1/100003$. Three of the panels contain five sites. Their numerators are $16$, $199974$ and $200022$, summing to $400012$, exactly one quarter of the denominator.
+
+\Thin{The table records a probability distribution. The areas of the markers are used only to distinguish chosen and unchosen sites.}
+\footline{The exact distribution}{32\enspace of\enspace 35}
+\newpage
+
+\topline{33\enspace Lean}{From prices to a probability law}
+The Lean files use rational arithmetic for finite statements. The main namespace is \tx{Balance}. The distinction between the following two results is important.
+
+\head{Conditional result.}
+The theorem \tx{balanced\_of\_prices} in \tx{BalanceSets.lean} accepts a finite family of outcome pairs, their legality predicate, their two sizes, their mixing ratio and the total of the desired vector. It assumes price responses (24) for the perturbed targets, a coordinate bound on the responses relative to those targets, and the size condition used in (25).
+
+Its conclusion \tx{SetLaw} is a probability mass function on finite sets with the required marginals. Each set in the support satisfies the supplied predicate and one of the two sizes. The theorem also accounts for the probability of the higher size. \tx{BalanceRestore.lean} proves the mixing identity for reserved outcomes separately.
+
+The subproofs include the energy increment and greedy averages in \tx{BalanceGreedy.lean}, the positive solution of (26) over the rationals in \tx{BalanceSimplex.lean}, and their combination in \tx{BalanceLaw.lean}.
+
+\head{A concrete proof without pricing hypotheses.}
+The theorem \tx{Example.exact\_example} in \tx{BalanceExample.lean} checks the law on page 31 through its finite weighted rows. The given ten coordinates are distinct, in the square and of one colour. Legality uses the determinant test for every triple of distinct indices in each row. The common integer denominator is $1600048$. The fraction of outcomes with five points is $400012/1600048=1/4$.
+
+\Thin{This last theorem is a certificate for one finite law. It makes no assertion about the optimal number of points on a seven by seven grid.}
+\footline{A conditional proof and a concrete proof}{33\enspace of\enspace 35}
+\newpage
+
+\topline{34\enspace Lean}{What is checked locally}
+\head{Local inequalities.}
+The other modules isolate several steps whose failure would affect the argument.
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.29\linewidth}p{0.65\linewidth}}
+\tx{BalanceTrial} & Mean multiplier, product inequalities, pair discount, tilted coin and branch choice\\
+\tx{BalanceCap} & Line update identities, capacity inequalities and probability rounding\\
+\tx{BalanceTriple} & Ordered distinct triples and the trigger estimate\\
+\tx{BalanceGeometry} & Divisor, spacing and shell inequalities, chronological order and one endpoint per pair\\
+\tx{BalanceCost} & Centred estimates, repeated products and loss inequalities\\
+\tx{BalancePrice} & Quadratic penalty, the two-size trimming identity and signed prices\\
+\tx{BalanceFinite} & Converting integer row counts into a probability distribution
+\end{tabular}
+\end{center}
+
+\head{Reproduction.}
+The \tx{lean} folder contains the modules and a separate kernel replay program with the named targets. The command \tx{lake env python -B -S verify.py} uses a clean temporary directory after the dependencies are available. The check replays 122 declarations in 13 modules, skips 105 unsafe or partial compiler auxiliaries and checks the axioms of 63 named targets. Only propositional extensionality, quotient soundness and classical choice are allowed.
+
+\head{Scope.}
+The combinatorial summations, construction of the whole family of estimates, asymptotic bounds, pricing guarantee, numerical input certificates and complexity analysis are not all formalized. Theorem 1 is a written argument with selected Lean components.
+\footline{What the formal checks cover}{34\enspace of\enspace 35}
+\newpage
+
+\topline{35\enspace Sources}{Scope and limitations}
+\head{Sweep.}
+Thomas Prellberg, \href{https://arxiv.org/pdf/2612.12629v1}{\emph{A discrete wavefront construction for the no-three-in-line problem}}, version 1. Pages 1--5 give the ordered mass criterion, the local trial formula, the line compensation, joint moments and treatment of retirement. These are the starting points of our argument. For related estimates on two pencils see the references in the proof of Lemma 4 in that paper.
+
+\head{Checkerboard.}
+Thomas Prellberg, \href{https://arxiv.org/pdf/2605.09215v2}{\emph{No-three-in-line sets on the checkerboard grid}}, version 2. We use the single-colour problem of Conjecture 2. Neither that conjecture nor the full-grid coefficient two follows from our hypotheses.
+
+\head{Earlier inputs in this project.}
+The \cgrid\ and the \agrid\ have separate density tables, geometric enclosures, code and proof notes. For a comparison of published and proposed unrestricted coefficients see \href{https://teorth.github.io/optimizationproblems/constants/98a.html}{entry 98a of the optimization problem catalogue}. The structural argument on pages 4--29 needs none of these numerical tables.
+
+\head{Review status.}
+This is a research draft. The tests on page 31, the kernel checks and the checks on the input data are author-side checks. The theorem and its relation to prior work are offered for independent examination. No priority or external endorsement is claimed.
+
+\Thin{Code, precise proof statements, the small rational law and the full reproducibility instructions accompany the source of this document.}
+\footline{Sources and scope}{35\enspace of\enspace 35}
+\end{document}

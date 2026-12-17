@@ -1,0 +1,79 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking BalanceTrial
+Checking BalanceCap
+Checking BalanceTriple
+Checking BalanceGeometry
+Checking BalancePrice
+Checking BalanceCost
+Checking BalanceSimplex
+Checking BalanceGreedy
+Checking BalanceLaw
+Checking BalanceSets
+Checking BalanceRestore
+Checking BalanceFinite
+Checking BalanceExample
+Local modules 13, kernel declarations 122, unsafe/partial compiler auxiliaries skipped 105
+Replayed Balance.multiplier, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.cov_step, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.product_law, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.pair_discount, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.paid_trial, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.choose_branch, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.tilted_coin, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.rounded_restore, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.short_update, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.long_update, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.short_safe, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.long_safe, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.short_factor, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.linear_budget, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.floor_mark, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.triple_trigger, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.triple_mono, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.divisor_line, axioms #[propext, Quot.sound]
+Replayed Balance.divisor_spacing, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.shell, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.new_trial, axioms #[propext, Quot.sound]
+Replayed Balance.remove_one, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.weighted_pass, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.clip_mix, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.large_prefix, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.small_prefix, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.tail_identity, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.sorted_price, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.center_step, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.center_terminal, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.center_start, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.cross_identity, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.square_cover, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.square_trigger, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.lost, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.high_cover, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.row_error, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.change_injective, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.positive_solution, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.corner_mass, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.exact_mix, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.residual_energy, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.greedy, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.priced_average, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.mix_total, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.law_of_prices, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.ind_total, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.row_total, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.mass_apply, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.row_law, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.balanced_of_prices, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.law_mix, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.restore, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.count_law, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.Example.coordinates, axioms #[]
+Replayed Balance.Example.injective, axioms #[]
+Replayed Balance.Example.norm, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.Example.rows, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.Example.marginals, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.Example.count_five, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.Example.target_sum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Balance.Example.last_site, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Balance.Example.exact_example, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the balanced rounding lemmas
