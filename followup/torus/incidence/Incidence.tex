@@ -1,0 +1,480 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Incidences on square and rectangular tori},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9.2pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} DISCRETE TORI\enspace /\enspace #1}\hfill{\footnotesize\sffamily 17 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\skt}{https://arxiv.org/pdf/1901.09012v2}
+\newcommand{\sx}[2]{\footline{#1}{#2\enspace of\enspace 10}}
+\newcommand{\smallnote}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\sig}{\sigma}
+\newcommand{\ord}{\operatorname{ord}_p}
+\newcommand{\sm}{\smallskip}
+\newcommand{\pk}{\mathcal P}
+\newcommand{\ui}{\mathbf u}
+\newcommand{\dx}{\Delta X}
+\newcommand{\dy}{\Delta Y}
+\newcommand{\step}[1]{\par{\color{Rust}\bfseries #1}\enspace}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.235}
+\newcommand{\bad}{B}
+\newcommand{\ag}[1]{[\mkern1mu #1\mkern1mu]}
+\newcommand{\da}{\mathcal A}
+\newcommand{\db}{\mathcal B}
+\newcommand{\ZZ}[1]{\mathbb Z/#1\mathbb Z}
+\newcommand{\bd}{\mathcal D}
+\newcommand{\pg}[2]{\sx{#1}{#2}\newpage}
+
+\begin{document}
+\topline{01\enspace Main results}{Incidences on square and rectangular tori}
+\smallnote{No three in line\enspace$\cdot$\enspace Research directed by Alswek.\\
+OpenAI Codex developed the arguments, formalization, tests and text.}
+
+How many pairs must lie on triples when a discrete torus holds too many points?
+The argument below treats composite side lengths without a restriction on their prime factors.
+
+Let $S\subset\Z^2$ be finite, $N=|S|$. Reduce the labels in $S$ modulo
+the two side lengths $u,v$. Write $B_{u,v}$ for the number of \emph{ordered}
+pairs of distinct labels on a projected lattice line with a third distinct label.
+Several labels may project to the same site. Write $d(n)$ for the number of
+positive divisors of $n$.
+
+\head{Theorem 1.}
+For every positive integer $n$,
+\[
+ \boxed{\quad N\ \le\ n+d(n)\sqrt{N+B_{n,n}}.\quad}                  \tag{1}
+\]
+If $x+y$ has constant parity on $S$, then for every integer $J\ge1$,
+\[
+ \boxed{\quad N\ \le\ (1+4/J)n+
+              d(n)\sqrt{2^{J-1}(N+B_{2n,2n})}.\quad}               \tag{2}
+\]
+In particular a cap, meaning a set of distinct sites with no collinear
+triple, has size at most $n+O(\sqrt n\,d(n))$ on the first torus and
+$n+O(n/\log n)$ on one colour of the second. Page 5 gives a rectangular version.
+
+\head{What this forces.}
+Fix $\eta>0$. If $N\ge(1+\eta)n$, then for all sufficiently large $N$
+the corresponding count in (1) or (2) exceeds $N^{2-1/r}$ for any fixed
+positive integer $r$. In fact it is at least
+$c_\eta N^2/(\log(2N))^{C_\eta}$ by a truncation on page 7.
+
+\head{Application.}
+A near-optimal monochromatic checkerboard in Prellberg's problem must
+contain many such pairs even after we discard repeated residues. Page 9
+gives the simultaneous range of moduli. This is a necessary condition.
+The existence of the proposed planar extremizers remains open here.
+
+\smallnote{The finite bounds, the power exponents and the checkerboard implication have
+Lean proofs. The logarithmic refinement is a separate mathematical argument.}
+\pg{Results and scope}{1}
+\topline{02\enspace Definitions}{Counting directions from a single point}
+A line on $\T_{u,v}=\ZZ u\times\ZZ v$ is the image of an integer line
+$P+\Z(a,b)$ with $\gcd(a,b)=1$. Three sites lie together on such a line
+exactly when the two differences from the first site belong to one cyclic
+subgroup. Indeed a generator with any common factor can be divided by that
+factor in the integer lattice, enlarging its cyclic subgroup. A zero generator
+poses no restriction when all three sites agree.
+
+\head{Example.}
+At modulus four, $(0,0),(2,0),(0,2)$ have determinant four.
+Both nonzero differences have order two and they are distinct. No cyclic
+group contains two distinct elements of order two. Thus vanishing of
+the determinant alone does not test cyclic collinearity.
+
+\head{Good pairs.}
+Call an ordered pair good if its labels are distinct and it does not
+contribute to $B_{u,v}$. Of the $N^2$ ordered pairs including the diagonal,
+exactly $H=N+B_{u,v}$ are excluded. We will use several lists of directions.
+A direction means a label for a cyclic subgroup. Say that the pair $(P,Q)$
+uses it if $Q-P$ belongs to this subgroup.
+
+For a fixed $P$ and a fixed direction at most one $Q$ gives a good pair
+using it. Two choices would form a triple. Hence for any list $\bd$,
+\[
+  \sum_{(P,Q)\ {\rm good}} w_{\bd}(P,Q)\ \le\ N|\bd|,               \tag{3}
+\]
+where $w_{\bd}$ counts the direction labels used. The labels may even
+repeat a subgroup. We need only a lower estimate on their multiplicities.
+
+\head{Combining factors.}
+For coprime factors the Chinese remainder theorem lets us combine a
+direction on each into a single direction on the product. The local
+parameters of the multiples can be chosen independently since the
+component orders are coprime. Thus the multiplicities multiply. This
+also applies to a $p$-power rectangle paired with a square of side
+coprime to $p$.
+
+\head{A useful estimate.}
+For $x,v,E\ge0$, if $x^2\le v+E^2$, then
+\[
+             x^2\le v+xE .                                        \tag{4}
+\]
+When $x\ge E$ replace $E^2$ by $xE$. When $x<E$ the last term suffices.
+\pg{Good pairs and cyclic cosets}{2}
+\topline{03\enspace Square factors}{An exact divisor weight}
+On the square of side $p^a$, $a\ge1$, name directions by the generators
+\[
+ (1,t)\quad (t\bmod p^a),\qquad (p t,1)\quad (t\bmod p^{a-1}).
+\]
+These charts are disjoint. A difference $(X,Y)$ divisible in both
+coordinates by $p^j$ with $j<a$ maximal uses exactly $p^j$ of these
+directions. After dividing by $p^j$, if the first coordinate is a unit,
+one solves $t(X/p^j)=Y/p^j$ modulo $p^{a-j}$. Otherwise the second
+coordinate is a unit and one solves for the multiple of $p$ in the other
+chart. The zero difference uses all $p^a+p^{a-1}$ labels.
+
+For a square of side $h$, combine the charts over its prime power factors.
+Define $c=c_h$ multiplicatively on divisors of $h$. Set $c(1)=1$ and
+for $p^a\Vert h$ let
+\[
+       c(p^j)=
+        \begin{cases}
+         p^j-p^{j-1} & 1\le j<a,\\
+         p^a         & j=a .
+        \end{cases}
+\]
+Write $P\equiv_d Q$ for agreement in both coordinates modulo $d$.
+The partial sums of these coefficients are exactly the preceding
+multiplicities. On taking products we obtain
+\[
+ w_h(P,Q)=\sum_{d\mid h}c(d)\ag{P\equiv_d Q},
+ \qquad |\bd_h|=hR(h),\qquad R(h)=\prod_{p\mid h}(1+1/p).        \tag{5}
+\]
+When $h=1$, the single trivial direction gives the same formulas.
+
+\head{Normalization.}
+A second identity fixes the leading constant in the bound.
+\[
+ 0<c(d)\le d,\qquad \sum_{d\mid h}\frac{c(d)}{d^2}=R(h),
+ \qquad \sum_{d\mid h}\frac{c(d)}{d}\le d(h).
+                                                                    \tag{6}
+\]
+Indeed at one prime the middle sum is
+$1+\sum_{j=1}^{a-1}(p^{-j}-p^{-j-1})+p^{-a}=1+1/p$.
+The same factor $R(h)$ appears in both (5) and (6), including when
+$h$ has many small primes.
+
+\smallnote{The formal bounds require only the lower estimate for $w_h$. The term at
+the last prime power in (5) includes the second chart for the zero difference.}
+\pg{Square directions}{3}
+\topline{04\enspace Square bound}{Why the leading coefficient is one}
+Let $G_d$ count the good pairs agreeing modulo $d$ on the square of
+side $n$. The sizes of the $d^2$ residue classes sum to $N$, so the
+sum of their squares is at least $N^2/d^2$. Deleting the diagonal and
+the pairs on triples costs at most $H=N+B_{n,n}$. By (4),
+\[
+      \frac{N^2}{d^2}\le G_d+H,\qquad
+      \frac{N^2}{d^2}\le G_d+\frac{N}{d}\sqrt H .
+\]
+Multiply by $c_n(d)$ and sum over all divisors. By (3), (5), (6),
+\[
+       N^2R(n)\le NnR(n)+N\sqrt H\sum_{d\mid n}\frac{c_n(d)}d .
+\]
+For $N>0$ this gives the slightly sharper form of (1),
+\[
+       N\le n+\frac{\sqrt H}{R(n)}
+                  \sum_{d\mid n}\frac{c_n(d)}d .                    \tag{7}
+\]
+The empty set satisfies the same inequality.
+
+\head{Size of the error.}
+For any integer $r\ge1$,
+\[
+                        d(n)^r\le k_r n,\qquad
+                        k_r=(r^r)^{2^r}.
+\]
+In fact a prime power $p^a$ with $p\ge 2^r$ has $(a+1)^r\le p^a$.
+For any smaller prime use $a+1\le r2^{\lfloor a/r\rfloor}$, obtained
+by writing $a=br+s$, $0\le s<r$, and $b+1\le2^b$. There are fewer
+than $2^r$ small primes. Thus $d(n)=n^{o(1)}$.
+
+For a cap $B_{n,n}=0$, so $\sqrt N\le\sqrt n+d(n)$ by (1).
+This gives the first error term on page 1.
+
+\head{Example at a prime.}
+Here $R(p)=1+1/p$, while $\sum c_p(d)/d=2$.
+The square estimate allows an $O(\sqrt p)$ excess. At an odd prime
+the sharper classical affine arc limit is $p+1$. The purpose of (7)
+is a simultaneous bound at all side lengths that also counts pairs
+on triples.
+
+\pg{The square estimate}{4}
+\topline{05\enspace Rectangles}{A different count for the long side}
+\head{Theorem 2.}
+Write $n=p^a h$ with $p$ prime, $a\ge0$, $h\ge1$ and $p\nmid h$.
+For $k,J\ge1$ and $H=N+B_{p^k n,n}$,
+\[
+ N\le\left(1+\frac{2(1+k)}{J}\right)n+
+                d(h)\sqrt{p^{J-1}H}.                              \tag{8}
+\]
+First work on the factor of side lengths $p^{a+k},p^a$. Use two lists,
+where $t$ always runs modulo $p^a$,
+\[
+ \begin{array}{ll}
+ \da & (1,t),\\
+ \db & (p^\ell,t)\quad (1\le\ell<k,\ p\nmid t),
+                   \quad\hbox{and}\quad (p^k t,1).
+ \end{array}
+\]
+They have $p^a$ and at most $kp^a$ labels respectively. For a difference
+$(X,Y)$ let $A,B$ count the labels in each list that contain it.
+
+\head{Local rule.}
+Let $j=\min(v_p(X),v_p(Y),a)$ with $v_p(0)=+\infty$.
+Then $A+B\ge p^j$. Moreover $A\ge p^j$ whenever $j=a$ or $v_p(X)=j$.
+
+Indeed when $j=a$ every first-chart direction works. When $j<a$
+and $v_p(X)=j$ solve $Xt\equiv Y\pmod{p^a}$. In the remaining case
+$v_p(Y)=j$ and $\ell=v_p(X)-j>0$. If $\ell<k$ use the parameter
+$X/p^\ell$ in the middle chart and solve $(X/p^\ell)t\equiv Y$
+modulo $p^a$. If $\ell\ge k$, solve $Yt\equiv X/p^k$ modulo $p^a$
+in the last chart. Each congruence gives $p^j$ solutions.
+
+\head{One more digit.}
+On each ordered pair set
+\[
+ f_i=p^i\ag{p^i\mid X,\ p^i\mid Y},\qquad
+ u_i=p^i\ag{p^{i+1}\mid X,\ p^i\mid Y}.
+\]
+For every $d\mid h$, sum over all ordered pairs with $P\equiv_d Q$,
+including the diagonal. Then $\sum u_i\le\sum f_{i+1}$. To see this,
+fix a class modulo $d$, the first $i+1$ digits of the first coordinate
+and the first $i$ of the second. The next digit splits a class of size
+$s$ into $p$ parts $s_b$ and $s^2\le p\sum_b s_b^2$.
+\pg{Prime-power directions}{5}
+\topline{06\enspace Rectangles}{Stopping the count at several depths}
+For $0\le t\le a$ write
+\[
+             W_t=\sum_{i<t}(f_i-u_i)+f_t.
+\]
+On pairs agreeing modulo $d$, the preceding inequality telescopes to
+$\sum W_t\ge\sum f_0\ge N^2/d^2$. At a fixed pair at most one term
+in $W_t$ is nonzero, and $0\le W_t\le p^t$. If $f_i-u_i>0$, then
+$v_p(X)=i\le v_p(Y)$, so the first chart pays for this term. It also
+pays for $f_a$. Hence $W_a\le A$.
+
+If $a<J$, use $W=W_a$. Otherwise take the mean of $W_0,\ldots,W_{J-1}$.
+Since $\sum_{i<J} f_i\le1+p+\dots+p^j\le2p^j$ for the $j$ on page 5,
+\[
+  \sum_{P\equiv_d Q} W\ge N^2/d^2,\qquad
+  0\le W\le p^{J-1},\qquad W\le A+\tfrac2J(A+B).
+\]
+Let $V_d$ sum the last majorant over good pairs agreeing modulo $d$.
+Removing the $H$ excluded pairs and applying (4) gives
+\[
+ \frac{N^2}{d^2}\le V_d+p^{J-1}H,\qquad
+ \frac{N^2}{d^2}\le V_d+\frac{N}{d}\sqrt{p^{J-1}H}.                \tag{9}
+\]
+Pair the directions of each chart with the square directions at $h$.
+By (3) and (5), $\sum_{d\mid h} c_h(d)V_d$ is at most
+$N h R(h) p^a(1+2(1+k)/J)$. Summing (9) with coefficients $c_h(d)$
+and using (6) proves (8).
+
+\head{Passing to one colour.}
+For $x+y\equiv e\pmod2$, use integer labels
+\[
+         (x,y)\ \longmapsto\ (x,(y-x-e)/2).
+\]
+This is injective. The inverse on sites of $\T_{2n,n}$ maps
+$(X,Y)$ to $(X,2Y+X+e)$ modulo $2n$. Its linear part sends a cyclic
+group into a cyclic group. Thus each bad pair in the rectangle remains
+bad in the square. Equation (2) follows with $p=2$, $k=1$, $d(h)\le d(n)$.
+\pg{Averaging and parity}{6}
+\topline{07\enspace Quantitative estimates}{How many pairs are forced?}
+For fixed $p,k$ and a cap in (8), choose $J=\lfloor\tfrac12\log_p n\rfloor$
+at large $n$. The error involving $H=N$ is bounded by $n^{1/4+o(1)}\sqrt N$.
+Solving first for $N=O(n)$ gives $N\le n+O_{p,k}(n/\log n)$.
+
+\head{Fixed surplus.}
+Let $N\ge(1+\eta)n$, $\eta>0$. Use a fixed $J$ large enough that
+$2(1+k)/J\le\eta/2$. For both (1) and (8) the square-root term must
+be at least $\eta N/(2+2\eta)$. Since $d(h)=N^{o(1)}$ uniformly for
+$h\le N$, we get $B>N^{2-1/r}$ for every fixed $r\ge1$ and all
+sufficiently large $N$. The cutoff does not depend on the factorization.
+
+\head{Logarithmic refinement outside Lean.}
+Put $h=n$ in the square case. Use the probability weights
+$c_h(d)/(R(h)d^2)$ on divisors of $h$. For a random divisor $D$,
+multiplicativity and $c_h(p^i)\le p^i$ give
+\[
+ \mathbb E\log D\le\sum_{p\mid h}\sum_{i\ge1}\frac{i\log p}{p^i}
+ \le 4\sum_{p\mid h}\frac{\log p}{p}=O(1+\log\log(2N)).
+\]
+For the last step take $x=\max(2,\log(2N))$. Primes larger than $x$
+contribute at most $\log h/x$. For smaller primes use
+$\sum_{p\le x}\lfloor x/p\rfloor\log p\le\log(\lfloor x\rfloor!)$
+and $\lfloor x/p\rfloor\ge x/(2p)$.
+
+Let $\epsilon=\eta/(4+4\eta)$. Markov's inequality gives mass at
+least $1-\epsilon$ on $d\le U=(\log(2N))^{C_\eta}$ for a suitable
+constant at large $N$. Sum only these terms on page 4 or in (9).
+The good-pair upper bound is unchanged, and the remaining sum of
+$c_h(d)/d$ is at most $U$. After dividing by $NR(h)$,
+\[
+  (1-\epsilon)N\le (1+\eta/2)n+U\sqrt{K H}
+\]
+with $K=1$ or $p^{J-1}$. The gap is at least $\epsilon N$.
+Thus $B\gg_{\eta,p,k}N^2/U^2$ after subtracting $N$. For bounded
+numbers of distinct prime divisors the expectation stays bounded, so
+one may take $U$ constant.
+\pg{Surplus and truncation}{7}
+\topline{08\enspace Application}{Divisibility of lattice triangle areas}
+Let $S$ consist of $N$ integer points with no three collinear in the
+plane. The coordinates need not be bounded. For distinct $P,Q,R$ write
+\[
+     \Delta(P,Q,R)=\det(Q-P,R-P).
+\]
+This is a nonzero integer. Its absolute value is twice the area.
+Let $A_m$ count ordered pairs $P,Q$ admitting a third label $R$ for
+which $m\mid\Delta(P,Q,R)$.
+
+\head{Corollary.}
+For every positive integer $m$,
+\[
+             N\le m+d(m)\sqrt{N+A_m}.
+\]
+In particular $m+d(m)\sqrt N<N$ suffices for existence of such a triangle.
+
+Indeed on a projected lattice line the differences from $P$ are both
+multiples of the same vector modulo $m$. The determinant vanishes
+modulo $m$, so $A_m\ge B_{m,m}$. This implication is enough even
+at nonsquarefree moduli, by the distinction on page 2.
+
+\head{Uniformity.}
+Fix $0<\rho<1$ and an integer $r\ge1$. For $N$ sufficiently large
+the following statements hold simultaneously for every $1\le m\le\rho N$,
+\[
+  A_m>N^{2-1/r},\qquad
+  A_{2m}>N^{2-1/r}\quad\text{if all the points have the same colour}.
+\]
+The second assertion gives triangles whose ordinary area is an integer
+multiple of $m$. For the uniform version take any $q$ with
+$\rho\le q/(q+1)$ and use page 7 with $\eta=1/q$. There is no
+lower size restriction on $m$ beyond positivity. Counting each
+unordered triangle at most six times gives the corresponding
+lower bound divided by six on the number of triangles for each $m$.
+
+\head{Quantifiers.}
+The partner $R$ may depend on $P,Q,m$. In particular these estimates
+do not require a single triangle to realize several moduli. They also
+give no bound forcing the determinant to be exactly zero over the integers.
+
+\smallnote{The Lean theorems \tx{finite\_area}, \tx{area\_exists} and
+\tx{all\_areas} use the signed integer determinant and distinct physical labels.}
+\pg{Lattice areas}{8}
+\topline{09\enspace Application}{A test for checkerboard constructions}
+Let $\alpha=1.57682339687\ldots$ be the middle root of
+$401z^3-1744z^2+2240z-768$. Consider a set $S$ on one colour of
+$\{0,\dots,n-1\}^2$ with at most two points on each level of
+$x,y,x+y,x-y$. Let $S_M$ be the set of distinct coordinate pairs
+modulo $M$ represented by their least nonnegative residues.
+
+\head{Theorem 3.}
+For each positive integer $L$ there is a $\delta>0$ such that,
+for every integer $r\ge1$ and all sufficiently large $n$, if
+$|S|\ge(\alpha-\delta)n$, then simultaneously for
+\[
+              n/L\le m\le(\alpha-1/L)n,\qquad m\in\Z,
+\]
+we have
+\[
+ \begin{aligned}
+ B_{m,m}(S_m)&>n^{2-1/r} &&\text{when $m$ is odd},\\
+ B_{2m,2m}(S_{2m})&>n^{2-1/r} &&\text{for every such $m$}.
+ \end{aligned}                                                     \tag{10}
+\]
+Each pair belongs to a cyclic triple of three distinct sites.
+
+Write $\lambda(b)=1/(6000\sqrt{2b+2})$. Choose $q\ge\max(32,3L)$
+with $q\lambda(L)>3L$, and set $\delta=1/q$. We show that the size $N$
+of each indicated support is at least $(1+1/q)m$. For $M\ge n$ this
+follows from injectivity and $n+m\le3n\le qn/L$.
+
+If $M=m\le n$ is odd, put $b=\lfloor n/m\rfloor$. The earlier
+checkerboard modulus theorem gives
+\[
+       |S|\le \alpha n-m\lambda(b)+b\alpha(N-m)_+ .
+\]
+If $N\le(1+1/q)m$, this forces $q\lambda(L)\le n/m+b\alpha<3L$.
+If $M=2m\le n$, write $n=2mb+s$ with $0\le s<2m$. Counting
+columns gives $|S|\le2bN+2\min(s,N)$. Also $|S|\ge3n/2$.
+These imply $N\ge9m/8$, since $2\min(s,N)-3s/2\le N/2$ and
+$3b/(2b+1/2)\ge9/8$.
+
+Apply page 7 with exponent $2r$ and use $n\le Lm$ to obtain (10).
+Prellberg's Conjecture 2 asks about sets with every planar direction
+constrained. Modular triples may all lift to triangles of nonzero area.
+
+\head{Example.}
+Take $L=2$ and $m=n$. On the torus of side $2n$ there are no
+coincidences among the original sites. With $r=4$, more than $n^{7/4}$
+ordered pairs must lie on projected triples for all sufficiently large
+boards satisfying the hypothesis.
+\pg{A simultaneous obstruction}{9}
+\topline{10\enspace Reproduction}{Proofs, dependencies and limits}
+\head{Sources.}
+The directory \tx{lean} contains the finite torus argument. The directory
+\tx{board} adds the lattice and checkerboard results. All names below
+are in the namespace \tx{TorusCount} except where specified.
+\begin{center}
+\small
+\begin{tabular}{p{0.36\linewidth}p{0.52\linewidth}}
+\textbf{Statement} & \textbf{Entry point}\\[3pt]
+Cyclic line criterion & \tx{TorusSix.line\_iff}\\
+Square and rectangular bounds & \tx{square}, \tx{rectangular}\\
+One colour & \tx{two\_by\_one}, \tx{colour\_bound}\\
+Power estimates & \tx{divisor\_bound}, \tx{all\_lengths}\\
+Areas & \tx{area\_exists}, \tx{all\_areas}\\
+Distinct checkerboard residues & \tx{four\_targets}, \tx{checkerboard\_targets}
+\end{tabular}
+\end{center}
+
+The formal statements express the power inequalities as
+$B^r>N^{2r-1}$ or $B^r>n^{2r-1}$. The printed refinements (7), the
+big-$O$ choices of $J$ and the logarithmic truncation are mathematical
+deductions in this note. The formal results use the finite bounds
+(1), (2), (8) and a direct divisor estimate.
+
+\head{Reproduction.}
+Use Lean 4.19.0 with Mathlib v4.19.0. The two \tx{verify.py} scripts
+copy the specified modules into fresh directories, compile them and
+replay their local theorems in the kernel. See the accompanying
+\tx{README.md} for paths and the two audit logs for the exact checks.
+The independent Python program \tx{check.py} enumerates small cyclic
+subgroups directly. Finite tests alone do not prove the general results.
+
+\head{Context and sources.}
+\begin{itemize}\setlength{\itemsep}{4pt}
+\item S. Kurz, \href{https://arxiv.org/abs/1401.4333}{Caps in $\Z_n^2$}.
+See also \href{https://oeis.org/A400437}{OEIS A400437} for square examples.
+\item M. Skotnica, \href{https://arxiv.org/abs/1901.09012}{No-three-in-line
+problem on a torus: periodicity}, for the line model on a rectangle.
+\item T. Prellberg, \href{https://arxiv.org/pdf/2605.09215v2\#page=9}{No-three-in-line
+sets on the checkerboard grid}, Conjecture 2.
+\item The previous \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/69790a45e813312634d3de648f39f8b4a9e2ad38/followup/mono/modulus/README.md}{rectangle and modulus proof}
+in this project. See \tx{Rectangle.modular\_excess} for the input on page 9.
+\end{itemize}
+\smallnote{Research draft for review. No claim of independent human verification,
+publication priority or resolution of the planar conjecture.}
+\sx{Verification and references}{10}
+\end{document}

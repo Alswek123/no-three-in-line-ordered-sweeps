@@ -1,0 +1,201 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking Matching
+'Rectangle.split_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DoubleMap
+Checking Problem
+Checking Doubled
+'Rectangle.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cubics
+Checking Field
+Checking Cash
+Checking Reduction
+Checking Powers
+Checking Aggregation
+Checking Data
+Checking Finite
+'Board.countOK' does not depend on any axioms
+'Board.scaleOK' does not depend on any axioms
+'Board.totalOK' does not depend on any axioms
+'Board.supportOK' does not depend on any axioms
+'Board.axisXOK' does not depend on any axioms
+'Board.axisYOK' does not depend on any axioms
+'Board.diagOK' does not depend on any axioms
+Checking Primal
+Checking Moments
+'Board.rootExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Board.allMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Slices
+Checking Simplex
+Checking Uniqueness
+Checking Mixture
+'Board.continuous_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Support
+'Board.cutOK' does not depend on any axioms
+Checking Parameters
+Checking Segments
+Try this: ring_nf
+Try this: ring_nf
+Checking Middle
+Checking Prices
+Checking Lower
+'Board.checkerboard_continuous_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Dual
+Checking CashLift
+Checking Cover
+Checking Costs
+Checking Optimum
+'Board.continuous_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Square
+Checking Full
+Try this: ring_nf
+'Board.square_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LineBill
+Checking Lattice
+Checking Bills
+Checking Bands
+Checking Volume
+Checking Bias
+Checking NormIdentity
+Checking NormBound
+Checking Curvature
+Checking Window
+Checking Tickets
+Checking Rounding
+Checking GridSites
+Checking Sampling
+Checking GridLower
+'Board.Grid.lower_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceSums
+Checking SampleCover
+Checking GridUpper
+'Board.Grid.upper_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Midpoints
+Checking Packing
+Checking Separation
+'Board.Grid.finite_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Checkerboard
+'Board.Grid.prellberg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Dictionary
+Checking Prellberg
+'Prellberg.conjecture_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteRate
+'Prellberg.refined_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sector
+Checking Denominator
+'Prellberg.denominator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Quantized
+Checking Exceptional
+Checking BillBound
+'Prellberg.gap_numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Conic
+'Prellberg.Conic.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.Conic.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.Conic.monochrome' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Integral
+'Prellberg.integer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.infinitely_many_boards' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Board22
+'Prellberg.Board22.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntegerGap
+'Prellberg.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.gap_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prellberg.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RectangleGap
+'Rectangle.strict_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rectangle.rectangle_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AxisCharge
+'Rectangle.two_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ResidueBox
+Checking SmallSides
+'Rectangle.mixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StripeCap
+'Rectangle.Setup.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ordinary
+'Rectangle.Setup.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rectangle.Setup.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Queens
+'Rectangle.Setup.queens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rectangle.Queens.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FourFive
+'Rectangle.four_by_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exceptions
+'Rectangle.Setup.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rectangle.Setup.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AllQuotients
+'Rectangle.Setup.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Modulus
+'Rectangle.modular_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rectangle.modular_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rectangle.modular_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorBasic
+Checking TorPrimitive
+Checking PowBasic
+Checking PowViews
+Checking PowGraph
+Checking PowRoots
+Checking PowRoom
+Checking CSqBase
+Checking CSqProd
+Checking CSqCoef
+Checking CSqSlopes
+Checking CSqCharts
+Checking CSqPairs
+Checking CSqEnergy
+Checking CSqWeighted
+Checking CSqBound
+Checking CSqLevels
+Checking CSqShrink
+Checking CSqAverage
+Checking CSqBudget
+Checking CSqRect
+Checking CSqParity
+Checking CSqMono
+Checking CSqDivisor
+Checking CSqGrowth
+Checking CSqSurplus
+Checking CSqAsymp
+Checking CGridAxis
+Checking CGridGap
+Checking CGridBoth
+Checking CGridResult
+Checking CGridArea
+Local modules 108, kernel declarations 2352, unsafe/partial compiler auxiliaries skipped 2937
+Replayed TorusSix.line_iff, axioms #[propext, Classical.choice, Quot.sound]
+Replayed TorusSix.cap_iff, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.exists_bundle, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.Frame.score_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.energy_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.energy_finer, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.Bundle.overlap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.square, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.cap_square, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.blend_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.blended_cost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.rectangular, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.cap_rectangular, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.fewer, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.two_by_one, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.colour_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.cap_colour, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.divisor_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.square_many, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.colour_many, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.cap_limit, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.supersaturation, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.all_lengths, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.conjecture_one, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Prellberg.gap_four, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Rectangle.modular_four, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Rectangle.modular_excess, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.mono_image, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.stripes, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.even_floor, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.odd_blocks, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.near_both, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.four_targets, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.checkerboard_targets, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.finite_area, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.area_exists, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.all_areas, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the torus, area and checkerboard statements

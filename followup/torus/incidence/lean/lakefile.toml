@@ -1,0 +1,13 @@
+name = "csqasympProof"
+version = "0.1.0"
+defaultTargets = ["CSqAsympProof"]
+moreLeanArgs = ["-s", "32768"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "CSqAsympProof"
+roots = ["TorBasic", "TorPrimitive", "PowBasic", "PowViews", "PowGraph", "PowRoots", "PowRoom", "CSqBase", "CSqProd", "CSqCoef", "CSqSlopes", "CSqCharts", "CSqPairs", "CSqEnergy", "CSqWeighted", "CSqBound", "CSqLevels", "CSqShrink", "CSqAverage", "CSqBudget", "CSqRect", "CSqParity", "CSqMono", "CSqDivisor", "CSqGrowth", "CSqSurplus", "CSqAsymp"]

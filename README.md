@@ -2,6 +2,10 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## A simultaneous residue test for the checkerboard, 17 December 2026
+
+Every near-extremal checkerboard in [Prellberg's Conjecture 2](https://arxiv.org/pdf/2605.09215v2#page=9) must have at least $n^{2-o(1)}$ ordered pairs on cyclic triples of distinct residue sites for every modulus in a specified range. The argument gives an upper bound $n+O(\sqrt n\,d(n))$ for square torus caps at every side length $n$, where $d(n)$ counts divisors. Planar collinearity remains open. [Proof and scope](followup/torus/incidence) · [PDF](followup/torus/incidence/Incidence.pdf) · [中文导读](followup/torus/incidence/zh.md) · [Combined kernel replay](followup/torus/incidence/board/audit.txt)
+
 ## Least periods at prime-power widths, 17 December 2026
 
 On a discrete torus the least period at width $2^a$ is $2^{2a-1}$. At every odd prime square $p^2$ it is $p^5$. More generally for odd primes and width $p^a$ the least period is $p^e$ with $2a\le e\le 3a-1$. The [proof](followup/torus/powers/Powers.pdf) gives an explicit construction and uses parity to rule out exponent four at odd squares. [Prior results and Lean sources](followup/torus/powers) · [中文导读](followup/torus/powers/zh.md) · [Kernel replay](followup/torus/powers/lean/audit.txt)

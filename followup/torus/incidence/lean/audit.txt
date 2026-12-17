@@ -1,0 +1,53 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking TorBasic
+Checking TorPrimitive
+Checking PowBasic
+Checking PowViews
+Checking PowGraph
+Checking PowRoots
+Checking PowRoom
+Checking CSqBase
+Checking CSqProd
+Checking CSqCoef
+Checking CSqSlopes
+Checking CSqCharts
+Checking CSqPairs
+Checking CSqEnergy
+Checking CSqWeighted
+Checking CSqBound
+Checking CSqLevels
+Checking CSqShrink
+Checking CSqAverage
+Checking CSqBudget
+Checking CSqRect
+Checking CSqParity
+Checking CSqMono
+Checking CSqDivisor
+Checking CSqGrowth
+Checking CSqSurplus
+Checking CSqAsymp
+Local modules 27, kernel declarations 401, unsafe/partial compiler auxiliaries skipped 181
+Replayed TorusSix.line_iff, axioms #[propext, Classical.choice, Quot.sound]
+Replayed TorusSix.cap_iff, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.exists_bundle, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.Frame.score_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.energy_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.energy_finer, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.Bundle.overlap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.square, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.cap_square, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.blend_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.blended_cost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.rectangular, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.cap_rectangular, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.fewer, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.two_by_one, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.colour_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.cap_colour, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.divisor_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.square_many, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.colour_many, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.cap_limit, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.supersaturation, axioms #[propext, Quot.sound, Classical.choice]
+Replayed TorusCount.all_lengths, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the torus caps and supersaturation

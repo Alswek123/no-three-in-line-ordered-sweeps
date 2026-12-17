@@ -1,0 +1,4 @@
+Square direction multiplicities checked on 89440 displacements
+Rectangular chart and weight checks on 32205 displacements
+Labelled tests 126, bad ordered pairs counted 11948 square and 11374 rectangular
+PASS direct enumeration and exact arithmetic
