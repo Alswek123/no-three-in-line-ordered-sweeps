@@ -2,6 +2,12 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Which directions force a triple?
+
+[Paper](followup/mono/barrier/Barrier.pdf) · [Reproduction](followup/mono/barrier/README.md) · [中文导读](followup/mono/barrier/zh.md)
+
+After independent uniform shifts of individual points along one diagonal direction, a near-optimal four-direction checkerboard set has its first missing nonbasic triple direction at height asymptotic in probability to $\sqrt{\alpha n/(6\log n)}$ in the stated range. A separate projection argument bounds the logarithmic share testable by diffuse ordered sweeps at coefficient $\alpha$ below 87%. These are research arguments for review. Conjecture 2 remains open.
+
 ## Counting legal sets in an arbitrary pool
 
 [Manuscript and computation](followup/count/ranks/) · [22-page proof](followup/count/ranks/Ranks.pdf) · [中文说明](followup/count/ranks/zh.md) · [Finite inequalities in Lean](followup/count/ranks/lean/)

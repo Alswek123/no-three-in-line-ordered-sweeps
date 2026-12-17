@@ -1,0 +1,4 @@
+threshold 3580200 sectors 36
+n 104 r 4 visits 10816 accepted 10486 low 3580202 digest 1807556975830318130
+n 208 r 8 visits 1320 accepted 1320 low 3580433 digest 10438417995748338105
+PASS visits 12136 leaves 11806 bound 3580202

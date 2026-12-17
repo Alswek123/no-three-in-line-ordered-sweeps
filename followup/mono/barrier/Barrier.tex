@@ -1,0 +1,677 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Which directions force a triple?},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} NO THREE IN LINE\enspace /\enspace #1}\hfill{\footnotesize\sffamily 17 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\card}[1]{\lvert #1\rvert}
+
+\newcommand{\pg}[1]{\footline{#1}{\thepage\enspace of\enspace 24}\newpage}
+\newcommand{\smallnote}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\step}[1]{\par{\color{Rust}\bfseries #1}\enspace}
+\newcommand{\cl}[1]{\medskip\noindent{\color{Teal}\rule{2pt}{12pt}}\enspace{\sffamily\bfseries\color{Navy}#1}\par}
+\newcommand{\boxx}[1]{\par\medskip\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\hspace{3pt}\parbox{\dimexpr\linewidth-6pt\relax}{\color{Navy}#1}\vspace{3pt}}}\par\medskip}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\II}{\mathcal I}
+\newcommand{\R}{\mathbb R}
+\newcommand{\J}{\mathcal J}
+\newcommand{\N}{\mathcal N}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\half}{\tfrac12}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\newcommand{\ab}[1]{\lvert #1\rvert}
+\newcommand{\su}{\textstyle\sum}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\vn}{\varphi_n}
+\newcommand{\here}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/6ef36da0d39014a62ff1b29a125eabd445d8841a/followup/}
+\newcommand{\earlier}[2]{\href{\here#1}{#2}}
+\newcommand{\sourcefour}{\href{https://rstation.ai/problems/no_three_in_line/papers/4}{rStation paper 4}}
+\newcommand{\sourcethree}{\href{https://rstation.ai/problems/no_three_in_line/papers/3/v3}{rStation paper 3}}
+\newcommand{\sw}{\href{https://arxiv.org/pdf/2612.12629v1\#page=2}{Prellberg's sweep}}
+\newcommand{\ch}{\href{https://arxiv.org/pdf/2605.09215v2\#page=9}{Prellberg's Conjecture 2}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\linespread{1.245}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\Ilo}{I_0}
+\newcommand{\db}{D_t}
+\newcommand{\abq}{A_t}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\ra}{\rightarrow}
+\newcommand{\pmax}{\mathcal P}
+\newcommand{\gggcost}{\mathcal G}
+\newcommand{\hts}{B_n}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dir}{\mathcal D}
+\newcommand{\mis}{M_{e,n}}
+\newcommand{\ord}{\mathcal R}
+\newcommand{\cst}{\mathcal K}
+\newcommand{\chgap}{\mathcal H}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\col}{\chi}
+\newcommand{\logp}{\log}
+\begin{document}
+
+\pdfbookmark[1]{Which directions force a triple?}{title}
+{\footnotesize\sffamily\bfseries\color{Teal} DISCRETE GEOMETRY\enspace / \enspace CHECKERBOARD}
+\hfill{\footnotesize\sffamily 17 December 2026}\par
+\vspace{8mm}
+{\fontsize{26}{31}\selectfont\bfseries\color{Navy}
+Which directions force a triple?\par}
+{\color{Teal}\rule{\linewidth}{0.95pt}}\par
+{\large\color{Navy}Random shifts and ordered sweeps on one colour\par}
+\vspace{4mm}
+Start with a large set of points of one colour on an $n$ by $n$ checkerboard. Assume at most two points on each row, column and diagonal of slope $\pm1$. The asymptotic maximum under these four restrictions is $\alpha n+o(n)$, where $\alpha=1.5768233968738\ldots$.
+
+\head{A random experiment.} Move each point independently by a uniform number of steps along its diagonal of slope $1$. Use $r=n^{1-o(1)}$ options with $r=o(n)$, for instance $r=\lfloor n/\log n\rfloor$. How far through the directions can one go before finding a direction with no collinear triple?
+
+\boxx{For every starting configuration of size $\alpha n+o(n)$ the first such height, excluding the four basic directions, is
+\[
+       \left(\sqrt{\alpha/6}+o(1)\right)\sqrt{n/\log n}
+       \quad\text{with high probability.}
+\]
+The constant is $0.512644\ldots$. Among primitive directions with both entries odd the constant doubles. The proof uses no numerical projection table.}
+
+\head{A separate obstruction.} At the same size we bound the triple cost of any diffuse ordered mass assignment. Under the risk budget of an ordered sweep, the logarithmic share of directions tested must be below $87\%$. Testing them all gives a mass coefficient strictly below $1.3597$. These bounds use two integer enclosures of the same projection inequalities.
+
+\head{Scope.} A deliberately coordinated set could avoid every triple. The conclusions leave \ch\ open.
+
+\vfill
+{\small\color{Navy}Research directed by Alswek. OpenAI Codex developed these arguments, numerical tests, Lean modules and text. Research draft for independent review. Page 23 describes what the formalization covers.\par}
+\pg{Overview}
+\topline{01\enspace / The first missing direction}{Two ways of moving points}
+Let $S_n\subset\{0,\ldots,n-1\}^2$ have one colour $i+j\equiv\chi\bmod 2$. Assume the four capacities on page 1 and $\card{S_n}/n\to\alpha$, the middle root of $401z^3-1744z^2+2240z-768$. Use natural logarithms.
+
+Add $(d,d)$ with $d$ uniform in $\{0,\ldots,r-1\}$, where $r=o(n)$ and $\log r/\log n\to1$. No wraparound is used. Count coincident images as a single site. In model I the moves are independent for all points. In model II one common move is used on each line $i-j=\mathrm{constant}$, independently across those lines.
+
+Use primitive normals $(b,\pm a),(\pm a,b)$ with $0<a<b$. The height is $b$. Put $e=1$ for mixed parity and $e=2$ when both entries are odd. A normal is \emph{missing} if no line with this normal contains three distinct image sites. Write $H_e$ for the first missing height and $\mis(\lambda)$ for the number missing up to height $\lambda\hts$ in class $e$. Set
+\[
+       \hts=\sqrt{n/\log n},\qquad h_e=e\sqrt{\alpha/6}.
+\]
+\head{Theorem 1.} For model I, in probability, for each fixed $\lambda>0$,
+\[
+    H_e/\hts\longrightarrow h_e,\qquad
+    \frac{\log(1+\mis(\lambda))}{\log n}
+       \longrightarrow (1-h_e^2/\lambda^2)_+ .                      \tag{1}
+\]
+For model II the first ratio lies between $h_e/\sqrt2-o(1)$ and $h_e+o(1)$ with high probability. The count exponent lies between the right side of (1) and $(1-h_e^2/(2\lambda^2))_+$, up to $o(1)$ in probability.
+
+\begin{center}\includegraphics[width=.91\linewidth]{Missing.pdf}\end{center}
+\smallnote{Limiting exponents in model I, as functions of $\lambda$. Convergence of the first height also needs the absence probability estimates on page 8.}
+\pg{Two parity classes}
+\topline{01\enspace / The first missing direction}{The square in the diagonal coordinates}
+Put
+\[
+ U=(i+j-\chi)/2,\qquad V=(i-j-\chi)/2.
+\]
+These are integers. The move is $U\mapsto U+d$ at fixed $V$. Each original $U$ or $V$ occurs at most twice. A normal $N$ on the original grid has the normal
+\[
+            P=(N_1+N_2)/e,\qquad Q=(N_1-N_2)/e
+\]
+in the new coordinates. Both coefficients are nonzero, $\gcd(P,Q)=1$ and $|P|+|Q|=2b/e$. Indeed the common divisors before division must divide both $2N_1$ and $2N_2$.
+
+\head{Concentration in a square.} All but $o(n)$ points lie in two coordinate intervals, one for $U$ and one for $V$, each of length $(\alpha/2+o(1))n$. This remains true after any allowed shifts.
+
+Here is the input from the \earlier{checkerboard/octagon/Octagon.pdf}{four-direction prices, pages 3--4}. For $A=i+j+1-n,\ D=i-j$ the nonnegative prices of the four incident lines sum to at least
+\[
+      1+1.46\big((|A|/n-\alpha/2)_++(|D|/n-\alpha/2)_+\big).
+\]
+Twice the total price of all levels is at most $\alpha n+1.7/n$. Summing and using the four capacities makes the sum of the positive parts $o(n)$. Excluding points at excess larger than a sufficiently slowly vanishing threshold discards $o(n)$ points. Dividing by two and adding the $o(n)$ allowance for the shift proves the assertion. Only this step uses the two axial capacities.
+
+\head{Count the levels.} Call the retained original points the core. For every tested normal the number of possible integers $P(U+d)+QV$ for its core images is at most
+\[
+                     (\alpha+o(1))nb/e .                           \tag{2}
+\]
+The error is uniform in $b$. On any line the number of possible values of $V$ in the whole shifted board is $O(n/b)$ for $b\le n$, by primitive spacing in the original grid.
+
+\boxx{Theorem 1 holds with $\alpha$ replaced by any $c>0$ if the mass ratio tends to $c$, the two diagonal capacities hold and the corresponding square concentration is assumed.}
+\pg{Input from the basic capacities}
+\topline{01\enspace / The first missing direction}{Why a shared move matters}
+Fix one direction. Every triple on a line in this direction has three distinct $V$ values because $P\ne0$. Keep the original labels even when images coincide.
+
+In model I, for each unordered triple of labels on different $V$ levels take the indicator that their images lie on a line with the given normal. In model II, group all such choices from the same three levels into a single indicator of at least one success. There are at most two successes in a group. The image on the first level determines the parallel line, and the two sites on each level remain distinct under a shared move.
+
+\begin{center}\includegraphics[width=.96\linewidth]{PairShift.pdf}\end{center}
+\smallnote{An exact example with $r=3$. At $V=-3,-1,1,3$ take pairs with smaller $U$ equal to $4,4,5,7$ respectively and larger $U$ two units higher. Shift by $0,2,2,1$ in these four groups. The new lines are $i+3j=26,34$.}
+
+\head{A finite comparison.} For normal $(1,3)$ in this example the expected number of successful label triples is $32/27$ in both models. The expected sum of the indicators just defined is $32/27$ in model I and $8/9$ in model II. The probabilities of no such triple are respectively
+\[
+                  2605/6561\quad\text{and}\quad 11/27.
+\]
+The script \tx{example.py} enumerates all outcomes, checks the line sums separately and includes a second example with both parity classes.
+
+\head{The event is unchanged.} If three distinct sites give a triple, choosing one original label for each gives a success. Conversely every success has three distinct $V$ values. Thus vanishing of the indicator sum is equivalent to the direction being missing, even in the presence of collisions.
+\pg{Indicators and groups}
+\topline{02\enspace / Dependence}{Removing a neighbourhood}
+The next estimates will also be used with fractional weights. Let $X_i\in[0,1]$ be finitely many functions of independent variables. Let $N_i$ contain $i$ and all indices whose functions use any of the same variables. Write $\mu_i=\E X_i$ and
+\[
+ P_A=\prod_{j\in A}(1-tX_j),\qquad Z(A)=\E P_A,\qquad
+             m(A)=\sum_{j\in A}\mu_j .
+\]
+Assume $0\le t\le1$ and $\eta=\max_i t m(N_i)\le1/4$.
+
+\head{Lemma 2.} For all $A,i$, with $B=A\setminus N_i$,
+\[
+      Z(B)\le 2 Z(A),\qquad Z(B)\le(1+4\eta)Z(A).                 \tag{3}
+\]
+\head{Proof.} We prove the first statement by induction on $|A|$. If $B=A$ there is nothing to check. Otherwise for any $j$ we have
+\[
+ \E X_jP_B\le \E X_jP_{B\setminus N_j}
+        =\mu_j Z(B\setminus N_j)\le 2\mu_j Z(B).
+\]
+The last step uses the induction hypothesis at $B$. From the product inequality $P_{A\setminus B}\ge1-t\sum_{j\in A\setminus B}X_j$ we obtain
+\[
+ Z(A)\ge Z(B)-t\!\sum_{j\in A\setminus B}\E X_jP_B
+          \ge (1-2\eta)Z(B)\ge Z(B)/2 .
+\]
+This proves the induction. The second statement follows from the same inequality and $1/(1-2\eta)\le1+4\eta$ for this range of $\eta$.
+
+\head{A single insertion.} When $i\notin A$, independence off $N_i$ gives
+\[
+ \E X_iP_A\le\mu_i Z(B)\le(1+4\eta)\mu_i Z(A).
+\]
+For the other direction put $c_i=\sum_{j\in N_i\setminus\{i\}}\E X_iX_j$. Then
+\[
+                \E X_i P_A\ge(\mu_i-4t c_i)Z(A).                \tag{4}
+\]
+Indeed start with $\mu_i Z(B)$ and subtract at most $t\sum_{j\in A\setminus B}\E X_iX_jP_B$. Each expectation is at most $\E(X_iX_j)Z(B\setminus N_j)\le4\E(X_iX_j)Z(A)$ by two removals. The exclusion of $i$ from $c_i$ matters for rare events.
+\pg{The product estimate}
+\topline{02\enspace / Dependence}{Two bounds for a product}
+Write $m=m(A)$, $\Delta=\sum_{i\in A}c_i$. It is convenient to take $A$ to be the whole index set under consideration.
+
+\head{Lemma 3.} Under the hypotheses on page 5,
+\[
+  Z(A)\le\exp(-tm+4t^2\Delta).
+\]
+For $\eta\le1/8$ one also has
+\[
+  Z(A)\ge\exp(-(1+10\eta)tm).                                  \tag{5}
+\]
+To see this, insert one factor at a time. The change on inserting $i$ is $-t\E X_iP_{A'}$ for the current set $A'$. The upper bound follows from (4) and $1+x\le\exp(x)$. For the lower bound each insertion retains at least a factor $1-(1+4\eta)t\mu_i$. With $a=t\mu_i\le\eta\le1/8$,
+\[
+ \big(1-(1+4\eta)a\big)\big(1+(1+10\eta)a\big)\ge1 ,
+\]
+because $(1+4\eta)(1+10\eta)\le6$. This proves (5).
+
+\head{Absence.} For indicators and $t=1$, $Z(A)$ is exactly the probability that none of the events occurs. If $\eta m+\Delta=o(1)$ and $\eta=o(1)$, the probability is $\exp(-m+o(1))$, with an additive error in the exponent. This precision is useful for a second moment.
+
+\head{Fractional lower tail.} For $t\le1/2$ and $u\ge0$, on $\sum X_i\le u$,
+\[
+       P_A\ge\exp\big(-tu/(1-t)\big)
+\]
+by integrating the derivative of $\log(1-x)$ for $0\le x\le t$. Consequently if $\Delta\le C m$, $0<\delta<1$ and $t(4C+2)\le\delta/2$,
+\[
+          \pr\left(\sum X_i\le(1-\delta)m\right)
+               \le\exp(-\delta t m/2).                           \tag{6}
+\]
+Use the upper bound for $Z$ and $t/(1-t)\le t+2t^2$. All these estimates apply to an arbitrary choice of the supports of the independent variables.
+\pg{Absence and lower tails}
+\topline{03\enspace / Coverage}{The expected number of triples}
+Fix a direction $d$ of class $e$ and height $b\le C\hts$ with $C$ fixed. Let $A_\ell$ be the expected number of labels on the line of level $\ell$. We have
+\[
+     \sum_\ell A_\ell=\card{S_n},\qquad
+     \max_\ell A_\ell\le L_b=C_0 n/(rb) .                         \tag{7}
+\]
+Each label hits a specified line with probability at most $1/r$, and the line meets $O(n/b)$ possible $V$ levels with at most two labels each.
+
+Write $m_d$ for the expected number of successful label triples. Independently of the shift model,
+\[
+     \sum_\ell(A_\ell-4/r)_+^3\le 6m_d\le\sum_\ell A_\ell^3 .
+\]
+For each line, the sum of products over ordered triples on different levels is their expected count by independence. After one or two choices at most $4/r$ total weight is excluded. Bounding the three nested sums proves the lower estimate. On the core levels of (2) the loss in the first powers is $O(nb/r)=o(n)$. Convexity therefore gives
+\[
+                   6m_d\ge(\alpha e^2-o(1))\,n/b^2.               \tag{8}
+\]
+For the indicators of page 4 the mean $\mu_d$ equals $m_d$ in model I and lies between $m_d/2$ and $m_d$ in model II.
+
+\head{Overlaps within a direction.} An independent variable means one label move in model I and one $V$-level move in model II. Conditional on a fixed move, the sum of probabilities of events using it is $O(L_b^2)$. Each fixed image lies on just one line with this normal. There are at most two such images and the expected number of pairs from other, mutually distinct levels on a line is at most $A_\ell^2/2$.
+
+Given two moves, events using both and one fresh move have total conditional expectation $O(L_b)$ since there are at most four pairs, each specifying at most one line. Distinct events in one direction cannot use the same three variables. Hence
+\[
+     \max_i m(N_i)=O(L_b^2),\qquad
+       \Delta=O((L_b+L_b^2)\mu_d) .                              \tag{9}
+\]
+\pg{One direction at a time}
+\topline{03\enspace / Coverage}{How far every direction is present}
+Let $q_d$ denote the probability that $d$ is missing. Put $\kappa=1$ in model I and $\kappa=1/2$ in model II.
+
+\head{Small heights.} For $b<n^{1/10}$ use $t=c_0/(1+L_b+L_b^2)$ with a sufficiently small constant $c_0>0$. By (9) the removal hypothesis holds and $4t\Delta\le\mu_d/2$. Absence gives product one even with $t<1$. Thus (8) and Lemma 3 give
+\[
+                  q_d\le\exp(-t\mu_d/2)
+                         \le\exp(-n^{\,4/5-o(1)}).
+\]
+Here $t\ge n^{-o(1)}$ since $n/r=n^{o(1)}$.
+
+\head{Larger heights.} For $n^{1/10}\le b\le\lambda\hts$ use $t=1$. Now $L_b\le n^{-1/10+o(1)}$, uniformly. It follows that
+\[
+ q_d\le \exp\big(-(1-o(1))\mu_d\big)
+       \le \exp\left(-(\kappa h_e^2-o(1))\,n/b^2\right)
+       \le n^{-\kappa h_e^2/\lambda^2+o(1)}.                   \tag{10}
+\]
+There are $O(\hts^2)$ directions in the range. For every fixed $\lambda<\sqrt{\kappa}\,h_e$ the sum of their absence probabilities tends to zero. This proves the lower bound on $H_e$.
+
+\head{Missing direction counts.} The same computation gives
+\[
+              \E\mis(\lambda)\le n^{\,1-\kappa h_e^2/\lambda^2+o(1)}.
+\]
+Markov's inequality proves the upper bounds on the count exponents on page 2, including the endpoint where the exponent is zero.
+
+\boxx{To prove the converse we need nearly the smallest possible third moment in (8) for many directions at once. The next step uses directions close to the normal $(1,1)$, where the original $U$-level constraint determines that moment.}
+
+\head{The logarithm in the threshold.} At $b\sim\lambda\hts$ formula (8) makes the mean at least $(h_e^2/\lambda^2-o(1))\log n$ in model I. There are only order $n/\log n$ possible directions up to this height. A mean near $\log n$ therefore marks the transition between a negligible expected number missing and a possible positive power of $n$.
+\pg{First moment}
+\topline{04\enspace / Near the diagonal}{Selecting primitive normals}
+Fix $h_e<\lambda_0<\lambda_1<\lambda$. Choose primes $p$ in
+\[
+             \frac{2\lambda_0}{e}\hts<p<\frac{2\lambda_1}{e}\hts .
+\]
+There are $\asymp\hts/\log n$ such primes by the prime number theorem. Choose positive $k\le pr/(n\log n)$, odd for $e=1$ and even for $e=2$. Set
+\[
+     b=e(p+k)/2,\qquad a=e(p-k)/2,\qquad N=(b,a).
+\]
+For large $n$ these are primitive. In class 1 the entries sum to the odd prime $p$ and are smaller than $p$. In class 2 the entries are odd and a common divisor must divide both $2p$ and $2k$. We have $\lambda_0\hts<b<\lambda\hts$. In $(U,V)$ the normal is $(p,k)$.
+
+\head{One level.} At fixed offset $\ell=p(U+d)+kV$ we must have $V\equiv z\bmod p$, for a single $z$ depending on $\ell$. The possible original $U$ values lie in an interval $I$ of length at most $r+O(kn/p)=(1+o(1))r$.
+
+Let $N(I)$ count original labels with $U\in I$ and $N_{p,z}(I)$ also impose $V\equiv z\bmod p$. Define
+\[
+ d_{p,z}=\sup_I\left|N_{p,z}(I)-N(I)/p\right|,\qquad
+                     D_p=\sum_{z\bmod p}d_{p,z}^2 .
+\]
+Use all intervals, including empty ones. Since each $U$ contains at most two original points,
+\[
+       A_\ell\le\frac{N_{p,z}(I)}{r}
+             \le \frac{2+o(1)}p+\frac{d_{p,z}}r,\qquad
+       \sum_{\ell\equiv kz\bmod p} A_\ell=O(n/p).                 \tag{11}
+\]
+For the last estimate, all contributing labels have the same $V$ residue, and there are at most two for each $V$. The interval bound uses only $k/p$ and the diameter of the board, so all errors are uniform.
+
+\head{Why primes?} Different primes produce disjoint sets of nonzero frequencies $a/p$. Independent sampling of the original points is unnecessary. We will bound the fraction of primes for which the original $V$ residues inside \emph{some} $U$ interval have a large total squared error.
+\pg{The two coordinate capacities}
+\topline{04\enspace / Near the diagonal}{A simultaneous residue estimate}
+We show, summing over the primes on page 9, that
+\[
+                 \sum_p D_p=O(n^2\log^2 n/\hts).                \tag{12}
+\]
+For one interval $I$ write $S_I(x)=\sum_{U\in I}\exp(2\pi\mathrm i Vx)$, summing over the original labels with multiplicity. Discrete orthogonality gives
+\[
+ \sum_{z\bmod p}\left|N_{p,z}(I)-N(I)/p\right|^2
+             =p^{-1}\sum_{a=1}^{p-1}|S_I(a/p)|^2 .
+\]
+All sample points on the unit circle are distinct with spacing at least a constant times $1/\hts^2$. Use disjoint intervals $J$ of length $1/n$ about them for large $n$. At the centre $x_0$,
+\[
+  |S_I(x_0)|^2\le 2n\int_J |S_I|^2+ (2/n)\int_J|S_I'|^2 ,
+\]
+by integrating the fundamental theorem of calculus and using Cauchy--Schwarz. The frequencies have magnitude $O(n)$ and multiplicity at most two. Parseval bounds the sum by $O(nN(I))$. The residue error summed over these primes is therefore $O(nN(I)/\hts)$.
+
+\head{Intervals chosen after the residues.} Embed the $U$ levels in a dyadic tree with $O(n)$ leaves. Every interval is a disjoint union of $O(\log n)$ nodes. Square by Cauchy--Schwarz, then bound by $O(\log n)$ times the sum of squared errors over all nodes, even when the maximizing interval depends on $p,z$. On every scale the counts sum to $O(n)$. This gives (12).
+
+\head{Third moment.} All but a vanishing fraction of the primes have $D_p\le n^2\log^4 n/\hts^2$, hence $pD_p/r^2=o(1)$. Put $u=(2+o(1))/p$ as in (11). For these primes
+\[
+ \sum_\ell A_\ell^3\le u^2\card{S_n}
+      +O\left(\frac np\left(\frac{2u\sqrt{pD_p}}r+\frac{D_p}{r^2}\right)\right)
+             \le(\alpha e^2+o(1))n/b^2 .
+\]
+Multiply the squared bound in (11) by $A_\ell$ and sum by residue. After division by $n/p^2$ the error is $O(\sqrt{pD_p}/r+pD_p/r^2)=o(1)$. Since $p=(2+o(1))b/e$, this proves the reverse estimate to (8) on the stated family.
+\pg{A sampling argument}
+\topline{04\enspace / Near the diagonal}{A second moment for missing directions}
+The good primes each give $n^{1/2-o(1)}$ distinct choices of $k$ by the upper cutoff on page 9, and the normal determines both parameters. The whole family $\calF$ has $n^{1-o(1)}$ directions. Uniformly there,
+\[
+ \mu_d\le m_d\le(h_e^2/\lambda_0^2+o(1))\log n,\qquad
+                         q_d=\exp(-\mu_d+o(1)).
+\]
+Indeed $L_b=n^{-1/2+o(1)}$ in (9). Thus the number $Y$ of missing directions in $\calF$ has mean at least $n^{1-h_e^2/\lambda_0^2-o(1)}$, a positive power of $n$.
+
+\head{Sharing all three moves.} For two distinct directions let
+\[
+                  R_{df}=\sum_J\E(X_{J,d} X_{J,f}),
+\]
+using the same triple $J$ of independent variables in both terms. In model I this vanishes by uniqueness of a line. In model II the three levels give at most eight choices of a point triple and hence at most eight successful directions. Therefore $\sum_{f\ne d}R_{df}\le7\mu_d$. For each $d$ at most $O(\log^2 n)$ other directions can have $R_{df}>1/\log n$.
+
+\head{Other overlaps.} For every pair below that cutoff use the union of the two indicator lists in Lemma 3. The same estimates as (9) apply to intersections on one or two variables, with $L_b$ replaced by the larger bound for the two heights and an extra constant. The contribution of matching triples of variables to $\Delta$ is $2R_{df}$. Thus $\Delta=o(1)$, $\eta=o(1)$, and the probability both directions are missing is at most
+\[
+                      \exp(-\mu_d-\mu_f+o(1))=(1+o(1))q_d q_f .
+\]
+All other ordered pairs, including the diagonal, contribute at most $O(\log^2 n)\E Y$ to $\E Y^2$. Hence $Y/\E Y\to1$ in probability.
+
+Taking $\lambda_0$ arbitrarily close to $\lambda$ gives the count lower bounds. For every $\lambda>h_e$ there is a missing direction by that height with probability tending to one. Together with page 8 this proves Theorem 1.
+\pg{Proof of Theorem 1}
+\topline{05\enspace / Ordered sweeps}{What can a diffuse mass assignment do?}
+We return to the original square. Give sites of a fixed colour a total order and nonnegative masses $m_i$. Assume, uniformly, at most $2+o(1)$ mass on each row, column and diagonal of slopes $\pm1$. Suppose
+\[
+ m_i\le\tau=\tau_n\to0,\qquad H=\lfloor\min(n,1/\tau)\rfloor,\qquad
+              M=\sum m_i,\quad M/n\to c>0 .
+\]
+Take $\tau>0$. Among the primitive normals on page 2 of height at most $H$, choose a family $\tr$. For site $i$ let $R_i$ sum the products of masses of unordered pairs of distinct earlier sites collinear with $i$ on a tested line. Define
+\[
+   \ord(\tr)=\frac{\sum_i m_iR_i}{M\log H},\qquad
+   \sigma(\tr)=\frac{\pi^2}{24\log H}\sum_{N\in\tr} b(N)^{-2}.
+\]
+The complete family has share $\sigma=1+o(1)$. If a family is fixed independently of $n$ and has natural density among the primitive normals by height, its limiting share equals that density.
+
+\head{Theorem 4.} Suppose $c=\alpha$. For the full family
+\[
+             \liminf\ord>2.12505835>17/8 .
+\]
+If $\ord(\tr)\le1+o(1)$ for families allowed to vary with $n$, then $\limsup\sigma(\tr)<0.87$. For arbitrary $c$, testing the full family with $\ord\le1+o(1)$ implies $c<1.3597$. Page 16 gives further tradeoffs. The lower bounds on the costs continue to hold with the line weights specified below.
+
+\head{Interpretation.} With $\tau=C/n$, the sufficient conditions in \sw\ include a bound on every earlier-pair sum below $\log n$ by a fixed proportion. They imply this average risk budget for every subfamily. The theorem limits that method of reaching $\alpha n$. A genuine set with no three collinear has site weights in $\{0,1\}$, which violate the diffuseness hypothesis.
+
+\smallnote{The value $1.3597$ also bounds the limsup strictly for varying $M/n$ under the same conditions. Pass to a convergent subsequence using the row bound.}
+\pg{Statement of the obstruction}
+\topline{05\enspace / Ordered sweeps}{Clipping the cost of a line}
+For a tested line write $A=\sum_{i\in\ell}m_i$. Let $D$ be the sum of products of masses over all ordered triples of distinct sites on the line. Summing over all tested directions and levels gives
+\[
+                    \sum_\ell D_\ell=6\sum_i m_iR_i .             \tag{13}
+\]
+The latest site counts each unordered collinear triple once. This argument holds with a common multiplier on all triples of any given line.
+
+\head{A line weight.} Fix $v\ge0$. Define
+\[
+ w=\begin{cases}
+    1 & A^2\le3v^2,\\
+    3v^2/A^2 & A^2>3v^2.
+ \end{cases}
+\]
+Then $0\le w\le1$, $wA^2\le3v^2$ and $wA\le2v$. We claim
+\[
+           wD\ge 3v^2 A-2v^3-9\tau v^2 .                       \tag{14}
+\]
+Repetitions cost at most $3A\sum_i m_i^2\le3\tau A^2$. When $w=1$ use
+\[
+         A^3-3v^2 A+2v^3=(A-v)^2(A+2v)\ge0.
+\]
+Otherwise $wA^3=3v^2 A$. The displayed error follows in either case.
+
+\head{Why keep the weights?} In the random application, a single very full line could lead to strong dependence between many triple events. The same clipping that retains the tangent in (14) gives a bound on the expected weighted number of partners through one or two fixed sites, regardless of how much mass lies on the line.
+
+We take $0\le v_\ell\le C/b$ with fixed $C$. Include all possible offsets on the projection mesh within $[-1,1]$, assigning zero mass where necessary. There are $O(b)$ directions at height $b$ and $O(nb)$ offsets per direction, so
+\[
+               \tau\sum_\ell v_\ell^2=O(\tau n H)=O(n).
+\]
+This is negligible compared with $n\log H$ even if $H$ tends to infinity slowly. In (13) let $\ord_w$ denote the value after weighting, so $\ord\ge\ord_w$.
+\pg{A tangent with bounded influence}
+\topline{06\enspace / Projection tests}{Counting primitive normals}
+Write $X=(i+1/2)/n-1/2$, $Y=(j+1/2)/n-1/2$ and
+\[
+      x=X+Y,\quad y=X-Y,\quad t=a/b,\quad s=(1-t)/2.
+\]
+Our domain is $|x|+|y|\le1$. For the four normals of page 2 the offsets $W=N\cdot(X,Y)/b$ are, up to sign,
+\[
+                 (1-s)x\pm sy,\quad(1-s)y\pm sx .                \tag{15}
+\]
+The available offsets lie on a translate of the mesh $e/(nb)$ by the primitive calculation on page 3.
+
+\head{Harmonic sums.} In one chart and one parity class, for a function $f$ of bounded variation,
+\[
+ \sum_{\substack{0<a<b\le H,\ \gcd(a,b)=1\\\mathrm{class}\ e}}
+       \frac{f(a/b)}{b^2}
+   =\frac{d_e}{\pi^2}\log H\int_0^1 f(t)\,\dd t+O_f(1),
+ \quad d_1=4,\quad d_2=2 .                                      \tag{16}
+\]
+The error uses only the supremum and variation. Without coprimality or parity restrictions the coefficient is one by Riemann summation. Restricting to odd $a,b$ gives one quarter. M\"obius inversion multiplies these by $6/\pi^2$ and $8/\pi^2$ respectively, since only odd common divisors occur in the second case. The accumulated errors are bounded using $\sum(1+\log k)/k^2<\infty$. Subtraction gives the mixed case.
+
+For $f=1$ the four charts have total coefficient $24/\pi^2$. The natural count through $H$ is $(12/\pi^2+o(1))H^2$ by the same inversion without the weight. Partial summation proves the density assertion on page 12.
+
+\head{Height bands.} In each class $e$ choose a bounded number of integer intervals of heights in $[1,H]$, and take every normal of that class at those heights. Write $\beta_e$ for the limit of their sum of $1/b$ divided by $\log H$ and set
+\[
+                         \theta=(\beta_1+2\beta_2)/3 .
+\]
+The coefficient in (16) is multiplied by $\beta_e$ up to $o(1)$ after division by $\log H$. The squared mesh factors $e^2$ explain this definition of $\theta$.
+\pg{Two notions of coverage}
+\topline{06\enspace / Projection tests}{A bound for bands of heights}
+Take even, nonnegative, piecewise linear functions $A,B$ on $[-1,1]$. On each of finitely many equal angular bins in $0\le s\le1/2$ use another such function $q_s$ constant in the choice of angle inside the bin. Define
+\[
+\begin{aligned}
+ V&=A(x)+A(y)+B(x+y)+B(x-y), & F&=4\int_0^1(A+B),\\
+ P&=\frac12\int_0^{1/2}\sum_{W\ \mathrm{in}\ (15)}q_s(W)\,\dd s,
+ &G&=2\int_0^{1/2}\int_0^1q_s(w)^{3/2}\,\dd w\,\dd s .
+\end{aligned}
+\]
+Suppose $P+V\ge Z$ on the diamond. Each argument in $V$ runs over a translate of a mesh of spacing $2/n$, using the colour for the first two. Thus the four capacities give $\sum_i m_i V_i\le Fn+o(n)$. Put $U=(Zc-F)_+$. We get $\sum_i m_i P_i\ge Un-o(n)$.
+
+For $G>0$, choose $v_\ell=\lambda(e/b)\sqrt{q_s(W_\ell)}$ in (14). By (16), summing first through each site,
+\[
+ \sum_\ell v_\ell^2 A_\ell\ge
+       \frac{48\theta}{\pi^2}\lambda^2 U n\log H-o(n\log H).
+\]
+Here $4\beta_1+8\beta_2=12\theta$ and the sum of the four integrals in $t$ is $4P$. All variations in (16) are bounded uniformly in the site. Summing over offsets on their mesh next gives
+\[
+ \sum_\ell v_\ell^3\le
+       \frac{96\theta}{\pi^2}\lambda^3 G n\log H+o(n\log H).
+\]
+One direction contributes at most $\lambda^3 n e^2 b^{-2}\int_{-1}^1q_s^{3/2}+O(b^{-3})$. Summing the four angular integrals gives $8G$ by evenness and $\dd t=-2\dd s$.
+
+By (13)--(14) with $\lambda=U/(2G)$,
+\[
+     \boxed{\displaystyle \liminf\ord_w\ge\theta\cst(c),\qquad
+         \cst(c)=\frac{2(Zc-F)_+^3}{\pi^2 cG^2}.}                \tag{17}
+\]
+The function $\cst$ increases strictly wherever it is positive.
+\pg{Using the four basic capacities}
+\topline{06\enspace / Projection tests}{Eight thresholds for the risk budget}
+Each row gives a threshold $c_0$ at which $\theta\cst(c_0)>1$. Thus at least this weighted coverage under the budget $\ord\le1+o(1)$ forces $c<c_0$. The final row uses the rational lower endpoint for $\alpha$.
+\[
+\renewcommand{\arraystretch}{1.14}
+\begin{array}{clrrr}
+ \theta&\text{Table}&Z&c_0&\text{Lower bound on }\theta\cst(c_0)\\
+ \hline
+ 1&\mathrm{dm5}&2.841300&1.3597&1.000045\\
+ 9/10&\mathrm{dm0}&3.023070&1.4255&1.000151\\
+ 4/5&\mathrm{dm1}&3.580200&1.493&1.000131\\
+ 3/4&\mathrm{dm2}&4.245550&1.524&1.000264\\
+ 2/3&\mathrm{dm3}&8.411080&1.565&1.000311\\
+ 3/5&\mathrm{dm4}&48.486700&1.5743&1.000606\\
+ 1/2&\mathrm{pbonus}&1607.179900&1.5767723&1.00006\\
+ 8/17&\mathrm{pbonus}&1607.179900&1.5768233968738&1.000027
+\end{array}
+\]
+\begin{center}\includegraphics[width=.94\linewidth]{Frontier.pdf}\end{center}
+\smallnote{Shading shows the excluded region for this budget and these height bands. The last two mass thresholds differ by about $0.000051$ in $c_0$.}
+
+\head{Examples.} Testing all directions of height at most $\sqrt{H}$ gives $\theta=1/2$. Testing just the both-odd normals through $H$ gives $\theta=2/3$, though they comprise only a third of the primitive normals. At $c=\alpha$ the last table gives
+\[
+       \cst(\alpha)>2.12505835,\qquad \alpha\cst(\alpha)>3.3508 .
+\]
+For fixed families selected by angle and parity together, (17) cannot simply be applied to their density. The next two pages treat arbitrary choices.
+\pg{Numerical consequences}
+\topline{07\enspace / Arbitrary families}{A price for each missing direction}
+Suppose $M/n\to c>0$. Use two different tables $q_{e,s}$ for the two parity classes. They have the same format as $q_s$ on page 15. Define for each bin and class
+\[
+ D_{e,s}=2 e^2\int_{-1}^{1} q_{e,s}(w)^{3/2}\,\dd w,\qquad
+ C_{e,s}=\max\left\{D_{e,s},\ 3e^2\max_w q_{e,s}(w)-L\right\}
+\]
+with a fixed $L\ge0$. Use $v_\ell=c(e/b)\sqrt{q_{e,s}(W_\ell)}$. For one direction put
+\[
+    J_N=3e^2\sum_i(m_i/M)\,q_{e,s}(W_i) .
+\]
+For a tested direction the sum of the two leading terms in (14), over its lines, is at least
+\[
+          \frac{c^3 n}{b^2}\,(J_N-C_{e,s})-o(n/b^2)-O(b^{-3}).
+\]
+This uses $C_{e,s}\ge D_{e,s}$, $M=(c+o(1))n$ and the mesh estimate of page 15. The $o$ bound is uniform in the direction.
+
+\head{Fill in the sum.} Regardless of the configuration, every omitted direction satisfies $J_N-C_{e,s}\le L$. Thus the weighted total of $J_N-C_{e,s}$ over the tested directions is bounded below by the corresponding total over all directions minus $L$ times the weight omitted.
+
+Take the function $P$ of page 15 with the combined table
+\[
+ q_s=2q_{1,s}+4q_{2,s},\qquad
+       C_* = 2\int_0^{1/2} \frac{2C_{1,s}+C_{2,s}}{3}\,\dd s.
+\]
+Indeed the two classes have relative harmonic weights $2/3$ and $1/3$, multiplying the factors $3e^2$ in $J_N$. Formula (16) applies to the complete sum after filling the omissions. It needs no regularity in the actual selection rule.
+
+\head{Two extreme checks.} If $L=0$, the cap $C_{e,s}$ pays for the entire worst possible contribution, consistent with an empty family. If every direction is used, we can take $L$ so large that only the integral term in $C_{e,s}$ remains. The useful compromise here takes different offset profiles in the two classes.
+\pg{Filling the omitted directions}
+\topline{07\enspace / Arbitrary families}{The bound of 87 percent}
+Suppose the combined table from page 17 and the prices $A,B$ give $P+V\ge Z$ as on page 15. Using (13)--(16), including the error bound on page 13, gives
+\[
+ \ord(\tr)\ \ge\ \ord_w(\tr)
+ \ \ge\ \frac{4c^2}{\pi^2}
+          \left[Z-\frac Fc-C_*-L(1-\sigma(\tr))\right]-o(1).      \tag{18}
+\]
+The factor $4$ is $24/6$ from the full normal sum and the ordered triple count. The error is uniform over all subsets of directions through $H$. This bound works for a subset chosen after seeing the masses.
+
+\head{Arithmetic.} The file \tx{en1.split} contains the two class tables for $L=3$. The first two rows after the header of \tx{en1.dat} are the prices. The remaining rows are checked to equal $2q_1+4q_2$ knot by knot. The verified threshold and the exact price integral are
+\[
+     Z=10.218500,\qquad F=210810589/22500000 .
+\]
+The trapezoid calculation gives
+\[
+             C_*\le\frac{56011393153218089}{19353600000000000}.
+\]
+
+Using $c=\alpha>1.5768233968738$ and $\pi<355/113$,
+\[
+           Z-F/c-C_*-3(0.13)-\pi^2/(4c^2)>0.0001019 .
+\]
+In particular if $\ord\le1+o(1)$, (18) gives $\limsup\sigma\le0.869966022<0.87$. This finishes the proof of Theorem 4 subject to the pointwise and cost checks on pages 21--22.
+
+\head{What is being counted?} The share is normalized by the logarithmic sum of the inverse squared heights of the normals. It does not count lines at all offsets or estimate the fraction of triples on those lines. For families that vary with $n$, the unweighted count up to $H$ can have a completely different proportion. For example, deleting the heights through $\sqrt H$ loses half the logarithmic share and only a vanishing fraction of the normals.
+
+\head{Why the particular weight?} A line of height $b$ has the scale $1/b$ in the projection test. The cost of a pair is quadratic in that scale. Grouping the resulting $b^{-2}$ weights by height gives a harmonic sum.
+\pg{No regularity assumption on the subset}
+\topline{08\enspace / Many triples}{An application to actual point sets}
+Start with a configuration as on page 2. Use any one of the following experiments with $r\to\infty$. In each, all displacements have magnitude $o(n)$ uniformly. The common law of a displacement may be nonuniform with each atom at most $1/r$.
+
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item Move by $(d,d)$, independently per point or with one independent move per line $i-j=\mathrm{constant}$.
+\item Move horizontally by an even amount, independently per point or with one independent move per row.
+\end{itemize}
+A block means one $i-j$ level in the first case and one row in the second. Even with independent point moves we group their outcomes by block. Use $H=\lfloor r/2\rfloor$ and $H'=\min(H,\lfloor\sqrt n/\log n\rfloor)$.
+
+\head{Theorem 5.} There are constants $\eps,\gamma>0$ such that except with probability at most $\exp(-\gamma n)$ the following statements hold simultaneously, even after deleting up to $\eps n$ image sites.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item There are at least $3.3508\, n\log H$ unordered triples of distinct collinear sites in the nonbasic directions through $H$.
+\item In \emph{every} subfamily through $H'$ with share at least $0.87$ relative to $H'$, there are at least $\alpha n\log H'$ such triples.
+\end{enumerate}
+One may instead delete $\eps n$ whole blocks. The family in the second assertion may be chosen after observing all the images and deletions.
+
+\head{The expected mass.} Pad to a square of side $N=n+o(n)$ and use the probability of occupancy at each site as mass. It is at most $2/r$ and is bounded by the expected multiplicity. The latter measure is a mixture of common translations, so all four capacities hold. The expected loss from coincidences is $O(n/r)$, by considering pairs in a single block, hence $M/N\to\alpha$.
+
+Apply (17) and (18) on this padded board, using cutoffs $H$ and $H'$ respectively. A larger bound on site masses may always be used to reduce the cutoff. The strict inequalities supply fixed positive margins above both requested coefficients in expectation for the weighted counts.
+\pg{An adversary can delete sites}
+\topline{08\enspace / Many triples}{Dependence and adversarial deletions}
+Use $K=H$ or $H'$. Each unordered triple of distinct sites on a tested line belongs to three distinct blocks. Give its occurrence indicator the multiplier $w_\ell$ of page 13. Its expectation is exactly $w_\ell$ times the product of the three site masses, so the weighted count has the mean used on page 19.
+
+\head{One fixed block.} Conditional on an outcome of a block, there are at most two fixed images. Through one of them the conditional expected weighted number of triples is at most
+\[
+            \sum_{\ell\ \mathrm{through\ the\ site}} w_\ell A_\ell^2/2
+                    =O(\log K)
+\]
+by $w_\ell A_\ell^2\le3v_\ell^2$ and $v_\ell=O(1/b)$. For two fixed blocks there are at most four choices of a pair. Each pair specifies at most one line and the third block contributes at most $w_\ell A_\ell=O(1)$ after summation. Three fixed blocks give at most eight choices of a triple.
+
+\head{Apply Lemma 3.} Use shared blocks as the dependence relation. The one-block argument also bounds the sum of means in any neighbourhood by $C\log K$. Conditional on all three blocks of a given successful triple, the three estimates bound the expected total over its neighbours by $C\log K$ with an enlarged $C$. Thus $\Delta\le C m\log K$ for weighted mean $m$. Deleting a prescribed set of at most $\eps n$ blocks in advance loses at most $C\eps n\log K$ in that mean. These estimates remain valid on the remaining list.
+
+Choose a fixed small relative loss $\delta>0$ and then $\eps$ small enough to stay within both strict margins. Take $t=c_0/\log K$ for a sufficiently small fixed $c_0>0$. Equation (6) makes the failure probability at most $\exp(-c_1 n)$ for fixed deletions and fixed family, with $c_1>0$ uniform for all sufficiently small $\eps$.
+
+There are at most $\exp(O(\eps\log(1/\eps))n)$ deletion choices and $\exp(O((H')^2))=\exp(o(n))$ subfamilies for the second claim. Reduce $\eps$ and take a union bound. Deleting individual sites is weaker than deleting their blocks, and all weights are at most one. This proves Theorem 5.
+\pg{Simultaneous control}
+\topline{09\enspace / Numerical proof}{Integrating the change of slope}
+For each table the header specifies $J$ angular bins of length $1/(2J)$, $K$ offset spans, $N$ price spans and scale $10^6$. Divide the values by the scale. All interpolants are even on $[-1,1]$, with uniform knots on $[0,1]$. The sum $P+V$ is invariant under both sign changes and interchange of $x,y$, so we check
+\[
+                     0\le y\le x,\qquad x+y\le1.
+\]
+Both algorithms cover this whole triangle. Whenever a lower estimate is insufficient, join the three edge midpoints and check all four children. The reported threshold must be reached on every leaf.
+
+\head{First enclosure.} The program \tx{diamond.cpp} uses squares of mesh $1/N$ cut along both diagonals. The price $V$ is affine on each of the resulting triangles. Over one angular bin and one triangle the signed knot coordinate $K W$ from (15) is affine separately in the two variables. Its extrema occur among the six endpoint values.
+
+Use the affine extension of the first span met by this range. For each knot $k$ strictly inside the range, add the signed change of slope in knot units times $(K W-k)_+$. With a negative jump, the positive part is bounded above by the barycentric interpolation of its vertex values. For a positive jump use the lower bound
+\[
+          (K W-k)_+\ge (K W-k)\one_{\{K W_{\rm centre}>k\}},
+\]
+where the centre is the centroid of the spatial triangle. The indicator depends only on angle. The resulting estimate integrates to an affine lower bound.
+
+\head{Directed rounding.} For endpoint numerators $a,b$ in one bin, twice the average of the positive part is zero for nonpositive endpoints and $a+b$ for nonnegative ones. With opposite signs it is $\max(a,b)^2/|a-b|$. Round up before negative multiplication. Twice the integral of the signed linear interpolant over the prefix $[0,v/w]$ of the normalized bin is
+\[
+                        (2aw+(b-a)v)v/w^2 .
+\]
+Use the reversed segment for a suffix and round down. Sum all contributions before taking the minimum over the spatial vertices.
+\pg{A bound at every point}
+\topline{09\enspace / Numerical proof}{A different tiling and an integral check}
+\head{Second enclosure.} In \tx{chords.cpp} use $u=x+y$, $v=x-y$. Tile $0\le v\le u\le1$ by the mesh $1/N$ with alternating diagonals. In the square with lower left $(i,j)/N$, use the rising diagonal when $i+j$ is even and the falling diagonal otherwise. These cuts account for the price knots of $(u\pm v)/2$, so $V$ is again affine.
+
+Subdivide each angular bin into equal parts. On a part take the six spatial and angular endpoint values of $K W$. For each intermediate point their product weights have mean $K W$. If the six values span $[l,h]$, a positive slope jump at $l<k<h$ incurs at most the jump times
+\[
+                              (k-l)(h-k)/(h-l).
+\]
+This is the maximum excess of the chord of the hinge above its value. Negative jumps need no deduction by concavity. Integrating the product interpolation gives trapezoid weights. Round the common error up before subtracting it.
+
+\head{Costs.} The script \tx{check.py} integrates $V$'s price functions by exact linear spans. For an upper bound on $G$ it splits every offset span into 64 parts and integrates the chords of the convex $3/2$ power. An alternative calculation uses, for $v>u\ge0$,
+\[
+    \int_0^1((1-x)u+xv)^{3/2}\,\dd x
+          =\frac{2(v^{5/2}-u^{5/2})}{5(v-u)}
+\]
+and the constant value for equal endpoints. Integer square roots round both checks outwards. For each class and bin in the arbitrary-family test, bound $C_{e,s}$ using the larger of the cost estimate and the knot maximum expression on page 17.
+
+For \tx{pbonus}, the first calculation gives
+\[
+    F=\frac{647714110769}{256000000},\qquad
+    G\le\frac{1759689939185160397}{860160000000000000}.
+\]
+The price integral and $Z$ nearly cancel after scaling by $c$. All comparisons use rationals before conversion to decimal. See the geometry directory for scaling, code and transcripts.
+\pg{Chord gaps and rational arithmetic}
+\topline{10\enspace / Verification}{What was checked}
+\head{Lean 4.19.0.} Nine modules with Mathlib formalize finite steps. The clean replay checked 136 declarations, skipping 115 unsafe or partial compiler auxiliaries. All 33 named targets use only the standard axioms listed in \tx{lean/audit.txt}.
+
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item \tx{DiamondClip}, \tx{DiamondOrder} and \tx{DiamondSum} prove the cubic loss estimate, including the order of the sites. They sum the clipped line estimates and prove the finite comparison for omitted directions. In \tx{order\_cube} the three possible latest sites are combined with the repeated-index errors.
+\item \tx{DiamondSpacing} includes a short-support cube bound and the residue-group estimate used in (11)--(12).
+\item \tx{DiamondDepend}, \tx{DiamondRemove}, \tx{DiamondTail} and \tx{DiamondEmpty} give the two-sided exponential bounds and the fractional lower-tail estimate. A finite probability space is assumed with the two expectation factorizations off the specified neighbourhoods. Those hypotheses follow here from independent variables.
+\item \tx{DiamondConstants} uses Mathlib's bound for $\pi$ and proves the main numerical implications given the stated projection thresholds, rational integral bounds and mass lower endpoints.
+\end{itemize}
+
+\head{Separate checks.} The two spatial programs share eight input tables. They have different tilings, angle integrations and rounding estimates. The recorded runs used signed-overflow traps. For \tx{pbonus} they accepted $263269$ and $458482$ leaves respectively. The arithmetic uses two cost evaluations for each table. Search code and floating point optimization are unnecessary to replay these checks.
+
+\boxx{The asymptotic statements, the projection and prime sampling arguments, identification of the random variables, C++ enclosures and their numerical inputs are outside these Lean modules. The audit does not certify an end-to-end proof of Theorems 1, 4 or 5.}
+
+\smallnote{The toy checks are finite identities on specific small boards. They illustrate the grouping in model II and are independent of the limiting arguments.}
+\pg{Verification scope}
+\topline{10\enspace / Verification}{Context and reproduction}
+\head{The problem.} Thomas Prellberg, \href{https://arxiv.org/abs/2605.09215}{\emph{No-three-in-line sets on the checkerboard grid}}, version 2, page 9. The conjecture concerns the maximum of an actual point set with every direction forbidden to carry a triple. The assumptions of Theorem 1 concern only the four basic directions at the start of the experiment.
+
+\head{Inputs from this project.} See the \earlier{checkerboard/exact/README.md}{matching four-direction measure}, the \earlier{checkerboard/README.md}{rounding argument} and the \earlier{checkerboard/octagon/Octagon.pdf}{square concentration estimate}. The latter supplies the input on page 3. For a different question on random point sets see \earlier{count/random/Shuffle.pdf}{the random permutation calculation}. The \earlier{count/ranks/Ranks.pdf}{counting argument} gives a small probability of retaining a large legal set. Here we ask how the violating triples are distributed over directions.
+
+\head{Ordered sweeps.} Thomas Prellberg, \href{https://arxiv.org/abs/2612.12629}{\emph{A discrete wavefront construction for the no-three-in-line problem}}, Theorem 2. For the order-independent triple count see also \href{https://zenodo.org/records/25054500}{Wu and Peng}, Section 3, and the \earlier{mono/limit.md}{earlier single-colour obstruction}. The present argument adds clipping and prices for omitted directions. The \earlier{mono/angle160/Sweep.pdf}{all-direction construction} in this project uses the positive criterion. We make no claim of priority.
+
+\head{Reproduction.} Run the following from this note's directory, with Python 3.10 or later. The two spatial tests need a C++20 compiler with signed 128-bit integers. The example and cost checks require only the standard library.
+\begin{verbatim}
+python -B -S example.py
+cd geometry
+python -B -S check.py
+clang++ -std=c++20 -O3 -pthread -ftrapv diamond.cpp -o diamond
+clang++ -std=c++20 -O3 -pthread -ftrapv chords.cpp -o chords
+python -B -S replay.py ./diamond ./chords
+\end{verbatim}
+See \tx{lean/README.md} for a fresh build and kernel replay. The optional vector figures use ReportLab. To read the proof without recompilation, all programs, tables, figures and transcripts are included with this draft.
+\footline{References and commands}{24\enspace of\enspace 24}
+\end{document}

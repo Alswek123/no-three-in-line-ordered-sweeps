@@ -1,0 +1,45 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking DiamondClip
+Checking DiamondOrder
+Checking DiamondSum
+Checking DiamondConstants
+Checking DiamondSpacing
+Checking DiamondDepend
+Checking DiamondRemove
+Checking DiamondTail
+Checking DiamondEmpty
+Local modules 9, kernel declarations 136, unsafe/partial compiler auxiliaries skipped 115
+Replayed Reveal.Diamond.clip_range, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.clip_square, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.clip_linear, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.clip_cube, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.clip_tangent, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.optimal_scale, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.order_cube, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.clipped_total, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.unclipped_total, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.marginal, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.split_missing, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.pi_upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.weaken, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.arbitrary, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.pbonus, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.full, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.half, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.dm5, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.dm0, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.dm1, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.dm2, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.dm3, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.dm4, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.short_support, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.residue_group, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.unit_error, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.Depend.Model.remove, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.Depend.Model.compare_hit, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.Depend.Model.upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.Depend.Model.finite_tail, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.Depend.Model.tail_fraction, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.Depend.Model.short_removal, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Diamond.Depend.Model.lower, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the finite line, probability and numerical inequalities
