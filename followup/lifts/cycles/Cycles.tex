@@ -1,0 +1,880 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{29,44,62}
+\definecolor{Teal}{RGB}{0,96,107}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={A 144-point obstruction for no three in line},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.5pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} NO THREE IN LINE\enspace /\enspace #1}\hfill{\footnotesize\sffamily 17 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\card}[1]{\lvert #1\rvert}
+
+\newcommand{\pg}[1]{\footline{#1}{\thepage\enspace of\enspace 18}\newpage}
+\newcommand{\smallnote}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\step}[1]{\par{\color{Rust}\bfseries #1}\enspace}
+\newcommand{\cl}[1]{\medskip\noindent{\color{Teal}\rule{2pt}{12pt}}\enspace{\sffamily\bfseries\color{Navy}#1}\par}
+\newcommand{\boxx}[1]{\par\medskip\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\hspace{3pt}\parbox{\dimexpr\linewidth-6pt\relax}{\color{Navy}#1}\vspace{3pt}}}\par\medskip}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\II}{\mathcal I}
+\newcommand{\R}{\mathbb R}
+\newcommand{\J}{\mathcal J}
+\newcommand{\N}{\mathcal N}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\half}{\tfrac12}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\newcommand{\ab}[1]{\lvert #1\rvert}
+\newcommand{\su}{\textstyle\sum}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\vn}{\varphi_n}
+\newcommand{\here}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/174d16adde361df4ed60e05f25339407482f8395/followup/}
+\newcommand{\earlier}[2]{\href{\here#1}{#2}}
+\newcommand{\problem}{\href{https://arxiv.org/pdf/2605.09215v2\#page=9}{Prellberg's Conjecture 2}}
+\newcommand{\dens}{\earlier{checkerboard/wide/solid.md}{bounded optimal profile}}
+\newcommand{\limitlp}{\earlier{checkerboard/lean/README.md}{four-direction limit}}
+\newcommand{\RefX}{\href{https://www.sumofsquares.org/public/lec03-2_lowerbounds_csp.html}{3-XOR lecture}}
+\newcommand{\RefP}{\href{https://www.sciencedirect.com/science/article/pii/0097316589900745}{Pippenger--Spencer theorem}}
+\newcommand{\RefL}{\href{https://homepages.math.uic.edu/~mubayi/papers/hypindfinal4.pdf\#page=17}{Duke--Lefmann--R\"odl bound}}
+\newcommand{\ddt}{\operatorname{det}}
+\newcommand{\sn}{\operatorname{sgn}}
+\newcommand{\SoS}{\operatorname{SoS}}
+\newcommand{\mE}{\widetilde{\mathbb E}}
+\newcommand{\Uu}{\mathcal U}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Xx}{\mathcal X}
+\newcommand{\Va}{\operatorname{Var}}
+\newcommand{\bd}{\partial}
+\newcommand{\db}{\mathbin{\triangle}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\charac}{\chi}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\col}{\mathcal C}
+\newcommand{\Mi}{\mathcal M}
+\newcommand{\test}{\mathcal B_n}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\plan}{\mathcal P}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\high}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\So}{\mathcal S}
+\newcommand{\astp}{\alpha}
+\newcommand{\bnd}{\partial}
+\newcommand{\mt}{\mathcal T}
+\newcommand{\prb}{\mathbb P}
+\newcommand{\Ent}{D}
+\newcommand{\br}{\mathcal B}
+\newcommand{\Draw}{\mathcal Q}
+\newcommand{\Rng}{\mathcal R}
+\newcommand{\lowergoal}{\gamma}
+\newcommand{\setb}{\{0,\ldots,n-1\}^2}
+\newcommand{\slot}{\mathcal I}
+\newcommand{\hs}{\hspace{2pt}}
+\newcommand{\HHt}[1]{\vspace{0.8mm}{\sffamily\bfseries\color{Navy}#1}\par}
+\newcommand{\citea}[2]{\textsf{\href{#1}{#2}}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\linespread{1.29}
+\newcommand{\prior}{\earlier{lifts/windows/Windows.pdf}{near-linear degree paper}}
+\definecolor{Light}{RGB}{198,213,216}
+\definecolor{Washed}{RGB}{228,235,236}
+\newcommand{\hot}[1]{{\color{Rust}#1}}
+\newcommand{\rdot}[2]{\makebox(0,0){\resizebox{#1pt}{#1pt}{$#2$}}}
+\begin{document}
+\pdfbookmark[1]{A 144-point obstruction}{title}
+{\footnotesize\sffamily\bfseries\color{Teal} DISCRETE GEOMETRY\enspace / \enspace A FINITE EXAMPLE}
+\hfill{\footnotesize\sffamily 17 December 2026}\par
+\vspace{2mm}
+{\fontsize{25}{29}\selectfont\bfseries\color{Navy}
+A 144-point obstruction\\ for no three in line\par}
+{\color{Teal}\rule{\linewidth}{0.9pt}}\par
+\boxx{Among 144 prescribed sites on one colour of a $485\times485$ board, at most \textbf{107} can be selected with no three collinear. This is sharp. The LP and the full degree-four sums-of-squares relaxation have optimum \textbf{108}. At degree five the optimum is below \textbf{107.723}.}
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\vspace{-6pt}
+\begin{picture}(312,312)%
+{\color{Washed}\put(6.00,6.00){\rotatebox{0.0000}{\rule{300.000pt}{0.4pt}}}}%
+{\color{Washed}\put(6.00,6.00){\rotatebox{90.0000}{\rule{300.000pt}{0.4pt}}}}%
+{\color{Washed}\put(6.00,81.02){\rotatebox{0.0000}{\rule{300.000pt}{0.4pt}}}}%
+{\color{Washed}\put(81.02,6.00){\rotatebox{90.0000}{\rule{300.000pt}{0.4pt}}}}%
+{\color{Washed}\put(6.00,156.04){\rotatebox{0.0000}{\rule{300.000pt}{0.4pt}}}}%
+{\color{Washed}\put(156.04,6.00){\rotatebox{90.0000}{\rule{300.000pt}{0.4pt}}}}%
+{\color{Washed}\put(6.00,231.06){\rotatebox{0.0000}{\rule{300.000pt}{0.4pt}}}}%
+{\color{Washed}\put(231.06,6.00){\rotatebox{90.0000}{\rule{300.000pt}{0.4pt}}}}%
+{\color{Washed}\put(6.00,306.08){\rotatebox{0.0000}{\rule{300.000pt}{0.4pt}}}}%
+{\color{Washed}\put(306.08,6.00){\rotatebox{90.0000}{\rule{300.000pt}{0.4pt}}}}%
+{\color{Rust}\put(91.56,64.28){\rotatebox{0.0000}{\rule{89.280pt}{1.28pt}}}}%
+{\color{Rust}\put(91.56,64.28){\rotatebox{-27.4744}{\rule{104.822pt}{1.28pt}}}}%
+{\color{Rust}\put(91.56,64.28){\rotatebox{-12.2648}{\rule{204.303pt}{1.28pt}}}}%
+{\color{Navy}\put(280.04,138.68){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(280.04,123.80){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(280.04,108.92){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(272.60,138.68){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(265.16,138.68){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(275.08,128.76){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(277.56,133.72){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(275.08,133.72){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(277.56,113.88){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(46.92,17.16){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(50.64,28.32){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(54.36,39.48){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(58.08,13.44){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(69.24,9.72){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(56.84,22.12){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(51.88,19.64){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(55.60,18.40){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(56.84,34.52){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(304.84,165.96){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(293.68,221.76){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(282.52,277.56){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(297.40,165.96){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(289.96,165.96){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(292.44,203.16){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(298.64,184.56){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(296.16,184.56){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(283.76,258.96){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(177.12,112.64){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(91.56,64.28){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(6.00,15.92){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(180.84,64.28){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(184.56,15.92){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(122.56,48.16){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(149.84,80.40){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(151.08,64.28){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(35.76,15.92){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(215.56,220.52){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(189.52,216.80){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(163.48,213.08){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(223.00,242.84){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(230.44,265.16){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(203.16,232.92){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(209.36,226.72){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(211.84,234.16){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(174.64,221.76){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(45.68,306.08){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(38.24,291.20){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(30.80,276.32){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(38.24,276.32){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(30.80,246.56){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(35.76,276.32){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(40.72,291.20){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(38.24,281.28){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(30.80,271.36){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(137.44,77.92){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(170.92,178.36){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(204.40,278.80){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(85.36,55.60){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(33.28,33.28){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(125.04,130.00){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(131.24,103.96){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(113.88,96.52){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(175.88,237.88){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(9.72,71.72){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(13.44,112.64){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(17.16,153.56){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(117.60,82.88){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(225.48,94.04){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(84.12,106.44){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(46.92,89.08){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(82.88,92.80){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(51.88,143.64){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(139.92,28.32){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(99.00,17.16){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(58.08,6.00){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(158.52,24.60){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(177.12,20.88){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(125.04,18.40){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(132.48,23.36){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(138.68,22.12){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(77.92,8.48){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(179.60,298.64){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(138.68,242.84){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(97.76,187.04){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(172.16,298.64){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(164.72,298.64){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(147.36,261.44){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(163.48,280.04){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(161.00,280.04){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(108.92,205.64){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(291.20,65.52){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(283.76,58.08){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(276.32,50.64){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(291.20,43.20){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(291.20,20.88){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(286.24,45.68){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(288.72,55.60){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(288.72,48.16){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(278.80,45.68){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(13.44,206.88){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(80.40,206.88){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(147.36,206.88){\rdot{2.40}{\circ}}}%
+{\color{Navy}\put(9.72,232.92){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(6.00,258.96){\rdot{2.40}{\bullet}}}%
+{\color{Navy}\put(55.60,224.24){\rdot{2.40}{\circ}}}%
+{\color{Teal}\put(34.52,215.56){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(33.28,224.24){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(123.80,215.56){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(228.58,110.78){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(193.86,93.42){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(205.02,108.30){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(202.54,126.90){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(211.22,167.82){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(143.02,198.82){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(136.82,144.26){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(43.82,36.38){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(104.58,26.46){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(78.54,15.30){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(169.06,41.34){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(171.54,33.90){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(197.58,176.50){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(229.20,260.20){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(288.10,130.62){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(298.02,104.58){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(149.84,199.44){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(181.46,242.22){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(134.34,61.18){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(7.86,43.82){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(228.58,57.46){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(191.38,42.58){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(113.88,246.56){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(130.62,267.02){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(190.14,126.90){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(136.82,113.26){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(109.54,218.66){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(121.94,236.02){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(103.34,227.34){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(65.52,180.84){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(128.14,185.18){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(23.98,200.06){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(128.14,162.86){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(92.80,205.64){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(152.32,158.52){\rdot{2.40}{\bullet}}}%
+{\color{Teal}\put(143.64,144.88){\rdot{2.40}{\bullet}}}%
+{\color{Rust}\put(91.56,64.28){\rdot{5.60}{\bullet}}}%
+{\color{Rust}\put(77.56,71.28){\makebox(0,0){\footnotesize 28}}}%
+{\color{Rust}\put(151.08,64.28){\rdot{4.00}{\bullet}}}%
+{\color{Rust}\put(180.84,64.28){\rdot{4.00}{\bullet}}}%
+{\color{Rust}\put(122.56,48.16){\rdot{4.00}{\bullet}}}%
+{\color{Rust}\put(184.56,15.92){\rdot{4.00}{\bullet}}}%
+{\color{Rust}\put(191.38,42.58){\rdot{4.00}{\bullet}}}%
+{\color{Rust}\put(291.20,20.88){\rdot{4.00}{\bullet}}}%
+\end{picture}\vspace{-8pt}
+\end{center}
+\smallnote{Each solid dot except site 28 belongs to the 107-point witness. Adding site 28 would complete three triples, marked in rust. The upper bound holds even if all selected sites can change. Pages 16--17 give the coordinates.}
+
+\head{Checks.} Lean proves the integer and linear optima from the coordinates. Written proofs cover degrees four and five, with finite checks in Python. This example concerns a restricted candidate set. \problem{} on the entire colour stays open.
+
+\smallnote{Alswek directed the research. OpenAI Codex developed the proofs, code and text.}
+\pg{The board and the gap}
+\topline{01\enspace / Definitions}{Three optimisation problems}
+Use the 144 points in the tables on pages 16--17 as $G$. Every coordinate sum is even. We give the full construction in case one wants to change the shape of the example. No other grid sites may be used.
+
+\step{Integer problem.} Select as many sites as possible with at most two on every real affine line. Equivalently, put $N=\sum_{p\in G}x_p$ and maximise $N$ under
+\[
+ x_p^2=x_p,\qquad x_p x_q x_r=0
+   \quad(p,q,r\text{ distinct and collinear}).                 \tag{1}
+\]
+
+\step{Linear program.} Maximise $N$ over the reals subject to nonnegativity of the affine expressions
+\[
+      x_p,\qquad 1-x_p,\qquad 2-\sum_{p\in G\cap L}x_p           \tag{2}
+\]
+for all sites $p$ and all real lines $L$. One may equivalently use every collinear subset in place of a full line intersection.
+
+\step{Degree four.} Work with a linear functional $\mE$ on real polynomials through total degree four. Require $\mE 1=1$ and require it to annihilate (1), written with right sides zero and multiplied by any polynomial within total degree four. In addition impose
+\[
+       \mE[f^2 H_1\cdots H_j]\ge0,\qquad 2\deg f+j\le4,          \tag{3}
+\]
+where the $H_i$ are from (2). The empty product and repetitions are included. This is the preordering version. Maximise $\mE N$. We also test the equation $N=108$ with all its allowed multipliers.
+
+\head{Between the two bounds.}
+Evaluation at a legal set satisfies the moment conditions. Conversely, taking just the first moments gives an LP solution. Once the integer and LP optima are known, it remains to exhibit the functional with value 108. This is where using all products in (3) requires care.
+
+\boxx{Pages 3--7 give the geometry and the two endpoint values. Pages 8--11 give the degree-four proof and finite checks. Pages 12--14 show the first strict drop. Page 15 explains the kernel replay.}
+\pg{Degree convention}
+\topline{02\enspace / Geometry}{A sign at every edge}
+Take the cubic graph below. There is one variable $y_e\in\{-1,1\}$ per edge. At vertex $v$ let $S_v$ be the set of the three incident edge IDs. Ask that
+\[
+           \prod_{e\in S_v}y_e=s_v,\qquad s_0=-1,\quad s_v=1
+                    \text{ for }v\ne0 .                         \tag{4}
+\]
+Multiplying the twelve equations gives $1=-1$ since each edge occurs twice. Assigning every variable $+1$ satisfies eleven of them.
+
+\begin{center}
+\begin{minipage}[c]{.60\linewidth}
+\setlength{\unitlength}{1pt}
+\begin{picture}(224,224)%
+{\color{Teal}\put(21.00,112.00){\rotatebox{45.0000}{\rule{128.693pt}{0.9pt}}}}%
+{\color{Teal}\put(112.00,203.00){\rotatebox{-90.0000}{\rule{182.000pt}{0.9pt}}}}%
+{\color{Teal}\put(112.00,203.00){\rotatebox{-15.0000}{\rule{47.105pt}{0.9pt}}}}%
+{\color{Teal}\put(66.50,190.81){\rotatebox{-75.0000}{\rule{175.799pt}{0.9pt}}}}%
+{\color{Teal}\put(66.50,190.81){\rotatebox{-45.0000}{\rule{175.799pt}{0.9pt}}}}%
+{\color{Teal}\put(66.50,190.81){\rotatebox{-15.0000}{\rule{128.693pt}{0.9pt}}}}%
+{\color{Teal}\put(33.19,157.50){\rotatebox{-15.0000}{\rule{175.799pt}{0.9pt}}}}%
+{\color{Teal}\put(33.19,157.50){\rotatebox{0.0000}{\rule{157.617pt}{0.9pt}}}}%
+{\color{Teal}\put(33.19,157.50){\rotatebox{15.0000}{\rule{128.693pt}{0.9pt}}}}%
+{\color{Teal}\put(21.00,112.00){\rotatebox{-30.0000}{\rule{157.617pt}{0.9pt}}}}%
+{\color{Teal}\put(21.00,112.00){\rotatebox{15.0000}{\rule{175.799pt}{0.9pt}}}}%
+{\color{Teal}\put(33.19,66.50){\rotatebox{-45.0000}{\rule{47.105pt}{0.9pt}}}}%
+{\color{Teal}\put(33.19,66.50){\rotatebox{-0.0000}{\rule{157.617pt}{0.9pt}}}}%
+{\color{Teal}\put(33.19,66.50){\rotatebox{45.0000}{\rule{175.799pt}{0.9pt}}}}%
+{\color{Teal}\put(66.50,33.19){\rotatebox{-15.0000}{\rule{47.105pt}{0.9pt}}}}%
+{\color{Teal}\put(66.50,33.19){\rotatebox{0.0000}{\rule{91.000pt}{0.9pt}}}}%
+{\color{Teal}\put(157.50,33.19){\rotatebox{60.0000}{\rule{91.000pt}{0.9pt}}}}%
+{\color{Teal}\put(190.81,66.50){\rotatebox{75.0000}{\rule{47.105pt}{0.9pt}}}}%
+{\color{Rust}\put(112.00,203.00){\rdot{6.60}{\bullet}}}%
+{\color{Rust}\put(112.00,216.01){\makebox(0,0){\small $0$}}}%
+{\color{Navy}\put(66.50,190.81){\rdot{6.60}{\bullet}}}%
+{\color{Navy}\put(59.99,202.08){\makebox(0,0){\small $1$}}}%
+{\color{Navy}\put(33.19,157.50){\rdot{6.60}{\bullet}}}%
+{\color{Navy}\put(21.92,164.01){\makebox(0,0){\small $2$}}}%
+{\color{Navy}\put(21.00,112.00){\rdot{6.60}{\bullet}}}%
+{\color{Navy}\put(7.99,112.00){\makebox(0,0){\small $3$}}}%
+{\color{Navy}\put(33.19,66.50){\rdot{6.60}{\bullet}}}%
+{\color{Navy}\put(21.92,59.99){\makebox(0,0){\small $4$}}}%
+{\color{Navy}\put(66.50,33.19){\rdot{6.60}{\bullet}}}%
+{\color{Navy}\put(59.99,21.92){\makebox(0,0){\small $5$}}}%
+{\color{Navy}\put(112.00,21.00){\rdot{6.60}{\bullet}}}%
+{\color{Navy}\put(112.00,7.99){\makebox(0,0){\small $6$}}}%
+{\color{Navy}\put(157.50,33.19){\rdot{6.60}{\bullet}}}%
+{\color{Navy}\put(164.01,21.92){\makebox(0,0){\small $7$}}}%
+{\color{Navy}\put(190.81,66.50){\rdot{6.60}{\bullet}}}%
+{\color{Navy}\put(202.08,59.99){\makebox(0,0){\small $8$}}}%
+{\color{Navy}\put(203.00,112.00){\rdot{6.60}{\bullet}}}%
+{\color{Navy}\put(216.01,112.00){\makebox(0,0){\small $9$}}}%
+{\color{Navy}\put(190.81,157.50){\rdot{6.60}{\bullet}}}%
+{\color{Navy}\put(202.08,164.01){\makebox(0,0){\small $10$}}}%
+{\color{Navy}\put(157.50,190.81){\rdot{6.60}{\bullet}}}%
+{\color{Navy}\put(164.01,202.08){\makebox(0,0){\small $11$}}}%
+\end{picture}
+\end{minipage}
+\begin{minipage}[c]{.35\linewidth}
+\small
+\begin{tabular}{r@{\quad}l}
+\color{Teal}$v$&\color{Teal}Edge IDs in $S_v$\\[1pt]
+0 & 0, 1, 2 \\
+1 & 3, 4, 5 \\
+2 & 6, 7, 8 \\
+3 & 0, 9, 10 \\
+4 & 11, 12, 13 \\
+5 & 11, 14, 15 \\
+6 & 1, 3, 14 \\
+7 & 9, 15, 16 \\
+8 & 4, 12, 17 \\
+9 & 6, 16, 17 \\
+10 & 5, 7, 10 \\
+11 & 2, 8, 13 \\
+\end{tabular}
+\end{minipage}
+\end{center}
+
+\head{Small cuts.}
+For a vertex set $F$ write $\bd F=\mathop{\triangle}_{v\in F} S_v$, the graph edges with one endpoint in $F$. Here $\triangle$ denotes symmetric difference. The minima of $|\bd F|$ are
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+ |F|&0&1&2&3&4&5&6&7&8&9&10&11&12\\ \hline
+ \min|\bd F|&0&3&4&5&6&5&6&5&6&5&4&3&0
+\end{array}
+\]
+These counts can be read off by enumerating all $4096$ subsets. Start each subset with the empty cut. For each included vertex toggle the three entries in its row of the table. Then count the surviving entries and take a minimum for each subset size.
+
+\head{The feature we use.} A cut of size at most four from at most eight vertices comes from at most two vertices. This is enough to handle products of up to four local tests. The graph drawing has no connection with the slopes on the checkerboard.
+\pg{The twelve equations}
+\topline{02\enspace / Geometry}{Four lines encode a vertex}
+At each graph vertex use a copy of the complete quadrilateral below. Its six intersections are called literals. Each carries a graph edge $e$ and a sign $b$. Selecting all literals matching an assignment means keeping that point exactly when $y_e=b$. Three further points in rust are called blockers.
+
+\begin{center}
+\begin{minipage}[c]{.58\linewidth}
+\setlength{\unitlength}{1pt}
+\begin{picture}(228,226)%
+{\color{Teal}\put(21.00,21.00){\rotatebox{0.0000}{\rule{186.000pt}{1.2pt}}}}%
+{\color{Teal}\put(21.00,21.00){\rotatebox{90.0000}{\rule{186.000pt}{1.2pt}}}}%
+{\color{Teal}\put(21.00,207.00){\rotatebox{-63.4349}{\rule{207.954pt}{1.2pt}}}}%
+{\color{Teal}\put(21.00,114.00){\rotatebox{-26.5651}{\rule{207.954pt}{1.2pt}}}}%
+{\color{Rust}\put(21.00,21.00){\rotatebox{45.0000}{\rule{87.681pt}{0.8pt}}}}%
+{\color{Rust}\put(21.00,114.00){\rotatebox{-45.0000}{\rule{131.522pt}{0.8pt}}}}%
+{\color{Rust}\put(21.00,207.00){\rotatebox{-45.0000}{\rule{263.044pt}{0.8pt}}}}%
+{\color{Navy}\put(21.00,21.00){\rdot{6.20}{\bullet}}}%
+{\color{Navy}\put(11.00,15.00){\makebox(0,0){\small $0$}}}%
+{\color{Navy}\put(114.00,21.00){\rdot{6.20}{\bullet}}}%
+{\color{Navy}\put(115.00,9.00){\makebox(0,0){\small $1$}}}%
+{\color{Navy}\put(207.00,21.00){\rdot{6.20}{\bullet}}}%
+{\color{Navy}\put(217.00,21.00){\makebox(0,0){\small $2$}}}%
+{\color{Navy}\put(21.00,114.00){\rdot{6.20}{\bullet}}}%
+{\color{Navy}\put(10.00,114.00){\makebox(0,0){\small $3$}}}%
+{\color{Navy}\put(21.00,207.00){\rdot{6.20}{\bullet}}}%
+{\color{Navy}\put(21.00,218.00){\makebox(0,0){\small $4$}}}%
+{\color{Navy}\put(83.00,83.00){\rdot{6.20}{\bullet}}}%
+{\color{Navy}\put(94.00,93.00){\makebox(0,0){\small $5$}}}%
+{\color{Rust}\put(52.00,52.00){\rdot{6.20}{\bullet}}}%
+{\color{Rust}\put(43.00,57.00){\makebox(0,0){\small $6$}}}%
+{\color{Rust}\put(52.00,83.00){\rdot{6.20}{\bullet}}}%
+{\color{Rust}\put(43.00,76.00){\makebox(0,0){\small $7$}}}%
+{\color{Rust}\put(176.00,52.00){\rdot{6.20}{\bullet}}}%
+{\color{Rust}\put(185.00,56.00){\makebox(0,0){\small $8$}}}%
+\end{picture}
+\end{minipage}
+\begin{minipage}[c]{.37\linewidth}
+\begin{tabular}{r@{\qquad}c}
+\color{Teal}Local ID&\color{Teal}Site\\[3pt]
+0 & $(0,0)$ \\
+1 & $(3,0)$ \\
+2 & $(6,0)$ \\
+3 & $(0,3)$ \\
+4 & $(0,6)$ \\
+5 & $(2,2)$ \\
+6 & $(1,1)$ \\
+7 & $(1,2)$ \\
+8 & $(5,1)$ \\
+\end{tabular}
+\end{minipage}
+\end{center}
+
+\head{Literal labels.}
+The three opposite pairs $(0,5),(1,3),(2,4)$ correspond to the three incident edges in a specified order. Put signs $b_0,b_1,b_2$ on $0,1,2$, respectively, with $b_0 b_1 b_2=-s_v$. Use the opposite signs at $5,3,4$. Each of the four teal lines carries the signs of a forbidden assignment for (4).
+\[
+\begin{array}{c|ccc}
+ \text{local IDs}&\text{first}&\text{second}&\text{third}\\ \hline
+ 0,1,2& b_0& b_1& b_2\\
+ 0,3,4& b_0&-b_1&-b_2\\
+ 1,4,5&-b_0& b_1&-b_2\\
+ 2,3,5&-b_0&-b_1& b_2
+\end{array}
+\]
+
+\head{Why a complete quadrilateral?}
+Two distinct forbidden assignments agree on exactly one coordinate, so their lines should meet in the literal they share. Opposite signs of the same variable occur at opposite intersections. Points $6,7,8$ sit on the three segments joining opposite pairs. Each is the first of two kinds of blocker in the construction.
+\pg{The nine local points}
+\topline{02\enspace / Geometry}{A block of eight for each graph edge}
+Each graph edge occurs at two vertices. Its four literal sites have two positive and two negative labels. Call them $p_0,p_1$ and $q_0,q_1$ respectively, ordering each pair by the endpoint number.
+
+For each of the four pairs $(p_i,q_j)$ we put a dedicated blocker $z_{ij}$ on the joining line. When $i=j$ this is already one of the three rust sites on page 4. When $i\ne j$ take the midpoint in the final coordinates. These four literals and four blockers form the block of the edge.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(298,133)%
+{\color{Teal}\put(35.00,107.00){\rotatebox{0.0000}{\rule{228.000pt}{1pt}}}}%
+{\color{Rust}\put(149.00,107.00){\rdot{7.20}{\bullet}}}%
+{\color{Rust}\put(149.00,119.00){\makebox(0,0){\small $z_{00}$}}}%
+{\color{Teal}\put(35.00,107.00){\rotatebox{-90.0000}{\rule{87.000pt}{1pt}}}}%
+{\color{Rust}\put(35.00,63.50){\rdot{7.20}{\bullet}}}%
+{\color{Rust}\put(17.00,63.50){\makebox(0,0){\small $z_{01}$}}}%
+{\color{Teal}\put(263.00,20.00){\rotatebox{90.0000}{\rule{87.000pt}{1pt}}}}%
+{\color{Rust}\put(263.00,63.50){\rdot{7.20}{\bullet}}}%
+{\color{Rust}\put(281.00,63.50){\makebox(0,0){\small $z_{10}$}}}%
+{\color{Teal}\put(35.00,20.00){\rotatebox{0.0000}{\rule{228.000pt}{1pt}}}}%
+{\color{Rust}\put(149.00,20.00){\rdot{7.20}{\bullet}}}%
+{\color{Rust}\put(149.00,8.00){\makebox(0,0){\small $z_{11}$}}}%
+{\color{Navy}\put(35.00,107.00){\rdot{8.00}{\bullet}}}%
+{\color{Navy}\put(20.00,107.00){\makebox(0,0){\small $p_0$}}}%
+{\color{Navy}\put(263.00,20.00){\rdot{8.00}{\bullet}}}%
+{\color{Navy}\put(278.00,20.00){\makebox(0,0){\small $p_1$}}}%
+{\color{Navy}\put(263.00,107.00){\rdot{8.00}{\bullet}}}%
+{\color{Navy}\put(278.00,107.00){\makebox(0,0){\small $q_0$}}}%
+{\color{Navy}\put(35.00,20.00){\rdot{8.00}{\bullet}}}%
+{\color{Navy}\put(20.00,20.00){\makebox(0,0){\small $q_1$}}}%
+\end{picture}
+\end{center}
+\smallnote{Incidence diagram for one block. The four lengths and angles in the actual board depend on the endpoint placements.}
+
+\head{A direct bound.}
+Write $P$ for the sum at the four literals and $B$ for the sum at the blockers. Adding the four capacities gives $2P+B\le8$. Since $B\le4$, we have $P+B\le6$. At equality every blocker has value one, and every positive-negative pair sums to one. For integer weights exactly the two positives or exactly the two negatives survive.
+
+\head{Example.}
+For edge zero the IDs in the order $p_0,p_1,q_0,q_1,z_{00},z_{01},z_{10},z_{11}$ are $2$, $32$, $4$, $27$, $8$, $108$, $109$, $33$. Site 108 is the midpoint of sites 2 and 27, at $(359,169)$.
+
+\boxx{The 18 blocks partition the board. This gives an upper bound $18\cdot6=108$ even in the linear program. Reaching it integrally would force a single sign at each graph edge.}
+\pg{Four pair constraints}
+\topline{02\enspace / Geometry}{Reconstructing the coordinates}
+Here are all parameters of the construction. The row for vertex $v$ gives an origin $A$, two vectors $B,C$, three ordered edge IDs and three bits. A bit zero means sign $+1$ on the first teal line in the corresponding position on page 4. A bit one means $-1$.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{r r r r r c}
+\color{Teal}$v$&\color{Teal}$A$&\color{Teal}$B$&\color{Teal}$C$&\color{Teal}Edges&\color{Teal}Bits\\ \hline
+0&$(43,57)$&$(-2,2)$&$(-1,-1)$&2, 1, 0&$110$ \\
+1&$(-100,12)$&$(2,-1)$&$(1,2)$&5, 4, 3&$001$ \\
+2&$(64,56)$&$(6,-9)$&$(-1,-1)$&7, 6, 8&$111$ \\
+3&$(-9,26)$&$(-18,-5)$&$(-6,7)$&0, 10, 9&$111$ \\
+4&$(50,-2)$&$(-4,-3)$&$(4,-2)$&12, 11, 13&$100$ \\
+5&$(16,-105)$&$(-3,1)$&$(-5,3)$&14, 11, 15&$100$ \\
+6&$(-39,24)$&$(18,-9)$&$(-10,-4)$&1, 14, 3&$111$ \\
+7&$(-93,-25)$&$(6,-5)$&$(16,13)$&9, 16, 15&$010$ \\
+8&$(-58,45)$&$(-7,-4)$&$(2,3)$&17, 4, 12&$100$ \\
+9&$(67,-48)$&$(-13,2)$&$(-1,-1)$&17, 16, 6&$111$ \\
+10&$(18,91)$&$(-2,0)$&$(-3,3)$&5, 7, 10&$111$ \\
+11&$(-37,-78)$&$(9,9)$&$(3,-4)$&13, 8, 2&$001$ \\
+\end{tabular}
+\end{center}
+
+\head{First 108 points.}
+For a local point $(a,b)$ of ID $h$ use global ID $9v+h$. Put
+\[
+           (X,Y)=A+aB+bC,\qquad
+           (x,y)=(242+2X+2Y,\ 242+2X-2Y).
+\]
+The two vectors at every vertex are linearly independent. The nine-point geometry therefore survives the affine map. All these coordinates are even.
+
+\head{Last 36 points.}
+For edge $e$ with endpoints $u<v$, IDs $108+2e$ and $109+2e$ are respectively the midpoints of $p_0 q_1$ and $p_1 q_0$. The coordinate sum of each of the first 108 points is divisible by four, so those midpoint sums are even as well.
+
+\head{Search and proof.}
+The program searched over integer affine copies, placing vertices successively and trying the possible edge orders and compatible sign patterns. It first tested the nine-point copies and then the required midpoints between copies. The final tables were checked separately against \emph{all} triples, including additional triples on a line already used. The proof starts from the tables.
+\pg{Twelve affine maps}
+\topline{02\enspace / Geometry}{The exact integer and LP optima}
+\head{An exhaustive geometric test.}
+The 144 sites are distinct and in the stated square. For distinct IDs $i<j<k$ compare
+\[
+ (x_j-x_i)(y_k-y_i)\quad\text{and}\quad (x_k-x_i)(y_j-y_i).
+\]
+Among the $\binom{144}{3}=487344$ comparisons exactly 120 give equality. They are precisely the $12\cdot4=48$ forbidden-assignment triples and $18\cdot4=72$ blocker triples. Their 360 unordered pairs are all different, so no line contains four sites. The script \tx{check.py} performs the comparisons and matches the two entire lists. The same test can use the coordinate tables directly.
+
+\step{The integer optimum is 107.}
+By page 5 an integer solution of size 108 chooses one sign at each edge, along with every blocker. If the signs violate (4) at some vertex, the corresponding line on page 4 would have all three sites selected. Thus the signs must solve all twelve equations, which is impossible.
+
+Now select the 72 blockers and all 36 positive literals. By the incidence list there is just one violation. At vertex zero the all-positive line consists of
+\[
+        2=(442,166),\qquad 3=(430,214),\qquad 5=(434,198)
+\]
+where the numbers on the left label sites. These three lie on $4x+y=1934$. Omit point 2. This leaves 107 sites with no collinear triple. The witness in the table is this particular solution.
+
+\step{The LP optimum is 108.}
+Give each blocker value one and each literal value $1/2$. The 72 blocker triples each have mass two. Each forbidden-assignment line has mass $3/2$. All other lines have at most two sites. The total mass $72+36=108$ meets the block bound.
+
+\boxx{Both optima also follow directly in Lean, with no input about the output of the triple enumeration. The proof of the moment lower bound below uses the classification of lines above.}
+\pg{Sharp values on the same input}
+\topline{03\enspace / Degree four}{Moments indexed by small cuts}
+For a subset $A$ of the 18 graph edges put $\chi_A=\prod_{e\in A} y_e$, working modulo $y_e^2=1$. Thus $\chi_A\chi_B=\chi_{A\triangle B}$. For $|A|\le4$ set
+\[
+ \psi(A)=
+ \begin{cases}
+       \displaystyle\prod_{v\in F}s_v & A=\bd F,\quad |F|\le2,\\
+       0 & \text{if there is no such }F .
+ \end{cases}                                                   \tag{5}
+\]
+Any two such representations differ by a cut of size zero from at most four vertices, so agree by page 3. In particular $\psi(\varnothing)=1$ and every singleton has value zero.
+
+\head{The short-representation rule.}
+Write $s(F)=\prod_{v\in F}s_v$. If $|F|\le8$ and $|\bd F|\le4$, then $|F|\le2$ by the cut table, so $\psi(\bd F)=s(F)$. Both boundary and sign respect symmetric difference, with multiplication for the signs. In particular
+\[
+           \psi(A\triangle S_v)=s_v\psi(A)
+         \quad (|A|,\ |A\triangle S_v|\le4).                     \tag{6}
+\]
+If either side has a representative, toggling $v$ gives one of size at most three. The rule applies and gives (6) in either direction.
+
+\head{Site substitution.}
+Put $x_p=1$ at each blocker and put
+\[
+                      x_p=(1+b y_e)/2
+\]
+for a literal with label $(e,b)$. Reduce sign powers and apply $\chi_A\mapsto\psi(A)$ linearly. The expression of a function in the sign characters is unique by orthogonality on the full sign cube. Thus every identity holding on the cube survives substitution within the degree limit.
+
+Each site is Boolean and each block contributes exactly six on \emph{every} sign vector. Hence the size equation with all permitted multipliers holds. First moments coincide with the LP solution. No probability distribution on legal sets can have these first moments, by the integer optimum.
+\pg{The degree-four functional}
+\topline{03\enspace / Degree four}{Reducing all line tests}
+\head{Triple equations.}
+For a blocker triple the two literal indicators are complementary on the sign cube. Their product is zero. For a forbidden-assignment triple at $v$ write $q$ for its product. The only assignment on which $q$ is nonzero has $\chi_{S_v}=-s_v$. Thus $\chi_{S_v}q=-s_v q$ on the cube.
+
+For any multiplier of degree at most one, each term of the multiplied $q$ is supported inside $S_v$ plus at most one further edge. Toggling $S_v$ stays within degree four. By (6) this multiplies its moment by $s_v$, and by the cube identity it multiplies it by $-s_v$. The moment must be zero. This proves (1) with all required multipliers.
+
+\head{The affine factors.}
+Each factor from (2) reduces to zero or a nonnegative combination of the following 85 polynomials.
+\[
+\begin{array}{rll}
+ 1  & 1 & \text{constant}\\[2pt]
+ 36 & 1+b\, y_e & b\in\{-1,1\}\\[2pt]
+ 48 & 1+\displaystyle\sum_{e\in S_v}a_e y_e
+        & \prod_{e\in S_v}a_e=s_v .
+\end{array}                                                     \tag{7}
+\]
+Indeed a line with at most two points has slack equal to the sum of their complementary indicators and a nonnegative integer. A blocker line has zero slack. On a forbidden-assignment line the labels $b_e$ have product $-s_v$, so the slack is half the last polynomial in (7), with $a_e=-b_e$.
+
+\head{Why the last four terms fit together.}
+On a local assignment satisfying (4), the last polynomial is four if all three signs agree with the prescribed $a_e$ and zero otherwise. On the full sign cube it may be negative. We prove positivity of its products using the short-representation rule.
+
+\boxx{It suffices by expansion to prove (3) with a product of any $j\le4$ factors chosen from (7). The square root $f$ is now a polynomial in signs of degree at most $\lfloor(4-j)/2\rfloor$.}
+\pg{Eighty-five primitive tests}
+\topline{03\enspace / Degree four}{A block factorisation for products}
+Index the terms of each chosen factor by the trivial group, $\F_2$ or $\F_2^2$ according to its row in (7). The identity indexes 1. Use any bijection between the nonidentity elements and the other terms. Let $D$ be the product of these $j$ groups. For $t\in D$ write the product of the indexed terms as $\sigma_t\chi_{A_t}$ with $\sigma_t=\pm1$, so $|A_t|\le j$.
+
+\head{Local multiplication.}
+For $t,u\in D$ there exists a vertex set $R$ of size at most $j$ with
+\[
+ A_t\triangle A_u\triangle A_{t+u}=\bd R,\qquad
+             \sigma_t\sigma_u\sigma_{t+u}=s(R).                 \tag{8}
+\]
+The first two factor types contribute nothing. At a four-term factor, two distinct nonidentity indices sum to the third. The three terms together give $S_v$ and sign $s_v$. Include that vertex in $R$ modulo two. Equal indices or an identity require no vertex.
+
+\head{Matrix.}
+Let $k=\lfloor(4-j)/2\rfloor$. On pairs $(X,t)$ with $|X|\le k$ and $t\in D$ put
+\[
+ M_{(X,t),(Y,u)}=\sigma_{t+u}\psi(X\triangle Y\triangle A_{t+u}).
+\]
+Every argument has size at most $2k+j\le4$. This matrix is symmetric with diagonal one. For two nonzero entries along a path of length two take their representatives $F,G$, both of size at most two. The middle support cancels. By (8), applied to the two index sums, the direct entry has representative $F\triangle G\triangle R$ of size at most $4+j\le8$. Its boundary has size at most four. The short-representation rule and (8) now make the direct entry the product of the two entries.
+
+Consequently nonzero entries form equivalence classes of indices. Each block is the outer product of one of its columns with itself. In particular $M$ is positive semidefinite.
+
+For $f=\sum_X c_X\chi_X$ use the vector with entries $c_X$ at every $t$. Its quadratic form divided by $|D|$ equals the required moment since every index sum $t+u$ occurs $|D|$ times. This proves (3), including $j=0$, and the optimum is 108.
+\pg{Positivity without a global sign assignment}
+\topline{03\enspace / Degree four}{A second route to positivity}
+The integer tests in \tx{check.py} also check (3) directly. One can use them instead of the block argument after (7). They do not use floating-point eigenvalues or a semidefinite solver.
+
+\head{No factors.}
+The matrix $\psi(X\triangle Y)$ for $|X|,|Y|\le2$ has size $1+18+153=172$ and rank 100. The script also checks all 9096 instances of (6) with both arguments of size at most four.
+
+\head{Squares of affine functions.}
+For each unordered pair $A,B$ of polynomials in (7), with repetition, form the matrix with rows and columns indexed by the constant and 18 singletons. Its entry at $X,Y$ is the moment of $AB\chi_{X\triangle Y}$. The 3655 matrices have the following ranks.
+\[
+\begin{array}{c|rrrrrr}
+ \text{rank}&0&7&10&13&16&19\\ \hline
+ \text{number}&378&768&1584&852&72&1
+\end{array}
+\]
+This includes single factors by using the constant as the other factor.
+
+To check a symmetric integer matrix, take its first diagonal entry $p$. If $p=0$, check its whole row is zero and drop it. Otherwise require $p>0$. With $u$ the rest of the first column and $B$ the trailing block, continue on $pB-uu^{\mathsf T}$, removing an optional positive common divisor. Completing the square proves this tests positivity exactly. Count one rank for each positive pivot.
+
+\head{Squares of constants.}
+Taking four factors with repetition includes the cases of three or fewer. Split the sorted four indices after the second and multiply each pair in the sign basis. Apply (5) to the product of the two resulting expansions. All $\binom{88}{4}=2331890$ values are nonnegative. The scores below use the factors exactly as printed in (7).
+\[
+\begin{array}{r|rrrr}
+ \text{score}&0&1&2&4\\
+ \text{number}&1155081&453209&472716&197760\\[4pt]
+ \text{score}&8&16&32&64\\
+ \text{number}&45252&7248&576&48
+\end{array}
+\]
+\pg{An exhaustive exact arithmetic check}
+\topline{04\enspace / Degree five}{A bound for imperfect blocks}
+Now change the degree limit from four to five throughout page 2. Write $E$ for a feasible functional and $D=108-E N$. The size equation is not assumed. We will prove
+\[
+                 D\ \ge\ \frac{28}{5}\sin^2(\pi/14)
+                    \ =\ 0.277287\ldots .                        \tag{9}
+\]
+Products of site indicators and their complements give consistent joint laws on every set of at most five sites. Indeed each atom is nonnegative by (3), with sums and restrictions given by expansion of $x+(1-x)=1$. Repetitions reduce by (1). The laws need not extend to a law on all sites.
+
+\head{Choosing signs.}
+In one block use $p_i,q_j,z_{ij}$ also for the selection indicators on page 5. Put $p=p_0+p_1$, $q=q_0+q_1$ and let $B$ be the blocker sum. For each pair the triple equation rules out $p_i=q_j=z_{ij}=1$. Hence
+\[
+   D_e=6-E(p+q+B)\ \ge\ E(2-p-q+pq),\qquad
+                            \sum_e D_e=D .
+\]
+We will read the sign of edge $e$ as $y_e=2r-1$ for just \emph{one} of the four possible readers
+\[
+                     r=p_0,\quad p_1,\quad 1-q_0,\quad 1-q_1 .
+\]
+At its two endpoints combined, the number of missing literals that agree with the read sign is $r(2-p)+(1-r)(2-q)$. Averaged over readers this equals
+\[
+              2-\frac{p+q}{2}-\frac{(p-q)^2}{4}
+                \ \le\ \frac54(2-p-q+pq).
+\]
+The inequality is checked for $p,q\in\{0,1,2\}$ in the joint law of the four literals. For each edge fix a reader whose expected loss is at most this average in expectation. It is fixed before any signs are evaluated.
+
+\boxx{Summed over all vertices and incident edges, the expected number of missing matching literals is at most $5D/4$. Every read sign is an affine function of a single site.}
+\pg{One reader per edge}
+\topline{04\enspace / Degree five}{Seven groups of equations}
+For a vertex $v$ let $p_v^*$ be the probability that the three read signs have product $-s_v$. For any forbidden pattern $b$ let $I_b$ denote the indicator of that pattern on the three readers, and $x_{e,b_e}$ the three actual literal indicators at this vertex for that pattern. The corresponding line test in (3), multiplied by $I_b$, gives
+\[
+            E I_b \ \le\ \sum_{e\in S_v}E[I_b(1-x_{e,b_e})] .
+\]
+Indeed each factor of $I_b$ is a site or its complement. Sum over forbidden patterns. For a fixed edge and label each term is nonnegative and we can include all other patterns with this label. This gives just the probability of the sign being read and its literal missing. Thus
+\[
+                    \sum_v p_v^* \le 5D/4 .                    \tag{10}
+\]
+This argument never calls for a joint law of six sites.
+
+\head{A short sequence.}
+Take groups $G_i$ in the order below. Let $B_i=\bd G_i$ and $A_i=\bd(G_1\cup\cdots\cup G_i)$ with $A_0=\varnothing$. In the last three columns we give the sizes of
+\[
+  X=A_{i-1}\setminus B_i,\qquad Y=A_{i-1}\cap B_i,\qquad
+  Z=B_i\setminus A_{i-1}.
+\]
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{rcllrrr}
+$i$&$G_i$& $B_i$&$A_i$&$X$&$Y$&$Z$\\ \hline
+1 & $0,3$  & 1,2,9,10   &1,2,9,10    &0&0&4\\
+2 & $6$    & 1,3,14     &2,3,9,10,14 &3&1&2\\
+3 & $5,7$  & 9,11,14,16 &2,3,10,11,16&3&2&2\\
+4 & $1,10$ & 3,4,7,10   &2,4,7,11,16 &3&2&2\\
+5 & $2,11$ & 2,6,7,13   &4,6,11,13,16&3&2&2\\
+6 & $9$    & 6,16,17    &4,11,13,17  &3&2&1\\
+7 & $4,8$  & 4,11,13,17 &$\varnothing$&0&4&0
+\end{tabular}
+\end{center}
+
+Put $b_i=s(G_i)E\chi_{B_i}$ and define $\theta_i=\arccos b_i$. In each group there are at most five readers on the union of the incident stars since paired vertices are adjacent. In that joint law the product of the signed star characters is $s(G_i)\chi_{B_i}$. Thus
+\[
+       \sin^2(\theta_i/2)=(1-b_i)/2\ \le\sum_{v\in G_i}p_v^* .
+\]
+\pg{Pairing adjacent vertices}
+\topline{04\enspace / Degree five}{Taking the signs around the loop}
+Set $a_i=s(G_1)\cdots s(G_i)E\chi_{A_i}$, so $a_0=1$, $a_7=-1$ and $|a_i|\le1$. We claim that
+\[
+           \arccos a_i\ \le\ \arccos a_{i-1}+\theta_i .          \tag{11}
+\]
+The first step has $a_1=b_1$, while $a_6=-b_7$ gives the last step.
+
+\head{The five internal steps.}
+Take $X,Y,Z$ on page 13. Pick any $e\in X$, write $X'=X\setminus\{e\}$ and condition formally on $y_e=t$ for $t=\pm1$. Let $d=s(G_1)\cdots s(G_{i-1})$ and $c=s(G_i)$. Use the three polynomials
+\[
+                  t\chi_{X'},\qquad d\chi_Y,\qquad dc\chi_Z .
+\]
+All have degree at most two. Their Gram matrix under $E[(1+t y_e)\,\cdot\,/2]$ is positive semidefinite since the weight is a site or its complement and (3) permits degree five. There is no division by a probability.
+
+Sum the two matrices over $t$. Their diagonal becomes one by the Boolean equations. The off-diagonal entries in order $12,23,13$ are
+\[
+         d E\chi_{X\cup Y}=a_{i-1},\qquad
+         c E\chi_{Y\cup Z}=b_i,\qquad
+         dc E\chi_{X\cup Z}=a_i .
+\]
+They are inner products of three unit vectors. The angle inequality (11) follows, for instance by projecting vectors one and three perpendicular to vector two and using Cauchy--Schwarz.
+
+\head{Closing the loop.}
+Summing (11) yields $\sum_i\theta_i\ge\pi$. Thus
+\[
+ \frac54 D\ \ge\ \sum_i\sin^2(\theta_i/2)
+                  \ \ge\ 7\sin^2(\pi/14) .
+\]
+If any angle is at least $\pi/2$ it alone contributes at least $1/2>7(\pi/14)^2$. Otherwise use convexity on $[0,\pi/2]$ and monotonicity. This proves (9).
+
+\boxx{Five is the first total degree rejecting size 108 for these tests. We do not claim that the exact degree-five optimum is 107.}
+\pg{A strict drop after degree four}
+\topline{05\enspace / Checks}{What Lean verifies}
+The theorem \tx{CutBoard.exact\_gap} in \tx{lean/CutGap.lean} uses the actual 144 coordinates. It proves the grid size and parity assertions, existence and optimality of a 107-site legal set and both LP bounds over the real numbers. The definition \tx{Aligned} uses equality of the two parts of the integer determinant. The LP imposes the cap on every collinear subset of the board.
+
+\head{A short method to check the geometry.}
+Put $c(p)=500x_p+y_p$. Sort by $c$. From an anchor $a$ to a later point $b$ take $d=c(b)-c(a)>0$. Form the integer
+\[
+            \left\lfloor \frac{2^{40}(485d+y_b-y_a)}d \right\rfloor
+                      \bmod m_a .
+\]
+The expression in the numerator stays nonnegative. A common line through $a$ gives the same marker for all later points on it, since changing coordinates to $(c,y)$ preserves alignment. No converse is needed. The positive moduli were chosen separately for each anchor by trying small integers.
+
+For the witness every marker at a fixed anchor is different. For the LP double the weights to integers one and two. Check that each marker class in the suffix has total weight at most four minus the weight of the anchor. Apply this at the earliest point of any collinear subset. The implementation packs classes in bit masks. A separate lemma proves the implication from these checks to the desired capacity for an arbitrary subset.
+
+\head{Upper bounds.}
+Lean checks the four blocker lines in each of the 18 blocks and the four forbidden lines for each of the twelve sign equations. Equality in the integer bound forces complementary signs. The twelve exclusive-or equations give a contradiction by cancellation. No assumption about other collinearities is used in either upper bound.
+
+\boxx{The replay rebuilds 11 local modules, replays 289 declarations and checks the axiom lists of 58 named theorems. The results on degrees four and five are separate. No Lean proofs of those bounds are claimed.}
+\pg{The two formal optima}
+\topline{06\enspace / Tables}{Sites 0 through 71}
+A signed edge ID indicates a literal. In particular $+0$ and $-0$ are the two labels of edge zero. A tag $z_e$ is a blocker of edge $e$. Column $u$ is one exactly for the sites in the 107-point witness. Each column group runs downwards.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.15pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{rrrrr@{\hspace{12pt}}rrrrr@{\hspace{12pt}}rrrrr}
+\color{Teal}ID & $x$ & $y$ & Tag & $u$ & \color{Teal}ID & $x$ & $y$ & Tag & $u$ & \color{Teal}ID & $x$ & $y$ & Tag & $u$ \\ \hline
+0 & 442 & 214 & $-2$ & 0 & 24 & 472 & 288 & $z_{7}$ & 1 & 48 & 52 & 436 & $-11$ & 0 \\
+1 & 442 & 190 & $-1$ & 0 & 25 & 468 & 288 & $z_{6}$ & 1 & 49 & 40 & 388 & $-15$ & 0 \\
+2 & 442 & 166 & $+0$ & 0 & 26 & 448 & 408 & $z_{8}$ & 1 & 50 & 48 & 436 & $+14$ & 1 \\
+3 & 430 & 214 & $+1$ & 1 & 27 & 276 & 172 & $-0$ & 0 & 51 & 56 & 460 & $z_{14}$ & 1 \\
+4 & 418 & 214 & $-0$ & 0 & 28 & 138 & 94 & $-10$ & 0 & 52 & 52 & 444 & $z_{11}$ & 1 \\
+5 & 434 & 198 & $+2$ & 1 & 29 & 0 & 16 & $-9$ & 0 & 53 & 40 & 428 & $z_{15}$ & 1 \\
+6 & 438 & 206 & $z_{2}$ & 1 & 30 & 282 & 94 & $+10$ & 1 & 54 & 212 & 116 & $-1$ & 0 \\
+7 & 434 & 206 & $z_{1}$ & 1 & 31 & 288 & 16 & $+9$ & 1 & 55 & 266 & 278 & $-14$ & 0 \\[3pt]
+8 & 438 & 174 & $z_{0}$ & 1 & 32 & 188 & 68 & $+0$ & 1 & 56 & 320 & 440 & $-3$ & 0 \\
+9 & 66 & 18 & $+5$ & 1 & 33 & 232 & 120 & $z_{0}$ & 1 & 57 & 128 & 80 & $+14$ & 1 \\
+10 & 72 & 36 & $+4$ & 1 & 34 & 234 & 94 & $z_{10}$ & 1 & 58 & 44 & 44 & $+3$ & 1 \\
+11 & 78 & 54 & $-3$ & 0 & 35 & 48 & 16 & $z_{9}$ & 1 & 59 & 192 & 200 & $+1$ & 1 \\
+12 & 84 & 12 & $-4$ & 0 & 36 & 338 & 346 & $-12$ & 0 & 60 & 202 & 158 & $z_{1}$ & 1 \\
+13 & 102 & 6 & $+3$ & 1 & 37 & 296 & 340 & $+11$ & 1 & 61 & 174 & 146 & $z_{14}$ & 1 \\
+14 & 82 & 26 & $-5$ & 0 & 38 & 254 & 334 & $+13$ & 1 & 62 & 274 & 374 & $z_{3}$ & 1 \\
+15 & 74 & 22 & $z_{5}$ & 1 & 39 & 350 & 382 & $-11$ & 0 & 63 & 6 & 106 & $+9$ & 1 \\[3pt]
+16 & 80 & 20 & $z_{4}$ & 1 & 40 & 362 & 418 & $-13$ & 0 & 64 & 12 & 172 & $-16$ & 0 \\
+17 & 82 & 46 & $z_{3}$ & 1 & 41 & 318 & 366 & $+12$ & 1 & 65 & 18 & 238 & $+15$ & 1 \\
+18 & 482 & 258 & $-7$ & 0 & 42 & 328 & 356 & $z_{12}$ & 1 & 66 & 180 & 124 & $+16$ & 1 \\
+19 & 464 & 348 & $-6$ & 0 & 43 & 332 & 368 & $z_{11}$ & 1 & 67 & 354 & 142 & $-15$ & 0 \\
+20 & 446 & 438 & $-8$ & 0 & 44 & 272 & 348 & $z_{13}$ & 1 & 68 & 126 & 162 & $-9$ & 0 \\
+21 & 470 & 258 & $+6$ & 1 & 45 & 64 & 484 & $-14$ & 0 & 69 & 66 & 134 & $z_{9}$ & 1 \\
+22 & 458 & 258 & $+8$ & 1 & 46 & 52 & 460 & $+11$ & 1 & 70 & 124 & 140 & $z_{16}$ & 1 \\
+23 & 462 & 318 & $+7$ & 1 & 47 & 40 & 436 & $+15$ & 1 & 71 & 74 & 222 & $z_{15}$ & 1 \\
+\end{tabular}
+\end{center}
+
+\smallnote{Sites $9v$ to $9v+8$ for $0\le v\le7$ are shown here. In each such group the first six are literals and the final three are blockers. Point 2 is the one positive literal omitted from the witness.}
+\pg{Coordinate table 1 of 2}
+\topline{06\enspace / Tables}{Sites 72 through 143}
+A signed edge ID indicates a literal. In particular $+0$ and $-0$ are the two labels of edge zero. A tag $z_e$ is a blocker of edge $e$. Column $u$ is one exactly for the sites in the 107-point witness. Each column group runs downwards.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.15pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{rrrrr@{\hspace{12pt}}rrrrr@{\hspace{12pt}}rrrrr}
+\color{Teal}ID & $x$ & $y$ & Tag & $u$ & \color{Teal}ID & $x$ & $y$ & Tag & $u$ & \color{Teal}ID & $x$ & $y$ & Tag & $u$ \\ \hline
+72 & 216 & 36 & $-17$ & 0 & 96 & 456 & 80 & $z_{5}$ & 1 & 120 & 309 & 275 & $z_{6}$ & 1 \\
+73 & 150 & 18 & $+4$ & 1 & 97 & 456 & 68 & $z_{7}$ & 1 & 121 & 360 & 410 & $z_{6}$ & 1 \\
+74 & 84 & 0 & $+12$ & 1 & 98 & 440 & 64 & $z_{10}$ & 1 & 122 & 455 & 201 & $z_{7}$ & 1 \\
+75 & 246 & 30 & $-4$ & 0 & 99 & 12 & 324 & $+13$ & 1 & 123 & 471 & 159 & $z_{7}$ & 1 \\
+76 & 276 & 24 & $-12$ & 0 & 100 & 120 & 324 & $+8$ & 1 & 124 & 232 & 312 & $z_{8}$ & 1 \\
+77 & 192 & 20 & $+17$ & 1 & 101 & 228 & 324 & $-2$ & 0 & 125 & 283 & 381 & $z_{8}$ & 1 \\
+78 & 204 & 28 & $z_{17}$ & 1 & 102 & 6 & 366 & $-8$ & 0 & 126 & 207 & 89 & $z_{9}$ & 1 \\
+79 & 214 & 26 & $z_{4}$ & 1 & 103 & 0 & 408 & $+2$ & 1 & 127 & 3 & 61 & $z_{9}$ & 1 \\[3pt]
+80 & 116 & 4 & $z_{12}$ & 1 & 104 & 80 & 352 & $-13$ & 0 & 128 & 359 & 83 & $z_{10}$ & 1 \\
+81 & 280 & 472 & $-17$ & 0 & 105 & 46 & 338 & $z_{13}$ & 1 & 129 & 299 & 59 & $z_{10}$ & 1 \\
+82 & 214 & 382 & $-16$ & 0 & 106 & 44 & 352 & $z_{8}$ & 1 & 130 & 174 & 388 & $z_{11}$ & 1 \\
+83 & 148 & 292 & $-6$ & 0 & 107 & 190 & 338 & $z_{2}$ & 1 & 131 & 201 & 421 & $z_{11}$ & 1 \\
+84 & 268 & 472 & $+16$ & 1 & 108 & 359 & 169 & $z_{0}$ & 1 & 132 & 297 & 195 & $z_{12}$ & 1 \\
+85 & 256 & 472 & $+6$ & 1 & 109 & 303 & 141 & $z_{0}$ & 1 & 133 & 211 & 173 & $z_{12}$ & 1 \\
+86 & 228 & 412 & $+17$ & 1 & 110 & 321 & 165 & $z_{1}$ & 1 & 134 & 167 & 343 & $z_{13}$ & 1 \\
+87 & 254 & 442 & $z_{17}$ & 1 & 111 & 317 & 195 & $z_{1}$ & 1 & 135 & 187 & 371 & $z_{13}$ & 1 \\[3pt]
+88 & 250 & 442 & $z_{16}$ & 1 & 112 & 331 & 261 & $z_{2}$ & 1 & 136 & 157 & 357 & $z_{14}$ & 1 \\
+89 & 166 & 322 & $z_{6}$ & 1 & 113 & 221 & 311 & $z_{2}$ & 1 & 137 & 96 & 282 & $z_{14}$ & 1 \\
+90 & 460 & 96 & $-5$ & 0 & 114 & 211 & 223 & $z_{3}$ & 1 & 138 & 197 & 289 & $z_{15}$ & 1 \\
+91 & 448 & 84 & $-7$ & 0 & 115 & 61 & 49 & $z_{3}$ & 1 & 139 & 29 & 313 & $z_{15}$ & 1 \\
+92 & 436 & 72 & $-10$ & 0 & 116 & 159 & 33 & $z_{4}$ & 1 & 140 & 197 & 253 & $z_{16}$ & 1 \\
+93 & 460 & 60 & $+7$ & 1 & 117 & 117 & 15 & $z_{4}$ & 1 & 141 & 140 & 322 & $z_{16}$ & 1 \\
+94 & 460 & 24 & $+10$ & 1 & 118 & 263 & 57 & $z_{5}$ & 1 & 142 & 236 & 246 & $z_{17}$ & 1 \\
+95 & 452 & 64 & $+5$ & 1 & 119 & 267 & 45 & $z_{5}$ & 1 & 143 & 222 & 224 & $z_{17}$ & 1 \\
+\end{tabular}
+\end{center}
+
+\smallnote{Sites 72 through 107 finish the last four graph vertices. Sites 108 through 143 are the midpoints between different copies. For the LP and the first moments give every blocker one unit and each literal half a unit.}
+\pg{Coordinate table 2 of 2}
+\topline{07\enspace / Reproduction}{Files, dependencies and scope}
+\head{Coordinates and incidence list.}
+The files \tx{points.tsv} and \tx{triples.tsv} use zero-based site and edge IDs. The first records coordinates, role, edge, literal sign, twice the LP weight and witness membership. In the second, the 48 lines of the complete quadrilaterals are marked \tx{clause} and the 72 lines through opposite signs and a blocker are marked \tx{link}.
+
+\head{Exact arithmetic.}
+Run \tx{python -B -S check.py} with Python 3.10 or later in the directory containing this paper. The script rebuilds the coordinates from page 6, compares them with the tables, checks every triple and verifies the moment calculations on page 11. It checks the reader inequality and cut sequence on pages 12--13. The angle argument on page 14 is analytic. Expected output is in \tx{checks.txt}. All numerical decisions use integers.
+
+\head{Lean.}
+Use Lean 4.19.0 and Mathlib v4.19.0. In \tx{lean/} follow the local README to rebuild with \tx{verify.py}. The executable \tx{Replay.lean} imports only library dependencies into its base environment, replays the safe declarations, rejects local axioms and checks the named theorems for unexpected axioms. It omits 1177 unsafe or partial compiler auxiliaries. The report is \tx{audit.txt}. The proof uses neither external solvers nor native decision axioms.
+
+\head{Background.}
+For parity lower bounds in proof complexity see G. Schoenebeck, \href{https://schoeneb.people.si.umich.edu/papers/Lasserre.pdf}{\emph{Linear Level Lasserre Lower Bounds for Certain $k$-CSPs}}, FOCS 2008. The \prior{} treats large grids, including restricted inputs. Its Petersen example concerns a parity matrix alone. Here four-term affine factors from actual collinear triples require a further product argument.
+
+\head{Limits.}
+The example makes no claim about the smallest possible board or the fewest sites exhibiting this gap. In particular, checking all 37 single-site additions to the witness would establish only maximality. Optimality uses the twelve equations. This restricted input does not decide the maximum on an entire single-colour board.
+
+\smallnote{This paper and its code are part of a research project directed by Alswek. OpenAI Codex developed the construction, arguments, programs and Lean proofs. No claim of priority or external review is made.}
+\pg{Reproduction and sources}
+\end{document}

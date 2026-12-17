@@ -2,6 +2,12 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## A 144-point obstruction on one colour
+
+[Paper](followup/lifts/cycles/Cycles.pdf) · [Reproduction](followup/lifts/cycles/README.md) · [中文导读](followup/lifts/cycles/zh.md) · [Lean theorem](followup/lifts/cycles/lean/CutGap.lean)
+
+Among 144 prescribed sites of a $485$ by $485$ board, the integer optimum is 107 and the real LP optimum is 108. Lean proves both from the coordinates. The full degree-four preordering still permits 108, while total degree five forces the value below 107.723. The moment bounds are written proofs with finite calculations. The candidate set is restricted.
+
 ## Near-linear degree lower bounds for no three in line
 
 [Paper](followup/lifts/windows/Windows.pdf) · [Reproduction](followup/lifts/windows/README.md) · [中文导读](followup/lifts/windows/zh.md)

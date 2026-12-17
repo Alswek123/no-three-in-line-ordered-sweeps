@@ -1,0 +1,7 @@
+PASS board 485 colour 0 sites 144 triples 120 witness 107 min squared distance 16
+PASS two tables and half-weights. Conflicts on one addition [(1, 2), (2, 3), (3, 32)]
+PASS single block [(0, 1), (1, 8), (2, 28), (3, 52), (4, 50), (5, 20), (6, 2)]
+PASS cut minima [0, 3, 4, 5, 6, 5, 6, 5, 6, 5, 4, 3, 0] sign moments 172 rank 100 shifts 9096
+PASS degree-one squares 3655 localizers, ranks [(0, 378), (7, 768), (10, 1584), (13, 852), (16, 72), (19, 1)]
+PASS constant squares 2331890 products, raw scores [(0, 1155081), (1, 453209), (2, 472716), (4, 197760), (8, 45252), (16, 7248), (32, 576), (64, 48)]
+PASS degree-five reader loss, groups and supports [(0, 0, 4), (3, 1, 2), (3, 2, 2), (3, 2, 2), (3, 2, 2), (3, 2, 1), (0, 4, 0)]

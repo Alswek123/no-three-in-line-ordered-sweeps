@@ -1,0 +1,72 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking CutPoints
+Checking CutSlope
+Checking CutBlocks
+Checking CutStar
+Checking CutData
+Checking CutResult
+Checking CutLoad
+Checking CutPack
+Checking CutPrice
+Checking CutLP
+Checking CutGap
+Local modules 11, kernel declarations 289, unsafe/partial compiler auxiliaries skipped 1177
+Replayed CutBoard.check_witness, axioms #[propext]
+Replayed CutBoard.cross, axioms #[propext, Quot.sound]
+Replayed CutBoard.collide, axioms #[propext, Quot.sound]
+Replayed CutBoard.registered, axioms #[propext, Quot.sound]
+Replayed CutBoard.separate, axioms #[propext, Quot.sound]
+Replayed CutBoard.cyclic, axioms #[propext, Quot.sound]
+Replayed CutBoard.check_legal, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.witness_legal, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.wt_le, axioms #[propext, Quot.sound]
+Replayed CutBoard.hit_le, axioms #[propext, Quot.sound]
+Replayed CutBoard.block_bounds, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.many_bounds, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.present, axioms #[propext, Quot.sound]
+Replayed CutBoard.parity, axioms #[propext, Quot.sound]
+Replayed CutBoard.total_weight, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.xor_drop, axioms #[]
+Replayed CutBoard.distinct_board, axioms #[]
+Replayed CutBoard.board_card, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.valid_blocks, axioms #[]
+Replayed CutBoard.checked_size, axioms #[]
+Replayed CutBoard.valid_board, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.distinct_witness, axioms #[]
+Replayed CutBoard.inside, axioms #[]
+Replayed CutBoard.witness_subset, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.witness_card, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.node00, axioms #[]
+Replayed CutBoard.node01, axioms #[]
+Replayed CutBoard.node02, axioms #[]
+Replayed CutBoard.node03, axioms #[]
+Replayed CutBoard.node04, axioms #[]
+Replayed CutBoard.node05, axioms #[]
+Replayed CutBoard.node06, axioms #[]
+Replayed CutBoard.node07, axioms #[]
+Replayed CutBoard.node08, axioms #[]
+Replayed CutBoard.node09, axioms #[]
+Replayed CutBoard.node10, axioms #[]
+Replayed CutBoard.node11, axioms #[]
+Replayed CutBoard.parity_sum, axioms #[propext]
+Replayed CutBoard.inconsistent, axioms #[propext, Quot.sound]
+Replayed CutBoard.upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.exact_board, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.bound_group, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.checked_lines, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.unpack, axioms #[propext, Quot.sound]
+Replayed CutBoard.passes_ok, axioms #[propext, Quot.sound]
+Replayed CutBoard.mass_total, axioms #[propext]
+Replayed CutBoard.cover, axioms #[]
+Replayed CutBoard.anchor_cover, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.mass_check, axioms #[propext, Quot.sound]
+Replayed CutBoard.cost_capacity, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.flat_three, axioms #[propext, Quot.sound]
+Replayed CutBoard.cap_three, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.block_cap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.all_caps, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.attainable, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.half_sum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.upper_fractional, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CutBoard.exact_gap, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the finite board and supporting statements
