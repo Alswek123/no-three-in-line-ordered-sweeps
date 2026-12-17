@@ -1,0 +1,87 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking RowDef
+Checking RowNine
+Checking RowGap
+Checking RowScale
+Checking RowBudget
+Checking RowHazard
+Checking RowVariance
+Checking RowGrid
+Checking RowDecode
+Checking RowRoute
+Checking RowAnchor
+Checking RowCover
+Checking RowBridge
+Local modules 13, kernel declarations 187, unsafe/partial compiler auxiliaries skipped 75
+Replayed RowPacking.wt_le, axioms #[propext, Quot.sound]
+Replayed RowPacking.hit_le, axioms #[propext, Quot.sound]
+Replayed RowPacking.total_weight, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.flat_three, axioms #[propext, Quot.sound]
+Replayed RowPacking.cap_three, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.on_flat, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.to_lp, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.distinct, axioms #[]
+Replayed RowPacking.monochrome, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.proj_first, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.proj_second, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.size, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.in_board, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.pick_size, axioms #[propext, Quot.sound]
+Replayed RowPacking.pick_free, axioms #[propext, Quot.sound]
+Replayed RowPacking.cost_test, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.lp_sum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.integer_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.fractional_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.exact_nine, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.quad_pos, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.quad_exp, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.quad_factor, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.quad_product, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.exists_small, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.normaliser, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.finite_choice, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.survives, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.split_ratio, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.split_exp, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.inverse_growth, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.omit_growth, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.pair_drift, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.square_sum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.variance_identity, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.shared_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.two_parts, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.grid_divisor, axioms #[propext, Quot.sound]
+Replayed RowPacking.same_residue, axioms #[Quot.sound, propext]
+Replayed RowPacking.rank_two, axioms #[Quot.sound, propext]
+Replayed RowPacking.shear, axioms #[Quot.sound, propext]
+Replayed RowPacking.scale_two, axioms #[Quot.sound, propext]
+Replayed RowPacking.block_loss, axioms #[propext, Quot.sound]
+Replayed RowPacking.path_loss, axioms #[propext, Quot.sound]
+Replayed RowPacking.fractional_path, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.cycle_cap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.exact_link, axioms #[propext, Quot.sound]
+Replayed RowPacking.alternating, axioms #[propext, Quot.sound]
+Replayed RowPacking.true_loss, axioms #[propext, Quot.sound]
+Replayed RowPacking.narrower, axioms #[propext, Quot.sound]
+Replayed RowPacking.all_signs, axioms #[propext, Classical.choice, Quot.sound]
+Replayed RowPacking.boundary_growth, axioms #[propext, Quot.sound]
+Replayed RowPacking.small_rep, axioms #[propext, Quot.sound]
+Replayed RowPacking.cross_amount, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.residue_margin, axioms #[Classical.choice, propext, Quot.sound]
+Replayed RowPacking.route, axioms #[Classical.choice, propext, Quot.sound]
+Replayed RowPacking.offset, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.even_and_odd, axioms #[Classical.choice, propext, Quot.sound]
+Replayed RowPacking.bounded_restrict, axioms #[propext, Quot.sound]
+Replayed RowPacking.bounded_enlarge, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.unchanged, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.relocate, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.extended_box, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.full_lp, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.shifted, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.bound_iff, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.shifted_line, axioms #[propext, Quot.sound]
+Replayed RowPacking.fibre, axioms #[propext, Quot.sound]
+Replayed RowPacking.cover_displacements, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.count_displacements, axioms #[propext, Quot.sound, Classical.choice]
+Replayed RowPacking.bridge, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the finite lemmas on row packing and permutations

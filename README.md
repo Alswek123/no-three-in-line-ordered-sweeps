@@ -2,6 +2,12 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Prescribed rows and one-colour permutations
+
+[Paper](followup/lifts/rows/Rows.pdf) · [Reproduction](followup/lifts/rows/README.md) · [中文导读](followup/lifts/rows/zh.md) · [Lean](followup/lifts/rows/lean/README.md)
+
+A row packing argument gives a way to prescribe triples on integer grids of linear side. The draft applies it to restricted hardness, linear-degree gaps and completion into a one-colour permutation. On nine prescribed sites the integer and LP optima are 6 and 7, proved in Lean. On a 720-site permutation the optima are 392 and 404, checked by exact arithmetic. The general results are written proofs. These problems use prescribed candidate sets.
+
 ## A 144-point obstruction on one colour
 
 [Paper](followup/lifts/cycles/Cycles.pdf) · [Reproduction](followup/lifts/cycles/README.md) · [中文导读](followup/lifts/cycles/zh.md) · [Lean theorem](followup/lifts/cycles/lean/CutGap.lean)
