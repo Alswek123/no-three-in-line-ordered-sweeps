@@ -1,0 +1,83 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking GridProblem
+Checking InfoLoss
+Checking PrimitiveBoxes
+Checking UniformFamily
+Checking TwoDraws
+Checking Average
+Checking Marked
+Checking LineRisk
+Checking Atlas
+Checking Blocked
+Checking GridLines
+Checking RevealDrop
+Checking TotalDrop
+Checking FamilyCount
+Checking LinePrices
+Checking RevealMain
+Checking GrowthCost
+Checking ShuffleProblem
+Checking PoolEntropy
+Checking PoolCost
+Checking ShuffleCost
+Checking ShufflePlot
+Checking ShuffleMain
+Checking PoolRows
+Checking PoolMain
+Checking PairTransfer
+Checking PairSquare
+Checking PairTruncate
+Checking PairWitness
+Local modules 29, kernel declarations 439, unsafe/partial compiler auxiliaries skipped 203
+Replayed Reveal.Grid.allowed, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Grid.weights, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Grid.volume, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Atlas.Weights.gain, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Family.all_entropy, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.pool_entropy, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.pool_light, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.avg_pool, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.for_pool, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.drop_twice, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.two_drops, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.step_cost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.cubic_cost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.iterated_one, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.ratio, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.full_cost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.log_tail, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.family_tail, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.completions, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.cover_plot, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.winner_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.falling_cost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.restriction, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.random_permutation, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.pool_size, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.fit_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.eligible, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.slot_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.two_slots, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.control, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.one_slot, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.random_rows, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.fee_dual, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.dropped, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.inflated, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.pair_scalar, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.transfer, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.gram_formula, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.expand_square, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.predictive_square, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.remove_diagonal, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.thin, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.exclusive_identity, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.solo, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.shared, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.overlap_line, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.quadratic_loss, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.overlap_rms, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.overlap_family, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.double_formula, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Shuffle.repeated_witness, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the permutation and row bounds and finite overlap lemmas

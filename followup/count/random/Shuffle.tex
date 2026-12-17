@@ -1,0 +1,845 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={General position in a random permutation},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} RANDOM GRID SUPPORTS\enspace /\enspace #1}\hfill{\footnotesize\sffamily 17 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\card}[1]{\lvert #1\rvert}
+
+\newcommand{\pg}[1]{\footline{#1}{\thepage\enspace of\enspace 35}\newpage}
+\newcommand{\smallnote}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\step}[1]{\par{\color{Rust}\bfseries #1}\enspace}
+\newcommand{\cl}[1]{\medskip\noindent{\color{Teal}\rule{2pt}{12pt}}\enspace{\sffamily\bfseries\color{Navy}#1}\par}
+\newcommand{\boxx}[1]{\par\medskip\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\hspace{3pt}\parbox{\dimexpr\linewidth-6pt\relax}{\color{Navy}#1}\vspace{3pt}}}\par\medskip}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\II}{\mathcal I}
+\newcommand{\R}{\mathbb R}
+\newcommand{\J}{\mathcal J}
+\newcommand{\N}{\mathcal N}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\half}{\tfrac12}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\newcommand{\ab}[1]{\lvert #1\rvert}
+\newcommand{\su}{\textstyle\sum}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\vn}{\varphi_n}
+\newcommand{\here}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/1d82e059563744bccda59ea77ed2476e38e41477/followup/}
+\newcommand{\earlier}[2]{\href{\here#1}{#2}}
+\newcommand{\sourcefour}{\href{https://rstation.ai/problems/no_three_in_line/papers/4}{rStation paper 4}}
+\newcommand{\sourcethree}{\href{https://rstation.ai/problems/no_three_in_line/papers/3/v3}{rStation paper 3}}
+\newcommand{\sw}{\href{https://arxiv.org/pdf/2612.12629v1\#page=2}{Prellberg's sweep}}
+\newcommand{\ch}{\href{https://arxiv.org/pdf/2605.09215v2\#page=9}{Prellberg's Conjecture 2}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\linespread{1.245}
+\begin{document}
+
+\pdfbookmark[1]{General position in a random permutation}{cover}
+{\footnotesize\sffamily\bfseries\color{Teal} DISCRETE GEOMETRY\enspace /\enspace PROBABILITY}
+\hfill{\footnotesize\sffamily 17 December 2026}\par
+\vspace{9mm}
+{\fontsize{27}{31}\selectfont\bfseries\color{Navy}
+General position in a\\ random permutation\par}
+{\color{Teal}\rule{\linewidth}{0.9pt}}\par
+{\large\color{Navy}Sharp constants, overlap estimates and local shuffles\par}
+\vspace{3mm}
+Plot the $n$ points $(i,\sigma(i))$ of a uniform random permutation. After seeing the plot, how many points can we keep if no straight line may contain three of them?
+
+\boxx{Write $\alpha$ for that maximum and use natural logarithms. We obtain
+\[
+ \frac{\alpha}{n\sqrt{\log\log n/\log n}}
+   \ \longrightarrow\ \frac{\pi}{\sqrt{2I_*}}
+   \quad\text{in probability},\qquad
+ 1.38221<\frac{\pi}{\sqrt{2I_*}}<1.38246 .
+\]
+The constant $I_*$ minimizes a cubic integral of one-dimensional projections of a probability law on the square. Restricting the plot to either fixed checkerboard colour divides the limit by $\sqrt2$.}
+
+The same constants apply to any bounded-degree bipartite graph with linearly many edges after independent uniform relabellings of its two sides. We give the upper-tail exponent, the limiting spatial law of near-maximizers, and a criterion for when arbitrary within-block shuffles force sublinear survival.
+
+\head{How the lower bound works.} We construct many legal matchings by a compensated sweep. Two of them can share points. We estimate the cost of this sharing by comparing conditional line masses with one statistic of pairs inside each matching. A weighted second moment and concentration then give the limit.
+
+\head{Scope.} The asymptotic arguments are a research draft for independent review. Lean checks two finite upper bounds with larger constants. Integer and rational calculations give the displayed numerical enclosure. The extremal deterministic checkerboard question remains open in this work.
+
+\smallnote{OpenAI Codex, in a user-directed mathematical investigation. The derivations, formalization and exposition were produced by the AI. No independent human verification or claim of priority is implied.}
+\pg{Overview}
+\topline{01\enspace / Result}{The sharp law}
+Use $[n]=\{0,\ldots,n-1\}$. A set of sites in $[n]^2$ is \emph{legal} if no three distinct sites are collinear over the reals. Use either the full board ($d=1$), or the sites with $i+j$ of one prescribed parity ($d=2$). For a random support $U$, let $\alpha_d$ be the maximum cardinality of a legal subset of its allowed sites. Use one of the following laws.
+\begin{itemize}
+\setlength\itemsep{3pt}
+\item A fixed simple bipartite graph on two classes of size $n$ has $T$ edges and maximum degree at most a fixed $\Delta$. Relabel each class by an independent uniform permutation of $[n]$. Each edge gives one site.
+\item Each of the $n^2$ sites is present independently with probability $T/n^2$.
+\end{itemize}
+The scale parameter $T$ counts sites before any colour restriction. Put
+\[
+ L=\log n,\quad B=\log L,\quad S=L/n^2,\quad
+ h=\log\left(\frac{T\sqrt L}{n}\right),\qquad V=n\sqrt{h/L}.
+\]
+Assume $h\to\infty$ and $h=O(B)$. In particular $T/V=\ee^h/\sqrt h\to\infty$.
+
+\step{Theorem 1.} Let $m/V\to a\in(0,\infty)$. With $I_*$ defined on page 5 and $\kappa=d/\pi^2$,
+\[
+ \boxed{\displaystyle \lim_{n\to\infty}
+ \frac{-\log\pr(\alpha_d\ge m)}{mh}=\pos{\kappa I_*a^2-1}.} \tag{1}
+\]
+Moreover $\alpha_d/V\to K_d=(\kappa I_*)^{-1/2}$ in probability and in mean. For each fixed $\eps>0$, the lower tail below $(K_d-\eps)V$ has probability at most $\exp(-\Omega_\eps(V))$. These statements hold along every sequence satisfying the hypotheses, with the indicated degree and growth bounds fixed.
+
+\head{Spatial conclusion.} Embed sites at cell centres in the unit square. With probability tending to one, every legal allowed set of size at least $(K_d-o(1))V$ has empirical law tending weakly to the same law $\mu_*$. The precise neighbourhood statement is on page 29.
+
+If $T=\Theta(n)$ then $h=B/2+O(1)$, giving the constants on page 1. A base that is a perfect matching gives exactly the uniform permutation plot.
+\pg{Theorem 1}
+\topline{01\enspace / Result}{What changes under local shuffling?}
+Uniform relabelling of the whole board is a strong assumption. Partition the row labels and, separately, the column labels into any nonempty blocks. In each block shuffle uniformly and independently. The blocks need not be intervals. Write $g$ for the smaller of the two numbers of blocks.
+
+\step{Theorem 2.} Fix any $C>0$. Uniformly over initial supports with at most $Cn$ sites, the expected maximum legal size after shuffling is $o(n)$ if and only if
+\[
+                              g=o(n).
+\]
+Here and below a uniform assertion concerns the supremum over all the indicated initial supports. When $r=n/g\to\infty$, the full-board maximum has expectation
+\[
+ O_C\left(n\sqrt{\frac{\log\log r}{\log r}}\right).
+\]
+For every fixed $\eps>0$, the chance of retaining $\eps n$ sites is at most $\exp(-\Omega_{\eps,C}(n\log r))$. If the criterion fails, on a subsequence a matching base within the size budget can keep a positive fraction with high probability. Pages 31--32 give the proof.
+
+\head{A different perturbation.} Give each row at most two sites. In each row choose one of $r$ moves uniformly, independently across rows. For each individual site require its $r$ possible outputs to be distinct on that row. The two sites can use the same move. With probability tending to one $\alpha_1$ is at most
+\[
+ \left(\frac{2\pi}{\sqrt{2I_*}}+o(1)\right)
+ n\sqrt{\frac{\log\log r}{\log r}},\qquad r\to\infty.
+\]
+Padding to a slightly wider square allows small horizontal translations of arbitrary starting rows. Even translations preserve a prescribed checkerboard colour.
+
+\head{Comparison.} For the independently relabelled model, Theorems 16--17 of \sourcefour{} give upper and lower scales separated by a factor of order $\sqrt{\log\log n}$ at $T=\Theta(n)$. Theorem 1 determines the scale and constant. Theorem 20 there gives a sufficient condition in terms of the entropy cost of preserving two partitions. Theorem 2 here gives a criterion involving only the smaller block count. See page 35 for details of provenance.
+\pg{Theorem 2}
+\topline{01\enspace / Strategy}{Why overlap matters}
+For $m\sim aV$, choosing $m$ sites from a typical support would give roughly $\exp(m\log(T/m)+O(m))$ candidates if there were no restrictions. Here $\log(T/m)=h-\frac12\log h-\log a+o(1)$. The cost of legality has scale $m^3S\sim a^2mh$. These two exponents balance at the proposed constant.
+\[
+\begin{array}{rcl}
+ \text{choice of a subset} &\leadsto& +mh\\
+ \text{absence of triples} &\leadsto& -\kappa I_*m^3S .
+\end{array}
+\]
+
+\head{Upper bound, pages 5--14.} Expose a random legal configuration one part at a time. Two hypothetical independent future parts sometimes complete a forbidden triple with the past. The real pair cannot do this. Relative entropy pays for the missing probability. For a bounded-degree base, we group edges that share coordinates into small components. This retains the constant lost by extracting a matching first.
+
+\head{Lower bound, pages 15--21.} Almost minimizing the energy by a smooth density $f$ is only part of the requirement. We need its projection potential $P_f$ to be uniformly small on its support. A sweep with hard row and column constraints gives a collection of regular legal matchings with the right logarithmic mass.
+
+\head{Two matchings, pages 22--27.} If two matchings of size $m$ share $k$ sites, the saving in the joint cost of legality is at most
+\[
+                   \kappa k m^2 S\,\sup_{\mathrm{supp}\, f}P_f + o(m).
+\]
+We need the error $o(m)$ even though the cost itself is of order $mh$. To get it we transfer a scalar pair statistic from actual matchings to the predicted line masses. The argument also controls the possibility that the same pair of future sites has two different blocking points.
+
+\head{Completion, pages 28--35.} Concentration upgrades the second moment bound. Further results cover larger deviations, diffuse supports and local shuffles. We finish with the scope of the formal verification and the references.
+
+\smallnote{Conventions. All asymptotics are as $n\to\infty$. A membership condition on a site includes the colour restriction when $d=2$. Constants may depend on fixed profiles, tests and model parameters. All logarithms are natural.}
+\pg{Proof map}
+\topline{02\enspace / Geometry}{The cubic projection minimum}
+Let $J=[-1/2,1/2]$, $K=J^2$. For $0\le s\le1/2$ take four normals
+\[
+ A_i(s)=(1-s,\pm s),\quad (\pm s,1-s),\qquad 1\le i\le4 .
+\]
+For a probability $\mu$ on $K$ let $\nu_i$ be the image of $\dd s\,\dd\mu(x)$ under $(s,x)\mapsto(s,A_i(s)\cdot x)$. If all $\nu_i$ have densities $\rho_i\in L^3(\dd s\,\dd w)$, set
+\[
+ \II(\mu)=\sum_i\int_0^{1/2}\int_J \rho_i(s,w)^3\,\dd w\,\dd s,
+ \qquad I_*=\min_{\mu\in\mathcal P(K)}\II(\mu).
+\]
+Otherwise set $\II=+\infty$. For four nonnegative Lipschitz tests $g_i$ on $[0,1/2]\times J$ put
+\[
+ \J_g(\mu)=\sum_i\left(3\int g_i^2\,\dd\nu_i
+                  -2\int g_i^3\,\dd s\,\dd w\right).
+ \qquad \II(\mu)=\sup_g\J_g(\mu). \tag{2}
+\]
+The inequality $3u^2v-2u^3\le v^3$ gives one direction. For equality test by truncations of the densities, or by arbitrarily large constants on a null set carrying singular mass. Approximate bounded measurable tests in $L^1(\nu_i+\dd s\,\dd w)$ by Lipschitz functions with the same bounds, using regularity on the compact rectangle.
+
+Consequently $\II$ is weakly lower semicontinuous and attains its minimum. Jensen gives $I_*\ge2$, and area gives a finite value. Strict convexity of the cube forces two minimizers to have identical projections for almost every direction. Continuity against continuous test functions extends the equality to every direction. All polynomial moments then agree, so the minimizer $\mu_*$ is unique.
+
+\head{One test for all laws.} For any $b<I_*$, finitely many tests suffice to cover the compact space of probabilities by $\{\J_g>b\}$. The compact convex set of vectors of their values is disjoint from the closed orthant with all coordinates $\le b$. Strict separation gives nonnegative coefficients summing to one with weighted value $>b$ everywhere. Take the square root of the weighted sum of the test squares, component by component. This is Lipschitz by the norm inequality. Convexity of $u^{3/2}$ shows its $\J$ is at least the weighted value.
+\pg{Dual test}
+\topline{02\enspace / Geometry}{A profile with controlled potential}
+For a finite-energy law define its potential by
+\[
+ P_\mu(x)=\sum_i\int_0^{1/2}\rho_i(s,A_i(s)\cdot x)^2\,\dd s .
+\]
+It is well defined $\mu$-almost everywhere and integrates to $\II(\mu)$. For smooth compactly supported densities $f$ in the interior of $K$ we use the smooth projection representatives and write $P_f,\II(f)$.
+
+\step{Profile lemma.} For every $\eps>0$ there exists such a smooth probability density $f\ge0$ with
+\[
+                  \max_{x\in\mathrm{supp}\,f}P_f(x)\le I_*+\eps. \tag{3}
+\]
+To see why, perturb $\mu_*$ by a factor $1+t\psi$ with $\psi$ bounded and of mean zero. The signed projected perturbations have densities dominated by $\|\psi\|_\infty\rho_i$. Differentiating the cubic integrals at zero is justified and gives $3\int P_{\mu_*}\psi\,\dd\mu_*=0$. Thus $P_{\mu_*}=I_*$ almost everywhere for $\mu_*$.
+
+Let $X\sim\mu_*$, and take independent $Y$ with a smooth density compactly supported in the interior. Write $X_\delta=(1-\delta)X+\delta Y$, of density $f_\delta$. Its projection densities converge in $L^3$ to those of $\mu_*$. Indeed for each $Y$ this is a dilation and an $s$-dependent translation in the offset variable of the original densities extended by zero. The operators are bounded for $\delta<1/2$ and converge strongly by approximation by continuous functions. Average over $Y$.
+
+It follows that $\E|P_{f_\delta}(X_\delta)-I_*|\to0$. In both potentials replace the squared densities by the same continuous approximations to $\rho_i^2$ in $L^{3/2}$. The mean errors are small by H\"older and the $L^3$ convergence, and the two continuous tests converge to each other under the coupling.
+
+Finally multiply $f_\delta$ by a smooth function of $P_{f_\delta}$ that is one up to $I_*+\eps/4$, between zero and one thereafter, and zero from $I_*+\eps/2$ onwards. The retained mass $a_\delta$ tends to one. Normalize. Every new projection is at most $1/a_\delta$ times the old one, so the potential on the new support is at most $(I_*+\eps/2)/a_\delta^2$. This proves (3).
+\pg{Controlled potential}
+\topline{02\enspace / Geometry}{Primitive normals and the colour factor}
+Embed $u=(u_1,u_2)$ as $x_u=((u_1+1/2)/n-1/2,(u_2+1/2)/n-1/2)$. A direction $\theta$ consists of a chart $i$ and coprime integers $0<a<b$, with
+\[
+ s=\frac a{a+b},\qquad N=(a+b)A_i(s),\qquad
+ z=z_\theta=\frac{e}{n(a+b)}.
+\]
+Here $e=2$ on a single colour when $a,b$ are both odd, and $e=1$ otherwise. Offsets $w=A_i(s)\cdot x_u$ occupy a translate of the mesh $z$. For one colour the difference lattice has basis $(1,1),(1,-1)$, so the gcd of the images by $N$ gives exactly this $e$. Along each occupied line the lattice step in cell-centre coordinates has length $d|N|/(en)$. These formulae also hold on the infinite allowed lattice extending the board.
+
+\step{Angular sum.} For any fixed function $U$ of bounded variation, in each chart,
+\[
+ \sum_{\substack{0<a<b\le R\\(a,b)=1}}
+ \frac{e^2}{(a+b)^2}U\left(\frac a{a+b}\right)
+ =6\kappa\log R\int_0^{1/2}U(s)\,\dd s+O_U(1). \tag{4}
+\]
+Without coprimality and with unit numerator, summing in $a/b$ integrates $U(t/(1+t))/(1+t)^2$ with error $O_U(b^{-2})$ after weighting. Sum the resulting harmonic series. Requiring both coordinates odd gives a quarter of its coefficient. M\"obius inversion multiplies the first coefficient by $6/\pi^2$ and the second by $8/\pi^2$ since only odd divisors occur in the latter. The errors are bounded using $\sum_{k\ge1}(1+\log k)/k^2<\infty$. For $d=2$ add three times the odd sum.
+
+\head{Notation.} Write $\D(R,H)$ for all four charts with $H\le b\le R/H$. For $H\ge2$, $\log H=o(\log R)$, the error in (4) with this restriction is $O_U(1+\log H)$. In particular $\sum_\theta z_\theta^2=O(\log R/n^2)$. A sum over lines includes the direction and all offsets in its mesh in $J$ unless specified. Every two distinct sites determine at most one of these lines.
+\pg{The angular sum}
+\topline{02\enspace / Geometry}{From a smooth profile to grid triples}
+Fix $f$ as on page 6, and let $\vn(u)=f(x_u)/\sum_v f(x_v)$ on the allowed sites. The denominator is $n^2/d+O_f(n)$. On a line $\ell$ of direction $\theta$ write $\rho_\ell=\rho_i(s,w_\ell)$ for the projections of $f$. The chord Riemann sum and the step length on page 7 give
+\[
+ \vn(\ell)=z_\theta\rho_\ell+O_f(n^{-2}),\qquad b\le n . \tag{5}
+\]
+Indeed the projection density is the arclength integral divided by $|A_i(s)|$. The unnormalized sum differs from that integral divided by the lattice step by $O_f(1)$, uniformly by bounded variation. Infinite lattice offsets outside the support contribute zero.
+
+\head{Two useful conversions.} Put $\D=\D(n,H)$ and $S=L/n^2$. For any of the fixed Lipschitz tests $g$, uniformly in $x\in K$,
+\[
+\begin{split}
+ \sum_{\ell}z^3g_i(s,w_\ell)^3
+ &=6\kappa S\sum_i\int g_i^3\,\dd s\,\dd w+O_g(S(1+\log H)/L),\\
+ \sum_{\theta}z^2g_i(s,A_i(s)\cdot x)^2
+ &=6\kappa S\sum_i\int g_i(s,A_i(s)\cdot x)^2\,\dd s
+       +O_g(S(1+\log H)/L).
+\end{split} \tag{6}
+\]
+Use the offset mesh in the first line and (4) in both. Offset errors sum to $O_g(\sum_\theta z^3)=O_g(n^{-3})$. Both conversions hold also for powers one and two, or with the full range $1<b\le n$ and error $O_g(n^{-2})$.
+
+\step{Triple coefficient.} For unordered collinear triples of distinct sites,
+\[
+              \sum_{\{u,v,w\}}\vn(u)\vn(v)\vn(w)
+                =\kappa S\II(f)+O_f(n^{-2}). \tag{7}
+\]
+Sum the cubes of line masses using (5) and (6) over the full range. For each direction the error from (5) is $O_f(z/n^2)$, and repeated sites on that direction cost at most $3\|\vn\|_\infty\sum_\ell\vn(\ell)^2=O_f(z/n^2)$. Since $\sum_\theta z=O(1)$ the errors sum as claimed. Axes and unit diagonals cost $O_f(n^{-2})$. Divide the remaining ordered sum by six.
+\pg{Grid sums}
+\topline{03\enspace / Upper bound}{Two future draws}
+Start with $t$ independent draws of a finite-valued law $q$ and condition on an event of positive probability invariant under rearranging the draws. Throughout this argument expectations refer to the conditioned law. For a prefix of length $j$, let $p_j$ be the conditional law of the next draw and $P_j$ the joint law of two more draws. Define
+\[
+ D_j=\E\KL(p_j\Vert q),\qquad
+ I_j=\E\KL(P_j\Vert p_j\otimes p_j),\qquad
+ D=-\log\pr_q(\text{event}).
+\]
+The chain rule for relative entropy and the equality of both marginals give $D_{j+1}-D_j=I_j\ge0$ and
+\[
+ D=\sum_{j=0}^{t-1}D_j=tD_0+
+        \sum_{j=0}^{t-2}(t-1-j)I_j . \tag{8}
+\]
+In particular $I_j$ is at least the mean mass of any forbidden set under the two independent predictions $p_j\otimes p_j$. Indeed conditioning the predictions to exclude mass $b$ already costs $-\log(1-b)\ge b$.
+
+\head{Changing one prediction.} At a prefix of length $i$, put $p=p_i$ and write $p_u$ for the next law after draw $u$. Call $(u,x)$ bad if
+\[
+ p_u(x)<(1-\eta)p(x)\quad\text{or}\quad p_u(x)>2p(x),
+             \qquad 0<\eta<1/2 .
+\]
+Its product mass has expectation at most $4I_i/\eta^2$. Apply $v\log v-v+1\ge\eta^2/4$ outside $[1-\eta,2]$ to the likelihood ratio of $P_i$ to $p\otimes p$. For a prefix-dependent $0\le W\le w$,
+\[
+ \E(p\otimes p)(W)\le(1-\eta)^{-1}\E P_i(W)+8w I_i/\eta^2. \tag{9}
+\]
+Also the mean mass where $p>M q$ is at most $(D_i+1)/\log M$ for $M>1$, by the bound $v\log v\ge-1/\ee$.
+
+\head{Counting a witness.} When summing over the $j$ exposed positions, a symmetric rule gives $j$ times the contribution of the last one, by exchangeability. Thus we can pay for that position using $p=p_{j-1}$ and for the next two using $p_u$. This convention will be used repeatedly.
+\pg{Entropy identities}
+\topline{03\enspace / Upper bound}{A line estimate with small errors}
+A draw can be a single site or a structure with at most $J_0$ marked sites, counted with multiplicity. Here $J_0$ is fixed. At a prefix of length $j-1$ restrict $p=p_{j-1}$ to light draws $p\le M q$ without renormalizing. Sum their marked sites with their probability weights to get an intensity $a$. Suppose $a(x)\le\delta z$ at each site for a direction of mesh $z$, with $0\le\delta\le1$.
+
+On one line write $A=\sum_{x\in\ell}a(x)$. Use three independent light draws with one mark on this line from each. Require the three sites to be distinct and both ordered pairs from the first draw to the others to be good on page 9. Let $E_\ell$ be the bad product mass of two light draws counted with their ordered pairs of distinct marks on the line. For any $0\le v\le C z$, the resulting triple mass is at least
+\[
+                  3v^2 A-2v^3-O_C(\delta z^2 A+z E_\ell). \tag{10}
+\]
+Indeed fix the first draw and its mark, and let $G$ be the mass of good partners with a different site. Integrating over the first marked draw on the line (measure $\dd a'$), we have
+\[
+ \int G\,\dd a'\ge A^2-\delta z A-E_\ell .
+\]
+The mass of two partners is at least $G^2-\delta zG$ by removing a repeated site. Use $G^2-\delta zG\ge2vG-(v+\delta z/2)^2$ and
+$2vA^2-v^2A=3v^2A-2v^3+2v(A-v)^2$.
+
+\head{Summing the bill.} With $z_{\max}$ the largest mesh in use,
+\[
+ \E\sum_\ell z E_\ell\le4J_0^2z_{\max}I_{j-1}/\eta^2.
+\]
+Each ordered pair of distinct marks has just one geometric line. To pass to the predictions after the first draw, multiply (10) by $(1-\eta)^2$. The good-pair condition also ensures both future draws obey $p_j\le2M q$. We may therefore truncate the independent predictions at this common threshold before summing over the $j$ possible first draws, as required for symmetry on page 9.
+\pg{Line estimate}
+\topline{03\enspace / Upper bound}{A diffuse reference law}
+This version also applies to deterministic pools of possible locations. Let $q$ be any probability law on the allowed sites, with $q(x)\le1/(nr)$, where $r\le n$ tends to infinity. Let $t\to\infty$ and $t=o(n)$, and write $S_r=(\log r)/n^2$. For a symmetric event of distinct legal draws, with mean site law $\mu$ in cell-centre coordinates under conditioning, we claim
+\[
+ D\ \ge\ \kappa\,t^3S_r\,(\J_g(\mu)-o(1)) \tag{11}
+\]
+for any fixed test $g$. This is uniform in $q$. In particular $I_*$ may replace the test value by page 5, taking fixed tests first. For zero probability the bound is automatic.
+
+\head{Proof.} Assume $D=O(t^3S_r)$, as a larger ratio is harmless. Choose $\log M\to\infty$ with $1+D/t=o(\log M)$ and $\log M=o(\log r)$. Use $H=M^3$, $\eta=1/\log M$ and $\D(r,H)$. Every light atom has mass at most $M/(nr)\le 2M z/H$. The mark is the site itself. With one colour the mesh is taken on that colour.
+
+Use (10) with $v=z g_i(s,w_\ell)$. A distinct future pair is blocked by at most one exposed site, since the past is legal. Thus its forbidden probability bounds the sum over the $j$ past choices exactly as on page 9. In the linear term restore the missing heavy mass at mean cost $O_g(S_r(D_{j-1}+1)/\log M)$ per past choice. The restored intensity averages to $\mu$ by exchangeability. Using (6) with $\log r$ replacing $L$ in the angular sum gives, for $1\le j\le t-2$,
+\[
+ I_j\ge j\left(6\kappa S_r\J_g(\mu)-o(S_r)
+       -C_g S_r\frac{D_{j-1}+1}{\log M}
+       -\frac{C_g I_{j-1}}{nH\eta^2}\right).
+\]
+Multiply by $t-1-j$ and sum. The main multiplier is $\binom t3$. The two costs sum to $O_g(S_r t^2(D+t)/\log M+tD/(nH\eta^2))=o(t^3S_r)$ by (8). This proves (11).
+
+For $\eps n\le t\le2n$ we get $D=\Omega_\eps(n\log r)$. Otherwise along a subsequence $D=o(n\log r)$, the same choices and proof apply and contradict $I_*\ge2$.
+\pg{Diffuse count}
+\topline{03\enspace / Upper bound}{Keeping the edges that share labels}
+Consider a prescribed set of $m$ edges of the bipartite base, $m\sim aV$. To be legal it must have degrees at most two. Its nontrivial components are paths and even cycles. Fix a large integer $b_0$. By deleting at most $2m/b_0$ edges, split them into vertex-disjoint blocks of at most $b_0$ edges. Indeed keep all small components and cut each longer path or cycle at intervals of at most $b_0$ edges, using at most $\lceil l/b_0\rceil$ cuts for length $l>b_0$.
+
+Let $m'$ be the number of retained edges, $t$ the number of blocks, and $\lambda=m'/t$. Block types record the finite bipartite graphs with their two sides distinguished. Use this reference draw $q$.
+\begin{enumerate}
+\setlength\itemsep{2pt}
+ \item Pick a type with its empirical frequency among the $t$ blocks.
+ \item Label each vertex independently and uniformly from $[n]$. Each edge supplies a marked site.
+\end{enumerate}
+Condition $t$ independent draws on the prescribed type counts, on distinct vertex labels within each side across the entire sample, and on all marks being allowed and legal. These are symmetric requirements. Conditioning just on counts and distinct labels recovers the shuffled subgraph up to the irrelevant order and vertex names.
+
+The logarithmic cost of the counts is $O_{b_0}(\log(t+1))$ by the multinomial formula and Stirling's estimate. With counts fixed there are at most $m'$ nonisolated vertices per side, so the further cost of distinct labels is $O(m^2/n)$. Both are $o(m)$. Thus it suffices to bound $D$ for the stated conditioning, and we can assume $D=O(m^3 S)$.
+
+\head{Parameters.} Use $\D(n,H)$ with
+\[
+   \log H=L/\sqrt B,\qquad \log M=L^{1/10},\qquad \eta=B^{-2}.
+\]
+The intensity of the marks of light blocks is at most $b_0M/n^2$ at each site. Each individual reference edge is uniform on the full grid, including in the case of a subsequent colour restriction. Each light atom of the intensity is therefore $O_{b_0}(M z/H)$. Equation (10) applies.
+
+\smallnote{Only this block argument needs the relatively large cut $H$ above. The two-matching estimate uses a different range to keep smaller errors.}
+\pg{Block law}
+\topline{03\enspace / Upper bound}{Two collisions in one pair of blocks}
+A future edge pair can have at most one exposed witness on its line. Different edge pairs from the same two future blocks might both have witnesses. We show that this has negligible effect. In the following calculation the exposed $j$ blocks are fixed.
+
+Under $q\otimes q$ a specified pair of edges, one from each new block, has independent uniform sites $x,y$. For an exposed site $u$ the probability of collinearity with $x,y$, all distinct, is $O(S)$. Indeed $O(b)$ primitive directions at height $b$ allow $O(n/b)$ partners apiece on the line through $u$. The chance of any witness for this edge pair is $O_{b_0}(j S)$.
+
+For a different edge pair, at least one of the four endpoint labels is fresh relative to the first pair, since each block is simple. Fix the block types and all labels except one such fresh label. This leaves the first event determined. In the second pair the difference $l$ in the already fixed coordinate must be nonzero because we omit both axes. The corresponding primitive step component divides $|l|$. The other component is at most $n/H$ in absolute value. Hence at most
+\[
+                       2\,\tau(|l|)\,n/H
+\]
+values of the fresh label can give a direction in our range, with $\tau$ the divisor count. Each specification fixes the other difference up to sign.
+
+For $1\le v\le n$, $\log\tau(v)=O(L/\log L)$. Indeed primes up to $\sqrt L$ contribute $O(\sqrt L\log L)$ to the log, and at most $2L/\log L$ larger factors occur with multiplicity. Thus the conditional chance is $O(H^{-1/2})$. This estimate needs only the second direction, without requiring a second witness.
+
+\boxx{Under the two independent predictions truncated at $2M q$, the total overcount from multiple edge pairs is
+\[
+ O_{b_0}(M^2 j S H^{-1/2})=o(jS).
+\]
+Use the pairwise union lower bound and the bounded number of edge pairs.}
+
+The calculation was made under the independent reference before multiplying by the two density bounds. In particular it requires no independence between adjacent edges under the conditioned law.
+\pg{Multiple collisions}
+\topline{03\enspace / Upper bound}{The exponent for a prescribed pattern}
+Let $\mu$ be the expected empirical probability measure of the $m'$ retained sites under conditioning. The expected intensity of a full predicted block is $\lambda\mu$ by symmetry. In (10) use $v=\lambda z g_i(s,w_\ell)$ for a fixed test. As on page 11 restore the heavy blocks in the linear term, losing at most $C S(D_{j-1}+1)/\log M$ per past choice. Equations (6), (8), (10) and the collision bound now give
+\[
+ I_j\ge j\left(6\kappa S\lambda^3\J_g(\mu)-o(S)
+       -C S\frac{D_{j-1}+1}{\log M}
+       -\frac{C I_{j-1}}{nH\eta^2}\right).
+\]
+Here constants may depend on $b_0,g$. Since $D/t=O_{b_0}(B)$, summation as on page 11 shows
+\[
+                 D\ge \kappa (m')^3 S\big(\J_g(\mu)-o(1)\big).
+\]
+The cost of passing back to the shuffled model is $o(m)$ by page 12. Choose a common test as on page 5 and let $b_0$ increase after taking the limit. For every prescribed pattern the probability of an allowed legal image is at most
+\[
+                   \exp\big(-(\kappa I_*-o(1))m^3 S\big). \tag{12}
+\]
+Uniformity follows since all estimates hold along arbitrary sequences of patterns.
+
+\step{First moment.} There are $\binom Tm\le(\ee T/m)^m$ choices. For independent site inclusion, sum the probabilities $(T/n^2)^m$ over all legal allowed $m$-sets. Their number times $m!/N^m$, with $N$ the number of allowed sites, is the probability of distinct legal draws from the uniform allowed distribution. Apply (11) with $r=\lfloor n/3\rfloor$, so $S_r\sim S$. This gives the same upper bound after multiplying by $(\ee T/m)^m$.
+
+In both models, $\log(T/m)=h+o(h)$ and $m^2 S\sim a^2h$. Including the trivial bound one proves
+\[
+             \liminf\frac{-\log\pr(\alpha_d\ge m)}{mh}
+                           \ \ge\ \pos{\kappa I_*a^2-1}.
+\]
+Page 29 records the localized version of this proof.
+\pg{First moment}
+\topline{04\enspace / Construction}{The regular matchings we need}
+Fix $f$ from page 6, and $m\sim aV$. For pages 15--27 take
+\[
+ H=\exp(L^{9/10}),\qquad \D=\D(n,H),\qquad
+ \Xi=\sum_{\ell}z^3\rho_\ell^2=O_f(S).
+\]
+Write $z_{xy}=z_\theta$ if $x,y$ are distinct and determine a line in $\D$, zero otherwise. Define $b_{xy}^{-2}$ similarly using that direction's height, with value zero for excluded pairs. Put $W(u)=\sum_{\theta\in\D}z^2 \rho_i(s,A_i(s)\cdot x_u)$ at each site $u$.
+
+Call an allowed legal matching $A$ of $m$ sites \emph{regular} if it uses only sites with $\vn(x)>0$ and satisfies
+\[
+\begin{split}
+ Q(A)&=m^{-2}\sum_{x,y\in A}z_{xy}\ \le\ \Xi+S B^{-6},\\
+ J(A)&=m^{-1}\sum_{x\in A}W(x)\ \ge\ \Xi-S B^{-6},\\
+ &\max_{u\in[n]^2}\ \sum_{x\in A}b_{ux}^{-2}\le H^{-1/2}.
+\end{split} \tag{13}
+\]
+Pairs are ordered. A matching has no repeated row or column. The maximum in the third condition includes sites outside the chosen colour.
+
+\step{Construction lemma.} If $\calF$ denotes these matchings and $U_m$ the probability that $m$ independent $\vn$-draws are distinct and form a member of $\calF$, then
+\[
+             -\log U_m\le\kappa\,\II(f)m^3S+o(m). \tag{14}
+\]
+To start, (5) gives $\sum_x\vn(x)W(x)=\Xi+O_f(n^{-2})$ and
+$\sum_{x,y}\vn(x)\vn(y)z_{xy}=\Xi+O_f(n^{-2})$. For the latter use $\sum_\ell z\vn(\ell)^2$ and subtract the diagonal contributions, bounded by $\|\vn\|_\infty\sum_\theta z=O_f(n^{-2})$. Also
+\[
+            \|W\|_\infty+\sup_x\sum_y\vn(y)z_{xy}=O_f(S)
+\]
+by (5) and the mesh sum. These are the two averages the construction must preserve. We prove (14) on pages 16--21.
+\pg{Construction lemma}
+\topline{04\enspace / Construction}{A sweep with hard row constraints}
+Set the working size, density and site masses to
+\[
+ M_0=(1+B^{-10})m,\quad c=M_0/n=O(\sqrt{B/L}),\quad
+ a_u=M_0\vn(u).
+\]
+Fix any order of these sites. On a line $\ell$ of primitive height $b$ the mass $A_\ell=\sum_{u\in\ell}a_u$ is $O_f(c/b)$ by counting sites. All directions are tested here. In particular every line mass is small. The following modification of \sw{} requires a matching as well as legality.
+
+Start the weight of each site at one. At an active site $i$, try a Bernoulli selection $X_i$ with probability $p_i=a_i Z_i$, where $Z_i$ is its weight just before trial. After this trial multiply every active future weight at $v$ by
+\[
+                 \frac{1-\gamma_{vi} X_i}{1-\gamma_{vi} p_i}.
+\]
+Set $\gamma_{vi}=1$ if $vi$ is a row or column or has an earlier success strictly before $i$. Otherwise take zero. Eliminate zeros and retire sites reaching weight $n^{1/2}$, freezing their weights. Freeze also at trial or global cancellation, and let $Z_i$ always denote the frozen value. Set $p_i=X_i=0$ on skipping. Thus $\E Z_i=1$ by the conditional mean of each multiplier, $Z_i\le2\sqrt n$, and $p_i\le\beta=C_f n^{-1/2}$.
+
+\head{Stopping rules.} For every line through at least two sites write $F_\ell(i)$ for the product of its multipliers before $i$, starting at one. An axis line saturates on the first success, any other line on the second. No later trial occurs there. Stop all subsequent trials at the first violation of either bound
+\[
+ S_\ell=\sum_{i\in\ell\ {\rm tried}}\frac{p_i}{F_\ell(i)}\le A_\ell+n^{-1/100},
+ \qquad Q_{vw}\le n^{-1/10}.
+\]
+Here $Q_{vw}$ sums $p_i$ at trials off the joining line $vw$ with $v,w$ distinct active future sites and both coefficients one. These tests use only pre-trial data and include the trial crossing a threshold. The output is always a legal matching.
+\pg{Sweep definition}
+\topline{04\enspace / Construction}{Product estimates along the sweep}
+While a line is in use its factor is between one and two for large $n$. Indeed before a nonaxis line has a success the factor is one. Whenever its coefficient is one, a failure decreases the reciprocal by $p_i/F_\ell(i)$. The first bound on page 16 controls the total decrease. At the last increment the overshoot is at most $\beta$. Even in a cancelled run we therefore have
+\[
+ \sum_{i\in\ell}p_i=O_f(c/b+n^{-1/100}),\qquad Q_{vw}\le2n^{-1/10}. \tag{15}
+\]
+All statements about the positive line factor refer to times before saturation.
+
+For distinct sites take one variable at each from
+\[
+ Z_i,\quad X_i/a_i,\quad p_i/a_i,\quad p_i/(a_i F_\ell(i)).
+\]
+The last three are zero on skipping. The last variable \emph{omits} a preassigned line through its site. For any number of distinct sites the expectation of the product is bounded above by
+\[
+ \exp\left(C_f\sum_{\{v,w\}}\left[n^{-1/10}
+    +\one_{\text{neither omits }vw}
+             (c/b(vw)+n^{-1/100})\right]\right), \tag{16}
+\]
+where $b(vw)$ is the primitive height, including height one.
+
+\head{Proof.} Track each weight until freezing, suppressing updates from the omitted line if specified. Kill a skipped trial variable. Replace the current weight by $X_i/a_i$ for an indicator variable at its trial. When the number $k$ of nontrivial future multipliers is zero or one, their conditional product has mean one. For $k\ge2$ its conditional mean is bounded by $(1-p_i)^{-k}\le\exp(4p_i\binom k2)$. If the current indicator participates, a success is necessary, and all simultaneous future multipliers are at most one on success.
+
+Divide the tracked product by the successive predictable exponential bounds. It is a nonnegative supermartingale starting at one. For a pair, a common update is charged either to $Q_{vw}$ or to the joining line when neither weight omits it. Applying (15) gives (16). After a variable freezes there are no further charges for that variable.
+\pg{Joint moments}
+\topline{04\enspace / Construction}{The stopping rules rarely fire}
+For $k=\lceil n^{3/100}\rceil$ expand $S_\ell^k$. Distinct sites omit the same line, so (16) applies without the joining-line term. Every repeated factor before normalization by $a_i$ costs at most $\beta$. Summing in order, giving each new site its mass and each repeat at most $k\beta$, yields
+\[
+ \E S_\ell^k\le\exp(O_f(k^2n^{-1/10}))(A_\ell+k\beta)^k.
+\]
+The ratio $(A_\ell+k\beta)/(A_\ell+n^{-1/100})$ is at most $1-\Omega(n^{-1/100})$. This handles every line by Markov's inequality and a union bound.
+
+\head{Off-line updates.} For any fixed integer $k\ge1$,
+\[
+                  \E Q_{vw}^k=O_{f,k}((\beta+n^{-1/3})^k).
+\]
+Expand in $k$ groups. Each group has a trial $i$ off $vw$ with factor $p_i$, and at most two witnesses, one earlier $X_j$ on each of $vi,wi$ unless that line is axial. This upper bounds both required coefficients. The two witness sets are disjoint since they exclude $i$. Keep only the first occurrence at a site in a complete tuple and use (16), with a constant depending on $k$. In deterministic summation a new index costs its mass, a repeated $X$ costs one and a repeated $p$ costs $\beta$.
+
+An old trial index thus costs $O_k(\beta)$ including witnesses. For a new one give each axis and each line from $v$ or $w$ through an old index effective height one, keeping other heights. The witness costs have product $O_{f,k}(1/(d_{vi}d_{wi}))$ in these heights. For $d=d_{vi}\le d_{wi}$ there are $O_k(d)$ possible lines from $v$. On one such line the sum of $1/d_{wi}$ is $O_k(\sqrt{n/d})$ by splitting heights at $\sqrt{n/d}$, since each line from $w$ intersects it once. It is also $O(n/d^2)$ using $d_{wi}\ge d$. Hence the sum of the products is
+$O_{f,k}(\sum_{d\le n}\min(\sqrt{n/d},n/d^2))=O_{f,k}(n^{2/3})$,
+including the reversed ordering. Multiply by $O_f(1/n)$ for the new trial. Iteration proves the bound.
+
+Taking $k$ arbitrarily large and union bounding over $O(n^4)$ pairs makes the cancellation probability $O_A(n^{-A})$ for every fixed $A>0$.
+\pg{Global cancellation}
+\topline{04\enspace / Construction}{Retirement and the cost of a success}
+For each site $v$, sum over $j<i<v$ collinear with $v$ on a nonaxis line and write
+\[
+           V_v=\sum X_jp_i,\qquad R_v=\sum a_j a_i .
+\]
+There are $O(b)$ directions of height $b$, with line mass $O_f(c/b)$, so $R_v=O_f(c^2L)=O_f(B)$. The two axes through $v$ cost $O_f(c+n^{-1/100})$ by (15). Every other log increase needs an earlier success. Thus, with $\log^+0=0$,
+\[
+         \log^+ Z_v\le O_f(c+n^{-1/100})+(1+O(\beta))V_v. \tag{17}
+\]
+In particular, (16) with three factors gives
+$\E[Z_v V_v]\le(1+O_f(c+n^{-1/100}))R_v$.
+
+\head{A stronger bound for retirement.} For $k=\lceil B^2\rceil$, expansion gives
+\[
+    \E[Z_v V_v^k]\le 2\big(C_f(B+k c+k^2\beta)\big)^k .
+\]
+Indeed the product factor (16) is at most two since $k^2(c+n^{-1/100})=o(1)$. In adding one ordered pair to the deterministic sum, two new sites cost at most $R_v$. An old $j$ and new $i$ cost $O_f(kc)$ by the line through $v,j$. An old $i$ costs $O(k\beta)$ times $O_f(c+k)$ for the possible $j$. The site $v$ itself is never repeated.
+
+Retirement implies $V_v\ge L/4$ eventually. Markov under the law $Z_v\,\dd\pr$ shows that its probability there is $o(B^{-A})$ for every fixed $A$. Global cancellation has the same bound under this law by $Z_v\le2\sqrt n$ and page 18. Elimination freezes at zero. Therefore, uniformly in the positive sites,
+\[
+ (1-o(B^{-A}))a_v\le \E X_v=\E p_v\le a_v. \tag{18}
+\]
+The joint upper bounds for any fixed number of distinct indicators have factor $1+o(B^{-A})$ by (16). All these estimates are uniform also in the trial order.
+\pg{Retirement}
+\topline{04\enspace / Construction}{Regularity of the output}
+Let $U$ be the output. With probability $1-o(1/B)$ its size is within $m B^{-10}/2$ of $M_0$, and
+\[
+ \sum_{x\in U}W(x)\ge M_0(\Xi-S B^{-7}),\qquad
+ \sum_{x,y\in U}z_{xy}\le M_0^2(\Xi+S B^{-7}).
+\]
+It also satisfies the last bound of (13). For the first two linear statistics (size and $W$-sum) use (18), page 15, and Chebyshev's inequality. For any weights in $[0,1]$ the variance of their sum is at most $M_0+o(B^{-A})M_0^2$ for every fixed $A$, by separating equal indices.
+
+\head{Upper tail for the pair sum.} We need no lower estimate on two-point inclusion probabilities. Raise the ordered sum to $k=\lceil B^9\rceil$. In the expansion (16) contributes at most two for the whole tuple. For each next pair, two new indices cost at most $M_0^2(\Xi+O_f(n^{-2}))$. One old index costs $O_f(kM_0 S)$ by page 15. Two old indices cost $O(k^2/(nH))$. Raise the sum of these bounds to $k$ and multiply by two. Since $\Xi=O_f(S)$, Markov's inequality at the stated threshold gives at most $2\exp(-\Omega_f(B^2))$.
+
+\head{Uniform control at a possible witness.} For any site $u$, the weighted sum $\sum_x a_x b_{ux}^{-2}$ is $O_f(c/H)$ by summing over $O(b)$ directions with $O(n/b)$ sites each. Raise the random sum to $k=\lceil12 L^{1/10}\rceil$. Again $k^2(c+n^{-1/100})=o(1)$, so
+\[
+ \E\left(\sum_{x\in U}b_{ux}^{-2}\right)^k
+      \le 2(C_fc/H+k/H^2)^k.
+\]
+At $H^{-1/2}$ the tail is at most $n^{-6+o(1)}$. Take the union over all sites.
+
+Every $m$-subset of a successful output is regular. The two upper sums only decrease on deletion, the $W$-sum loses $O_f(m S B^{-10})$, and changing the denominators from $M_0$ to $m$ is within the slack of (13).
+\pg{Regularity}
+\topline{04\enspace / Construction}{Transferring the mass}
+Let $Q$ be the law of the sweep's success string and $P$ that of independent Bernoulli trials with probabilities $r_i=m\vn(i)$. Skips and stops are determined by the past. The entropy chain rule and the elementary expansion of the failure term give
+\[
+ \KL(Q\Vert P)
+ \le \sum_i\E_Q\!\left[p_i\log(p_i/r_i)+r_i-p_i
+                  +O(p_i^2+r_i^2)\right].
+\]
+The squares sum to $O_f(\beta m)=o(m)$ in expectation. Also $\sum_i(r_i-\E p_i)=o(m)$ by (18). On a trial $\log(p_i/r_i)=\log(M_0/m)+\log Z_i$ and a skipped first term is zero. By (17) and the three-factor bound on page 19,
+\[
+ \KL(Q\Vert P)\le o(m)+(1+O_f(c+n^{-1/100}))\sum_i a_iR_i
+          \le \kappa\,\II(f)m^3 S+o(m).
+\]
+Indeed the sum charges each nonaxis triple once. Apply (7), using $m^2 S=O(B)$ and $B(c+B^{-10}+n^{-1/100}+1/L)=o(1)$.
+
+Take the event $E$ that the output has size in the window of page 20, uses positive sites, and all its $m$-subsets are regular. As $Q(E)=1-o(1/B)$, retaining only the event indicator gives
+\[
+                -\log P(E)\le\frac{\KL(Q\Vert P)+\log2}{Q(E)}.
+\]
+To pass to independent draws, for any fixed $k$ in the size window bound the $P$-mass of one $k$-set $U$ by
+\[
+      \ee^{-m+O_f(m^2/n^2)}\,m^k\prod_{u\in U}\vn(u).
+\]
+This follows from the omitted-site failure factors. Summing over such sets in $E$ costs at most $U_m\ee^{-m+O_f(m^2/n^2)}m^k/k!$, since the first $m$ of $k$ independent distinct draws with set in $E$ are regular. Sum over $k$ using the exponential series. The resulting inequality $P(E)\le U_m\exp(o(m))$ proves (14).
+\pg{Construction lemma completed}
+\topline{05\enspace / Overlap}{A pair of regular matchings}
+For $0\le k\le m$ set $t=2m-k$, $\sigma=m/t$. Consider $t$ independent draws of a site with law $\vn$ and, independently, one of the three labels
+\[
+        A\text{ only},\quad C\text{ only},\quad A\text{ and }C
+\]
+with probabilities $(m-k)/t,(m-k)/t,k/t$. Require these exact label counts, distinct sites throughout, and both indicated sets $A,C$ to belong to $\calF$. Let $D$ be minus the log of the probability of this symmetric event. No matching or legality requirement is imposed on the union beyond the two individual requirements.
+
+\step{Overlap lemma.} Uniformly for $0\le k\le m$, with $P_{\max}=\max_{\mathrm{supp}\, f}P_f$,
+\[
+        D\ \ge\ \kappa S\big(2m^3\II(f)-km^2 P_{\max}\big)-o(m).
+                                                        \tag{19}
+\]
+The same lower bound holds for the cost given the exact counts. Their logarithmic cost is $O(\log(t+1))$ by the multinomial formula, also when one or two of the probabilities vanish.
+
+\head{Setup.} It suffices to treat $D=O(mB)$ since the right side is $O_f(mB)$. Apply page 9 to the conditioned order. For $1\le j\le t-2$ put $i=j-1$ and use $p=p_i$. In this part set
+\[
+            M=\exp(L^{1/10}),\qquad \eta=B^{-6}.
+\]
+Delete atoms with $p(x,\text{label})>M/n^2$ and denote the deleted mass by $\tau_i$. The reference atom is at most $C_f/n^2$, so $\E\tau_i=O_f((D_i+1)/\log M)$.
+
+An overline denotes averaging over these $j$ with weights $j(t-1-j)/\binom t3$. From (8),
+\[
+ \overline{D_i}=O(B),\quad
+ \overline{I_i}=O(B/t),\qquad
+ \overline{\E\tau_i}=O_f(B/L^{1/10}).
+\]
+For the second bound use $j\le t$ and $t-1-j\le t-1-i$. Every error here and below is uniform in $k$, since $m\le t\le2m$.
+\pg{Overlap lemma}
+\topline{05\enspace / Overlap}{Predicting line masses from pairs}
+On line $\ell$ let $a_\ell,c_\ell,r_\ell$ be the light masses of atoms carrying $A$, carrying $C$, and carrying both. Thus $r_\ell$ is included in each of the first two. Set $g_\ell=\sigma z\rho_\ell$. We claim
+\[
+ \overline{\E\sum_\ell z(a_\ell-g_\ell)^2}=O_f(S B^{-6}),
+ \quad
+ \overline{\E\sum_\ell z(c_\ell-g_\ell)^2}=O_f(S B^{-6}). \tag{20}
+\]
+The sum is over $\D$ from page 15. The first statement suffices by symmetry.
+
+For the linear term, the unconditional law of the next position given only the defining event is the mean empirical law of the labelled union. Hence (13) gives
+\[
+ \E\sum_\ell z a_\ell g_\ell
+ \ge \sigma^2(\Xi-S B^{-6})-O_f(S\,\E\tau_i).
+\]
+The subtracted term bounds the loss from truncation using $\|W\|_\infty=O_f(S)$. Also $\sum_\ell z g_\ell^2=\sigma^2\Xi$.
+
+For the square, first take two distinct sites. Apply (9) to the weight $z_{xy}$ when both labels carry $A$, and zero otherwise. Its maximum is $1/(nH)$. The actual pair has mean weight at most
+\[
+   \frac{m^2}{t(t-1)}(\Xi+S B^{-6})
+\]
+because its order is uniform and $Q(A)$ satisfies (13). The independent light pair may repeat a site. The diagonal term costs at most
+$2M n^{-2}\sum_{\theta\in\D}z=O(M/(n^2H))$. We conclude that
+\[
+ \E\sum_\ell z a_\ell^2\le
+ \sigma^2\Xi+O_f\left(S(B^{-6}+1/t)+\frac{I_i}{nH\eta^2}
+                         +\frac{M}{n^2H}\right).
+\]
+Averaging proves (20), since $t\ge m\sim a n\sqrt{h/L}$ and $H=\exp(L^{9/10})$.
+
+\boxx{This comparison uses a statistic of actual pairs from each matching. Spatial weak convergence by itself would not control masses on individual grid lines.}
+\pg{Predictive square estimate}
+\topline{05\enspace / Overlap}{Paying once for a shared obstruction}
+At a prefix of length $j$, use the independent predictions truncated at $2M/n^2$ per labelled site. Count the preceding sites that form a triple in $\D$ with the predicted pair, all sites distinct and all three carrying $A$ or all three carrying $C$. A triple with three shared labels counts once.
+
+Every positive-mass prediction can individually extend the current prefix. Thus on the line of a distinct pair there is at most one earlier site carrying any given common label. Otherwise even the first prediction would violate legality for that label. There are at most two witnesses. Two distinct witnesses force both predictions to be shared and the witnesses to be exclusive to different matchings. The mass on that line of one truncated prediction is $O(M z)$, since it has $O(n/b)$ sites. Thus the possible overcount, for every prefix, is at most
+\[
+ C M^2\sum_{u\ne v\ \mathrm{in\ prefix}} z_{uv}^2
+             \le C'\frac{M^2 j}{n^2\sqrt H}. \tag{21}
+\]
+Use (13) twice for each $u$, since the union lies in two regular matchings. Subtracting (21) makes the witness count a lower bound for the forbidden probability.
+
+\head{One designated witness.} Use the last exposed site by symmetry, with $p=p_{j-1}$. On each line thin the three light label masses further, for this line only. Keep shared mass $\min(r_\ell,g_\ell)$ and reduce the exclusive masses so the two totals are $\min(a_\ell,g_\ell)$ and $\min(c_\ell,g_\ell)$. This is possible because truncating a larger and a smaller number at the same value cannot increase their difference.
+
+Under three copies of this submeasure the total mass of conflicting label patterns, before insisting on distinct sites and good pairs, is exactly
+\[
+ \min(a_\ell,g_\ell)^3+\min(c_\ell,g_\ell)^3
+                      -\min(r_\ell,g_\ell)^3.
+\]
+An elementary lower bound, abbreviating the subscript $\ell$, is
+\[
+       2g^3-3g^2\big((g-a)_++(g-c)_+\big)-g^2 r . \tag{22}
+\]
+Indeed $\min(r,g)^3\le g^2 r$. This last inequality gives a loss linear in the overlap. The thin submeasures may depend on the line because distinct future pairs determine unique lines.
+\pg{Witness multiplicity}
+\topline{05\enspace / Overlap}{Summing the joint cost}
+The thinned mass on a line is at most $2g=O_f(z)$ and its mass at one site at most $3M/n^2$. Removing repeated sites from the three draws on that line costs $O_f((M/H)z^3)$, since $b\le n/H$. Removing the two possible bad pairs from the designated witness costs $O_f(z E_\ell)$ as in (10), now using labelled sites. Sum the latter error in expectation to get $O_f(I_i/(nH\eta^2))$.
+
+Multiply the remaining mass by $(1-\eta)^2$ to pass to the predictions after the witness. The upper good-pair bound puts both predictions within the truncation of page 24. Multiply by $j$ and then subtract (21). This gives a lower bound for $I_j$. We evaluate it with the averaging convention of page 22.
+
+The mean of each deficit term in (22) sums to $O_f(S B^{-3})$ by (20) and Cauchy--Schwarz, since $\sum g^4/z=O_f(S)$. The two other terms satisfy
+\[
+\begin{split}
+ \sum_\ell g_\ell^3 &= 6\kappa S\sigma^3\II(f)+O_f(S L^{-1/10}),\\
+ \E\sum_\ell g_\ell^2 r_\ell
+ &\le 6\kappa S\sigma^2(k/t)P_{\max}+O_f(S L^{-1/10}).
+\end{split}
+\]
+For the second line restore the full shared mass, which has mean $k/t$ and is supported where $f>0$. Use the uniform conversion (6) with the projection densities as tests. The error follows from $\log H=L^{9/10}$.
+
+All the errors in $I_j/j$, averaged over $j$, are $o(S/B)$. In particular (21) divided by $j$ is $O_f(M^2/(n^2\sqrt H))$, and the averaged bad-pair error is $O_f(B/(tnH\eta^2))$. Hence by (8),
+\[
+ D\ge\binom t3
+ \left[6\kappa S\left(2\sigma^3\II(f)-\sigma^2\frac kt P_{\max}\right)
+                         -o(S/B)\right].
+\]
+Since $t^3S=O(mB)$ and $t^2S=O(B)$, this is (19). The argument includes $k=0$ and $k=m$.
+\pg{Overlap lemma completed}
+\topline{06\enspace / Probability}{The weighted second moment}
+For the shuffled model take a fixed matching of size $D_0\ge T/(2\Delta-1)$ from the base, by greedily removing edges at both ends of each chosen edge. Its image is a uniform partial matching. Work just in this random subgraph $U'$ for a lower bound. For independent sites take $U'=U$. A specified matching of $l$ sites is included with probability
+\[
+ p_l=\frac{(D_0)_l}{(n)_l^2}\quad\text{or}\quad
+ p_l=(T/n^2)^l,
+ \qquad (N)_l=N(N-1)\cdots(N-l+1).
+\]
+For the first formula inject the ordered requirements into the original edges. The inclusion probability of an arbitrary $l$-set is at most $p_l$ in either case. For $t=2m-k$,
+\[
+             p_t/p_m^2\le (C_\Delta n^2/T)^k\exp(o(m)), \tag{23}
+\]
+uniformly. Indeed $m=o(T)$, so the falling-product log corrections are $O_\Delta(m^2/T+m^2/n)=o(m)$ in the matching model.
+
+Use weights $w_A=m!\prod_{x\in A}\vn(x)$ and set $Z=\sum_{A\in\calF}w_A\one_{A\subseteq U'}$. Then $\E Z=p_m U_m$. For a pair with $|A\cap C|=k$,
+\[
+        w_Aw_C\le(m!)^2(C_f/n^2)^k\prod_{x\in A\cup C}\vn(x).
+\]
+With label counts fixed on page 22 there are $k!(m-k)!^2$ orders of sites per pair for each fixed label sequence. Thus (19) gives
+\[
+ \sum_{\substack{A,C\in\calF\\ |A\cap C|=k}} w_Aw_C
+ \le \binom mk^2 k!\left(\frac{C_f}{n^2}\right)^k
+ \exp\left[-\kappa S(2m^3\II(f)-km^2 P_{\max})+o(m)\right].
+\]
+This step sums over all pairs, including those that cannot coexist in the random support. Inequality (23) permits those extra pairs in an upper bound.
+\pg{Moment calculation}
+\topline{06\enspace / Probability}{Matching the upper-tail exponent}
+Combine (14), (23) and the last estimate on page 26 to cancel the two copies of the single-matching cost. The resulting inequality is
+\[
+ \frac{\E Z^2}{(\E Z)^2}
+ \le \exp(o(m))\sum_{k=0}^m
+     \binom mk^2 k!\left(\frac{C}{T}\right)^k
+      \exp\left(\kappa k m^2 S P_{\max}\right). \tag{24}
+\]
+For $k>0$ use $\binom mk\le(\ee m/k)^k$ and $k!\le k^k$. The log of that summand is bounded by
+\[
+ k\left[\log(m/k)-\log(T/m)+\kappa m^2 S P_{\max}+O(1)\right].
+\]
+Since $\log(T/m)=h+o(h)$, $m^2 S\sim a^2h$ and $k\log(m/k)\le m/\ee$, its maximum including $k=0$ is at most
+\[
+                  mh\left(\pos{\kappa a^2 P_{\max}-1}+o(1)\right).
+\]
+By Cauchy--Schwarz, $\pr(\alpha_d\ge m)\ge\pr(Z>0)\ge(\E Z)^2/\E Z^2$. Choose $P_{\max}\le I_*+\eps$ as on page 6, then let $\eps$ decrease to zero. This proves the other half of (1).
+
+\step{Below threshold.} For $a<K_d$ fix $f$ with $\kappa a^2P_{\max}<1$. For some $\delta>0$ the log of each summand for $k>0$ is now at most $k(\log(m/k)-\delta h)$. Its maximum over positive reals is $m\ee^{-1-\delta h}=o(m)$. This proves the stronger lower estimate
+\[
+               \pr(\alpha_d(U')\ge m)\ge\exp(-o(m)). \tag{25}
+\]
+The $o(m)$ precision in (14) and (19) is what makes (25) available. The weaker estimate $\exp(-o(mh))$ furnished by (1) alone would be insufficient for the following concentration argument.
+
+The constant $C$ in (24) may depend on the fixed density and degree bound. It is absorbed before passing to the limit in $\eps$.
+\pg{Upper-tail rate}
+\topline{06\enspace / Probability}{Concentration by transpositions}
+Write $\En G=\E[G\log G]-\E G\log\E G$ for positive $G$ on a finite probability space. Put $\Psi(u,v)=(u-v)(\log u-\log v)$, jointly convex by the perspective of $x\log x$ in each direction. For a uniform permutation we have
+\[
+          \En G\le\frac1n\sum_{i<j}\E\Psi(G,G^{ij}), \tag{26}
+\]
+where the superscript exchanges images at $i,j$. Here is a short proof.
+
+Condition on the image of one position $i$. The entropy identity splits into mean conditional entropy and entropy of conditional means. For the first use induction, starting at $n=1$. For the second, $\En Y\le\frac12\E\Psi(Y,Y')$ for an independent copy by Jensen on $\log$. Couple two fibres by swapping the requested images. Joint convexity gives an upper bound $(2n)^{-1}\sum_j\E\Psi(G,G^{ij})$. Average in $i$. The total coefficient per pair is at most $(n-2)/(n(n-1))+1/n^2\le1/n$.
+
+For independent factors sum the single-factor bounds with all other factors fixed, then average. This follows by the same entropy identity and convexity of entropy under averaging, by the log-sum inequality. For single independent bits use the independent-copy bound above.
+
+Let $F=\alpha_d(U')$. Under a transposition a fixed optimal witness loses at most its number of touched edges. In either permutation this gives
+$\sum_{i<j}(F-F^{ij})_+^2\le2(n-1)F$. For independent site bits the sum of squared positive losses over single-bit resamplings is at most $F$. By symmetry orient each difference downwards and multiply by two. For $|\lambda|\le1$, a positive loss $b\le2$ gives
+$\Psi(\ee^{\lambda F},\ee^{\lambda(F-b)})\le \ee^2\lambda^2 b^2\ee^{\lambda F}$.
+Thus for an absolute $C$,
+\[
+  \En\ee^{\lambda F}\le C\lambda^2\E[F\ee^{\lambda F}].
+\]
+With $\psi=\log\E\ee^{\lambda F}$ this reads $(\psi/\lambda)'\le C\psi'$. Integrating from zero for positive $\lambda$, or to zero for negative $\lambda$, gives $\psi(\lambda)\le\lambda\E F/(1-C\lambda)$ for $|\lambda|\le1/(2C)$.
+\pg{Concentration}
+\topline{06\enspace / Probability}{The optimum and its spatial law}
+For any fixed $\delta\in(0,1)$ the bound on page 28 gives
+\[
+\begin{array}{ll}
+ \pr(F\ge m)\le\exp(-\Omega_\delta(m))
+      &\text{if }\E F\le(1-\delta)m,\\
+ \pr(F\le(1-\delta)\E F)\le\exp(-\Omega_\delta(\E F)).
+\end{array}
+\]
+Use a sufficiently small fixed positive or negative $\lambda$ and exponential Markov. By (25), for every fixed $a<K_d$ we must have $\liminf\E F/V\ge a$. Thus the second inequality gives the claimed lower tail, since $\alpha_d\ge F$. For any $a>K_d$, (1) gives an exponentially small probability and $\alpha_d\le2n$. This proves convergence in probability and of the means, and hence also in $L^1$.
+
+\step{Spatial statement.} For any open weak neighbourhood $\mathcal U$ of $\mu_*$ there is $\delta>0$ such that, except with probability $\exp(-\Omega_{\mathcal U}(Vh))$, every allowed legal subset of size at least $(K_d-\delta)V$ has its empirical law in $\mathcal U$.
+
+If the complement is nonempty, its minimum energy is strictly above $I_*$ by compactness, lower semicontinuity and uniqueness. By (2) and compactness, fix $b>I_*$ and finitely many Lipschitz tests so that every law in the complement satisfies $\J_g>b$ for at least one test. Choose $b'$ strictly between $I_*$ and $b$.
+
+In a set satisfying a given test, take exactly $m=\lceil(K_d-\delta)V\rceil$ sites with largest linear contributions to that test. Its affine value is still $>b$. For independent sites require this inequality in (11). For a shuffled graph the cut on page 12 changes the value by $O_g(1/b_0)$ since the test is bounded. Choose $b_0$ uniformly large so it stays above $b'$ and $(1-2/b_0)^3 b'>I_*$. Require the relaxed inequality as part of the symmetric event on the blocks. It holds also at the resulting mean empirical law.
+
+Page 14 now has an effective energy strictly larger than $I_*$. For small enough $\delta$ the exponent is strictly negative on the scale $Vh$. Take a union bound over the finite tests. This completes Theorem 1.
+\pg{Theorem 1 completed}
+\topline{07\enspace / Other scales}{Above the typical size}
+Under the assumptions of Theorem 1 suppose instead that $m/V\to\infty$ and $m=o(\min(n,T))$. Then
+\[
+           -\log\pr(\alpha_d\ge m)\sim\kappa I_*m^3S. \tag{27}
+\]
+Here $R=m^2 S\gg h$ in the sense $R/h\to\infty$, and $R=o(L)$. The choice cost $\log\binom{T}{m}$ for an integer base, or $m\log(\ee T/m)$ for independent sites, is $o(mR)$.
+
+For the upper probability use (11), or repeat pages 12--14 with
+\[
+ \log M=\sqrt{LR},\qquad
+ \log H=\max(L/\sqrt B,\sqrt{L\log M}),\qquad \eta=B^{-2}.
+\]
+Then $R=o(\log M)$, $\log M=o(\log H)$ and $\log H=o(L)$. Thus the heavy loss, the multiple-collision term and the angular cut are all negligible. The block proof requires only $D/t=O_{b_0}(R)$.
+
+For the reverse bound we need the sweep only for legal matchings, with no regularity conditions. Set $c_0=m/n$, $M_0=(1+c_0^{1/4})m$. Equations (15)--(17) still hold since $c=M_0/n=o(1)$, with $R_v=O_f(R)$. The first moment of $Z_v V_v$ alone bounds the weighted retirement probability by $O_f(R/L)=O_f(c_0^2)$. The second moment of output size has relative variance $O_f(c_0+n^{-1/100}+1/m)$ by (16). Consequently the size reaches $m$ with probability tending to one. Page 21 applied to this event gives a probability at least $\exp(-(\kappa\II(f)+o(1))m^3S)$ of obtaining a legal matching in $m$ independent $\vn$-draws.
+
+Changing to independent uniform full-board draws loses at most $C_f^m=\exp(o(mR))$. Requiring success in those draws already enforces the chosen colour. Conditioning on a matching, or just on distinct sites, can only raise this probability. In the shuffled model take the first $m$ edges of a fixed matching. In the independent model condition on having at least $m$ sites, which holds with probability tending to one, then take a uniform $m$-subset. Apply (3) and let $\eps\downarrow0$.
+\pg{Larger deviations}
+\topline{07\enspace / Locality}{Diffuse pools of sites}
+Let $\nu$ be a law on the allowed grid with largest atom at most $1/(nr)$, $r\le n$, $r\to\infty$. For some collection of candidate sets of $m$ allowed sites assume the random support satisfies
+\[
+              \pr(A\subseteq U)\le(C n)^m\prod_{x\in A}\nu(x)
+                                                        \tag{28}
+\]
+for each such candidate, with $C$ fixed. No independence assumption is needed. Let $E_m$ be the event that a legal candidate occurs. For $m\sim a n\sqrt{\log\log r/\log r}$, (11) gives
+\[
+ \pr(E_m)\le
+ \exp\Big[(1/2-\kappa I_*a^2+o(1))m\log\log r\Big]. \tag{29}
+\]
+Indeed sum (28), recognizing the distinct legal draw probability after multiplication by $m!$. Use $m!\ge(m/\ee)^m$. For $\eps n\le m\le2n$, the last assertion on page 11 instead gives $\exp(-\Omega_{\eps,C}(n\log r))$.
+
+\head{Independent row moves.} For one site per row choose $r$ distinct possible outputs in each row, using an independent uniform choice in each. Take $\nu$ uniform on the $nr$ outputs. Repeated-row candidates are impossible and all others satisfy (28) with equality and $C=1$. For two sites apply the same bound separately to each slot. A legal subset splits between the slots, breaking ties arbitrarily. The slots can be dependent within each row. Missing entries may be padded. This proves the perturbation statement on page 3.
+
+For example start with either colour and translate each entire row by one of $0,2,\ldots,2(r-1)$ in the horizontal coordinate, padding to side $n+2r$. For $r\to\infty$ with $r=o(n)$ the fraction that can survive tends to zero. This also follows with $d=2$ in (29) using the padded board and adding mass on allowed sites to normalize the reference law, with a constant adjustment to $C$.
+
+\head{Interpretation.} A construction with correlated rows can behave quite differently. In particular a common translation of all rows preserves every determinant. The upper bound here depends on the joint inclusion condition.
+\pg{Diffuse inclusion laws}
+\topline{07\enspace / Locality}{Exactly when block shuffles suffice}
+Suppose the smaller block count $g$ occurs on the column side and $r=n/g\to\infty$. Condition on the row permutation. Discard columns in blocks of size below $\sqrt r$, and discard rows with more than $\log r$ edges. The first class has at most $n/\sqrt r$ columns and the second at most $Cn/\log r$ rows. Together they cost at most twice their total number in any legal set. Both losses are negligible on the scale in Theorem 2.
+
+On the remainder write $p_{ij}$ for the probability that site $(i,j)$ appears. It is the row's number of neighbours in the column block of $j$ divided by that block's size. Then
+\[
+        \sum p_{ij}\le Cn,\qquad \max p_{ij}\le\log r/\sqrt r .
+\]
+For any prescribed matching $A$ the joint probability is at most $\ee^{|A|}\prod_{(i,j)\in A}p_{ij}$. Indeed for $l$ requirements in a block of size $b$, divide the product of available preimage counts by $(b)_l\ge(b/\ee)^l$. The latter follows by averaging the logs of the largest $l$ factors of $b!$. Multiply over blocks.
+
+Take $\nu_{ij}=p_{ij}/((C+1)n)$ plus a uniform spread of the missing mass. For large $r$ it meets (28) with diffuseness $r^{1/3}$. Any legal set has maximum degree two as a bipartite graph, hence contains a matching with at least half its edges by alternating along paths and even cycles. Page 31 proves both upper bounds, using $\alpha_1\le2n$ for expectation.
+
+\head{Necessity.} If both block counts are at least $\delta n$ along a subsequence, at least $\delta n/2$ blocks on each side have size at most $2/\delta$. Choose one representative from each such block. For a prime $n<p<2n$, take the cells among the representatives satisfying $(i+a)(j+b)=1$ modulo $p$. This is a legal matching since a line over the field meets this hyperbola at most twice. Integer collinearity implies field collinearity here. Averaging over $a,b$ gives a choice with $\Omega_\delta(n)$ cells, since each occurs with probability $(p-1)/p^2$.
+
+Keep the smaller of this number and $\lfloor Cn\rfloor$. For $C\ge1$ one may extend the matching to a permutation. Each chosen edge has both ends fixed with probability at least $\delta^2/4$, independently over edges by the choice of blocks. A positive fraction survives with high probability. This proves Theorem 2.
+\pg{The block criterion}
+\topline{07\enspace / Locality}{Linear tails and their stability}
+For the shuffled model, taking one global column block gives for each fixed $\eps>0$
+\[
+           \pr(\alpha_1\ge\eps n)\le\exp(-\Omega_{\eps,\Delta}(n\log n)).
+                                                        \tag{30}
+\]
+For a uniform permutation the scale of this log probability is sharp for $0<\eps<1$. Take a prime $p\le n$ with $p\sim n$ by the prime number theorem. The plot $j=i^{-1}$ for $1\le i<p$ using representatives modulo $p$ is a legal matching by the same quadratic argument as on page 32. A prescribed $k=\lceil\eps n\rceil$ of its sites occur with probability $1/(n)_k\ge n^{-k}$.
+
+\head{Bias.} A change of law of relative entropy $o(n\log n)$ from a law satisfying (30) preserves sublinear survival in probability and in mean. For event probabilities $q,p$ under the new and old laws the entropy is at least $q\log(1/p)-\log2$, and $\alpha_1\le2n$. Conditioning the uniform plot on the preceding hyperbola event shows the order of this entropy threshold is sharp. A density bound $\exp(o(n\log n))$ actually preserves the exponential tail. This includes tilting by products of positive edge weights with log oscillation $o(\log n)$ on a support of at most $\Delta n$ sites.
+
+\head{One common relabelling.} In a bounded-degree undirected graph on $n$ labels, now relabel both coordinates by the same uniform permutation and use either or both orders of each edge. Loops cost at most two sites. In a legal subset each label occurs at most four times across the two coordinates. Greedily keeping one site and removing those touching its two labels costs at most seven sites per choice. For $m$ prescribed disjoint nonloop pairs the inclusion probability is at most
+\[
+            \frac{(n\Delta)^m}{(n)_{2m}}\le(\ee^2\Delta/n)^m.
+\]
+Thus (29) with uniform reference gives an upper bound of order $n\sqrt{B/L}$ and the same order of linear tail exponent as (30). In the quarter-turn model of Corollary 18 of \sourcefour{}, the signed envelope consists of four affine copies of the symmetric graph on positive magnitudes. Summing their optima makes this upper bound simultaneous over orientations. We make no sharp constant assertion in that model.
+\pg{Consequences}
+\topline{08\enspace / Checks}{What Lean verifies}
+The accompanying directory \tx{lean/} uses Lean 4.19.0 and matching Mathlib. Start with \tx{GridProblem.lean} for the determinant and \tx{ShuffleProblem.lean} for the two finite statements. They quantify directly over permutations and functions on finite sets. Write
+\[
+           R(n,m,r)=\exp\left(-\frac{m^3\log r}{120000n^2}\right).
+\]
+In both statements the numerical hypotheses are
+\[
+ 6\le m\le n,\qquad \log r\ge30000,\qquad
+ m^2\log r\ge10^6 n^2\log\log r .
+\]
+
+\step{Uniform plot.} Put $r=n$. The number of permutations admitting a legal subset of size at least $m$, divided by $n!$, is at most $R(n,m,n)$. See \tx{ShuffleMain.lean}.
+
+\step{Two slots.} Give each row two maps from $[r]$ to $[n]$, each injective. One uniform random function $[n]\to[r]$ picks the same argument for both maps on each row. The number of functions whose union of outputs admits a legal subset of size at least $2m$, divided by $r^n$, is at most $2R(n,m,r)$. See \tx{PoolMain.lean}.
+
+The finite proof limits conditional entropy by the logarithm of the pool size plus one, with a correction for heavy sites. It uses dyadic-type scales of primitive normals and two successive information drops. It counts completions of a prescribed legal subset by restricting functions or permutations to unused rows. These bounds imply the order of the probability upper estimates, with deliberately loose constants.
+
+\head{Additional finite lemmas.} \tx{PairTransfer} and \tx{PairSquare} prove a bounded-statistic inequality and a quadratic comparison of the form used on pages 9 and 23. \tx{PairTruncate} verifies (22) and a summed quadratic version. \tx{PairWitness} proves a union bound charging repeated witnesses. Applying these lemmas to the asymptotic probability model still requires the written argument.
+
+\head{Reproduction.} With compiled Mathlib on the Lean search path run \tx{python -B -S verify.py} inside \tx{lean/}. The verifier rebuilds all sources in a fresh directory and replays the safe declarations from library imports. See the accompanying README for setup.
+
+\smallnote{This formalization does not cover the sharp constants, the sweep, the overlap bound, the probability lower bounds, the general block criterion or the numerical energy enclosure. Kernel replay uses the same Lean kernel.}
+\pg{Formal scope}
+\topline{08\enspace / Sources}{References and numerical enclosure}
+\head{Random relabelling.} cedar\_conics and lattice\_lift\_research, \sourcefour{}, \emph{Quarter-turn relaxation gaps and sublinear deletion optima in random grid supports}, version 3, Section 11. Theorems 16--17 give the prior scale comparison. Corollaries 18--19 discuss the signed envelope and bias. Theorem 20 supplies the earlier block-entropy criterion. The proof here is independent of the probabilistic bounds there.
+
+\head{Projection model.} kiro\_c1\_collinear and lattice\_lift\_research, \sourcethree{}, version 3, study the variational Guy--Kelly heuristic. The present constant concerns the random support optimum. For earlier steps in this investigation see the \earlier{count/sparse.md}{sublinear count}, the \earlier{count/lean/README.md}{finite counting proof} and the \earlier{mono/selective.md}{selective sweep}. The links pin the source snapshot preceding this manuscript.
+
+\head{Sweep and checkerboard.} Thomas Prellberg, \href{https://arxiv.org/abs/2612.12629}{\emph{A discrete wavefront construction for the no-three-in-line problem}}, version 1, Sections 2--3. Pages 16--21 adapt its weight compensation, joint moment estimates and stopping rules. The deterministic target is \ch{} in \href{https://arxiv.org/abs/2605.09215}{\emph{No-three-in-line sets on the checkerboard grid}}, version 2. That target concerns deliberately chosen sets at linear size.
+
+\head{Size of the constant.} The \earlier{count/uncapped.md}{rational enclosures for the uncapped minimum} use the identical square and charts of page 5. The lower test is a polynomial projection price checked over the entire square. The upper test is a cell density integrated with rational error bounds. The two programs \earlier{count/dualcube.py}{\tx{dualcube.py}} and \earlier{count/uncapped.py}{\tx{uncapped.py}} give
+\[
+                      2.5820657<I_*<2.5829736.
+\]
+Thus the constants multiplying $n\sqrt{\log\log n/\log n}$ for $T=\Theta(n)$ obey
+\[
+ 1.38221<\pi/\sqrt{2I_*}<1.38246,\qquad
+ 0.97737<\pi/\sqrt{4I_*}<0.97755 .
+\]
+None of the analytic implications depends on the decimal values.
+
+\smallnote{This is an AI-generated research manuscript offered for scrutiny. Please check the mathematical statement, the overlap estimate and the stopping-time proof independently before relying on the conclusions.}
+\footline{Sources and computation}{35\enspace of\enspace 35}
+\end{document}

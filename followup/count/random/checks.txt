@@ -1,0 +1,24 @@
+$ python -B -S check_small.py
+n 4 parity None legal matchings 84 pairs by overlap [3900, 2400, 672, 84]
+n 4 parity 0 legal matchings 10 pairs by overlap [26, 32, 32, 10]
+n 4 parity 1 legal matchings 10 pairs by overlap [26, 32, 32, 10]
+n 5 parity None legal matchings 548 pairs by overlap [205180, 82504, 12072, 548]
+n 5 parity 0 legal matchings 72 pairs by overlap [2304, 2088, 720, 72]
+n 5 parity 1 legal matchings 56 pairs by overlap [1360, 1232, 488, 56]
+prefix classes 13660 prediction pair witness histogram [329688, 15256, 24]
+direction / colour meshes 204
+PASS exact small-board identities
+
+$ python -B -S energy/dualcube.py
+P lower x 10^12 645523864341 nonconstant norm <= 8 / 10^14
+G upper x 10^12 645527572931 I lower x 10^10 25820657889
+PASS I_* > 2.5820657
+
+$ python -B -S energy/uncapped.py
+uncapped.dat 40 cells per side, 81760 slope intervals
+258297354928837598 258297359802748712 divided by 100000000000000000
+PASS I_* < 2.5829736
+
+$ python -B -S energy/constants.py
+PASS d 1 coefficient between 138221 and 138246 times 10^-5
+PASS d 2 coefficient between 97737 and 97755 times 10^-5

@@ -2,6 +2,12 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## General position in a random permutation
+
+[Statement and checks](followup/count/random/) · [35-page manuscript](followup/count/random/Shuffle.pdf) · [中文说明](followup/count/random/zh.md) · [Lean statements](followup/count/random/lean/ShuffleProblem.lean)
+
+How many sites of a uniform permutation plot can we keep with no three collinear? This research draft derives the asymptotic $c\,n\sqrt{\log\log n/\log n}$ with $1.38221<c<1.38246$, the same constant for independently relabelled bounded-degree bipartite supports with linearly many edges, and $c/\sqrt{2}$ on either prescribed checkerboard colour. It also gives an upper-tail rate and a necessary and sufficient criterion for local shuffles. Lean checks finite upper bounds with larger constants and several inequalities used in the overlap argument. The sharp asymptotic proof awaits independent review. The deterministic maximum on one colour remains a separate question.
+
 ## Unique directions and gap ratios for collinear triples
 
 [Statement and replay](followup/separation/) · [15-page note](followup/separation/Separation.pdf) · [中文说明](followup/separation/zh.md) · [Finite Lean theorem](followup/separation/lean/FareyGrid.lean)
