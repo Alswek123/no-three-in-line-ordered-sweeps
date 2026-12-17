@@ -1,0 +1,497 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={An ordered sweep on one checkerboard colour},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9.2pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} CHECKERBOARD\enspace /\enspace #1}\hfill{\footnotesize\sffamily 17 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\skt}{https://arxiv.org/pdf/1901.09012v2}
+\newcommand{\sx}[2]{\footline{#1}{#2\enspace of\enspace 10}}
+\newcommand{\smallnote}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\sig}{\sigma}
+\newcommand{\ord}{\operatorname{ord}_p}
+\newcommand{\sm}{\smallskip}
+\newcommand{\pk}{\mathcal P}
+\newcommand{\ui}{\mathbf u}
+\newcommand{\dx}{\Delta X}
+\newcommand{\dy}{\Delta Y}
+\newcommand{\step}[1]{\par{\color{Rust}\bfseries #1}\enspace}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.22}
+\newcommand{\bad}{B}
+\newcommand{\ag}[1]{[\mkern1mu #1\mkern1mu]}
+\newcommand{\da}{\mathcal A}
+\newcommand{\db}{\mathcal B}
+\newcommand{\ZZ}[1]{\mathbb Z/#1\mathbb Z}
+\newcommand{\bd}{\mathcal D}
+\newcommand{\pg}[2]{\sx{#1}{#2}\newpage}
+
+
+\newcommand{\ggm}{\gamma}
+\newcommand{\vr}{\mathcal R}
+\newcommand{\Chart}{\mathcal V}
+\newcommand{\rooturl}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\wref}{\href{https://arxiv.org/pdf/2612.12629v1\#page=2}{Prellberg's Theorem 2}}
+\begin{document}
+\topline{01\enspace Result and scope}{An ordered sweep on one checkerboard colour}
+\smallnote{Research directed by Alswek. OpenAI Codex developed the construction,
+computations, local Lean proofs and exposition.}
+
+For $e\in\{0,1\}$ let $D(n,e)$ be the largest number of grid sites
+in $\{0,\ldots,n-1\}^2$ of colour $i+j\equiv e\pmod 2$ with no three
+collinear. All directions are included.
+
+\head{Proposed bound.}
+Using \wref\ and the finite computation documented below, for each
+of the two colours we obtain
+\[
+ \boxed{\qquad
+ \liminf_{n\to\infty}\frac{D(n,e)}{n}\ \ge\
+ \frac{1148101801}{10^9}=1.148101801 .
+ \qquad}                                                       \tag{1}
+\]
+For example, at least $\lceil1.1481n\rceil$ sites are possible on
+either prescribed colour for every sufficiently large $n$. This
+argument gives no practical starting value of $n$.
+
+\head{Comparison.}
+The previous $108\times108$ table in this project gives a coefficient
+of approximately $1.147033$.
+Prellberg's \href{https://arxiv.org/pdf/2605.09215v2\#page=9}{Conjecture 2}
+asks for the limit $\alpha=1.5768233968738\ldots$ for the better of
+the two colours. The gap to that target remains substantial.
+
+\head{Idea.}
+Each positive site is assigned a mass and a position in a fixed order.
+A line must receive mass strictly below two. A second, more restrictive
+test controls the number of pairs that would already block a site by
+the time its turn comes. A change of slope coordinates accounts for
+the parity condition in this second test. An integer computation
+bounds a continuous integral over the entire square of possible
+sites and all angles.
+
+\smallnote{The sweep criterion is an external preprint result. The proof of (1)
+also relies on the mathematical reduction and the correctness of an
+exhaustive C++ calculation. Lean verifies local lemmas and a conditional
+margin theorem. A verification map appears on page 10.}
+\pg{An all-direction lower bound}{1}
+\topline{02\enspace Input}{A mass and a time for each site}
+\head{External theorem.}
+For each $n$ choose nonnegative masses $m_i$ and order the positive
+sites before sampling. With $i\prec v$ denoting an earlier turn, put
+\[
+ A_L=\sum_{i\in L}m_i,\qquad
+ R_v=\sum_{\substack{j\prec i\prec v\\j,i,v\ \mathrm{collinear}}}m_jm_i .
+\]
+Suppose $\max_i m_i=O(1/n)$ and a fixed $0<\varepsilon<1/4$
+works for every sufficiently large $n$ in
+\[
+   A_L\le2-\varepsilon,\qquad
+   R_v\le(1-2\varepsilon)\log n                                   \tag{2}
+\]
+for every grid line and every site in the order.
+Then \wref\ gives a random set with no three collinear and expected
+size $\sum_i m_i-o(n)$, contained in the positive sites.
+We use the resulting existence assertion.
+
+\head{The input file.}
+In \tx{m160.dat} the first entry is $k=160$. Next come $k^2$ heights
+$h_{ij}$ in row-major order with $i$ the first coordinate, followed
+by $(k+1)^2$ nodal times. On the unit square subdivided into $k^2$
+equal cells take $\rho=h_{ij}/10^5$ on each open cell, zero on the
+boundaries and outside. Divide the times by $10^6$ and interpolate
+the clock $\tau$ affinely on each half-cell cut by the southwest to
+northeast diagonal. The arrays are symmetric in the coordinates.
+No clock triangle is constant and $0\le\rho\le10.13989$.
+
+\head{The sweep.}
+Use the centre $p=((i+1/2)/n,(j+1/2)/n)$ of a grid site. On the
+chosen colour put $m_p=\gamma\rho(p)/n$ with
+\[
+       \gamma=\frac{73478515264}{51957118025}.
+\]
+Use zero mass elsewhere. Visit sites in increasing order of $\tau$,
+breaking ties in any fixed manner. Counting the sites of the chosen
+colour in each open cell gives
+\[
+ \sum_p m_p =
+ n\,\frac{\gamma\sum h_{ij}}{2k^2\,10^5}+O_k(1)
+ =n\,\frac{1148101801}{10^9}+O_k(1),\quad\sum h_{ij}=4156569442.
+\]
+
+\medskip
+\begin{minipage}[c]{.264\linewidth}\centering
+\includegraphics[width=.975\linewidth]{heights.png}\\[-1pt]
+{\footnotesize\sffamily Cell heights}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{.264\linewidth}\centering
+\includegraphics[width=.975\linewidth]{clock.png}\\[-1pt]
+{\footnotesize\sffamily Nodal times}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{.41\linewidth}\raggedright
+\smallnote{The horizontal coordinate increases to the right, the vertical
+coordinate upwards. Darker shades mean larger values, from $0$ to $10.13989$
+for density and $-0.080470$ to $2.092578$ for time. The sweep begins near
+the lower left.}
+\end{minipage}
+\pg{The ordered-sweep criterion}{2}
+\topline{03\enspace The parity factor}{A single change of slope}
+In each of the four direction charts
+\[
+           \Chart(t)=\{(1,t),(1,-t),(t,1),(-t,1)\},\quad 0<t<1,
+\]
+count unoriented directions once. The axes and diagonals can be
+treated separately. In the first chart the shortest same-colour
+integer step has the unique form
+\[
+                   (b+a,b-a),\qquad 0<a<b,\quad (a,b)=1.         \tag{3}
+\]
+Indeed, for a displacement $(r,s)$ with $r>s>0$ and $r+s$ even,
+take its half-sum and half-difference, and remove their gcd.
+Every same-colour step in this direction is an integer multiple
+by coprimality. The other charts follow by signs and interchange.
+
+\head{A weighted direction sum.}
+For bounded $g$ of bounded variation on $[0,1]$,
+\[
+ \sum_{b\le n}\frac{1}{b^2}\sum_{\substack{0<a<b\\(a,b)=1}}
+ g(a/b)
+ = \frac{6}{\pi^2}\log n\int_0^1 g(t)\,dt+O(1).
+\]
+Without coprimality the inner sum is $b\int g+O(1)$ by the mesh
+estimate. Insert the divisor sum for coprimality and use
+$\sum_d\mu(d)/d^2=6/\pi^2$ and $\sum_d(1+\log d)/d^2<\infty$.
+The error is uniform under common bounds on the supremum and variation.
+
+Replace $g(t)$ in this formula by $g((1-t)/(1+t))/(1+t)^2$.
+Its integral is $\tfrac12\int g$ by the change of variable
+$s=(1-t)/(1+t)$. Its variation is again bounded. Hence
+\[
+ \sum_{b\le n}\sum_{\substack{0<a<b\\(a,b)=1}}
+ \frac{g((b-a)/(b+a))}{(b+a)^2}
+ = \frac{3}{\pi^2}\log n\int_0^1 g(t)\,dt+O(1).                \tag{4}
+\]
+This is the same factor one gets by separating the primitive
+directions with two odd coordinates. Here the factor comes directly
+from the Jacobian. Including $b+a>n$ is harmless for a nonnegative
+upper estimate.
+\pg{Primitive steps on a single colour}{3}
+\topline{04\enspace Transfer}{From continuous chords to earlier pairs}
+For a site centre $p$ and a vector $v$ in a chart, write
+\[
+ \begin{aligned}
+  F_p(v)&=\int_{-1}^1\rho(p+rv)\,dr,\\
+  f_p(v)&=\int_{-1}^1\rho(p+rv)
+               \,\mathbf1_{\tau(p+rv)\le\tau(p)}\,dr,\\
+  Q(p)&=\int_0^1\sum_{v\in\Chart(t)} f_p(v)^2\,dt .
+ \end{aligned}
+\]
+The integrands are taken as zero off the square. The major coordinate
+of $v$ has absolute value one. If $H$ is the major length of the
+shortest same-colour step, samples along the line are spaced $H/n$
+in the chord parameter.
+
+Each of the two mass sums, full and strictly earlier, has the
+respective upper bound
+\[
+     \frac{\gamma F_p(v)}H+O_k(1/n),\qquad
+     \frac{\gamma f_p(v)}H+O_k(1/n).                            \tag{5}
+\]
+Indeed, each time cut on a triangle is affine, and counting the samples
+of an interval costs at most a constant beyond the length estimate.
+The same argument works on shared edges and for ties. The open-cell
+boundary convention can be enforced by splitting at all endpoints.
+
+For each fixed $r$ and chart, $p+rv(t)$ traces a segment. The
+integrand of $f_p$ therefore has variation bounded uniformly in $p,r$
+by the finite partition and the affine cuts. Integration in $r$ followed
+by squaring preserves a uniform bound on variation.
+
+On each line through $p$, the mass of unordered earlier pairs is at
+most half the square of their total site mass. Apply (4) to the four
+squared earlier chords with $H=b+a$. For a given $b$ the $O(b)$
+directions contribute $O_k(1/n+b/n^2)$ from the errors in (5).
+The axes and diagonals cost $O_k(1)$ in all. Consequently
+\[
+         R_p\le \frac{\gamma^2}{2}\frac{3}{\pi^2}
+                    Q(p)\log n+O_k(1)                          \tag{6}
+\]
+uniformly. All lines through two chosen-colour sites are covered.
+\pg{Two continuous bounds suffice}{4}
+\topline{05\enspace Short directions}{Computing the full line load}
+For a primitive integer vector $(b,a)$ in the ordinary grid,
+$b\ge1$, $|a|\le b$, the same-colour height in (5) is $H=b$ if
+both entries are odd, and $H=2b$ otherwise. Symmetry of the input
+covers the interchanged vectors.
+
+Use cell coordinates in $[0,k]^2$ and the equation $by=ax+c$.
+For $a\ne0$ the full chord varies continuously and piecewise
+affinely with $c$. Its formula changes only at corner intercepts,
+which are integers. Thus only integer $c$ need be checked.
+Intersections then have first coordinates on the mesh $1/|a|$.
+For $a=0$ use the largest open-strip integral.
+
+\head{Two computations.}
+\tx{line160.py} sums the heights at midpoints of that mesh.
+\tx{rescale.py} adds the lengths within each cell to an array indexed
+by integer intercept. In a cell with lower left corner $(i,j)$, let
+$L=bj-ai-c$ and $d=|a|$. For $a>0$ the length times $d$ equals
+$\card{[0,d]\cap[L,L+b]}$ where bars denote length.
+For $a<0$ replace $L$ by $-L-b$. The table gives the largest
+full chord divided by $H$ before multiplication by $\gamma$.
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{c|r@{\qquad\qquad}c|r}
+$b$ & Upper bound & $b$ & Upper bound\\ \hline
+1 & $5653451/4000000$ & 5 & $56009809/80000000$\\
+2 & $20486599/32000000$ & 6 & $14068729/48000000$\\
+3 & $56917073/48000000$ & 7 & $2823829/5600000$\\
+4 & $28370761/64000000$ & $\ge8$ & $1013989/800000$
+\end{tabular}
+\end{center}
+At height at least eight use $\|\rho\|_\infty/8$, since a chord in
+the major coordinate has length at most one. The largest entry gives
+\[
+               \frac{\gamma F_p(v)}H\le
+               \frac{6490737274965251}{3247319876562500}
+               <1.9988.
+\]
+The original Python run also reports values at a smaller multiplier
+$1.414213$. The parameter change for (1) is explicit in \tx{rescale.py}.
+\pg{The first sweep inequality}{5}
+\topline{06\enspace Angular computation}{Enclosing every pivot and slope}
+Use cell coordinates again. Each small pivot triangle lies in a square
+of side $1/D$ split on its rising diagonal. Its vertices are
+$(X_i/D,Y_i/D)$, $1\le i\le3$, with scaled clock values $T_i/D$
+in integer nodal units. Barycentric interpolation gives $X,Y,T$ for
+the pivot. Coordinate interchange and vertical reflection turn all
+four charts into slope $s/N$ with $0\le s\le N$. Reflect the clock
+diagonal as well. The interpolation weights are the same throughout.
+
+In a bin $s=j+z$, $1\le j<N$, $0\le z\le1$, keep six upper entries,
+one at each pivot vertex and slope endpoint. They enclose by linear
+interpolation in the two variables the quantity
+\[
+                    R D s\, k\,10^5 f_p(v),\qquad R=8 .        \tag{7}
+\]
+Changes on a set of angles of measure zero for a fixed pivot do not
+affect the integral. In particular a cell whose minimum time is at
+least the largest pivot time can be omitted, since equality lies on
+finitely many segments or points. The same applies to a single triangle
+and to shared edges. Ties in (5) are still included.
+
+\head{Complete cells.}
+When a cell is entirely earlier, put
+$L_{xy}=s(Dx-X)+N(Y-Dy)$ at each corner. Intersecting two intervals
+gives the chord length in cells multiplied by $Ds$ as a signed sum of
+$(L_{xy})_+$. Signs are positive at bottom right and top left. Combine
+the signed heights at each corner. For a positive coefficient use
+the six endpoint positive parts by convexity. For a negative
+coefficient $c$ both $0$ and $cL_{xy}$ are upper bounds. Pick one
+on the whole bin, using the centroid and midpoint. The code uses
+separate right endpoints at switches.
+
+\head{Bin zero.}
+Here vertical movement across the board is at most $k/N$ in cells.
+In each column take the largest potentially earlier height within this
+distance of a possible pivot ordinate. Sum over the columns and divide
+by $k\,10^5$. Round up to units of $10^{-6}$ before squaring.
+\pg{Whole cells and the horizontal bin}{6}
+\topline{07\enspace Time cuts}{Triangles meeting the moving time boundary}
+\head{Pruning.}
+Let $x_0,y_0$ be the minimum scaled pivot coordinates. In column
+$[x,x+1]$ every relevant line at slope between zero and one has
+scaled ordinate in
+\[
+ [\,y_0+\min(0,Dx-x_0-1),\;
+       y_0+1+\max(0,D(x+1)-x_0)\,].
+\]
+\tx{sector.cpp} keeps a padded band around this interval.
+\tx{unpruned.cpp} loops through every row instead. Both also use the
+following bin test. Enclose the displacement to the cell in
+$[a,b]\times[f,g]$ in units of $1/D$. Reverse both signs if needed
+so $b>0$. Intersection requires $bs\ge fN$ and $as\le gN$.
+Clipping these tests to bin indices permits omitting bins with at
+most an isolated contact at one endpoint.
+
+\head{Choosing two faces.}
+For a cell met by the moving time cut, process each of its two triangles.
+Use displacement $(r,rs/N)/D$. The three geometric faces and the clock
+condition give four inequalities of the form
+\[
+                      (a+bs/N)r\le u,
+\]
+where $u$ is affine in the pivot. Bound $r$ and $-r$ from above
+using one face each with a strictly positive denominator throughout
+the bin after sign reversal on the lower face. When bounding $-r$
+the numerator stays $u$. Any such pair suffices. Missing faces
+trigger the bound from the whole unit width.
+
+\head{Interpolation.}
+For each face the bound times $s$ is $uNs/(aN+bs)$. After clearing
+positive denominators the sign of the sum is separately affine.
+If it is nonpositive at all six entries, there is no positive length.
+Otherwise bound each face at each pivot vertex. The second derivative
+has sign opposite to $uab$. Use the secant in the convex case and
+the midpoint tangent otherwise. With $h=2j+1$, the latter at endpoint
+$t\in\{j,j+1\}$ is
+\[
+                   \frac{uN(4aNt+bh^2)}{(2aN+bh)^2}.
+\]
+\pg{Envelopes on partially earlier cells}{7}
+\topline{08\enspace Integration}{One bound for a whole slope interval}
+Multiply each face estimate by $R=8$ and round upward. At each
+of the six entries take the positive part of the sum for the two faces.
+The upper bound survives interpolation by separate affinity in
+the pivot for each fixed slope, the slope bounds on page 7, and
+convexity of the positive part. Alternatively use the bound $RDs$
+for the entire triangle and bin. The code chooses the smaller sum
+of six entries. Multiply by the cell height and sum contributions.
+
+\head{Restoring the slope factor.}
+Divide the entries in (7) by $RDsk\,10^5$ at the two endpoints and
+round upward in units of $1/U$, $U=10^6$. At one pivot vertex write
+these nonnegative bounds as $A,B$ in real units. When $s=j+z$ the
+interpolated bound after division is
+\[
+ \frac{(1-z)jA+z(j+1)B}{j+z}
+ =A+(B-A)\left(z+\frac{z(1-z)}{j+z}\right).
+\]
+The integral of its square over $0\le z\le1$ is at most
+\[
+                 \frac{A^2+AB+B^2}{3}
+                   +\frac{(B-A)_+B}{3j}.                       \tag{8}
+\]
+For $B\le A$ the usual linear interpolant dominates. For $B>A$ both
+expressions are bounded by $B$ and the increase in the square is at
+most $2B(B-A)z(1-z)/j$.
+
+\head{Aggregating the intervals.}
+Round the two terms of (8) upward separately in units of $1/U^2$.
+A bin whose estimate is large may use $16^2$ at all three vertices
+instead, since the chord has major length at most one and $\rho\le16$.
+This replacement also handles the large-entry guard in the code.
+The small horizontal bin uses the estimate on page 6.
+
+By convexity of the square, the integral at a pivot is bounded by
+the barycentric combination of these vertex scores. Add the scores
+for the four charts using the same weights. If $V$ is the largest
+of the three accumulated integer scores, this gives
+\[
+                              Q(p)\le V/(NU^2).                 \tag{9}
+\]
+\pg{From the six entries to a single integer}{8}
+\topline{09\enspace Coverage}{A finite cover and the final margin}
+By coordinate symmetry it suffices to cover $x\le y$.
+At $D=16$ a small square with indices $(i,j)$, $0\le i<j<kD$,
+supplies both triangles. At $i=j$ keep the northwest one.
+Assign it to sector $\lfloor j/D\rfloor\bmod32$. Each triangle
+failing $303964 V<NU^3$ splits into four equal triangles by the
+edge midpoints. All children stay in the same sector. Double $D$
+and double $N$ up to $32768$. Saturation at $2^{61}$ forces rejection
+even at this largest $N$.
+
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{rr|rrr|r}
+$D$&$N$& Tested& Accepted& Split& Largest accepted $V$\\ \hline
+16 &2048  &6,553,600&5,360,643&1,192,957&6737639973196081\\
+32 &4096  &4,771,828&4,377,186&394,642&13475279955762834\\
+64 &8192  &1,578,568&1,516,757&61,811&26950559920549541\\
+128&16384 &247,244&247,072&172&53901105602027948\\
+256&32768 &688&688&0&107734827142509581
+\end{tabular}
+\end{center}
+The 32 transcripts contain 13,151,928 tests, with 11,502,346
+accepted leaves. Each new level has four times as many tests as the
+preceding split count. The largest ratio in (9) occurs at $D=64$.
+Thus
+\[
+ Q(p)\le Q_*=\frac{26950559920549541}{8192000000000000}.
+\]
+Use $\pi_0=3.14159265358<\pi$. The rational margin calculation gives
+\[
+  1-\frac{3\gamma^2 Q_*}{2\pi_0^2}
+  =\frac{17579882158270964098991426958481}
+        {106573650895208322458436764146802849958481}
+  >1.64\cdot10^{-10}.
+\]
+
+\head{Conclusion.}
+Take $\varepsilon=10^{-11}$. The bound on page 5 is below
+$2-3\varepsilon$ and the coefficient in (6) is below
+$1-3\varepsilon$. For large enough $n$, the line error is at most
+$\varepsilon$ and the error in (6) is at most $\varepsilon\log n$.
+This proves (2). The mass on page 2 now gives (1) by expectation.
+The small numerical slack affects how large $n$ must be.
+\pg{Verification of the two margins}{9}
+\topline{10\enspace Verification}{What each check establishes}
+\head{Input and arithmetic.}
+The data file contains the complete numerical input, obtained by
+optimizing a sampled order and density, then rounding. The proof
+uses only the stored integers. Run \tx{verify160.py} to check the
+input, the original line bound and the consistency of all transcripts.
+Then run \tx{rescale.py} for the multiplier in this note. It uses the
+alternating series in Machin's formula for a lower bound on $\pi$.
+
+\head{Exhaustive cover.}
+Compiling and running either C++ source through the verifier's
+\tx{--exe} option recomputes all scores. Both versions use 64-bit
+signed arithmetic with 128-bit intermediate products, upward rounding
+and overflow traps. The run without the column band agrees on all
+recorded counts, scores and digests. The two programs share almost
+all of their code. The digest uses unsigned arithmetic and serves
+only to check reproducibility. The separate Python routine
+\tx{spot160.py} uses rational arithmetic on selected triangles.
+See \tx{README.md} for the commands and limitations.
+
+\head{Formal scope.}
+The directory \tx{lean} contains eight modules and a kernel replay
+of 130 declarations. The 35 checked statements include the following.
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.38\linewidth}p{0.48\linewidth}}
+Same-colour directions & \tx{step\_exists}, \tx{same\_ray}, \tx{step\_unique}\\
+Slope substitution & \tx{angle}, \tx{turn\_height}\\
+Cells and supporting lines & \tx{rect\_length}, \tx{arc\_bound}\\
+Bin estimate and summation & \tx{bin\_integral}, \tx{pivot\_bound}\\
+Numerical implications & \tx{scale\_mass}, \tx{Witness.slack}
+\end{tabular}
+\end{center}
+The Lean theorems take the envelope data, discrete error estimates
+and recorded score bounds as hypotheses where appropriate. The C++
+implementation, construction of all the envelopes, asymptotic transfer
+and probabilistic theorem remain outside the formal verification.
+
+\head{Sources.}
+T. Prellberg, \href{https://arxiv.org/pdf/2612.12629v1\#page=2}{A discrete wavefront construction},
+Theorem 2, and \href{https://arxiv.org/pdf/2605.09215v2\#page=9}{No-three-in-line sets on the checkerboard grid},
+Conjecture 2. See also the
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/3b142128a1357c9027583d981757e28afc6cf20d/followup/mono}{previous monochromatic table}
+and its search provenance.
+\smallnote{Research draft for review. No independent human checking or priority claimed.}
+\sx{Sources and limits of verification}{10}
+\end{document}

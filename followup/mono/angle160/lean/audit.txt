@@ -1,0 +1,46 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking SweepHinge
+Checking SweepArc
+Checking SweepBin
+Checking SweepEnvelope
+Checking SweepMargin
+Checking SweepStep
+Checking SweepTurn
+Checking SweepResult
+Local modules 8, kernel declarations 130, unsafe/partial compiler auxiliaries skipped 14
+Replayed MonoSweep.part_lerp, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.negative_corner, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.part_sum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.square_sum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.tangent_gap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.tangent_upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.tangent_ends, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.secant_gap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.arc_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.rect_length, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.empty_cut, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.theta_bounds, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.restore, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.bin_upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.quad_integral, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.bin_integral, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.weighted_bin, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.certified_bin, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.pivot_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.coordinates, axioms #[propext, Quot.sound]
+Replayed MonoSweep.same_ray, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.step_exists, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.step_unique, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.angle, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.turn_height, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.angular_peak, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.scale_mass, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.margin, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.line_margin, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.pi_margin, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.pair_margin, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.sweep_slack, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.pair_sum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.Witness.bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed MonoSweep.Witness.slack, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the local sweep estimates

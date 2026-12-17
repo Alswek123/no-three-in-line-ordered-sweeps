@@ -2,6 +2,17 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## A lower bound for all directions on a prescribed colour
+
+[Proof and certificate](followup/mono/angle160/) · [Ten-page note](followup/mono/angle160/Sweep.pdf) · [中文说明](followup/mono/angle160/zh.md)
+
+On either colour of the planar checkerboard the proposed sweep gives
+$\liminf D(n,e)/n\ge 1.148101801$, improving this project's earlier
+$1.147032711\ldots$ bound. This uses an external probabilistic theorem,
+a $160\times160$ density and an exhaustive angular calculation.
+Lean checks local lemmas and a conditional implication. The limit in
+Prellberg's Conjecture 2 remains open.
+
 ## Which triangle areas are forced, 17 December 2026
 
 For any $N\ge13$ lattice points with no three collinear, each positive $m\le N-2$ divides the doubled area of some triangle. The last candidate $N-1$ is guaranteed exactly when composite. On a single checkerboard colour this holds for ordinary area. The [full classification for $m<N$](followup/areas) includes sharp exceptions and common-factor normalization. [Proof](followup/areas/Areas.pdf) · [中文导读](followup/areas/zh.md) · [Lean](followup/areas/lean/AreaExact.lean) · [Audit](followup/areas/lean/audit.txt)
