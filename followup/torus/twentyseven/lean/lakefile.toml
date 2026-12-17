@@ -1,0 +1,13 @@
+name = "cubeareaProof"
+version = "0.1.0"
+defaultTargets = ["CubeAreaProof"]
+moreLeanArgs = ["-s", "32768"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "CubeAreaProof"
+roots = ["TorBasic", "TorPrimitive", "CubeWitness", "CubeField", "CubeFiber", "CubeFrame", "CubeStrip", "CubeBeam", "CubeBudget", "CubeLocal", "CubePeak", "CubePattern", "CubeTurn", "CubeShape", "CubeRing", "CubeBlock", "CubeMeet", "CubeFine", "CubeSides", "CubeHorizontal", "CubeOne", "CubeCross", "CubeMoment", "CubeLow", "CubeCharge", "CubeQuad", "CubeTotal", "CubeExact", "CubeOrbit", "CubeArea"]

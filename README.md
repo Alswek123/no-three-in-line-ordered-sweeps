@@ -2,6 +2,12 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Exactly 20 points on the discrete torus of side 27
+
+[Proof and Lean files](followup/torus/twentyseven/) · [15-page PDF](followup/torus/twentyseven/TwentySeven.pdf) · [中文导读](followup/torus/twentyseven/zh.md) · [Kernel replay](followup/torus/twentyseven/lean/audit.txt)
+
+For the full lines of [OEIS A400437](https://oeis.org/A400437) the theorem gives $a(27)=20$. The same 20 points avoid every determinant divisible by 27, also sharp. Both statements are formalized in Lean 4. These are finite modular results. The planar checkerboard conjecture is still open here.
+
 ## A lower bound for all directions on a prescribed colour
 
 [Proof and certificate](followup/mono/angle160/) · [Ten-page note](followup/mono/angle160/Sweep.pdf) · [中文说明](followup/mono/angle160/zh.md)

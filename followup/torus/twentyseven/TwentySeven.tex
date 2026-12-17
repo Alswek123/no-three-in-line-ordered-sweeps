@@ -1,0 +1,537 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Twenty points on the discrete torus of side 27},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} DISCRETE TORI\enspace /\enspace #1}\hfill{\footnotesize\sffamily 17 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\skt}{https://arxiv.org/pdf/1901.09012v2}
+\newcommand{\sx}[2]{\footline{#1}{#2\enspace of\enspace 15}}
+\newcommand{\smallnote}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\sig}{\sigma}
+\newcommand{\ord}{\operatorname{ord}_p}
+\newcommand{\sm}{\smallskip}
+\newcommand{\pk}{\mathcal P}
+\newcommand{\ui}{\mathbf u}
+\newcommand{\dx}{\Delta X}
+\newcommand{\dy}{\Delta Y}
+\newcommand{\step}[1]{\par{\color{Rust}\bfseries #1}\enspace}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.155}
+
+\definecolor{Grid}{RGB}{209,222,229}
+\newcommand{\ff}{\mathbb F_3}
+\newcommand{\res}[1]{\overline{#1}}
+\newcommand{\rep}[1]{[#1]}
+\newcommand{\mm}[1]{\pmod{#1}}
+\newcommand{\dlt}{\delta}
+\newcommand{\sO}{\mathcal O}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\Pa}{\mathsf A}
+\newcommand{\Pb}{\mathsf B}
+\newcommand{\Pc}{\mathsf E}
+\newcommand{\su}{\textstyle\sum}
+\newcommand{\pmat}[3]{\begin{pmatrix} #1&#1&#1\\#2&#2&#2\\#3&#3&#3\end{pmatrix}}
+\newcommand{\lang}[1]{{\footnotesize\sffamily\color{Teal}LEAN\quad #1\par}}
+\newcommand{\cl}[1]{\medskip\noindent{\color{Teal}\rule{2pt}{12pt}}\enspace{\sffamily\bfseries\color{Navy}#1}\par}
+\begin{document}
+\topline{EXACT VALUES}{Twenty points on the torus of side 27}
+{\sffamily\color{Navy}A sharp upper bound by counting directions and tracking carries}
+
+\head{Theorem.} On $(\Z/27\Z)^2$, a set meeting each translate of a cyclic subgroup of order $27$ in at most two points has size at most $20$. The bound is attained. The same maximum holds for finite integer point sets in which every triple of distinct points has determinant nonzero modulo $27$.
+
+\begin{center}
+\setlength{\unitlength}{3.85mm}
+\begin{picture}(31,30)(-3,-2.8)\color{Grid}\linethickness{.34pt}
+\put(0,0){\line(0,1){26}}\put(0,0){\line(1,0){26}}
+\put(0,-1.65){\makebox(0,0){\color{Navy}\scriptsize 0}}\put(-1.75,0){\makebox(0,0){\color{Navy}\scriptsize 0}}
+\put(1,0){\line(0,1){26}}\put(0,1){\line(1,0){26}}
+\put(2,0){\line(0,1){26}}\put(0,2){\line(1,0){26}}
+\put(3,0){\line(0,1){26}}\put(0,3){\line(1,0){26}}
+\put(4,0){\line(0,1){26}}\put(0,4){\line(1,0){26}}
+\put(5,0){\line(0,1){26}}\put(0,5){\line(1,0){26}}
+\put(5,-1.65){\makebox(0,0){\color{Navy}\scriptsize 5}}\put(-1.75,5){\makebox(0,0){\color{Navy}\scriptsize 5}}
+\put(6,0){\line(0,1){26}}\put(0,6){\line(1,0){26}}
+\put(7,0){\line(0,1){26}}\put(0,7){\line(1,0){26}}
+\put(8,0){\line(0,1){26}}\put(0,8){\line(1,0){26}}
+\put(9,0){\line(0,1){26}}\put(0,9){\line(1,0){26}}
+\put(10,0){\line(0,1){26}}\put(0,10){\line(1,0){26}}
+\put(10,-1.65){\makebox(0,0){\color{Navy}\scriptsize 10}}\put(-1.75,10){\makebox(0,0){\color{Navy}\scriptsize 10}}
+\put(11,0){\line(0,1){26}}\put(0,11){\line(1,0){26}}
+\put(12,0){\line(0,1){26}}\put(0,12){\line(1,0){26}}
+\put(13,0){\line(0,1){26}}\put(0,13){\line(1,0){26}}
+\put(14,0){\line(0,1){26}}\put(0,14){\line(1,0){26}}
+\put(15,0){\line(0,1){26}}\put(0,15){\line(1,0){26}}
+\put(15,-1.65){\makebox(0,0){\color{Navy}\scriptsize 15}}\put(-1.75,15){\makebox(0,0){\color{Navy}\scriptsize 15}}
+\put(16,0){\line(0,1){26}}\put(0,16){\line(1,0){26}}
+\put(17,0){\line(0,1){26}}\put(0,17){\line(1,0){26}}
+\put(18,0){\line(0,1){26}}\put(0,18){\line(1,0){26}}
+\put(19,0){\line(0,1){26}}\put(0,19){\line(1,0){26}}
+\put(20,0){\line(0,1){26}}\put(0,20){\line(1,0){26}}
+\put(20,-1.65){\makebox(0,0){\color{Navy}\scriptsize 20}}\put(-1.75,20){\makebox(0,0){\color{Navy}\scriptsize 20}}
+\put(21,0){\line(0,1){26}}\put(0,21){\line(1,0){26}}
+\put(22,0){\line(0,1){26}}\put(0,22){\line(1,0){26}}
+\put(23,0){\line(0,1){26}}\put(0,23){\line(1,0){26}}
+\put(24,0){\line(0,1){26}}\put(0,24){\line(1,0){26}}
+\put(25,0){\line(0,1){26}}\put(0,25){\line(1,0){26}}
+\put(25,-1.65){\makebox(0,0){\color{Navy}\scriptsize 25}}\put(-1.75,25){\makebox(0,0){\color{Navy}\scriptsize 25}}
+\put(26,0){\line(0,1){26}}\put(0,26){\line(1,0){26}}
+\put(13,12){\color{Rust}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(9,2){\color{Navy}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(7,17){\color{Navy}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(0,7){\color{Teal}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(26,12){\color{Navy}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(4,0){\color{Rust}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(15,25){\color{Teal}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(20,7){\color{Navy}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(12,15){\color{Navy}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(15,4){\color{Teal}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(1,25){\color{Navy}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(20,5){\color{Navy}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(17,19){\color{Navy}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(10,9){\color{Rust}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(13,11){\color{Navy}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(9,9){\color{Navy}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(3,17){\color{Navy}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(2,0){\color{Navy}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(4,22){\color{Navy}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\put(26,5){\color{Navy}\makebox(0,0){\scalebox{1.75}{$\bullet$}}}
+\end{picture}
+\end{center}
+\smallnote{An extremal example. The two highlighted triples occupy the two residue classes modulo $3$ that contain three points. Each of the other seven classes contains two. The twenty coordinates appear on page 2.}
+\head{The obstruction.} A hypothetical set of $21$ has just two possible arrays of cell sizes, up to a change of coordinates. In one, a triple lies on a line horizontal modulo $3$. In the other, summing the same quantity in two ways gives $0=1$ in $\ff$.
+
+\smallnote{Research note prepared by OpenAI Codex at the user's direction. Lean 4 proofs and reproduction instructions accompany the note. Independent review is welcome.}
+\sx{Sharp value and witness}{1}
+\newpage
+\topline{STATEMENT}{Three ways to check a line}
+A point has two coordinates modulo $27$. We use representatives from $0$ through $26$ for the example. A full line is
+\[
+ \{w+t(a,b): t\in\Z/27\Z\},\qquad \gcd(a,b,27)=1 .
+\]
+Since at least one step coordinate is a unit, the line has $27$ points. Write $\tau(27)$ for the largest size of a set containing no triple on one such line.
+
+\head{Equivalent definitions.} Three points lie on a full line exactly when they lie in some translate of a cyclic subgroup. Indeed a nonzero integer step can be divided by its integer gcd, absorbing that factor into each parameter. A zero step can be replaced by $(1,0)$ with all parameters zero. The new primitive step defines a full line. This also gives collinear lifts to the integer lattice by taking the same integer parameters.
+
+\head{Determinants.} For a triple $p,q,r$, put
+\[
+  D(p,q,r)=(q_x-p_x)(r_y-p_y)-(q_y-p_y)(r_x-p_x).
+\]
+A cyclic triple has $27\mid D$ by bilinearity. The converse can fail. For example, $(0,0),(9,0),(0,9)$ have determinant $81$ and lie on no full line. If the first step coordinate is a unit, a zero first displacement forces a zero parameter, making $(0,9)$ unreachable from $(0,0)$. A unit second coordinate likewise excludes $(9,0)$.
+
+\cl{One example attains both maxima}
+\[
+\begin{array}{rrrrr}
+(13,12)&(9,2)&(7,17)&(0,7)&(26,12)\\
+(4,0)&(15,25)&(20,7)&(12,15)&(15,4)\\
+(1,25)&(20,5)&(17,19)&(10,9)&(13,11)\\
+(9,9)&(3,17)&(2,0)&(4,22)&(26,5)
+\end{array}
+\]
+Of its $1\,140$ triples, exactly $780,262,98$ have $\gcd(D,27)=1,3,9$, respectively. A second check generates all $648$ primitive residues for the step and collapses them to $36$ directions. Of $972$ distinct lines, $468$ miss the set, $288$ meet it once, and $216$ meet it twice.
+
+\head{Public benchmark.} The entry \href{https://oeis.org/A400437}{OEIS A400437} consulted for this note lists a lower bound of $20$ at index $27$. Our contribution here is an upper-bound argument and its formal proof. We make no claim of bibliographic priority.
+
+\lang{TorBasic, TorPrimitive, CubeWitness, CubeExact, CubeOrbit, CubeArea}
+\sx{Definitions and lower bound}{2}
+\newpage
+\topline{THE THREE DIGITS}{What a direction costs}
+Let $S$ be a cap, meaning it has no cyclic triple. Set $N=|S|$. Use the field $F=\ff$ for digit calculations. For $x\in F$ write $[x]\in\{-1,0,1\}$ for its balanced lift. For an integer $X$, write
+\[
+ \bar X=X\bmod 3,\qquad X'=(X-[\bar X])/3,\qquad B(X)=\overline{X'}.
+\]
+The digits of $X$ are $\bar X,B(X),B(X')$. A \emph{cell} fixes both first digits and a \emph{subcell} fixes both first and second digits.
+
+\head{Four base directions.} Use coordinates $(U,Z)=(X,Y)$ or $(Y,X-[s]Y)$ with $s\in F$. These are unimodular changes. In any such frame, a strip fixes $\bar Z$. It consists of three cells indexed by $\bar U$. Nine directions in that strip have line equation
+\[
+ Z-(3[t]+9[k])U=\mathrm{constant}\pmod {27},\qquad t,k\in F .
+\]
+Given $\bar Z$, the next two tests for two points to share this line are equality of
+\[
+ T_t=B(Z)-t\bar U,\qquad
+ W_t-k\bar U,\quad W_t=B(Z'-[t]U).
+\]
+This follows by subtracting $[\bar Z]$, dividing by $3$, and then reading the two remaining digits. The carry in $W_t$ matters.
+
+\head{Fix a point $p$.} Let $m$ and $b$ be its cell and subcell sizes. Within its strip let $e$ count points outside its cell. Among the $m$ points let $k_0$ count those with the same $B(Z)$ as $p$. This subset is called its site in this frame. Among the $b$ points let $\ell$ count those with the same $B(Z')$ as $p$. All counts except $e$ include $p$.
+
+\begin{center}
+\begin{tabular}{lrr}
+\color{Teal}\textbf{Other points} & \color{Teal}\textbf{Count} & \color{Teal}\textbf{Directions used per point}\\[2pt]
+Different cell of the strip & $e$ & $1$\\
+Same site, different subcell & $k_0-b$ & $3$\\
+Same subcell and same $B(Z')$ & $\ell-1$ & $9$
+\end{tabular}
+\end{center}
+An outside point determines $t$ and then $k$. In the second row, $B(U)$ differs and the difference in $W_t$ is affine in $t$ with nonzero slope. In the third row all differences vanish. Two other points cannot use the same direction through $p$. Thus
+\[
+ \boxed{e+3k_0+9\ell\le18+3b.} \tag{1}
+\]
+\sx{Local direction count}{3}
+\newpage
+\topline{COUNTING}{Subcells and transversals}
+\head{Assume $N\ge21$ from now on.} Sum (1) over the four frames through a point. Every site contains the whole subcell. Each other point in the cell agrees with the pivot in one projected second digit, since these are the four directions in the affine plane over $F$. The same reasoning applies to the third digits inside a subcell. If $b_3$ is the number agreeing in all three digits, then
+\[
+ \sum e=N-m,\qquad \sum k_0=m+3b,\qquad \sum\ell=b+3b_3 .
+\]
+When earlier digits agree the carries cancel in the differences. Substitution in (1) and $b_3\ge1$ give
+\[
+                  N+2m+6b\le45. \tag{2}
+\]
+If $b\ge3$, then $b=m=3$. The three points in the subcell give three distinct directions on their third digits. Indeed (1) implies $\ell\le2$ at each pivot, excluding repeated third-digit pairs and collinear triples within these three points. Each of the three directions has $\ell=2$ for a suitable pivot, so $e=0$. In the remaining direction $e\le9$, impossible. Hence $b\le2$ everywhere.
+
+\head{Large sites.} In any site of size $k_0\ge3$, some point has at least two companions outside its own subcell. For size three choose a singleton subcell, and for larger sizes use $b\le2$. Equation (1) then gives $e\le3$ in that frame. In particular, writing $M$ for the largest cell size, a strip containing more than $M+3$ points has no site of size above two.
+
+\head{Transversals.} In a strip with all sites of size at most two, fix $t$ and a value of $T_t$. Project the resulting transversal to $(\bar U,W_t)\in F^2$, with multiplicities. Every nonvertical line meets the projection at most twice by the last digit test. A vertical line also has at most two points because it gives one site.
+
+\head{Four-point bound.} On a nonempty vertical line of size $v$, take a point. The three other directions through it allow at most three exterior points. If there were five points altogether, every occupied vertical line would have size two. There cannot be six points by the same pivot bound, or five by parity. Thus every transversal contains at most four points.
+
+\lang{CubeBeam, CubeBudget, CubeLocal}
+\sx{Two auxiliary bounds}{4}
+\newpage
+\topline{COUNTING}{Why the largest cell has size three}
+\head{A double site.} In a strip with all sites of size at most two, take two points in one site. Every outside point is on exactly one of the three transversals through that site. Each has room for at most two outside points, giving $e\le6$. If the two points are in distinct subcells, there is a unique $t$ with equal $W_t$. Its transversal has no outside point, because the last digit $k$ can match any such point to both members of the pair. This gives $e\le4$.
+
+For a largest cell $C$, these bounds apply whenever it has the stated pair. If the strip had a site of size at least three anywhere, its size would already be at most $M+3$, and $e\le3$ at $C$.
+
+\head{No repeated subcell in $C$.} Suppose $b=2$ at $p\in C$. In every frame $k_0\ge2$. We claim
+\[
+                2e+3k_0+12\ell\le30 . \tag{3}
+\]
+For $\ell=2$, (1) forces $k_0=2$ and $e=0$. For $\ell=1$ and $k_0=2$ use $e\le6$. If $\ell=1$ and $k_0\ge3$, add $e\le3$ to $e+3k_0\le15$. Summing (3) over four frames now gives
+\[
+ 2(N-M)+3(M+6)+12(2+3)\le120,\qquad 2N+M\le42,
+\]
+which contradicts $N\ge21$.
+
+\head{A triple site in $C$ isolates its strip.} For three members of that site, the three pairwise values of $t$ giving equal $W_t$ are distinct. A coincidence would put all three on a line. Thus every transversal is closed to outside points, and $e=0$.
+
+\head{Finish the count.} If $M\ge4$, every frame has a pair in $C$ by pigeonhole, so $e\le4$. At any $p\in C$, also $k_0\le4$ by (1), and $e+2k_0\le8$ by the triple-site argument. Summing gives $N+M\le26$. Hence $M\le5$. Yet $N\le M+16$ forces $M=5$ with $e=4$ in every frame. No triple site is possible. The five second-digit points in $C$ would then meet every line of $F^2$ at most twice, contrary to page 4. Thus $M\le3$, and $N\ge21$ forces $M=3$.
+
+\lang{CubeLocal, CubePeak}
+\sx{Excluding large cells}{5}
+\newpage
+\topline{RIGIDITY}{Only two arrays remain}
+Call a cell with three points full. Its three second-digit points are distinct. If collinear, one strip is isolated and the other three have $e\le6$. Otherwise three strips have $e\le4$ by the double-site bound, and the fourth has $e\le6$. Since $N=3+\sum e\ge21$, all these bounds are equalities. Thus $N=21$ and the four strip totals through each full cell are
+\[
+           (3,9,9,9)\quad\text{or}\quad(7,7,7,9)
+\]
+in some order.
+
+\head{Normalize.} Take a strip with nine points. Use its frame $(U,Z)$ as coordinates, subtracting a constant from $Z$ to put that row at residue zero. This transformation preserves cyclic collinearity. Hence each $(c,0)$ is full. Let $m_d$ and $n_e$ be the populations of $(d,1)$ and $(e,-1)$, respectively.
+
+Any pair of cells in these two outside rows shares a strip with a full cell. Consequently $m_d+n_e\in\{0,4,6\}$ for every $d,e$. If some $m_d=0$, every $n_e$ is zero since it is at most three, and the two outside rows cannot contain twelve points. The same applies with the roles reversed. All nine sums are thus at least four and their mean is exactly four. They are all equal to four.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{cc}
+\color{Teal}\textbf{One full row} & \color{Teal}\textbf{Two full rows}\\[4pt]
+$\displaystyle\pmat{3}{2}{2}$\hspace{8mm} & \hspace{8mm}$\displaystyle\pmat{3}{3}{1}$\\[4pt]
+\small Pages 8--9 & \hspace{8mm}\small Pages 10--14
+\end{tabular}
+\end{center}
+The rows are ordered $0,1,-1$ after a possible reflection. All strips $X-sY=c$ modulo $3$ have size seven. All their sites have size at most two.
+
+\head{Horizontal labels.} In each full row of the array, every cell has all three values of $B(Y)$. Indeed a repeated value would give a site pair in a strip of size nine, which is impossible by $e\le4$. Thus we may index its three points by $y=B(Y)\in F$.
+
+\lang{CubePattern, CubeTurn, CubeShape}
+\sx{Cell sizes modulo three}{6}
+\newpage
+\topline{DIGIT ALGEBRA}{The three points of a full cell}
+Fix a cell $(c,\delta)$ in a full row and write its points
+\[
+ X=[c]+3X_1(y),\quad Y=[\delta]+3Y_1(y),\quad
+ Y_1(y)=[y]+3Y_2(y),\qquad y\in F.
+\]
+Here $X_1,Y_1,Y_2$ are integers. Interpolate two functions over $F$:
+\[
+ \overline{X_1(y)}=f(y)=ay^2+by+h,\qquad
+ \overline{Y_2(y)}=V(y)=gy^2+ky+w.
+\]
+Every function on $F$ has this form. Its quadratic coefficient is minus its sum. We have $a\ne0$, since otherwise the slanted strip with $s=b$ would have a triple site. Define
+\[
+ H=h+a-ab^2,\qquad D(s)=H-abs-as^2,\qquad y_0=a(b-s).
+\]
+For $Z=X-[s]Y$, the values of $B(Z)$ are the values of $f(y)-sy$ plus the carry $B([c]-[s][\delta])$. Before this common carry they are
+\[
+ \begin{array}{c|ccc}
+ y&y_0&y_0+1&y_0-1\\ \hline
+ f(y)-sy&D(s)-a&D(s)&D(s).
+ \end{array}
+\]
+The missing value is $D(s)+a$. These identities follow from $a^2=1$ and $2=-1$ in $F$.
+
+\head{The fine slope.} For each $s$ let $\theta(s)$ be the unique value of $t$ matching $W_t$ on the double. Its transversal through the double excludes both other columns. The two paired indices occur in the cyclic step $y\to y+1$ for
+\[
+                 s=s_y=b+a-ay .
+\]
+Indeed $y=y_0+1$. Equality of the last digits, after subtracting the common first two digits, gives
+\[
+   \Delta X_1-[s_y]\Delta Y_1\equiv3[\theta(s_y)]\pmod9, \tag{4}
+\]
+where $\Delta$ is that cyclic forward difference and $\overline{\Delta Y_1}=1$.
+
+Since $\Delta[y]=1-3\mathbf1_{y=1}$ and $s_y$ runs through $F$, summing (4) and dividing by three gives
+\[
+ \boxed{\sum_s\theta(s)=b-\sum_y s_y\Delta V(y)=b+ag.} \tag{5}
+\]
+The second equality uses $s_{y-1}-s_y=a$ and $\sum V=-g$.
+\sx{Interpolation and cyclic differences}{7}
+\newpage
+\topline{ONE FULL ROW}{Two missing positions}
+Consider the first array. Denote full cells by $A_c=(c,0)$ and index their coefficients by $c$. In either outside row $\delta=\pm1$ a cell $(d,\delta)$ has two points.
+
+\head{One common ordinate.} These two points are in distinct subcells. Otherwise the direction given by their third digits would force an empty exterior, although every cell is occupied. Nor can they share a slanted site, since then their strip would have at most $2+4=6$ points. Thus the direction in which their second digits agree must be horizontal. They have a common second ordinate $v_\delta(d)$ and two different second abscissae. Write $x_\delta(d)$ for the missing abscissa.
+
+Let $V_\delta=\sum_d v_\delta(d)$. If $V_\delta=0$ then $v_\delta(d)$ is affine in $d$. All six points of the row would be in one transversal of a horizontal strip. Its sites have size at most two, contradicting the bound of four. Thus $V_+$ and $V_-$ are both nonzero.
+
+\head{Two carries.} For $c,s\in F$ write $d=c+s$, $e=c-s$. Define integers
+\[
+ K_*=\frac{[d]-[c]-[s]}3,\qquad J_*=\frac{[e]-[c]+[s]}3
+\]
+with residues $K,J$. These functions of $(c,s)$ occur throughout the proof. The strip $X-sY=c$ modulo three has full cell $A_c$ and the two outside cells just labelled by $d,e$. Their missing $B(Z)$ values are
+\[
+ M_+=K+x_+(c+s)-s v_+(c+s),\qquad
+ M_-=J+x_-(c-s)-s v_-(c-s).
+\]
+The closed transversal of its double at $A_c$ must pass through both missing positions. Therefore
+\[
+             M_+=D_c(s)+\theta_c(s),\qquad
+             M_-=D_c(s)-\theta_c(s).
+\]
+Adding in characteristic three gives
+\[
+                   D_c(s)+M_++M_-=0. \tag{6}
+\]
+This is where the geometric exclusion turns into a system of identities independent of the last digits of the outside points.
+
+\lang{CubeSides, CubeOne}
+\sx{Cell sizes by row 3, 2, 2}{8}
+\newpage
+\topline{ONE FULL ROW}{The horizontal contradiction}
+Sum (6) first over $c$ with $s$ fixed. The sums of $K,J$ are $-s,s$, since the balanced representatives sum to zero. The resulting quadratic vanishes at all three $s$. Its quadratic and linear coefficients give
+\[
+             \sum_c a_c=0,\qquad \sum_c a_cb_c+V_++V_-=0 .
+\]
+The three nonzero $a_c$ must all be one common $a$. Next sum (6) over $s$ with $c$ fixed. We have $\sum_s D_c(s)=a$ and each carry sums to $-c$. The coefficient of $c$ is $-2+V_+-V_-$. It vanishes, so $V_+\ne V_-$. As both are nonzero, $V_++V_-=0$, which gives $\sum b_c=0$.
+
+\head{Returning to the full row.} The total of $\theta_c(s)=M_+-D_c(s)$ over $c,s$ is zero by the same sums. Equation (5) implies $\sum g_c=0$.
+
+For each $t,u\in F$ the horizontal transversal selects $y=u+tc$ in cell $A_c$. Its last digit before the final slope choice is
+\[
+ W_c=B([u+tc]-[t][c])+V_c(u+tc)-t f_c(u+tc).
+\]
+If $\sum_c W_c=0$, the three values are affine in $c$. The three points are then collinear by the last-digit test. Hence the sum must never vanish.
+
+The carry contributes $-ut^2$ to this sum. It is zero for $t=0$ and otherwise the three $u+tc$ run through $F$. Substituting the polynomials on page 7 now gives
+\[
+ \sum_c W_c=C(t)+
+ \left(\sum_c k_c+\left(2\sum_c c g_c-\sum_c b_c\right)t-t^2\right)u.
+\]
+Indeed the quadratic term in $u$ vanishes since $\sum g_c=\sum a_c=0$, and $\sum c a_c=0$ by constancy. The term $C(t)$ is independent of $u$.
+
+For each $t$ a nonconstant affine function takes the value zero somewhere. Thus the coefficient of $u$ must vanish for all three $t$. Its leading coefficient is $-1$, a contradiction.
+
+\lang{Cube27.horizontal\_bad and Cube27.no\_one}
+\sx{First array excluded}{9}
+\newpage
+\topline{TWO FULL ROWS}{Two doubles and one singleton}
+Now take the second array. Keep $d=c+s$, $e=c-s$, and the carries $K,J$ of page 8. Each slanted strip contains the cells
+\[
+         A_c=(c,0),\qquad G_d=(d,1),\qquad O_e=(e,-1).
+\]
+The first two are full. The last contains a single point with second digits $x(e),v(e)$. Use $A,G,O$ locally. On the three columns of the strip the second normal digits $B(Z)$ are listed below.
+\[
+\begin{array}{c|ccc}
+ \bar U=\bar Y&\text{double}&\text{single}&\text{missing}\\ \hline
+ 0 & z_A=D_A(s) & z_A-a_A & z_A+a_A\\
+ 1 & z_G=K+D_G(s) & z_G-a_G & z_G+a_G\\
+ -1 & & z_O=J+x(e)-sv(e) &
+\end{array}
+\]
+A transversal through both doubles cannot also contain the singleton $O$, since five points would lie on it. Equivalently, $l=z_A+z_G+z_O\ne0$.
+
+\head{The leading coefficients agree.} The closed transversal through the first double goes through the missing position of the second full cell and avoids $O$. Hence $l\ne-a_G$. Interchanging the two doubles gives $l\ne-a_A$. In $F$ these exclusions imply $a_A=a_G=l$. Every pair of cells from the two full rows occurs, so all leading coefficients are equal. Reflect $X$ if needed to take them all equal to $1$. In particular
+\[
+  z_A+z_G+z_O=1,\qquad D_i(s)=H_i-s b_i-s^2. \tag{7}
+\]
+Write $\theta=z_G-z_A-1$. The two fine slopes in (4) are
+\[
+       \theta_A=z_G-z_A+1=\theta-1,\qquad \theta_G=\theta .
+\]
+The transversal of slope $\theta$ through the $A$ double contains the $G$ single and $O$. Indeed its value at $\bar U=1$ is $z_A+\theta=z_G-1$, and at $-1$ it is $z_A-\theta=z_O$. Likewise the other transversal, of slope $\theta-1$ through the $G$ double, contains the $A$ single and $O$. Both give four-point identities on page 12.
+
+\lang{CubeCross, CubeLow}
+\sx{Cell sizes by row 3, 3, 1}{10}
+\newpage
+\topline{TWO FULL ROWS}{A weighted sum forced to equal one}
+Now $b_A(c),H_A(c)$ denote the coefficients of $A_c$, and similarly for $G$. Use the following sums, each over the row's own index $i$:
+\[
+\begin{aligned}
+ h_A^*&=\sum_i H_A(i),\quad B_A=\sum_i b_A(i),\quad U_A=\sum_i i b_A(i),\\
+ X_*&=\sum_i x(i),\quad V_*=\sum_i v(i),\quad U_*=\sum_i i v(i).
+\end{aligned}
+\]
+Use $h_G^*,B_G,U_G$ analogously. For fixed $s$, summing (7) over $c$ gives
+\[
+      h_A^*+h_G^*+X_*=0,\qquad B_A+B_G+V_*=0.
+\]
+For the other sums it helps to record
+\[
+\begin{array}{c|rrr}
+ \text{fixed index}& c & d & e\\ \hline
+ \sum_s K &-c&d&0\\
+ \sum_s J &-c&0&e
+\end{array}
+\qquad\quad
+ \sum_s s f(i+s)=\sum_j j f(j)-i\sum_j f(j).
+\]
+For $i-s$ the right side changes sign. The table follows immediately from the balanced lifts, using $c=d-s=e+s$. Summing (7) with $c$ fixed, then with $d$ fixed, gives respectively
+\[
+\begin{aligned}
+ 0&=2+h_G^*-U_G+X_*+U_*+c(1+B_G-V_*),\\
+ 0&=2+h_A^*+U_A+X_*-U_*+d(1-B_A+V_*).
+\end{aligned}
+\]
+Thus $B_A=V_*+1,\ B_G=V_*-1,\ U_A=1+h_G^*+U_*$ and $U_G=-1-h_A^*+U_*$. Let $Q_A,Q_G,Q_O$ be the sums of $\theta$ over $s$ with the indicated index fixed. Summing its definition gives
+\[
+\begin{aligned}
+ Q_A(c)&=h_G^*-U_G+cB_A,& Q_G(d)&=-h_A^*-U_A+dB_G,\\
+ Q_O(e)&=h_G^*-h_A^*+U_A+U_G+eV_* .
+\end{aligned}
+\]
+Put $l_0=b_A(c)+b_G(d)+v(e)$. The weighted sum $\sum_{c,s}\theta l_0$ equals $\sum b_A Q_A+\sum b_G Q_G+\sum v Q_O$. Substituting yields
+\[
+ \boxed{\sum_{c,s}\theta l_0=B_G(U_A-h_G^*)+B_A(U_G+h_A^*)+V_*U_*=1.} \tag{8}
+\]
+Here the last cancellation uses $B_A+B_G+V_*=0$ and $B_G-B_A=1$.
+\sx{Summing the low digits}{11}
+\newpage
+\topline{TWO FULL ROWS}{Two equations for the same three singles}
+Work in $D=\Z/9\Z$. For $a\in F$ write $\iota(a)=[a]\bmod 9$ and $E(a)=3\iota(a)$. The map $E$ is additive and injective, with $\iota(a)E(b)=E(ab)$. For a point put $C=Z'\bmod 9$, where $Z=X-[s]Y$. On a transversal of slope $t$,
+\[
+              C-\iota(t)Y=\iota(T_t)+E(W_t).
+\]
+If a transversal contains a double and two singles, the two $W_t$ at the double must be distinct, since otherwise either single completes a triple. Neither $W_t$ at the double can be the negative of the sum at the singles. The two remaining field values sum to the sum at the singles. Consequently, the sum of $C-\iota(t)Y$ over the double equals its sum over the singles in $D$.
+
+\head{For each full cell} define $N_i=B(\sum_y X_1(y))$ and $P_i=N_i-H_i$. In $D$, the three $X_1$ sum to $-1+E(N_i)$, since $\sum f=-1$. The $Y_1$ sum to $-E(g_i)$, and the $Y$ sum to $E(\delta)$. Thus, over the three members of a cell,
+\[
+ \sum_A C=-1+E(N_A+sg_A),\qquad
+ \sum_G C=-1+E(K+N_G+sg_G).
+\]
+Indeed $C=X_1-[s]Y_1$ on $A$, with an additional $K_*$ on $G$.
+
+Let $M(c,s)$ be the sum of $C$ on the three singles of page 10. Their $Y$ coordinates sum to $E(L)$, where $L=l_0+s$, since their second ordinates are $b_A-s,b_G-s,v(e)$. Applying the four-point equality to the two transversals gives
+\[
+\begin{aligned}
+ M(c,s)&=-1+E\big(N_A+sg_A+\theta L\big),\\
+ M(c,s)&=-1+E\big(K+N_G+sg_G+(\theta-1)(L-1)\big).
+\end{aligned} \tag{9}
+\]
+For example the first equality adds the $A$ single back to both sides. The second also uses the sum $E(1)$ of the three ordinates in $G$.
+
+\lang{CubeMeet and CubeQuad, especially beam\_four\_eq and quartet\_a}
+\sx{Two transverse constraints}{12}
+\newpage
+\topline{TWO FULL ROWS}{Recovering the carry by a cyclic sum}
+Subtract (9) and use the definition of $\theta$. By (5), $Q_A=b_A+g_A$ and $Q_G=b_G+g_G$, since summing $\theta-1$ gives the same sum as $\theta$. Injectivity of $E$ therefore gives in $F$
+\[
+     P_A(c)-P_G(d)+s(Q_A(c)-Q_G(d))+1+L=0. \tag{10}
+\]
+Sum over $s$ at fixed $d$, then at fixed $c$. In the first sum the slope term contributes $B_A$, and in the second it contributes $B_G$, by page 11 and $\sum s^2=-1$. Hence
+\[
+ \sum P_A+2B_A+V_*=0,\qquad -\sum P_G+2B_G+V_*=0.
+\]
+It follows that $\sum P_A=\sum P_G=1$. We next extract the sum of the single positions without solving for the individual high digits.
+
+\head{One cell.} Suppress its index, write $\theta_i(s)$ for its fine slope, and put
+\[
+ F_s(y)=X_1(y)-\iota(s)Y_1(y)\ \text{in }D,\quad
+ T_i=\sum_s s\theta_i(s)\ \text{in }F,\quad
+ L_i=\sum_s F_s(b-s)\ \text{in }D.
+\]
+Multiply (4) by $\iota(s_y)$, where $s_y=1+b-y$, then sum. The two sums on the left satisfy
+\[
+\begin{aligned}
+ \sum_y\iota(s_y)\Delta X_1(y)&=\sum_y X_1(y)-3X_1(b),\\
+ \sum_y\iota(s_y)^2\Delta Y_1(y)&=-\big(Y_1(b-1)-Y_1(b+1)\big).
+\end{aligned}
+\]
+For the first equality the previous slope is $s_y+1$, and its representative wraps precisely at $y=b$. For the second, only the step of slope zero is omitted. Also $L_i=\sum_y X_1(y)-Y_1(b-1)+Y_1(b+1)$. Thus
+\[
+ E(T_i)=2\sum_y X_1(y)-3X_1(b)-L_i .
+\]
+Since $f(b)=H_i-1$, we obtain
+\[
+                      L_i=1-E(N_i+H_i+T_i).                 \tag{11}
+\]
+\lang{CubeMoment, CubeCharge, CubeTotal}
+\sx{A second identity for the singles}{13}
+\newpage
+\topline{TWO FULL ROWS}{The incompatible totals}
+Let $T=\sum_{c,s}s\theta(c,s)\in F$. Summing $T_i$ from page 13 across the $A$ row gives $T$, because $\sum_s s=0$. Across the $G$ row the sum is also $T$, by the bijection $(c,s)\mapsto(c+s,s)$.
+
+\cl{First evaluation of the nine sums in $D$}
+Using (11) and $\sum P_A=1$, the contribution of the $A$ singles to $\sum_{c,s}M(c,s)$ is
+\[
+ 3-E\big(\sum N_A+h_A^*+T\big)=E(h_A^*-T),
+\]
+because $\sum N_A=1+h_A^*$ and $3=E(1)$ in $D$. The contribution of the $G$ singles is $E(h_G^*-T)$. Their extra carries $K_*$ sum to zero over the nine strips, directly from the definition with balanced representatives.
+
+The $O$ singles contribute $E(X_*)$. Indeed their entries are $J_*+X_1(e)-[s]Y_1(e)$. Summing over $(e,s)$ cancels the slope terms, the nine carries $J_*$ sum to zero, and $\sum_e3X_1(e)=E(X_*)$ in $D$. Consequently
+\[
+   \sum_{c,s} M(c,s)
+     = E(h_A^*+h_G^*+X_*-2T)=\boxed{E(T)} .
+\]
+\cl{Second evaluation of exactly the same quantity}
+Instead sum the first equality of (9). The nine copies of $-1$ vanish in $D$. Within $E$ the term $N_A$ occurs three times and the term $s g_A$ sums to zero for each $c$. What remains, by (8), is
+\[
+     \sum_{c,s} M(c,s)=E\left(\sum_{c,s}\theta(l_0+s)\right)
+                       =\boxed{E(1+T)} .
+\]
+Since $E$ is injective, this forces $T=1+T$ in $F$. This excludes the second array and proves $\tau(27)=20$. The witness on page 2 and the implication from cyclic collinearity to determinant divisibility also settle the corresponding determinant maximum.
+
+\lang{Cube27.PairRows.total\_low, Cube27.PairRows.total\_high, Cube27.upper}
+\sx{Second array excluded}{14}
+\newpage
+\topline{REPRODUCIBILITY}{Reading and checking the proof}
+\head{Formal statements.} The proof uses integer pairs, with the restriction to standard representatives explicit where necessary. The upper bound in \tx{CubeTotal.lean} needs no restriction to standard representatives. These four targets summarize the result.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{ll}
+\textbf{Lean name} & \textbf{Line test or condition}\\
+\tx{Cube27.torus\_27} & Translate of a cyclic subgroup\\
+\tx{Cube27.projected\_27} & Projection of an integer line of primitive step\\
+\tx{Cube27.orbit\_27} & At most two points on each full orbit\\
+\tx{Cube27.area\_27} & No determinant divisible by $27$
+\end{tabular}
+\end{center}
+\head{Verification.} Run \tx{python -B -S check.py} in the directory containing this note to check the example in two ways. To check the universal argument, use Lean 4.19.0 and Mathlib v4.19.0. From the \tx{lean} subdirectory with the Mathlib cache prepared, run
+\begin{center}
+\tx{lake env python -B verify.py}
+\end{center}
+The script recompiles the local source in a fresh directory and calls Lean's kernel replay on its declarations. It checks theorem dependencies against \tx{propext}, \tx{Classical.choice} and \tx{Quot.sound}. The run in \tx{audit.txt} covers 30 modules, 835 kernel declarations, and 37 named results. It skips 737 unsafe or partial compiler auxiliaries. Kernel replay uses Lean itself. It does not certify priority or constitute a human referee report.
+
+\head{Discovery.} Search supplied the example. Experiments with second digits, followed by linear constraints on the last digits, suggested the cancellation in the second array. The universal proof does not need a list of configurations from that search. Codex carried out the derivation, programming and formalization under user direction.
+
+\head{Context.} See \href{https://oeis.org/A400437}{A.\ C.\ \"Ozgen, OEIS A400437} for the full-orbit problem, \href{https://arxiv.org/abs/1401.4333}{S.\ Kurz, \emph{Caps in $\Z_n^2$}}, and \href{https://arxiv.org/abs/1203.6604}{J.\ Fowler, A.\ Groot, D.\ Pandya and B.\ Snapp, \emph{The no-three-in-line problem on a torus}} for related work. For the distinct planar checkerboard problem see \href{https://arxiv.org/pdf/2605.09215v2\#page=9}{T.\ Prellberg, Conjecture 2}. A planar configuration can have modular triples without collinear triples over the integers. The theorem here does not resolve that conjecture.
+\sx{Scope, proof files and references}{15}
+\end{document}

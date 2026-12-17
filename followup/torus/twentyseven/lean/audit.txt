@@ -1,0 +1,74 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking TorBasic
+Checking TorPrimitive
+Checking CubeWitness
+Checking CubeField
+Checking CubeFiber
+Checking CubeFrame
+Checking CubeStrip
+Checking CubeBeam
+Checking CubeBudget
+Checking CubeLocal
+Checking CubePeak
+Checking CubePattern
+Checking CubeTurn
+Checking CubeShape
+Checking CubeRing
+Checking CubeBlock
+Checking CubeMeet
+Checking CubeFine
+Checking CubeSides
+Checking CubeHorizontal
+Checking CubeOne
+Checking CubeCross
+Checking CubeMoment
+Checking CubeLow
+Checking CubeCharge
+Checking CubeQuad
+Checking CubeTotal
+Checking CubeExact
+'Cube27.torus_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube27.projected_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeOrbit
+'Cube27.orbit_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeArea
+'Cube27.area_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+Local modules 30, kernel declarations 835, unsafe/partial compiler auxiliaries skipped 737
+Replayed TorusSix.line_iff, axioms #[propext, Classical.choice, Quot.sound]
+Replayed TorusSix.cap_iff, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.necessary, axioms #[propext, Quot.sound]
+Replayed Cube27.triples_ok, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.attained, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.line_of, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.planar, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.all_budget, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.sub_two, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.peak_simple, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.peak_three, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.pattern, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.turn_full, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.normal, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.Block.step_sum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.Block.weight, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.horizontal_bad, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.no_one, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.forbid_five, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.two_rows, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.PairRows.front, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.PairRows.weighted, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.PairRows.quartet_a, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.PairRows.quartet_g, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.PairRows.relation, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.PairRows.total_low, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.PairRows.total_high, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.PairRows.contradiction, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.no_two, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.torus_27, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.projected_27, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.bounded_iff, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.orbit_27, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.area_implies_cap, axioms #[propext, Quot.sound]
+Replayed Cube27.area_witness, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Cube27.area_27, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the exact value on the 27 by 27 torus
