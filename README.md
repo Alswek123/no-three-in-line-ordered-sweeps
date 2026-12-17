@@ -2,6 +2,10 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Which triangle areas are forced, 17 December 2026
+
+For any $N\ge13$ lattice points with no three collinear, each positive $m\le N-2$ divides the doubled area of some triangle. The last candidate $N-1$ is guaranteed exactly when composite. On a single checkerboard colour this holds for ordinary area. The [full classification for $m<N$](followup/areas) includes sharp exceptions and common-factor normalization. [Proof](followup/areas/Areas.pdf) · [中文导读](followup/areas/zh.md) · [Lean](followup/areas/lean/AreaExact.lean) · [Audit](followup/areas/lean/audit.txt)
+
 ## A simultaneous residue test for the checkerboard, 17 December 2026
 
 Every near-extremal checkerboard in [Prellberg's Conjecture 2](https://arxiv.org/pdf/2605.09215v2#page=9) must have at least $n^{2-o(1)}$ ordered pairs on cyclic triples of distinct residue sites for every modulus in a specified range. The argument gives an upper bound $n+O(\sqrt n\,d(n))$ for square torus caps at every side length $n$, where $d(n)$ counts divisors. Planar collinearity remains open. [Proof and scope](followup/torus/incidence) · [PDF](followup/torus/incidence/Incidence.pdf) · [中文导读](followup/torus/incidence/zh.md) · [Combined kernel replay](followup/torus/incidence/board/audit.txt)

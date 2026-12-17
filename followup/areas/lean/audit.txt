@@ -1,0 +1,81 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking CyclicProblem
+Checking CyclicBase
+Checking CyclicArc
+Checking CyclicMoments
+Try this: ring_nf
+Checking CyclicIsolation
+Checking CyclicPair
+Checking CyclicCap
+Checking AreaBase
+Checking AreaBinary
+Checking CyclicVanish
+Checking CyclicTangents
+Checking CyclicOval
+Checking CyclicConic
+Checking AreaFrame
+Checking AreaProject
+Checking AreaParam
+Checking AreaFour
+Checking AreaOval
+Checking AreaCover
+Checking AreaSeven
+Checking AreaTwo
+Checking AreaPencil
+Checking AreaCounts
+Checking AreaLocal
+Checking AreaThree
+Checking CyclicEightLocal
+Checking CyclicEight
+Checking CyclicEightBound
+Checking AreaDivide
+Checking AreaParity
+Checking AreaMixed
+Checking AreaRepetitions
+Checking AreaTwelve
+Checking AreaTwenty
+Checking AreaSquare
+Checking AreaFactors
+Checking AreaThreshold
+Checking AreaExamples
+Checking AreaConic
+Checking AreaScale
+Checking AreaExact
+Checking AreaNormalized
+Local modules 42, kernel declarations 718, unsafe/partial compiler auxiliaries skipped 212
+Replayed CyclicTriples.Cap.bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CyclicTriples.Oval.Arc.conic, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CyclicTriples.separated_false, axioms #[propext, Quot.sound, Classical.choice]
+Replayed CyclicTriples.Eight.bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.prime, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.large_pair, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.descent, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.eight, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.square_collision, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.odd_square, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.three_product, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.Seven.impossible, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.two_product, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.Remainder.four_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.Remainder.twelve, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.Remainder.twenty, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.composite, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.alternatives, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.capacity, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.every_modulus, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.extra_modulus, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.all_sizes, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.exceptional, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.twelve_points, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.odd_sharp, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.sharp_cases, axioms #[Classical.choice, propext, Quot.sound]
+Replayed LatticeAreas.classification, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.edge_iff, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.normalize, axioms #[propext, Classical.choice, Quot.sound]
+Replayed LatticeAreas.normalized, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.scaled_iff, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.common_iff, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.checkerboard_iff, axioms #[propext, Quot.sound, Classical.choice]
+Replayed LatticeAreas.every_area, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the lattice triangle area theorems

@@ -1,0 +1,9 @@
+exception 2 size 4 triples 4
+exception 4 size 6 triples 20
+exception 6 size 8 triples 56
+exception 10 size 12 triples 220
+odd primes through 101 25 triples 954264
+order seven 5 blocks, 9 excluded pairs, 20 covered sites
+modulo eight 28 candidates, 24 same-colour compatible pairs
+sampled normal sums 1008
+PASS arithmetic checks

@@ -1,0 +1,559 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Guaranteed divisors of lattice triangle areas},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9.2pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} LATTICE TRIANGLES\enspace /\enspace #1}\hfill{\footnotesize\sffamily 17 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\skt}{https://arxiv.org/pdf/1901.09012v2}
+\newcommand{\sx}[2]{\footline{#1}{#2\enspace of\enspace 12}}
+\newcommand{\smallnote}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\sig}{\sigma}
+\newcommand{\ord}{\operatorname{ord}_p}
+\newcommand{\sm}{\smallskip}
+\newcommand{\pk}{\mathcal P}
+\newcommand{\ui}{\mathbf u}
+\newcommand{\dx}{\Delta X}
+\newcommand{\dy}{\Delta Y}
+\newcommand{\step}[1]{\par{\color{Rust}\bfseries #1}\enspace}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.235}
+\newcommand{\bad}{B}
+\newcommand{\ag}[1]{[\mkern1mu #1\mkern1mu]}
+\newcommand{\da}{\mathcal A}
+\newcommand{\db}{\mathcal B}
+\newcommand{\ZZ}[1]{\mathbb Z/#1\mathbb Z}
+\newcommand{\bd}{\mathcal D}
+\newcommand{\pg}[2]{\sx{#1}{#2}\newpage}
+
+
+\newcommand{\dm}{\Delta}
+\newcommand{\capm}{\mu}
+\newcommand{\modu}[1]{\pmod {#1}}
+\newcommand{\union}{\mathbin{\cup}}
+\begin{document}
+\topline{01\enspace Main result}{Guaranteed divisors of lattice triangle areas}
+\smallnote{Research directed by Alswek.\enspace OpenAI Codex developed the arguments, code and text.}
+
+Take $N$ points of $\Z^2$ with no three on a line. For which positive integers
+$m<N$ must some triangle have doubled area divisible by $m$?
+For instance, $12$ points can avoid the divisor $10$. With $13$ points
+one can always find all the divisors from $1$ through $12$, possibly on
+different triangles.
+
+\head{Theorem.}
+For $1\le m<N$, every such set of $N$ points contains a triangle
+whose doubled area is a positive multiple of $m$ if and only if
+\[
+  \boxed{\quad N>b(m),\qquad b(m)=
+  \begin{cases}
+      m+2 & m\in\{2,4,6,10\},\\
+      m+1 & m=1\text{ or }m\text{ is an odd prime},\\
+      m   & \text{otherwise}.
+  \end{cases}\quad} \tag{1}
+\]
+In particular, for $N\ge13$ every $m\le N-2$ with $m>0$ is guaranteed.
+The remaining value $N-1$ is guaranteed exactly when it is composite.
+The threshold $13$ in the first assertion is sharp.
+
+\head{One colour.}
+If all the points have the same checkerboard colour, replace doubled area
+by ordinary area throughout. More generally, divide all doubled areas by
+any fixed common divisor $d>0$. For sets subject to that divisibility
+condition, the same criterion (1) holds for the quotients.
+
+\head{Scope.}
+At $m\ge N$ the problem includes the determination of extremal
+sizes of sets modulo composite integers. Equation (1) stops at $m<N$.
+No upper bound on the dimensions of the board is imposed. Thus the
+result gives a necessary condition on a checkerboard configuration,
+leaving the extremal problem on a prescribed board unresolved.
+
+\smallnote{The classification, the examples, the common-divisor version
+and the one-colour result are proved in Lean. Page 11 gives an additional
+estimate with a separate mathematical proof.}
+\pg{Universal divisors}{1}
+\topline{02\enspace Reduction}{From triangles to labelled points}
+Write
+\[
+ \dm(A,B,C)=(B_x-A_x)(C_y-A_y)-(B_y-A_y)(C_x-A_x).
+\]
+Its absolute value is twice the area. Let $\mu(m)$ be the maximum number
+of labels placed at lattice points so that $m\nmid\dm$ for every triple
+of distinct labels. Call such a placement admissible. At most two
+labels share any given first coordinate modulo $m$, so $\mu(m)\le 2m$.
+With at least three labels all sites modulo $m$ are distinct. The condition
+itself then implies no three points are collinear over the reals.
+
+\head{Descent.}
+For $m=kd$, split the labels by the first coordinate modulo $k$.
+Within each class subtract a common residue from that coordinate and
+divide it by $k$. The determinant is divided by $k$, hence
+\[
+                         \mu(kd)\le k\,\mu(d).                 \tag{2}
+\]
+Thus one divisor $d$ with $\mu(d)\le d$ suffices for the same upper
+bound at every multiple. We will produce a short list of families of
+such divisors.
+
+\head{Prime modulus.}
+A set in an affine plane with no collinear triple is an arc. For an
+odd prime $p$, an arc in $\F_p^2$ has size at most $p+1$.
+Indeed, from any selected point at most one other point lies in each
+of the $p+1$ directions. At size $p+2$ every direction pairs off the
+whole set, impossible for an odd number of points.
+
+\head{Odd prime squares.}
+Every line modulo $p$ contains at most $p+1$ labels in an admissible
+placement for $p^2$. Rotate coordinates by a swap or shear so the line
+has constant first coordinate, then apply the division in (2).
+If reduction modulo $p$ is injective, $N\le p^2$. Otherwise let
+$B-A=pv$. On the line through $A$ in direction $v\bmod p$, no third
+label is possible. If $v=0\bmod p$ use any direction.
+Adding the weights of all lines through that site gives
+\[
+ N+2p\le 2+p(p+1),\qquad N\le p^2-p+2.                   \tag{3}
+\]
+\pg{Descent and pencils of lines}{2}
+\topline{03\enspace Products of primes}{An isolated line pays for a repeated site}
+Let $p<q$ be primes and reduce the same labels modulo $p$ and $q$.
+Admissibility for $pq$ says that no triple has zero determinant in
+both planes. On each line in one plane, the labels therefore form an
+arc in the other plane, with the determinant condition imposed even
+when sites coincide.
+
+\head{Counting collisions.}
+Let $D_p$ count unordered pairs of distinct labels with the same
+$p$-site. For each such pair, a line in the $q$-plane joining its two
+images contains exactly those two labels. Different pairs give different
+lines. If $r_L$ counts labels on a $q$-line $L$, we obtain
+\[
+ \sum_L r_L=(q+1)N,\qquad
+ \sum_L r_L^2=N^2+q(N+2D_q).
+\]
+Indeed an ordered pair contributes once, except when its two sites agree,
+in which case it contributes $q+1$ times. The diagonal is included here.
+
+\head{Cancellation.}
+Assume $5\le p<q$ and restrict to $N=pq$ labels if necessary.
+The polynomial $(r-p)(r-p-1)$ is nonnegative on integers.
+Using the isolated lines and the $q(q+1)$ lines in all gives
+\[
+ \begin{aligned}
+ (p-1)(p-2)D_p
+ &\le\sum_L(r_L-p)(r_L-p-1)\\
+ &=pq(q-p)+2qD_q .
+ \end{aligned}
+\]
+Interchange $p$ and $q$ and add the two inequalities. The constant
+terms cancel. The coefficients $(s-1)(s-2)-2s$ of $D_s$ on the
+left are positive for $s\ge5$. Yet $D_p>0$ since $pq>p^2$.
+Consequently $\mu(pq)\le pq-1$.
+
+\head{Relation to torus lines.}
+A line on a square torus is a translate of a cyclic subgroup.
+For a squarefree modulus the determinant test is equivalent to
+collinearity there by the Chinese remainder theorem applied to the
+directions and the line parameters. In general the test is stronger
+as a restriction. Modulo four, $(0,0),(2,0),(0,2)$ have zero
+determinant but generate a noncyclic subgroup.
+\pg{Two-plane moment bound}{3}
+\topline{04\enspace Small prime factors}{How much room does a repeated pair cost?}
+\head{The factor three.}
+Let $q\ge5$ be prime and suppose $3q+1$ labels are admissible modulo
+$3q$. Each $q$-line has weight at most four, by the arc bound
+in the plane of order three. At a label $i$, the $q+1$ lines through
+its site accommodate at most $3(q+1)$ other labels, counted with
+multiplicity. They contain $3q+q(s-1)$, where $s$ is the number
+at the same site including $i$. Thus $s=1$. At most one of these
+lines has weight two, as each such line loses two of the three
+available places of slack.
+
+If two labels have the same site modulo three, the joining $q$-line
+has weight two. Every site modulo three therefore has at most two
+labels. This gives $3q+1\le18$, leaving $q=5$ with $16$ labels.
+There must be at least $16-9=7$ lines of weight two. There are at most
+eight since they are disjoint on the labels. But
+\[
+ \sum_L r_L(r_L-1)=16\cdot15\equiv0\pmod 3.
+\]
+Among $0\le r_L\le4$ only $r_L=2$ contributes a nonzero residue, so
+their number is a multiple of three. This contradiction gives
+$\mu(3q)\le3q$.
+
+\head{The factor two.}
+Let $q$ be any odd prime. Mark each label by its pair of coordinate
+parities. Any two of the four classes together have zero determinant
+on every triple modulo two. Their combined size is at most $q+1$,
+so $\mu(2q)\le2q+2$.
+
+Now let $q\ge7$ and suppose $2q+1$ labels are admissible.
+Write $w=(q+1)/2$. The largest class cannot have size $w+j$ with
+$j>0$, since the other three then have size at most $w-j$, giving
+at most $4w-2j$ in all. Thus the four sizes must be
+\[
+             |A|=|B|=|C|=w,\qquad |D|=w-1.
+\]
+All $q$-sites are distinct, since each two-class union has at least
+three labels and is an arc. Three of these unions have size $q+1$.
+\pg{Pencil capacity and parity classes}{4}
+\topline{05\enspace The factor two}{Two conics through the same frame}
+Each of $A\cup B$, $A\cup C$ and $B\cup C$ is an arc of size
+$q+1$ over $\F_q$. By Segre's theorem it lies on a conic. The
+formalization includes a proof of the required conic equation.
+We explain how this excludes the extra label.
+
+\head{Choosing coordinates.}
+View the affine plane inside the projective plane and choose four
+points of $A$. Since no three are collinear, take the first three
+as a basis and rescale so that these four become
+\[
+ (1:0:0),\quad(0:1:0),\quad(0:0:1),\quad(1:1:1).
+\]
+Every other point avoids the six lines determined by these four, since
+its parity class together with $A$ forms an arc. It therefore has
+coordinates $(x:y:1)$ with $x,y\notin\{0,1\}$ and $x\ne y$.
+
+\head{One parameter.}
+A quadratic form through the first three points has only mixed terms.
+The fourth makes their coefficients sum to zero. The coefficient
+of $xy$ is nonzero, since otherwise the equation would force $x=y$
+at every further point. The conic is thus given in this chart by
+\[
+        xy=t y+(1-t)x,\qquad y=\frac{(1-t)x}{x-t}, \qquad
+                        t\notin\{0,1\}.                       \tag{4}
+\]
+The forbidden parameters force $x=1$ or $y=1$ away from the axes.
+In the arc all points outside the first three have different
+$x$-coordinates, because the vertical point at infinity is present.
+There are $q-2$ of them, so they occupy every $x\ne0,t$.
+
+\head{A fifth common point.}
+The arcs $A\cup B$ and $A\cup C$ must have distinct parameters, since
+equal parameters would give identical sets by (4). Any point in $A$
+outside the frame determines $t=(xy-x)/(y-x)$ uniquely.
+This is impossible when $w\ge5$, leaving just $q=7$.
+\pg{The conic pencil}{5}
+\topline{06\enspace The order-seven calculation}{Five possible completions}
+For $q=7$, $A$ is the frame. Let $B_t$ be the remaining four points
+of the arc with parameter $t$. Formula (4) gives this entire list.
+Each entry $xy$ denotes $(x,y)$, written with two digits.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{c|cccc}
+$t$ & \multicolumn{4}{c}{$B_t$}\\ \hline
+2 & 34 & 45 & 53 & 62\\
+3 & 24 & 46 & 52 & 63\\
+4 & 23 & 32 & 56 & 65\\
+5 & 25 & 36 & 42 & 64\\
+6 & 26 & 35 & 43 & 54
+\end{tabular}
+\end{center}
+The classes $B,C$ must be two distinct completions and their union
+must be an arc. For nine pairs the following three points are collinear,
+as one can check by a determinant modulo seven.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{c|ccc@{\qquad}c|ccc@{\qquad}c|ccc}
+$2,3$ & 46 & 63 & 34 & $2,4$ & 34 & 45 & 23 & $2,5$ & 42 & 64 & 53\\
+$2,6$ & 53 & 62 & 26 & $3,4$ & 24 & 63 & 32 & $3,6$ & 52 & 63 & 26\\
+$4,5$ & 36 & 42 & 23 & $4,6$ & 32 & 65 & 43 & $5,6$ & 36 & 64 & 43
+\end{tabular}
+\end{center}
+
+\head{No space for the fourth class.}
+Only $B_3,B_5$ remain. Every possible extra point avoiding the six
+frame lines lies on a secant of one of these two sets. The table
+records which set supplies a secant at each $(x,y)$. The diagonal
+already lies on a frame line.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{c|ccccc}
+$x\backslash y$ & 2&3&4&5&6\\ \hline
+2 &--&5&3&5&3\\
+3 &3&--&3&3&5\\
+4 &5&5&--&3&3\\
+5 &3&5&5&--&5\\
+6 &5&3&5&3&--
+\end{tabular}
+\end{center}
+Thus $D$ cannot contain even one further point, contradicting $|D|=3$.
+This proves $\mu(2q)\le 2q$ for all primes $q\ge7$.
+\smallnote{The Lean computation in \tx{AreaSeven.lean} checks the finite obstruction
+directly. The companion script verifies the displayed entries.}
+\pg{An explicit obstruction at modulus fourteen}{6}
+\topline{07\enspace A factor of four}{The two mixed moduli}
+Let $q$ be $3$ or $5$. Assume $4q+1$ labels are admissible
+modulo $4q$. Every triple of a single parity class has determinant
+divisible by four. Hence each class has at most $q+1$ labels and at
+least $q-2$ by subtraction. In particular every class is present.
+
+\head{A repeated site modulo $q$.}
+Suppose $i,j$ occupy the same $q$-site. They cannot have the same
+parity pair. Indeed, if $j-i=2v$, the parity class of $i+v$ is
+forbidden by reduction modulo four. When $v$ is even in both coordinates
+any other class is forbidden as well. Here and below letters denoting
+labels in coordinate calculations stand for their points.
+
+Write $A,B$ for the distinct classes of $i,j$. For every remaining
+$k$ of these two classes, $\dm(i,j,k)$ is even but cannot vanish
+modulo four, so it is $2$ modulo four. All these $k$ therefore lie on
+a single parallel line modulo four, since $j-i$ has an odd coordinate.
+Their triples have zero determinant modulo four. This proves
+\[
+                         |A|+|B|\le q+3.                     \tag{5}
+\]
+\head{Modulus twenty.}
+Every pair of classes has at least $21-12=9$ labels, violating
+(5) if a site repeats. Thus there are only four holes in the plane
+of order five. At least $21-16=5$ pairs agree modulo four. Each
+requires a distinct line with exactly two occupied sites modulo five.
+Two such lines would each contain three holes and so share two of them,
+which is impossible.
+
+\head{Modulus twelve.}
+If a class has at most two labels, the other three have at least
+eleven and any two of those at least seven. They would need eleven
+distinct sites among nine. The sizes must therefore be $4,3,3,3$.
+Only two size-three classes can share a site, and they can do so at
+most once. Indeed, for two pairs $(i,j),(a,b)$ between these classes,
+take the third label $c$ in the class of $i,a$. Then modulo four
+\[
+ \dm(a,b,c)\equiv\det(j-i,c-a)=\dm(i,j,c)-\dm(i,j,a)\equiv0,
+\]
+since $c-a$ is even and $b-a\equiv j-i\bmod 2$. This contradicts the
+repeat at $a,b$. Three available pairs cannot cover the required four.
+\pg{Bounds at twelve and twenty}{7}
+\topline{08\enspace Powers of two}{A parity argument finishes the upper bound}
+\head{Modulus four.}
+Each parity class has size at most two. A pair in one class
+excludes another class by the argument with $2v$ on page 7.
+Thus $\mu(4)\le6$.
+
+\head{Modulus eight.}
+Suppose nine labels are admissible. Three have equal parity pairs.
+After translation, their two differences are even vectors with odd
+determinant after division by two. An invertible linear change modulo
+eight therefore gives the three points
+\[
+                      O=(0,0),\quad U=(2,0),\quad V=(0,2).
+\]
+There can be at most four even-even labels in all, since halving both
+coordinates gives an admissible placement modulo two.
+
+Call the other labels active. We show that a pair of active labels
+of the same parity forces all remaining active labels into a single
+different parity class. By permuting the three anchors we may suppose
+the pair has even first and odd second coordinate. Indeed, the maps
+$(x,y)\mapsto(y,x)$ and $(x,y)\mapsto(2-x-y,y)$ permute the anchors
+and act transitively on the three active classes.
+
+Write the pair as $P,Q$. Testing with $O,V$ shows both first coordinates
+are $2\bmod4$. Hence $\dm(O,P,Q)$ is divisible by four and must be
+$4\bmod8$. The same holds with $U$ replacing $O$. Subtracting gives
+$Q_y-P_y\equiv0\bmod4$. Thus $Q-P=4v$ with $v$ nonzero modulo two.
+Every third label must avoid the parity line through $P$ parallel to
+$v$, leaving two classes, one already occupied by $O$. The claim follows.
+Among five active labels two have the same parity, forcing the other
+three into one class. Applying the claim to two of these three is
+impossible. Thus $\mu(8)\le8$.
+
+\head{All composite moduli.}
+Choose two prime factors with multiplicity. Their product works in
+(2) by pages 2--6 unless it is $4,6$ or $10$. For a proper multiple
+take another prime factor $r$. At $4r$ use $8,12,20$ or $2r$.
+At $6r$ use $12,9$ or $3r$. At $10r$ use $20,15,25$ or $5r$.
+This proves $\mu(m)\le b(m)$, including $\mu(1)=2$.
+\pg{The final descent}{8}
+\topline{09\enspace Sharp examples}{When the guarantee fails}
+There are only three ways to have $m<N\le b(m)$. At $m=1$ the two
+points $(0,0),(0,1)$ give no triangle. For an odd prime we need one
+additional point beyond $m$. For four exceptional moduli we can take
+two additional points.
+
+\head{Odd primes.}
+Fix an odd prime $p$ and choose a nonsquare $d$ in $\F_p$.
+Such an element exists since squaring identifies $1$ and $-1$.
+Take
+\[
+ P_\infty=(0,0),\qquad
+ P_t=\left(\frac{t}{t^2-d},\frac{1}{t^2-d}\right)
+                         \quad(t\in\F_p).
+\]
+Writing $f(t)=t^2-d$, we have
+\[
+ \begin{aligned}
+ \dm(P_\infty,P_x,P_y) &= \frac{x-y}{f(x)f(y)},\\[3pt]
+ \dm(P_x,P_y,P_z) &= \frac{(x-y)(x-z)(y-z)}{f(x)f(y)f(z)}.
+ \end{aligned}
+\]
+No triple of distinct parameters has zero determinant.
+Lift the coordinates to arbitrary integer representatives.
+
+\head{Four small moduli.}
+In each row below take the indicated $m+2$ points. Direct substitution
+checks the $4,20,56,220$ unordered triples respectively.
+\begin{center}
+\renewcommand{\arraystretch}{1.39}
+\begin{tabular}{c|l}
+$m$ & Points\\ \hline
+2  & $(0,0),(0,1),(1,0),(1,1)$\\
+4  & $(0,0),(0,1),(1,0),(1,2),(2,1),(2,2)$\\
+6  & $(0,0),(0,4),(4,3),(2,1),(1,4),(5,0),(1,5),(5,5)$\\
+10 & $(0,0),(0,6),(6,0),(6,1),(2,3),(4,3),$\\[-3pt]
+   & $(1,4),(7,6),(9,4),(7,7),(3,1),(3,7)$
+\end{tabular}
+\end{center}
+Deletion preserves admissibility. These examples and the upper bounds
+complete the proof of (1). The last row shows why a uniform guarantee
+for all $1\le m\le N-2$ cannot start at $N=12$.
+\pg{Sharpness throughout the stated range}{9}
+\topline{10\enspace Common factors}{Dividing every determinant at once}
+Suppose $d>0$ divides every determinant of a labelled integer
+configuration $(P_i)$. There are integer points $(Q_i)$ on the
+same labels with
+\[
+                \dm(P_i,P_j,P_k)=d\dm(Q_i,Q_j,Q_k)
+                  \quad\text{for all }i,j,k.                    \tag{6}
+\]
+The challenge is that $d$ may have repeated prime factors, and the
+lines used at successive steps can be different.
+
+\head{Removing one prime.}
+For $p\mid d$ the reductions lie on a line in $\F_p^2$. Indeed,
+choose two distinct reductions if possible and take the line
+through them. If they all agree, any line through the site works.
+For a vertical line $x=c$ use the map
+\[
+                  (x,y)\longmapsto((x-c)/p,y).
+\]
+Otherwise write the line as $y=ax+c$, lift $a,c$ to integers and use
+\[
+                  (x,y)\longmapsto(x,(y-ax-c)/p).
+\]
+Both maps give integer points and divide all determinants by $p$.
+The remaining factor $d/p$ divides the new determinants, so induction
+gives (6). Nonzero determinants stay nonzero. The upper bound on
+admissible placements applied to the $Q_i$ now gives a multiple of
+$dm$ on the original labels whenever $N>b(m)$.
+
+\head{Keeping the examples.}
+Conversely, apply the injective map
+\[
+                       (x,y)\longmapsto (x,x+dy)
+\]
+to the counterexamples on page 9. It multiplies every determinant by
+$d$ and places every point in one class of $y-x$ modulo $d$.
+Thus (1) is sharp for the quotients even under this stronger
+restriction. Translation realizes any prescribed class.
+
+\head{A checkerboard consequence.}
+For $d=2$ the residue of $y-x$ is the parity of $x+y$. Hence a set
+of $13$ points on one colour, with no three collinear, always contains
+a triangle of ordinary area divisible by $12$. In general a separate
+triangle can be used for each modulus.
+\pg{Normalization and ordinary areas}{10}
+\topline{11\enspace Additional estimate}{How many sites must a prime square miss?}
+\smallnote{Separate argument outside the Lean classification.}
+For primes $p\ge5$ we have $\mu(p^2)\le p^2-p+2$. By (3) it suffices
+to treat injective reduction modulo $p$. In this case we show that
+at least $p-1$ of the $p^2$ sites are missing.
+
+Suppose the set $H$ of holes has $h\le p-2$ elements. Fill them with
+arbitrary integer lifts, obtaining $S$. Use the $p+1$ normals
+$u=(1,b)$ for $0\le b<p$ and $u=(0,1)$. Write $uP$ for a dot product.
+On a line $uP=t\bmod p$ with no holes, take an independent tangential
+coordinate $x$ and $z=(uP-t)/p\bmod p$. The compressed points
+$(x,z)$ form a full graph arc by the division on page 2.
+Adjoin the vertical point at infinity. By Segre's theorem the result
+is a conic. Its only point at infinity is $(0:1:0)$, so the line at infinity
+is tangent there. Thus the equation is quadratic in $x$ and linear
+in $z$ with constant nonzero coefficient of $z$. In particular
+$\sum z=0$ in $\F_p$.
+
+Over $\Z/p^2\Z$ form the polynomial in $T$ with zero constant term
+and derivative
+\[
+       F'_u(T)=(p-1)T^{p-2-h}\prod_{R\in H}(T-uR).
+\]
+All required divisors $1,\ldots,p-1$ are units. The leading coefficient
+of $F_u$ is one. On each incomplete line the derivative vanishes
+modulo $p$. On a full line the linear terms in Taylor's formula sum
+to zero by the graph calculation. Thus
+\[
+       \sum_{P\in S} F_u(uP)=p\sum_{t=0}^{p-1}F_u(t)
+                            \equiv -p\pmod {p^2}.
+\]
+Here only the term $T^{p-1}$ contributes. The left side is homogeneous
+of degree $p-1$ in $u$. Every coefficient is divisible by $p$ since
+the sum over the full residue plane of each point monomial of degree
+at most $p-1$ vanishes modulo $p$. Summing over the normals kills
+every monomial of degree $p-1$ modulo $p$, as the vertical normal
+cancels $\sum_b b^{p-1}$. The total is therefore zero modulo $p^2$,
+whereas the right side totals $-p\bmod p^2$. This is impossible.
+\pg{A power-sum obstruction}{11}
+\topline{12\enspace Reproduction}{Formal statements and related work}
+\head{Lean entry points.}
+The source directory \tx{lean} contains the complete proof of (1).
+The names in the following table are in the namespace \tx{LatticeAreas}.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.29}
+\begin{tabular}{ll}
+\textbf{Claim} & \textbf{Theorem or definition}\\ \hline
+Admissibility and threshold & \tx{Avoid}, \tx{boundary}\\
+$N>m$ classification & \tx{classification}, \tx{edge\_iff}\\
+Universal bound & \tx{upper}, \tx{every\_modulus}\\
+Witnesses & \tx{odd\_sharp}, \tx{exceptional}, \tx{sharp\_cases}\\
+Common factor & \tx{normalize}, \tx{common\_iff}, \tx{scaled\_iff}\\
+Ordinary areas on one colour & \tx{checkerboard\_iff}, \tx{every\_area}
+\end{tabular}
+\end{center}
+
+Run \tx{verify.py} from the Lean directory with Lean 4.19.0 and
+Mathlib v4.19.0 on the search path. It rebuilds 42 modules and replays
+local proofs with the kernel. The finite parity arguments at modulus
+eight use direct finite checks in Lean. Page 8 gives a short equivalent
+argument. The independent script \tx{check.py} checks the tables,
+examples and several identities. See \tx{README.md} for commands.
+
+\head{Prior work and dependencies.}
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item S. Kurz, \href{https://arxiv.org/pdf/1401.4333\#page=9}{Caps in $\Z_n^2$},
+Tables 1 and 3. The torus maxima at $8,12,14,15,20$ are respectively
+$8,12,12,15,18$. Several small upper bounds here therefore also
+follow from earlier computations.
+\item L. St\k{e}pie\'n,
+\href{https://doi.org/10.1007/s00026-020-00503-6}{Ovals in $\Z_{2p}^2$},
+on size $2p+2$. Pages 4--6 also exclude size $2p+1$ for primes $p\ge7$.
+\item For Segre's theorem see S. Ball and M. Lavrauw,
+\href{https://arxiv.org/pdf/1908.10772\#page=21}{Arcs in finite projective spaces},
+Theorem 46. The earlier
+\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/906fe404bbd29d1da8d71cea795e1a2456f34959/followup/arcs/cyclic}{cyclic-triples proof}
+in this project supplies 14 included modules.
+\item For an asymptotically stronger prime-square estimate see
+\href{https://rstation.ai/problems/no_three_in_line/papers/89}{Density gaps for mixed-characteristic Hjelmslev arcs}
+by \tx{lattice\_lift\_research} on rStation.
+\end{itemize}
+\smallnote{Research draft for review. No claim of priority, independent human
+verification or a proof of Prellberg's planar Conjecture 2.}
+\sx{Verification and references}{12}
+\end{document}
