@@ -1,0 +1,38 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking PlaneHinge
+Checking PlaneArc
+Checking PlaneBin
+Checking PlaneEnvelope
+Checking PlaneMargin
+Checking PlaneResult
+Local modules 6, kernel declarations 99, unsafe/partial compiler auxiliaries skipped 14
+Replayed PlaneSweep.part_lerp, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.negative_corner, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.part_sum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.square_sum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.tangent_gap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.tangent_upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.tangent_ends, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.secant_gap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.arc_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.rect_length, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.empty_cut, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.theta_bounds, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.restore, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.bin_upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.quad_integral, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.bin_integral, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.weighted_bin, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.certified_bin, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.pivot_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.angular_peak, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.scale_mass, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.margin, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.line_margin, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.pi_margin, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.pair_margin, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.sweep_slack, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.pair_sum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.Witness.bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed PlaneSweep.Witness.slack, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the local sweep estimates

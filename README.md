@@ -1,6 +1,21 @@
-# No three in line · an ordered sweep above 1.568001
+# No three in line · an ordered sweep above 1.568603
 
-**Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
+**Research draft · 13 December 2026, updated 17 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
+
+## An unrestricted sweep with coefficient 1.568603294
+
+[Proof](followup/sweeps/ordinary160/Square.pdf) | [Reproduction](followup/sweeps/ordinary160/README.md) | [Chinese guide](followup/sweeps/ordinary160/zh.md) | [Lean scope](followup/sweeps/ordinary160/lean/README.md)
+
+On the ordinary square the proposed computer-assisted lower bound is
+$\liminf_{n\to\infty}F(n)/n\ge 1.568603294$. A new density and
+order on a 160 by 160 mesh use all directions. Starting from 10,240,000
+triangles, the geometric check terminates with 13,462,702 accepted
+leaves. The argument uses Prellberg's Theorem 2. Local Lean proofs
+cover selected inequalities and a conditional implication. The full
+computation and asymptotic argument remain open to independent review.
+This does not settle the single-colour conjecture.
+
+The original 96 by 96 construction and files below are retained.
 
 ## Prescribed rows and one-colour permutations
 

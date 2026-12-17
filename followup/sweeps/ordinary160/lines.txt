@@ -1,0 +1,17 @@
+sha256 601f729959721039814cd3906e85802f4ec5e40140bda44a66307cfc56495448
+k 160 base 4015621468 2560000000 ordinary 1003905367/640000000 approx 1.5686021359375
+direction 1 -1 stride 1 index 66 upper 1999031/1000000
+direction 1 0 stride 1 index 156 upper 31984683/16000000
+direction 1 1 stride 1 index 38 upper 343641/320000
+direction 2 -1 stride 1 index 97 upper 46731229/32000000
+direction 2 1 stride 1 index -9 upper 23331553/32000000
+direction 3 -2 stride 1 index 180 upper 101046961/96000000
+direction 3 -1 stride 1 index 122 upper 41692757/48000000
+direction 3 1 stride 1 index 40 upper 218367/400000
+direction 3 2 stride 1 index -27 upper 41722567/96000000
+direction 4 -3 stride 1 index 245 upper 4341429/6400000
+direction 4 -1 stride 1 index 137 upper 20194651/32000000
+direction 4 1 stride 1 index 80 upper 27740593/64000000
+direction 4 3 stride 1 index -20 upper 992919/3200000
+height >= 5 upper 875337/500000
+PASS ordinary line bound 31984683/16000000 1.9990426875
