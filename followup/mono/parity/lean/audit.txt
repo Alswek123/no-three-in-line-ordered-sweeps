@@ -1,0 +1,80 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking SplitClass
+Checking SplitScores
+Checking SplitRound
+Checking SplitFarey
+Checking SplitCover
+Checking SplitCode
+Checking SplitShape
+Checking SplitPairs
+Checking SplitDelete
+Checking SplitMean
+Checking SplitKeep
+Checking SplitSpace
+Local modules 12, kernel declarations 218, unsafe/partial compiler auxiliaries skipped 61
+Replayed Reveal.Layers.same_mixed, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Reveal.Layers.tag_mixed, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Reveal.Layers.same_odd, axioms #[propext, Quot.sound]
+Replayed Reveal.Layers.signs, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.tails, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.family_share, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.test_half, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.test_strip, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.signed_squares, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.mixed_rate, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.all_rate, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.risk_slack, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.savings, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.middle_only, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.width_extra, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.edge_relax, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.edge_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.trapezoid, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.prefix_sub, axioms #[]
+Replayed Reveal.Layers.certified_order, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.distinct_tags, axioms #[]
+Replayed Reveal.Layers.integer_cover, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.signed_width, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.unique_reduced, axioms #[propext]
+Replayed Reveal.Layers.ordered_gap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.cell_mono, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.cell_unique, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.strip_card, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.sum_cover, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.mul_cover, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.list_card, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.words_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.lift_cost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.at_height, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.to_band, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.at_point, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.anchor_rule, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.read_back, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.short_mem, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.lies, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.zone_card, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.zone_mem, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.all_src, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.joins_size, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.joins_mem, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.joins_card, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.cut_card, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.hit_cut, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.remove_sub, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.remove_cost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.remove_avoids, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.retained_sub, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.retained_good, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.dichotomy, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.hit_mean, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.mean_rule, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.mean_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.price_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.exists_great, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.finite_avoidance, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.two_ok, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.two_avoid, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.no_hit, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.spacing, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Reveal.Layers.finite_spacing, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the finite parity and spacing statements

@@ -1,0 +1,500 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={A parity split for the checkerboard problem},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8.4pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} NO THREE IN LINE\enspace /\enspace #1}\hfill{\footnotesize\sffamily 17 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\card}[1]{\lvert #1\rvert}
+
+\newcommand{\pg}[1]{\footline{#1}{\thepage\enspace of\enspace 16}\newpage}
+\newcommand{\smallnote}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\step}[1]{\par{\color{Rust}\bfseries #1}\enspace}
+\newcommand{\cl}[1]{\medskip\noindent{\color{Teal}\rule{2pt}{12pt}}\enspace{\sffamily\bfseries\color{Navy}#1}\par}
+\newcommand{\boxx}[1]{\par\medskip\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\hspace{3pt}\parbox{\dimexpr\linewidth-6pt\relax}{\color{Navy}#1}\vspace{3pt}}}\par\medskip}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\II}{\mathcal I}
+\newcommand{\R}{\mathbb R}
+\newcommand{\J}{\mathcal J}
+\newcommand{\N}{\mathcal N}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\half}{\tfrac12}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\newcommand{\ab}[1]{\lvert #1\rvert}
+\newcommand{\su}{\textstyle\sum}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\vn}{\varphi_n}
+\newcommand{\here}{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/2c7c8aed38c3ca31ce957d612d0cecbbbe8e610e/followup/}
+\newcommand{\earlier}[2]{\href{\here#1}{#2}}
+\newcommand{\sourcefour}{\href{https://rstation.ai/problems/no_three_in_line/papers/4}{rStation paper 4}}
+\newcommand{\sourcethree}{\href{https://rstation.ai/problems/no_three_in_line/papers/3/v3}{rStation paper 3}}
+\newcommand{\sw}{\href{https://arxiv.org/pdf/2612.12629v1\#page=2}{Prellberg's sweep}}
+\newcommand{\ch}{\href{https://arxiv.org/pdf/2605.09215v2\#page=9}{Prellberg's Conjecture 2}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\linespread{1.292}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\Ilo}{I_0}
+\newcommand{\db}{D_t}
+\newcommand{\abq}{A_t}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\ra}{\rightarrow}
+\newcommand{\pmax}{\mathcal P}
+\newcommand{\gggcost}{\mathcal G}
+\newcommand{\hts}{B_n}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\dir}{\mathcal D}
+\newcommand{\mis}{M_{e,n}}
+\newcommand{\ord}{\mathcal R}
+\newcommand{\cst}{\mathcal K}
+\newcommand{\chgap}{\mathcal H}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\col}{\chi}
+\newcommand{\logp}{\log}
+\newcommand{\prim}{\operatorname{prim}}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\mix}{\operatorname{mix}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\sq}{[-1/2,1/2]^2}
+\newcommand{\colorT}[1]{{\color{Teal}#1}}
+\newcommand{\colorR}[1]{{\color{Rust}#1}}
+\newcommand{\diagdir}{\operatorname{dir}}
+\newcommand{\bmid}{\overline b}
+\newcommand{\Vv}{\mathcal V}
+\newcommand{\Code}{\mathcal C}
+\begin{document}
+
+\pdfbookmark[1]{A parity split for the checkerboard problem}{title}
+{\footnotesize\sffamily\bfseries\color{Teal} DISCRETE GEOMETRY\enspace / \enspace CHECKERBOARD}
+\hfill{\footnotesize\sffamily 17 December 2026}\par
+\vspace{7mm}
+{\fontsize{26}{31}\selectfont\bfseries\color{Navy}
+A parity split for the\\ checkerboard problem\par}
+{\color{Teal}\rule{\linewidth}{0.95pt}}\par
+{\large\color{Navy}Avoiding triples in 55\% of primitive directions\par}
+\vspace{3mm}
+
+On either fixed colour of $\{0,\ldots,n-1\}^2$, insist that no four sites be collinear. Forbid three on every row, column and diagonal of slope $\pm1$. These are the four basic directions. Write $(b,a)$ for the absolute components of a primitive direction in decreasing order.
+
+\boxx{\textbf{Theorem 1.} Forbid three also in every direction with
+\[
+             a+b\ \text{odd},\qquad 7/40\le a/b\le1 .
+\]
+The maximum size is $(\alpha+o(1))n$ for either colour, where
+\[
+   \alpha=1.5768233968738\ldots,\qquad
+   401\alpha^3-1744\alpha^2+2240\alpha-768=0
+\]
+and the middle root is intended. This fixed family of directions has natural density $11/20$ in order of height $b$.}
+
+Any fixed additional set of directions with $\sum b^{-2}<\infty$ can be included. The same construction separates the remaining collinear triples in two numerical coordinates. Page 2 illustrates the rule, and page 3 gives the quantitative version.
+
+\head{Scope.} Direction density counts slopes up to sign of the entire step. It gives no percentage for the number of lines or the number of triples removed. \ch\ requires the absence of \emph{every} collinear triple. That problem remains open in this work.
+
+\smallnote{Research directed by Alswek. OpenAI Codex developed the argument, code, finite formalization and text. Computer-assisted research draft for independent review.}
+\pg{Result for a fixed set of slopes}
+\topline{01\enspace / An example}{One number may repeat everywhere}
+For a collinear triple $T$, let $r,s$ be its two successive positive gaps measured in primitive steps. Record two reduced fractions
+\[
+      q(T)=a/b,\qquad w(T)=\min(r,s)/(r+s).
+\]
+The first folds the direction by all square symmetries. The second determines the unordered ratio of the two gaps. Call the fraction with larger denominator $z(T)$, breaking a tie in favour of $q$. Write $y(T)$ for the other one.
+\begin{center}
+\setlength{\unitlength}{.91pt}
+\begin{picture}(376,238)(-17,-17)%
+{\color{Pale}\linethickness{0.75pt}%
+\multiput(0,0)(40,0){9}{\line(0,1){216}}%
+\multiput(0,0)(0,40){6}{\line(1,0){320}}}%
+{\color{Navy}\linethickness{.5pt}\put(0,0){\line(1,0){320}}\put(0,0){\line(0,1){216}}}%
+{\color{Rust}\linethickness{1.25pt}%
+\qbezier(0,0)(84,28)(168,56)%
+\qbezier(0,32)(108,68)(216,104)}%
+{\color{Teal}\linethickness{1.25pt}%
+\qbezier(0,0)(156,108)(312,216)%
+\qbezier(0,32)(132,68)(264,104)}%
+{\color{Navy}%
+\put(0,0){\makebox(0,0){{\scalebox{1.45}{$\bullet$}}}}\put(0,32){\makebox(0,0){{\scalebox{1.45}{$\bullet$}}}}\put(24,8){\makebox(0,0){{\scalebox{1.45}{$\bullet$}}}}\put(48,48){\makebox(0,0){{\scalebox{1.45}{$\bullet$}}}}\put(88,56){\makebox(0,0){{\scalebox{1.45}{$\bullet$}}}}\put(104,72){\makebox(0,0){{\scalebox{1.45}{$\bullet$}}}}\put(168,56){\makebox(0,0){{\scalebox{1.45}{$\bullet$}}}}\put(216,104){\makebox(0,0){{\scalebox{1.45}{$\bullet$}}}}\put(264,104){\makebox(0,0){{\scalebox{1.45}{$\bullet$}}}}\put(312,216){\makebox(0,0){{\scalebox{1.45}{$\bullet$}}}}}%
+{\footnotesize\sffamily%
+\put(0,-13){\makebox(0,0){0}}\put(80,-13){\makebox(0,0){10}}\put(160,-13){\makebox(0,0){20}}\put(240,-13){\makebox(0,0){30}}\put(312,-13){\makebox(0,0){39}}%
+\put(-12,32){\makebox(0,0){4}}\put(-12,104){\makebox(0,0){13}}\put(-12,216){\makebox(0,0){27}}%
+\put(176,53){\colorR{A}}\put(203,112){\colorR{B}}\put(318,210){\colorT{C}}\put(270,102){\colorT{D}}}%
+\end{picture}\par\medskip
+\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{c l cc c}
+& Sites & $q$ & $w$ & $z$\\ \hline
+\colorR{A}& $(0,0),(3,1),(21,7)$ & $1/3$ & $1/7$ & $1/7$\\
+\colorR{B}& $(0,4),(6,6),(27,13)$ & $1/3$ & $2/9$ & $2/9$\\
+\colorT{C}& $(0,0),(13,9),(39,27)$ & $9/13$ & $1/3$ & $9/13$\\
+\colorT{D}& $(0,4),(11,7),(33,13)$ & $3/11$ & $1/3$ & $3/11$
+\end{tabular}
+\end{center}
+All ten sites have even coordinate sum. These are the only collinear triples among the 120 choices. Each has $y=1/3$ but its $z$ appears nowhere else, even in the other column. A and B are parallel. C and D have the same gap ratio. The example only illustrates the separation property.
+\pg{Ten sites on the square of side 40}
+\topline{02\enspace / Stronger conclusions}{How far apart can the fractions be?}
+Write $L=1+\lfloor\log_2 n\rfloor$, $d=(r+s)/\gcd(r,s)$ and $k=\gcd(r,s)$. The two denominators are $b,d$, and $kbd<n$. Write $D(T)=\max(b,d)$.
+
+\head{Theorem 2.} Use either row of the table. Each row gives sets of size $(\alpha-o(1))n$ on either prescribed colour, with the basic tests and no four collinear. The rows give separate conclusions.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{lccc}
+& Fixed 55\% family & $\eta$ & $\theta$ \\ \hline
+I & included & $10^{-8}$ & $10^{-8}$\\
+II & optional summable families only & $0$ & $1/5$
+\end{tabular}
+\end{center}
+Any fixed summable family can be added in both rows. For every remaining triple,
+\[
+    \min(b,r,s,d)>n^\eta,\quad k\le L^2,\quad
+    D(T)>n^{(1+\theta)/2}L^3 .
+\]
+With $z,y$ as on page 2 we can impose, simultaneously,
+\[
+ \begin{aligned}
+ |z(T)-y(T)|&>1/L^2,\\
+ \min_{v\in\{q(U),w(U)\}}|z(T)-v|&>
+ \begin{cases}
+   1/L^3 & T\cap U\ne\varnothing,\\
+   1/(nL^3)& T\cap U=\varnothing
+ \end{cases}
+ \end{aligned}                                                    \tag{1}
+\]
+for every ordered pair of distinct triples $T,U$.
+
+\head{Lists.} Before choosing the sites, attach to \emph{every possible source triple} $U$ two lists of closed intervals. Each may have at most $\lfloor n^\theta\rfloor$ entries. Their total lengths, summed with multiplicity, may be $4/L^3$ and $4/(nL^3)$ respectively. For $T\ne U$ also require that $z(T)$ avoid the first list if they meet and the second otherwise. The lists may depend on $n$ and all three source coordinates.
+
+\smallnote{In particular, one may prescribe arbitrarily placed forbidden values. The exponent in I is deliberately conservative. The list property holds for each choice in advance, with the selected set allowed to depend on it.}
+\pg{Quantitative separation}
+\topline{03\enspace / Construction}{Splitting the mass by an integer parity}
+Write $p=((i+1/2)/n-1/2,(j+1/2)/n-1/2)$ for the position of a site. The \earlier{checkerboard/wide/solid.md}{bounded optimal density} $f$ on $\sq$ has total mass $\alpha$. Use the same 175 marked triangles before reflection. For each input triangle take its eight images under
+\[
+      (x,y)\longmapsto (X,Y)=
+      \bigl(\sigma(x+y-1)/2,\,\lambda(x-y-1)/2\bigr)
+\]
+and possible interchange of the outputs, for $\sigma,\lambda=\pm1$. Each image has half the input mass. Repetitions count.
+
+For a triangle with mass $m$, twice-area $\Delta$ and marked barycentric coordinate $\beta$, the contribution is $6m\beta/\Delta$ in its interior and zero elsewhere. Setting the boundary to zero \emph{per summand} gives lower semicontinuity and uniformly bounded variation along every line. Every almost-everywhere upper bound on a projected density holds at every offset by Fatou's lemma.
+
+\head{The new input.} In the order of \tx{solid.py}, function \tx{pieces}, use the 175 signed integers $c$ of \tx{weights.txt}. Define $g$ by multiplying each image's contribution by
+\[
+               1/2+\sigma\lambda\,c/100000,\qquad |c|\le30000 .
+\]
+Flipping either sign reverses the bias. Interchange and central inversion preserve $g$. Reflection of just the second coordinate gives $g^*(X,Y)=g(X,-Y)$, with
+\[
+                g+g^*=f,\quad 0\le g,g^*\le 4f/5,\qquad
+                \int g=\int g^*=\alpha/2 .                    \tag{2}
+\]
+\boxx{Fix $0<\delta<1/4$. On the chosen colour use mass
+$4(1-\delta)g(p)/n$ for even $i$ and $4(1-\delta)g^*(p)/n$ for odd $i$. The other colour has zero mass.}
+Each tag fixes both coordinate parities. Ordinary mesh estimates on the finitely many affine triangles give total mass $(1-\delta)\alpha n+O(1)$. All individual masses are $O(1/n)$.
+\head{A sample line.} On the even colour, start at $(0,0)$ and follow step $(3,2)$. The sites of that colour are $(0,0),(6,4),(12,8),\ldots$, all with even first coordinate. Following step $(3,1)$ gives $(0,0),(3,1),(6,2),\ldots$, alternating the two tags. These two patterns account for every primitive step.
+\pg{Two complementary densities}
+\topline{03\enspace / Construction}{What one line sees}
+A primitive normal $(u,v)$ has the same height and parity type as its perpendicular step. Write $\Pi_{u,v}f$ for the density of the pushforward under $uX+vY$. With $b=\max(|u|,|v|)$ it is a chord integral in the major step coordinate divided by $b$.
+
+\head{Mixed parity.} When $u+v$ is odd, the primitive step changes colour. On the chosen colour we take every second site. The double step preserves both coordinate parities, so the whole line sees just one density $G\in\{g,g^*\}$. Its mass at offset $z$ is
+\[
+                 2(1-\delta)\,\Pi_{u,v}G(z)+O(1/n).
+\]
+\head{Two odd entries.} The primitive step keeps the colour and alternates tags. Each tag uses the same double spacing. Adding the two sums gives
+\[
+                 2(1-\delta)\,\Pi_{u,v}f(z)+O(1/n).
+\]
+A line missing the chosen colour has mass zero. Both errors are uniform by bounded variation, including segments with very few sites.
+
+\head{Checking the caps.} For two odd entries the earlier \earlier{checkerboard/wide/solid.md}{projection computation} gives $\Pi_{u,v}f\le1$. For mixed parity it suffices to bound $\Pi_{u,v}g$ by one for both signs, since $g^*$ interchanges them.
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{l l l}
+Normal or height & Check used & Upper bound\\ \hline
+$(1,0),(0,1)$ & direct projection & $1$\\
+$(2,1)$ & direct projection & $.999599976$\\
+$(2,-1)$ & direct projection & $.999601238$\\
+$3\le b\le11$ & $(4/5)\Pi_{u,v} f$ & $.835047285$\\
+$b\ge12$ & $(4/5)\cdot15/b$ & $1$
+\end{tabular}
+\end{center}
+The first four rows use an exact sweep over projected vertices. On each open span the contribution is quadratic. The two one-sided endpoint limits and any interior maximum suffice. The tail uses $\Pi_{u,v}f\le15/b$ from 96 real slope bins. Thus every line has mass $\le2(1-\delta)+O(1/n)$ and $O(1/b)$.
+\pg{Why a separate projection check is necessary}
+\topline{04\enspace / The order}{A signed angular test}
+Put $J=[-1,-7/40]\cup[7/40,1]$. For a closed finite union $A$ of squares invariant under coordinate interchange set
+\[
+ F_A(t,z)=\int_{\R}g(z-tv,v)\,\one_A(z-tv,v)\,\dd v .
+\]
+For $p=(X,Y)$ write
+\[
+ H_A(p)=\int_J\big(F_A(t,X+tY)^2+F_A(t,Y+tX)^2\big)\,\dd t .
+\]
+Central inversion, when present in $A$, permits folding offsets by absolute value. One must still use \emph{signed} slopes. A single coordinate reflection generally changes the density.
+
+\head{Reverse elimination.} Begin with a square cover of the support. In each round remove any squares on which
+\[
+                  (608/1000)H_A(p)<3/4                         \tag{3}
+\]
+holds for every point, using the union $A$ at the \emph{start} of the round. Keep the symmetries used in the computation. Pages 8--10 give two calculations removing all squares.
+
+Assign a point to the earliest removal round of a square containing it. Sample the sites in \emph{reverse} order of the rounds. Consequently every predecessor of an even-tag pivot among sites of its own tag is in the union used for that pivot. Ties within a round are harmless. For odd tags assign the round of the reflected point $(X,-Y)$ instead, interleaving the two orders by round.
+
+\head{Why the tags help.} A mixed-parity line sees only predecessors from one tag. For an odd-tag pivot reflect the line and pivot, changing the sign of the slope parameter and possibly the sign of an offset. The resulting integral uses $g$ and the reflected pivot, by a direct change of variable in each chart. Since $J=-J$, (3) works for both tags. The additional short ranges of heights in both parity types will only need the full line bounds.
+\boxx{This is where the colour restriction helps. The two tags can use different orders without paying for the other tag on any mixed-parity line.}
+\pg{Whole regions are tested before removal}
+\topline{04\enspace / The order}{From the angular test to the pair sum}
+Let $R_p$ sum $m_i m_j$ over unordered pairs of distinct predecessors on tested lines through $p$. On each such line the pair contribution is at most half the square of the earlier mass. For a mixed direction in $J$, bound this mass by
+\[
+               2(1-\delta)F_A(t,z)/b+O(1/n),
+\]
+using one of the two charts on page 6, after reflection if necessary. Across $O(b)$ directions per height the cross terms and squared errors sum to $O(1)$ through $n$.
+
+\head{Coprime sums.} For a bounded function $\phi$ of bounded variation on $[0,1]$, summing $\phi(a/b)/b^2$ over $0<a<b\le X$ and $\gcd(a,b)=1$ gives
+\[
+           (6/\pi^2)\log X\int_0^1\phi+O(1).
+\]
+Indeed the unrestricted inner sum is $b\int\phi+O(1)$, and ordinary divisor inversion uses $\sum|\mu(j)|(1+\log j)/j^2<\infty$. For both entries odd the unrestricted leading coefficient is $1/4$ by the two step sizes. Only odd divisors occur, giving $2/\pi^2$ after inversion. Subtraction gives $4/\pi^2$ for mixed parity. Without the weights the same argument gives proportion $2/3$ mixed, with error $O(X\log X)$ in the counts. Hence $(2/3)(1-7/40)=11/20$.
+
+The squared chords along a pivot have uniformly bounded variation in $t$. With the integration variable fixed the argument of the integrand moves along a segment, meeting only finitely many affine pieces and square edges. Integrate the variation bound and then square. Thus the errors above are uniform. Height intervals use a difference of two sums.
+
+\head{Main coefficient.} Adding the two signed charts for the fixed family, we get
+\[
+  R_p^{\rm fixed}\le (1-\delta)^2\frac{8}{\pi^2}H_A(p)\log n+O(1).
+\]
+The numerator $8$ is the product of the mixed coefficient's numerator $4$ and $2^2/2$. Basic and summable additions cost $O(1)$ since every line has mass $O(1/b)$.
+\pg{Normalizations and direction density}
+\topline{05\enspace / The computation}{Enclosing the continuum}
+Both programs use closed pivot squares of side $1/D$ with $D=2048$, signed slope bins $[j,j+1]/N$ in $J$ and offset bins $[u,u+1]/M$ with $M=32768$. For a fixed bin pair they first enclose the projection for \emph{all} corresponding lines. Pivot queries then use these bounds.
+
+\head{Occupancy.} Expand all retained squares by the chosen symmetries and merge adjacent columns in each row. Over each run and slope bin take all corner extrema of $X+tY$. This is sufficient by separate affinity. Mark every intersected offset bin by the row. At an offset endpoint it suffices to query the bin indexed by $\lfloor Mz\rfloor$, capped at the rightmost bin. The marked rows give an outer union for the admissible integration parameter $Y$. The halfspace method uses bit sets by sign of $Y$. The strip method tracks differences of ordered lists of offset intervals between rows.
+
+\head{Halfspace method.} Round coordinates at scale $S=2^{23}$ and affine densities at scale $B_0=2^{16}$. On $\sq$ each edge inequality $aX+bY\le c$ can be relaxed by rounding all three entries within one unit, then raising the right side two units, since $|X|+|Y|\le1$. Normalize first to $\max(|a|,|b|)=1$. Use the same intercept increase for a density upper bound $aX+bY+c$. Initially require intersection with the expanded vertex box and each relaxed halfplane separately. Use interchange and central inversion.
+
+For each slope bin bound a triangle's offsets by projecting its rounded vertices at both ends of the bin and adding two coordinate units of error in both directions. A sign of $Y$ can be ignored only if all vertices are strictly on the other side after allowing one coordinate unit.
+
+For $Y=\sigma v$, $\sigma=\pm1$, $v\ge0$, substitute $X=z-\sigma tv$. Each relaxed edge gives the necessary condition
+\[
+ \sigma\Bigl(b-a\frac{j+\one_{\sigma a>0}}{N}\Bigr)v
+ \le c-a\frac{u+\one_{a<0}}{M}.
+\]
+Intersect the three bounds with $[0,1/2]$, rounding out at scale $2^{20}$. With density coefficients in scaled units the upper line is
+\[
+ c+\Bigl\lceil a\frac{u+\one_{a>0}}M\Bigr\rceil+
+       \Bigl\lceil\sigma\Bigl(b-a\frac{j+\one_{\sigma a<0}}N\Bigr)\Bigr\rceil v .
+\]
+\pg{First enclosure using the three edge inequalities}
+\topline{05\enspace / The computation}{A second enclosure using strips}
+Use the same scales $S,B_0$, keeping both signs of the offset and using only coordinate interchange to reduce the pivots. The initial test uses the vertex extrema for $X,Y,X+Y,X-Y$, expanded by one unit for each coordinate and two for their sum and difference.
+
+Let the rounded vertex numerators be $(x_i,y_i)$, each accurate within one unit. Put
+\[
+ t_0=\frac{2j+1}{2N},\quad m=1+\max_i|y_i|,\quad
+ R_i=x_i+\lfloor t_0y_i\rfloor,\quad
+ e=4+\lceil m/(2N)\rceil .
+\]
+Replacing each projected vertex by $R_i$ costs at most $e$ scaled units, including both coordinate errors, slope variation and the floor. By barycentric interpolation a true point in the offset bin has a corresponding point in the triangle with vertices $(R_i,y_i)$ inside the strip
+\[
+                   uS/M-e\le R\le(u+1)S/M+e .
+\]
+The second coordinates differ by at most one unit.
+
+\head{Extrema.} Start at a vertex of smallest second coordinate. If it lies in the strip, use it. Otherwise intersect \emph{all three edges} with the nearer strip boundary and minimize over those intersections. Indeed, joining the starting vertex to any feasible point hits that boundary without increasing the second coordinate. The minimum on that slice occurs on an edge. Round toward the lower endpoint, also on a coincident vertical edge. Reverse for the maximum and pad both ends by one.
+
+\head{Density.} With the affine coefficients in scaled units, an upper bound as a function of the signed physical coordinate $v=Y$ is
+\[
+ c+1+\Bigl\lceil\frac{|a|m}{2NS}\Bigr\rceil+
+       \Bigl\lceil\frac{a(u+\one_{a>0})}{M}\Bigr\rceil+
+                 (b-\lfloor at_0\rfloor)v .
+\]
+Here $|v|\le m/S$ on the true triangle. The first extra unit pays for the slope rounding even for negative $v$. The ceilings pay for the slope and offset bins. The generator separately checks the affine form at all three exact vertices.
+\pg{Second enclosure using projected vertices}
+\topline{05\enspace / The computation}{Integration and recorded maxima}
+Intersect the resulting parameter interval with the marked rows. On each interval use its length times the mean of the upward-rounded endpoint values, each clipped below at zero. This bounds the integral because the positive part of an affine function is convex. Sum over the 1,400 terms and round the result upward to scale $P$.
+
+For a pivot and slope bin, enclose the possible offsets $X+tY$ and $Y+tX$ separately by corner extrema. The halfspace code folds by central inversion and takes the maximum over all indicated bins. The strip code takes a sliding maximum starting at the lowest indicated bin. Since the width of either offset range is at most
+\[
+   \frac{1+\max(|j|,|j+1|)/N}{D}+\frac{1}{2N},
+\]
+it is safe to take
+\[
+ \Bigl\lceil\frac{M(N+\max(|j|,|j+1|))}{ND}\Bigr\rceil
+       +\Bigl\lceil\frac{M}{2N}\Bigr\rceil+1
+\]
+entries, truncated at the end of the table.
+
+Sum squares of the two integer maxima over all required slope bins to obtain $V$. Then $H_A(p)\le V/(NP^2)$ throughout the pivot. The test for removal is $608V<750NP^2$.
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{lrr}
+ & Halfspaces & Strips\\ \hline
+$N$ & 11,200 & 12,000\\
+$P$ & $2^{17}$ & $2^{18}$\\
+Signed slope bins & 18,480 & 19,800\\
+Starting representatives & 243,734 & 537,503\\
+Rounds & 76 & 79\\
+Total visits & 10,641,849 & 23,577,121\\
+Largest accepted $V$ & 237353374253137 & 1017228931343574\\
+Remaining & 0 & 0
+\end{tabular}
+\end{center}
+Each program suffices on its own. Signed overflow traps were used. The final comparison uses signed 128-bit integers. Unsigned wraparound is used only in diagnostic fingerprints. Neither timing nor a printed floating-point ratio is used in the test.
+\pg{One successful computation would suffice}
+\topline{06\enspace / Sampling}{Three extra ranges of heights}
+Test all directions of heights $b$ in the following three ranges, as well as the prescribed directions. The parameters are from page 3.
+\[
+ \begin{aligned}
+ b &\le n^\eta L^3,\qquad b\ge n^{1-\eta}/L^3,\\
+ n^{(1-\theta)/2}/L^7 &\le b\le n^{(1+\theta)/2}L^3 .
+ \end{aligned}                                                    \tag{4}
+\]
+Their total logarithmic length through $n$ is at most $(2\eta+\theta)\log n+O(\log L)$.
+
+\head{Row I.} With both signed charts on the whole slope range, the mixed and two-odd coefficients for the uncut chord squares are $8/\pi^2$ for $g$ or $g^*$ and $4/\pi^2$ for $f$. By (2) the sum is bounded by $12/\pi^2$ times the square for $f$. Its full two-chart integral is at most $4\cdot15^2=900$. Overlap may be counted twice. With (3),
+\[
+   \frac{R_p}{\log n}\le
+   \frac6{\pi^2}\left(\frac{1000}{608}+1800\cdot3\cdot10^{-8}\right)
+      +o(1)<.999914+o(1).
+\]
+For the last inequality $\pi>3.141592$ suffices.
+
+\head{Row II.} Here we use a different input, the unsplit mass $2(1-\delta)f/n$ and the \earlier{mono/local/heights.md}{earlier full-angle order}. Its certified coefficient on each interval is below $4.9995$ per unit logarithmic length, so $R_p/\log n\le4.9995/5+o(1)$.
+
+\head{Sampling input.} Apply the \earlier{mono/local/sampling.md}{joint inclusion lemma}, an adaptation of \sw, with whole lines, retirement parameter $\rho=8\cdot10^{-5}$ and $\kappa=7\cdot10^{-5}$. Both estimates leave slack beyond $\rho$ and every line has fixed mass slack. The resulting random set respects the tests and has expected size $(1-\delta)\alpha n+o(n)$. Any $j$ specified sites, $j=3,4,5,6$, occur with probability at most $C/n^j$ for a constant independent of the sites.
+\head{Hypotheses.} The joint lemma assumes an order fixed before sampling, masses $O(1/n)$, line masses $O(1/b)$ with fixed slack below two, and $R_p\le(1-\rho-\xi)\log n$ for fixed $\xi>0$. Here one may take $\xi=5\cdot10^{-6}$ for large $n$. It gives a uniform marginal estimate $(1-o(1))m_p$ and the inclusion bound $\exp(8j^2n^{-\kappa})\prod m_p$ on each specified set of $j$ sites. No independence is needed.
+\pg{The input to the deletion argument}
+\topline{06\enspace / Sampling}{Removing small denominators}
+Set $A=n^\eta L^3$, $U=n^{1-\eta}/L^3$. Only $A<b<U$ can still have triples. The following deletions cost $o(n)$ in expectation. One site per violation suffices. Bounds for a given tuple can always use the original joint probability, regardless of earlier deletions.
+
+\head{Four on a line.} There are $O(b)$ directions at height $b$. Given one site and one such direction, each further site has $O(n/b)$ possibilities. Thus the expected number of quadruples left to deal with is
+\[
+           O\Big(n^2\sum_{b>A} b(n/b)^3 n^{-4}\Big)=O(n/A).
+\]
+After removal, two different triples meet in at most one point.
+
+\head{Gaps and scale.} For one direction and starting point the positive gaps obey $r+s<n/b$. There are $O(n^{1+\eta}/b)$ possibilities with a gap at most $n^\eta$. The same bound holds for $d\le n^\eta$, since each reduced sum $d$ allows at most $d$ splits and $n/(bd)$ multiples. Over directions, starting points and heights, the expected number is $O(Un^\eta)=o(n)$. For $k>L^2$ use
+\[
+              \sum_{k>L^2}(n/(bk))^2=O(n^2/(b^2L^2)).
+\]
+The total expectation is $O(n/L)$.
+
+\head{The product.} We may also delete every triple with $bd\le n/L^3$. For each $b$, sum over $d\le n/(bL^3)$ using the same split and multiple bound. The expected count is
+\[
+       O\Big(\sum_{b\le n} b\,n^2
+                    \frac{n}{bL^3}\frac{n}{b} n^{-3}\Big)=O(n/L^2).
+\]
+Now $b$ either exceeds $n^{(1+\theta)/2}L^3$ or lies below $n^{(1-\theta)/2}/L^7$, by (4). In the latter case $d>n^{(1+\theta)/2}L^4$. Thus the larger denominator is at least
+\[
+                      B=\lceil n^{(1+\theta)/2}L^3\rceil .
+\]
+\pg{Why the middle interval was tested}
+\topline{07\enspace / Separation}{Encoding a triple at any of its points}
+Work now with the catalogue of all nonbasic collinear triples on the board with $D\ge B$. We claim that for any given site $x$ of a triple one can recover the triple from $x$, its reduced label $z$ and a word with at most
+\[
+                           48\lfloor n/H\rfloor^2
+\]
+possibilities whenever $H\le D<2H$.
+
+\head{Writing the word.} Orient the primitive direction to be positive in its major coordinate. Four choices record the major coordinate and sign of the other. There is one bit indicating the shorter gap's end, one bit for the type of $z$, and one of three positions for the anchor $x$. This gives $4\cdot2\cdot2\cdot3=48$ possibilities. Use a fixed convention for ties. In addition record a positive pair $(i,j)$ as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c c c}
+Type of $z$ & Reduced pair for $z$ & Other pair $(i,j)$\\ \hline
+Direction & $(a,b)$ & $(\min(r,s),r+s)$\\
+Gap & $(\min(r,s)/k,d)$ & $(ka,kb)$
+\end{tabular}
+\end{center}
+In each row $i\le j$ and $Dj=kbd<n$. Thus $1\le i,j\le\lfloor n/H\rfloor$. Both rows recover $y=i/j$ even when the other pair is unreduced.
+
+\head{Decoding.} Use the two pairs in their indicated roles. The directional pair gives a vector $v$ with chart and sign restored. The gap pair $(l,m)$ gives three offsets $0,lv,mv$ if the first gap is shorter and $0,(m-l)v,mv$ otherwise. In the second row the common scale is already in $v$. Translate the specified anchor offset to $x$. This determines all three sites.
+
+\head{A short interval.} Two distinct reduced fractions with denominators below $2H$ differ by at least $1/(4H^2)$, by cross multiplication. In a list of $K$ closed intervals of total length $W$ there are at most $K+4H^2W$ such labels. For fixed anchor, height block and word, the list may even be chosen separately.
+\pg{The same count works for either numerical label}
+\topline{07\enspace / Separation}{The cost of all the forbidden lists}
+There are at most $L$ blocks $[H,2H)$ with $H$ a power of two. For nonempty blocks, $B\le 2H$. For any fixed anchor, summing the bound on page 13 yields at most
+\[
+                   P(W)=192 n^2L(K/B^2+W)                     \tag{5}
+\]
+target triples in the indicated lists. Taking $K=W=1$ for the full interval $[0,1]$, then counting all anchors, bounds the total number of possible source triples by $384n^4L$.
+
+Allow three choices of list. One may depend on the target's own word, with total width $a_0=8/L^2$. A second is supplied by a source sharing an anchor, with $a_1=8/L^3$. For a disjoint source use $a_2=8/(nL^3)$. Write $K=\lfloor n^\theta\rfloor+2$ in all three cases. For large $n$ we have $KnL^3\le B^2$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{l c c}
+Source & Upper count of forbidden sets & Probability bound\\ \hline
+Own word & $n^2P(a_0)$ & $C/n^3$\\
+Meeting & $384n^4L\cdot3P(a_1)$ & $C/n^5$\\
+Disjoint & $384n^4L\cdot n^2P(a_2)$ & $C/n^6$
+\end{tabular}
+\end{center}
+For meeting triples fix the source first and choose the shared anchor among its three sites. Restrict the unions to size five. For disjoint triples choose any target anchor and retain unions of size six. A two-site intersection is already excluded.
+
+\boxx{Summing the three products gives expected loss at most
+\[
+        9(192+221184+73728)\, Cn/L=2655936\,Cn/L .
+\]
+This is $o(n)$ for fixed $\delta$. The argument only uses first moments and the inclusion bounds.}
+
+Use intervals of radius $1/L^2$ about $y(T)$ for the own-word rule. For each source use the two intervals about $q(U),w(U)$ with radii from (1). They leave room for the two additional lists on page 3, each in its corresponding case.
+\pg{The five-point and six-point events have different costs}
+\topline{08\enspace / Consequences}{What a remaining triple can determine}
+Delete one point from each forbidden union. Further deletions cannot create a violation. The expected size after all deletions is at least $(1-\delta)\alpha n-o(n)$. Take a realization at least this large and let the fixed $\delta$ tend to zero along a diagonal sequence. The \earlier{checkerboard/results.md}{four-direction upper bound} supplies the matching upper estimate. This proves both theorems, subject to the stated inputs.
+
+\head{Two examples of the list rule.} Let $m=\lfloor n^\theta\rfloor$. For each possible triple $U$, any $m$ real numbers may be specified in advance. They can be outputs of functions of its three sites and can be different for every $U$. The larger-denominator label of another triple stays farther than
+\[
+ \frac{2}{m L^3}\quad\text{if the triples meet},\qquad
+ \frac{2}{m n L^3}\quad\text{otherwise}
+\]
+from each specified number. Take intervals of these radii in the two extra lists.
+
+In row II let $M=\lfloor n^{1/20}/4\rfloor$. For each $U$ take either $x=q(U)$ or $x=w(U)$ and all rational transformations
+\[
+             \frac{A x+B'}{C' x+D'},\qquad
+             A,B',C',D'\in\Z,\quad
+             \max(|A|,|B'|,|C'|,|D'|)\le M .
+\]
+Omit undefined values. Even counting repetitions there are at most $2(2M+1)^4\le\lfloor n^{1/5}\rfloor$ entries for large $n$. Thus (1) can coexist with quantitative exclusion of all these transformed values.
+
+\head{Comparison.} In the \earlier{separation/README.md}{earlier two-label result}, a triple had either a unique direction or a unique ratio, with different labels compared within their own types. Here one of its two numbers stays away from \emph{both} numbers of every other triple, even after folding directions. Row I achieves this together with the 55\% restriction. The earlier \earlier{mono/peeling/README.md}{51\% family} used a different union of angles and the same density on both integer tags.
+\head{Limitation.} The deletion cost counts pairs of triples with nearby labels. A triple with an isolated label contributes nothing to that count. Deleting a point of every remaining triple would require a further argument.
+\pg{Completion of the argument and examples}
+\topline{09\enspace / Review}{Inputs and checks}
+\head{Continuous and probabilistic inputs.} We use T. Prellberg,
+\href{https://arxiv.org/pdf/2605.09215v2\#page=9}{\emph{No-three-in-line sets on the checkerboard grid}}, Conjecture 2 and the four-direction LP, and
+\href{https://arxiv.org/pdf/2612.12629v1\#page=2}{\emph{A discrete wavefront construction for the no-three-in-line problem}}, Theorem 2. The probability estimate needed for deletions uses the \earlier{mono/selective.md}{selective version} and the \earlier{mono/local/sampling.md}{joint inclusion argument}, including the \earlier{mono/local/junctions.md}{two-edge path estimate}. The exact input density and the sharper full-angle computation for row II are in the \earlier{checkerboard/wide/solid.md}{density note} and \earlier{mono/local/heights.md}{height note}.
+
+\head{Computer checks.} The accompanying \tx{verify.py} regenerates both rounded inputs, checks the projection bounds and tests the recorded round totals and angular inequalities. Full geometric replay requires supplying the compiled programs. The two methods share the algebraic input and some enclosure principles. They use different representations of triangle intersections and may produce different orders. The auxiliary program \tx{words.py} checks the arithmetic with all three height ranges, the example, and 363,504 anchor decodings on 121,168 oriented shapes of span below 180.
+
+\head{Finite formalization.} The clean Lean 4.19.0 replay covers 12 modules and 218 kernel declarations. It skips 61 unsafe or partial compiler auxiliaries and inspects the axioms of 65 named theorems.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \tx{SplitClass}, \tx{SplitScores}, \tx{SplitRound} give the parity cases, several enclosure rules, the reverse order and numerical implications of the score bounds.
+\item \tx{SplitShape} decodes the integer word from any anchor. \tx{SplitKeep} and \tx{SplitSpace} prove finite list avoidance and separation under the encoding and inclusion hypotheses.
+\end{itemize}
+The statement \tx{finite\_spacing} assumes $B^2\ge 2nL^3$. The list theorem \tx{finite\_avoidance} takes $B^2\ge KnL^3$ and the three widths on page 14.
+
+The reduction of all eligible triples to these data, probability estimates, full geometric computation and passage to limits require separate mathematical review. See \tx{README.md} for commands and the precise scope.
+\smallnote{For an all-direction lower bound see the separate \earlier{mono/angle160/README.md}{ordered sweep}. No independent human verification or priority is asserted here.}
+\footline{Sources and verification}{16\enspace of\enspace 16}
+\end{document}

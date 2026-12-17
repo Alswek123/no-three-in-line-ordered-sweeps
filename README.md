@@ -2,6 +2,12 @@
 
 **Research draft · 13 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## A parity split for the checkerboard problem
+
+[Paper](followup/mono/parity/Parity.pdf) · [Reproduction](followup/mono/parity/README.md) · [中文导读](followup/mono/parity/zh.md)
+
+On one colour forbid four collinear, and forbid three in the two axial and two main diagonal directions. We still attain the optimal leading coefficient $\alpha$ with triples also forbidden in a fixed family of primitive directions of natural density 55%. The remaining triples satisfy a quantitative separation inequality comparing directions with gap ratios. The all-direction conjecture stays open.
+
 ## Which directions force a triple?
 
 [Paper](followup/mono/barrier/Barrier.pdf) · [Reproduction](followup/mono/barrier/README.md) · [中文导读](followup/mono/barrier/zh.md)
