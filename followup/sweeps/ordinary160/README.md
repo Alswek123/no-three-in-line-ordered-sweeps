@@ -90,7 +90,14 @@ python -B -S sectors.py ./unpruned 8 second 31 0
 python -B -S verify160.py --other second
 ~~~
 
-The first full cover is in [records](records/). The two C++ programs share their scoring and subdivision logic,
+The first full cover is in [records](records/). On 18 December 2026 a
+full rerun with the column band disabled finished. All 32 sectors and
+all recorded per-level fields agreed, including the accepted maxima,
+subdivision counts and diagnostic digests. The [comparison transcript](comparison.txt)
+is the output of the last command above comparing the two completed
+record sets. It checks the second run after computation.
+
+The two C++ programs share their scoring and subdivision logic,
 so agreement tests the band optimization and reproducibility. The
 diagnostic unsigned digests are never used to certify an inequality.
 
