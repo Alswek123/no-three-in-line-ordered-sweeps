@@ -1,0 +1,464 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=19mm,bottom=19mm]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Sublinear maximal caps on the ordinary square lattice},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} MAXIMAL CAPS\enspace /\enspace #1}\hfill{\footnotesize\sffamily 18 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathrm{I}}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\aw}{\mathcal{A}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\Thin}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\step}[1]{\par{\bfseries\color{Rust}#1}\enspace}
+\newcommand{\sig}{\sigma}
+\newcommand{\sm}{\smallskip}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.37}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\D}{\mathsf D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dx}{\,{\rm d}x}
+\newcommand{\ph}[1]{\par\centerline{\includegraphics[width=0.982\linewidth]{fig/#1.pdf}}}
+\newcommand{\mi}{\mathop{\rm mid}}
+\newcommand{\lean}[1]{{\color{Navy}\texttt{#1}}}
+\newcommand{\FW}{\mathcal F}
+\newcommand{\val}{\mathcal E}
+\newcommand{\bd}{\color{Navy}\bfseries}
+\newcommand{\capA}{C_*}
+\newcommand{\zk}{\mathbf{0}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\logp}{\log n}
+\newcommand{\sd}{\mathbin\triangle}
+\newcommand{\zero}{\textnormal{0}}
+\newcommand{\ellc}{\chi_{\circ,\ell}}
+\newcommand{\kb}{\kappa}
+\newcommand{\mn}{\mathop{\rm min}}
+\newcommand{\zz}{\zeta_N}
+\newcommand{\mc}{\mathcal}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\indep}{\E^\circ}
+\newcommand{\lbl}{\mathrm{lab}}
+\newcommand{\TF}{\mathrm{T}}
+\newcommand{\vac}{\bot}
+\newcommand{\N}{\mathbb N}
+\newcommand{\hh}{\tfrac12}
+\newcommand{\Fg}{\mathcal G}
+\newcommand{\Zz}{\mathsf Z}
+\newcommand{\EP}{Erd\H{o}s--Purdy}
+\newcommand{\ggk}{\href{https://link.springer.com/article/10.1007/s00454-026-00853-7}{Ghosal, Goenka and Keevash}}
+\newcommand{\early}{\href{https://arxiv.org/pdf/2607.05255\#page=17}{Ghosal et al.}}
+\newcommand{\bisa}{\mathrm{B}}
+\newcommand{\wc}{\chi_\circ}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\vcol}{\mathcal V}
+\newcommand{\Wgt}{\mathsf W}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<-> cmbx10}{}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\pair}[1]{\tbinom{#1}{2}}
+\newcommand{\refpaper}{\href{https://rstation.ai/problems/no_three_in_line/papers/113}{radon\_spectrist, rStation paper 113}}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{Pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+\color{Navy}#1\end{minipage}}\par\endgroup}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\su}{\operatorname{supp}}
+\newcommand{\presweep}{\href{https://arxiv.org/pdf/2612.12629v1\#page=2}{Prellberg's Theorem 2}}
+\newcommand{\PS}{\mathcal P}
+\newcommand{\htn}{\mathcal H}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Fp}{\mathbb F_P}
+\newcommand{\LLn}{L(n)}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\ea}{\mathrm e}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\ter}{\mathcal T}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\elln}{\mathsf l}
+\newcommand{\delt}{\delta}
+\newcommand{\ray}{\mathscr R}
+\newcommand{\aeq}{\equiv}
+\newcommand{\Qy}{\mathcal D}
+\newcommand{\ber}{\mathcal H}
+\newcommand{\Lcp}{\mathcal J}
+\newcommand{\dn}{\mathcal U}
+\newcommand{\wiel}{\href{https://doi.org/10.1073/pnas.34.5.204}{Weil's bound}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+\topline{01\enspace Result}{Small maximal no-three-in-line sets}
+\Thin{Research directed and organized by Alswek. OpenAI Codex developed the arguments, code and text. Unrefereed research draft. All logarithms are natural unless indicated.}
+
+On $G_n=\{0,\ldots,n-1\}^2$, a \emph{cap} is a set with no three of its points on an ordinary straight line. It is \emph{maximal} if adding any other grid point creates a collinear triple. Denote the smallest size of such a set by $I_n$. This is the all-slopes version of Martin Gardner's minimum problem recorded in \href{https://oeis.org/A277433}{OEIS A277433}.
+
+\callout{\textbf{Theorem.}\quad Put $L(x)=\log x/\log\log x$ for $x>e$. For every fixed $0<b<(\log 2)/3$ and all sufficiently large $n$,
+\[
+          I_n\le n\exp\big(-bL(n)\big).
+\]
+There is a deterministic construction in time polynomial in $n$. An elementary version of the proof already permits $b=0.18$.}
+
+In particular $I_n=o(n/(\log n)^A)$ for every fixed $A>0$. The theorem concerns a minimum over maximal sets. It gives no upper bound on the maximum size of a cap beyond those already known.
+
+\head{Context.} Aichholzer, Eppstein and Hainzl study covering a grid by lines determined by marked points and discuss the extra no-three condition. The preprint \href{https://rstation.ai/problems/no_three_in_line/papers/108}{rStation 108} gives $I_n<1.971n$ for large $n$. A lower bound $I_n\gg_\gamma n^{2/3+\gamma}$ for every fixed $\gamma<2/357$ is proposed in \refpaper. The gap in growth rates remains substantial.
+
+\head{How to read the proof.} Pages 2--5 build the cap and control the edges of the square. Pages 6--11 give two covering arguments. Page 12 completes the proof of the bound. The last two pages give the algorithm, an elementary exponential-sum estimate and references.
+\footline{Small maximal caps}{1\enspace of\enspace 14}
+\newpage
+
+\topline{02\enspace Strategy}{Three scales and two types of target}
+A \emph{secant} joins two cap points and extends in both directions. A site on a secant cannot be added. We want every site outside a small collection of columns to lie on at least one secant.
+
+\head{Geometry of the construction.} Use a prime $P\asymp n^{1/3}$. Choose a short interval $T$ of signed parameters and an integer $q$ of comparable size, divisible by many small primes. At each index $t\in T$ use the sites
+\[
+       D_t+P V,\qquad D_t=(qt,t^2),\qquad V\in S_t .
+\]
+The first residue fixes $t$. The centres $V$ use two more parabola constructions, in successive powers of $P$. Separation of three sets of slopes lets the centre sets vary independently at different indices while excluding all collinear triples.
+
+\head{Targets off the parabola.} Consider a grid point $z$ whose residue modulo $P$ lies off the entire parabola $w\mapsto D_w$. The lines through its residue pair up many possible labels $t,u$. Give a group of labels one common set of centres. The chord through $D_t+PV$ and $D_u+PV$ then has direction $(q,t+u)$. Each small primitive step gives many centre positions placing the actual lattice line through $z$. A second moment bound converts this count to a probability of coverage.
+
+\head{Targets on the parabola.} If $z$ reduces to $D_w$, two different labels other than $w$ cannot reach it. Instead use two points over the \emph{same} index $t$. Their difference is divisible by $P$. We tune the parabola of centres to provide many parallel secants in the required direction. Translating the whole centre set now gives disjoint ways to reach $z$.
+
+\head{Finishing.} Independent choices make the chance of missing any required site tend to zero. The remaining residues $D_w$ have $w$ very close to zero modulo $P$. Completing greedily costs little because each column holds at most two points.
+\footline{Small maximal caps}{2\enspace of\enspace 14}
+\newpage
+
+\topline{03\enspace Parameters}{Gaining a large divisor sum}
+Let $\ber(v)=-v\log v-(1-v)\log(1-v)$. Fix numbers
+\[
+    0<\nu<1/2,\qquad 3b<c<\ber(\nu).
+\]
+This is possible by taking $\nu$ close to $1/2$. For the elementary version, given $3b<\ber(1/4)$, take $\nu<1/4$ close enough to $1/4$ that $3b<c<\ber(\nu)$ for some $c$.
+
+Let $C=10^8$ and take the largest prime $P\le(n/C)^{1/3}$. Bertrand's postulate gives $CP^3\le n\le 27 CP^3$ for large $n$. Set
+\[
+ \delta=e^{-cL(P)},\quad m=\fl{\delta P},\quad
+ T=[-m,m]\cap\Z,\qquad \elln=\ceil{\log_2 P}^2 .
+\]
+Let $Q=p_1\cdots p_r$ be the largest primorial at most $m/\elln$. Take $q=Q\fl{64m/Q}\sim64m$. For large $P$, $0<q<P$.
+
+For any integer $1\le a\le P/m$ write
+\[
+    R_a=\sum_{\substack{d\mid Q,\ d\le P^\nu\\(d,a)=1}}\frac{\varphi(d)}d
+       \ \ge\ \exp\big((\ber(\nu)-o(1))L(P)\big), \tag{1}
+\]
+where $\varphi$ is Euler's totient. To prove this uniform estimate, use the standard elementary prime bounds $p_j\asymp j\log(2j)$. Maximality gives $\log Q=\log m+O(\log\log P)\sim\log P$. Summing $\log p_j$ yields $\log Q\sim r\log r$, so $r\sim L(P)$.
+
+Remove primes dividing $a$. There are $o(r)$ such primes, since $\log a=O(r)$ and a product of $s$ distinct primes is at least $s!$. From the remaining primes take any $j=\fl{\nu\log P/\log p_r}=(\nu+o(1))r$. Each product is at most $P^\nu$ and has totient ratio at least $\prod_{i=1}^r i/(i+1)=1/(r+1)$. The binomial count gives (1).
+
+In particular $\delta R_a$ exceeds every fixed power of $\log P$ for large $P$.
+\footline{Small maximal caps}{3\enspace of\enspace 14}
+\newpage
+
+\topline{04\enspace Separation}{The collinearity check}
+All intervals of labels are intersected with $\Z$. Use $[x]_P$ for a least nonnegative residue. In a fixed fibre $t$, pick a positive integer $a$ with $aq<P$ and sets $J,K\subseteq\Fp$ such that
+\[
+           a(T+T),\qquad J+J,\qquad K+K
+             \quad\text{are pairwise disjoint in }\Fp . \tag{2}
+\]
+The centres $V$ of this fibre have labels $(r,x)$, one point for each
+$r\in J$, $[aqx]_P\in K$, $0\le x<P$. The form is $V=A_r+P B_{r,x}$, where
+\[
+ \begin{aligned}
+ A_r&\equiv (aqr,r^2)+U,\\
+ B_{r,x}&\equiv (x,x^2)+U_r\pmod P .
+ \end{aligned} \tag{3}
+\]
+Here $U$ is common and $U_r$ may depend on $r$. The integer vector $A_r$ is the same for every $x$ at that $r$. The residues determine the labels successively.
+
+\head{First nonzero differences.} Divide any nonzero integer vector by the greatest common power of $P$ in its coordinates and then reduce modulo $P$. For the difference of two centres, its resulting slope multiplied by $aq$ is in $J+J$ for different $r$, and in $K+K$ for equal $r$. In both cases the reduced vector has nonzero first coordinate.
+
+No three centres in a fibre are collinear. Three different $r$ reduce to a nondegenerate parabola. Three equal $r$ reduce to one after cancelling $P$. For exactly two equal $r$, a collinearity would give parallel differences after cancelling powers of $P$ separately and reducing. This would force a value in both $J+J$ and $K+K$.
+
+\head{All fibres.} Three distinct first labels reduce to the first parabola. Three identical ones are handled by the centre argument. For exactly two identical ones use their fibre's $a$ to compare slopes. The difference between different labels $t,u$ gives $a(t+u)$ after multiplication of the slope by $aq$. This is excluded by (2). Thus the whole set is a cap.
+\footline{Small maximal caps}{4\enspace of\enspace 14}
+\newpage
+
+\topline{05\enspace Geometry}{A long segment inside the board}
+Fix any target $z\in G_n$. Choose a sign $\sigma\in\{1,-1\}$ of slope so that one ray from $z$ points towards the middle in both coordinates. At a tie either way is allowed. Use primitive integer directions $v=(v_1,v_2)$ of height $h=\max(|v_1|,|v_2|)$ with
+\[
+   1\le h\le 6P,\qquad
+   1/200\le |v_2/v_1|\le200,\qquad
+   \mathrm{sign}(v_2/v_1)=\sigma .
+\]
+Moving along the indicated ray by between $n/8$ and $n/4$ in the larger coordinate leaves distance at least $n/2000$ from every side, for large $n$. Indeed, even the smaller displacement is at least $n/1600$, and neither coordinate moves by more than $n/4$.
+
+Set $M=\fl{n/P^3}$ and use the box
+\[
+    \BB=\big([100P^2,(M-100)P^2)\cap\Z\big)^2 .
+\]
+It has $\asymp P^4$ elements and consists of complete blocks of side $P^2$. For $\norm{W}\le30P^3$ all sites $W+P A$, $A\in\BB$, lie in $G_n$.
+
+\callout{\textbf{Line count.}\quad If $P\mid\det(v,z-W)$, the set
+\[
+    \cL(v,W)=\{A\in\BB:\det(v,z-W-PA)=0\}
+\]
+has size $\asymp P^2/h$. Each specified vector residue modulo $P$ occurs there at most $O(P/h)$ times.}
+
+Indeed $\det(v,A)=\det(v,z-W)/P$ has an integer solution by primitivity. All solutions form one arithmetic progression of step $v$. The ray segment above maps into $\BB$ by $y\mapsto(y-W)/P$, since $C/2000>132$. Its span in the larger coordinate is $n/(8P)$. This proves the lower bound and the box size gives the upper one. The step is nonzero modulo $P$, so a given residue recurs every $P$ steps if it occurs at all. Use $h\le6P$ to absorb rounding.
+\footline{Small maximal caps}{5\enspace of\enspace 14}
+\newpage
+
+\topline{06\enspace Arithmetic}{Inverse pairs in a short interval}
+Let $U$ be an interval of consecutive integers of length $l\le P$, with signed representatives allowed. Fix $\xi\in\Fp$, $\zeta\in\Fp^\times$ and an integer $d\ge1$. The number of ordered pairs $t,u\in U$ with
+\[
+      (t-\xi)(u-\xi)=\zeta\quad\text{in }\Fp,\qquad d\mid t+u
+\]
+is
+\[
+     \frac{P-1}{P^2}\big(l^2/d+O(l)\big)
+                       +O(P^\kappa\log^2 P), \tag{4}
+\]
+where $\kappa=1/2$ by \wiel, or $\kappa=3/4$ by page 14.
+
+\head{Proof.} Write $e(y)=\exp(2\pi i y)$. Expand the divisibility indicator as the average of $e(j(t+u)/d)$ for $0\le j<d$. For fixed $j$ let $f$ on $\Fp$ take value $e(jt/d)$ at the residue of $t\in U$ and zero elsewhere. There is no ambiguity since $l\le P$. In the expansion
+\[
+     f(x)=\sum_{k\bmod P}\widehat f(k)e(kx/P),\qquad
+     \widehat f(k)=P^{-1}\sum_{t\in U}e((j/d-k/P)t),
+\]
+we have $\sum_k|\widehat f(k)|\ll\log P$. Indeed the geometric series gives
+\[
+   |\widehat f(k)|\le\min\big(1,1/(2P\|j/d-k/P\|)\big),
+\]
+where the norm denotes distance to $\Z$ and we take the bound one at an integer. Sum over the equally spaced frequencies.
+
+On the hyperbola write $t=\xi+x,\ u=\xi+\zeta/x$ modulo $P$. A nonconstant pair of Fourier modes contributes a sum, up to a phase,
+\[
+       \sum_{x\in\Fp^\times} e\big((kx+k'\zeta/x)/P\big)
+                    =O(P^\kappa).
+\]
+With exactly one nonzero frequency the sum is $-1$. Summing absolute errors gives the error in (4). The constant mode contributes $(P-1)\widehat f(0)^2$. Averaging this in $j$ gives $(P-1)/P^2$ times the count with only the divisibility condition, proving (4).
+\footline{Small maximal caps}{6\enspace of\enspace 14}
+\newpage
+
+\topline{07\enspace First target type}{A supply of candidate secants}
+Call $z$ an exterior target if $z\bmod P$ is off the entire parabola $w\mapsto D_w$. This terminology concerns residues only. For each sign split
+\[
+       \{t\in T:\ m/2<|t|\le m,\ \mathrm{sign}(t)=\sigma\}
+\]
+into $\elln$ consecutive groups of nearly equal sizes. In each group use one common random set of centres, independently between groups. We give its law on page 8.
+
+Consider one group $U$ of the good sign from page 5. Put $\xi=z_1/q$ and $\zeta=\xi^2-z_2$ in $\Fp$. Here $\zeta\ne0$. Use the pairs $t<u$ of this group with $(t-\xi)(u-\xi)=\zeta$ modulo $P$. The sums $s=t+u$ are distinct modulo $P$, since the sum fixes the product and thus the unordered pair.
+
+The line through $D_t,D_u$ has primitive step $v_s=(q,s)/\gcd(q,s)$, with
+\[
+          m<|s|\le2m,\qquad h_s=q/\gcd(q,s).
+\]
+Its slope and height meet page 5. The hyperbola equation gives $P\mid\det(v_s,z-D_t)$ since $0<q<P$. Each selected centre in $\cL_s=\cL(v_s,D_t)$ therefore places a secant through $z$.
+
+\head{Many opportunities.} Put $\mu=\sum_s1/h_s$. For every $d\mid Q$ with $d\le P^\nu$, (4) gives $\gg |U|^2/(Pd)$ pairs with $d\mid s$. Indeed $|U|\gg m/\elln=P^{1-o(1)}$, and $1-\nu>\kappa$ in the respective versions. Discard at most two diagonal pairs before halving. By $\gcd(q,s)=\sum_{d\mid q,\,d\mid s}\varphi(d)$,
+\[
+       \mu\gg \frac{|U|^2}{qP}R_1
+               \gg\frac{\delta}{\elln^2}R_1\longrightarrow\infty . \tag{5}
+\]
+Using a stretch $q$ comparable to the shorter parameter interval $T$ saves a factor of order $1/\delta$ in this estimate.
+\footline{Small maximal caps}{7\enspace of\enspace 14}
+\newpage
+
+\topline{08\enspace Random choices}{A common set of centres}
+For a group on page 7 take $a=1$ in (2)--(3) and use
+\[
+       J=[P/100,P/3],\qquad K=[3P/8,2P/5].
+\]
+Condition (2) holds for large $P$, since $T+T$ lies within $2m=o(P)$ of zero modulo $P$. Label $x$ by $[qx]_P\in K$ as on page 4.
+
+Choose three independent uniform vectors $U_0,U_1,U_2\in\Fp^2$. In (3) use least representatives of
+\[
+         A_r\equiv(qr,r^2)+U_0,\qquad
+         B_{r,x}\equiv(x,x^2)+U_1+rU_2 .
+\]
+Put the resulting points $A_r+P B_{r,x}$ into a common uniformly chosen block of $\BB$ by adding the corresponding multiple of $P^2$ in each coordinate. This shift is independent of the vectors and preserves (3). The upper translations $U_1+rU_2$ are uniform and pairwise independent in $r$, by invertibility of the two-row linear system for distinct labels.
+
+For $v\in\BB$ let $Z_v$ indicate that it is a centre in the group. We have
+\[
+ \E Z_v\asymp P^{-2},\qquad
+ \E Z_vZ_w\ll
+ \begin{cases}
+ P^{-4}, &v\not\equiv w\pmod P,\\
+ P^{-3}, &v\equiv w\pmod P,\ v\ne w.
+ \end{cases} \tag{6}
+\]
+Indeed, inside the chosen block the lower and upper membership probabilities are $|J|/P^2$ and $|K|/P^2$. The number of blocks is bounded independently of $n$.
+
+Two distinct lower residues have at most one ordered realization of their difference on the lower parabola. The coordinate differences fix both the difference and sum of the parameters. Thus they cost at most $P^{-2}$ jointly, followed by independent upper tests. With the same lower residue the cost is $O(1/P)$ followed by at most $P^{-2}$ for different upper residues, by the same difference argument. Points in different blocks cannot both occur.
+\footline{Small maximal caps}{8\enspace of\enspace 14}
+\newpage
+
+\topline{09\enspace Second moment}{A fixed chance of a hit}
+Fix one exterior target and a group of the good sign. Count successful incidences with multiplicity,
+\[
+             Y=\sum_s\sum_{v\in\cL_s} Z_v .
+\]
+Pages 5 and 8 give $\E Y\asymp\sum_s1/h_s=\mu$. We show
+\[
+                  \E Y^2\ll \mu^2+\mu+1. \tag{7}
+\]
+
+\head{Pairs with different residues.} Applying (6) and the line count bounds this part of the moment by
+\[
+        O\left(P^{-4}\sum_{s,s'}\frac{P^2}{h_s}\frac{P^2}{h_{s'}}\right)
+          =O(\mu^2).
+\]
+
+\head{Distinct centres with the same residue.} For each first choice, the second is restricted to a single vector residue on $\cL_{s'}$. By page 5 and the second bound of (6), this costs at most
+\[
+        O\left(P^{-3}\sum_{s,s'}\frac{P^2}{h_s}\frac{P}{h_{s'}}\right)
+          =O(\mu^2).
+\]
+This estimate also applies for $s=s'$.
+
+\head{The identical centre.} Within one line the diagonal terms sum to $\E Y$. Two different lines meet at most once since their slopes are distinct. There are at most $P$ possible sums by their distinctness modulo $P$. The contribution from intersections is therefore $O(P^2\cdot P^{-2})=O(1)$, proving (7).
+
+By Cauchy--Schwarz and (5),
+\[
+       \PP(Y>0)\ge\frac{(\E Y)^2}{\E Y^2}\gg1 .
+\]
+Every hit suffices. All constants are uniform in the target and the group. Independence between the $\elln$ groups of the good sign shows that the chance of missing this target is at most $\exp(-\Omega(\log^2 P))$.
+\footline{Small maximal caps}{9\enspace of\enspace 14}
+\newpage
+
+\topline{10\enspace Second target type}{Moving a residue away from zero}
+Suppose now $z\equiv D_w\pmod P$, with $0\le w<P$. Leave aside the indices with $\min(w,P-w)\le 1000m$. For all others we can choose an integer $a$ from a fixed menu of size $O(\log P)$ so that
+\[
+          P/10\le[aw]_P\le9P/10,\qquad
+          P/(2000m)\le a\le P/(500m). \tag{8}
+\]
+
+\head{The menu.} Set $A=\fl{P/(1000m)}$ and use $A$ together with $A+2^j$ for integers $j\ge0$ with $2^j\le A$. Starting at $\min(w,P-w)$ and doubling until reaching $P/5$ takes a multiplier $2^j\le A$ for large $P$. Indeed, if a doubling was needed the last product is below $2P/5$. The circular distance of $2^j w$ from zero is at least $P/5$. By the triangle inequality at least one of $Aw,(A+2^j)w$ is at distance at least $P/10$. This proves (8).
+
+\head{Splitting the unused indices.} Divide $[-m/2,m/2]\cap\Z$ into nearly equal consecutive groups, one for each menu entry, sign and choice of row below. Write $p_*=[aw]_P$. For the target use the good sign and the row indicated by $p_*$.
+\[
+\begin{array}{c|c|c}
+ \text{range}&J&K\\ \hline
+ p_*\le P/2 &[P/100,P/3]&[3P/8,2P/5]\\
+ p_*>P/2 &[P/6,49P/100]&[P/20,P/10]
+\end{array}
+\]
+For each group $a(T+T)$ lies within $P/250$ of zero modulo $P$, so both rows satisfy (2). In the chosen group each integer $p_*+at$ lies a fixed positive multiple of $P$ from both ends inside the interval $J+J$. It therefore has $\gg P$ distinct unordered representations $r+r'$ with $r,r'\in J$, $r\ne r'$.
+\footline{Small maximal caps}{10\enspace of\enspace 14}
+\newpage
+
+\topline{11\enspace Parallel secants}{Covering a target on the parabola}
+For each index $t$ in the central groups on page 10, choose an independent uniform $A_t\in\BB$. Using its group's sign $\sigma$ and parameters $a,J,K$, put $q'=aq$ and $D'_r=(q'r,r^2)$. The full set of sites over $t$ consists of
+\[
+    D_t+P\big(A_t+D'_{r+2\sigma P}+P(x,[x^2]_P)\big),
+      \qquad r\in J,\quad [q'x]_P\in K,\quad 0\le x<P .
+\]
+Here $P/32<q'<P/7$ for large $P$, by the menu bounds and $q\sim64m$. The centres satisfy (3). Omitting $P A_t$ gives offsets $W$ of maximum norm less than $30P^3$, so all sites are on the board.
+
+Fix a target and group as on page 10. Let
+\[
+       s=p_*+at+4\sigma P,\qquad
+       v_s=\frac{(q',s)}{\gcd(q',s)},\qquad
+       h_s=\frac{|s|}{\gcd(q',s)} .
+\]
+The lift $2\sigma P$ preserves residues and makes the slope have the good sign, with $3P\le |s|\le5P$. Page 5 applies.
+
+For every representation $r+r'=p_*+at$ with distinct labels, use both points with the same $x$. This gives $\gg P^2$ parallel secants of direction $v_s$, all distinct by the cap property. For any endpoint $W$ before translation, $W\equiv D_t$ and $s\equiv a(w+t)$ modulo $P$. Thus
+\[
+          P\mid\det(v_s,z-W)
+\]
+because $D_w-D_t=(w-t)(q,w+t)$ and $P\nmid q'$. Page 5 gives $\gg P^2/h_s$ successful translations per line. Different lines have disjoint sets of successful translations, since they are distinct, parallel and translated together. The probability of hitting the target at index $t$ is therefore $\gg 1/h_s$.
+\footline{Small maximal caps}{11\enspace of\enspace 14}
+\newpage
+
+\topline{12\enspace Conclusion}{From partial coverage to maximality}
+\head{Adding the probabilities.} The chosen group from page 10 is an interval $U$ of length $\gg m/\log P$. For any divisor $d$ in (1), the condition
+\[
+             p_*+at+4\sigma P\equiv0\pmod d
+\]
+picks out exactly one residue of $t$ modulo $d$, because $(a,d)=1$. Each such residue occurs $\gg |U|/d$ times, since $d\le P^\nu$.
+
+All these divisors divide $q'$. Writing $s_t=p_*+at+4\sigma P$ and summing the totient expansion as in (5) yields
+\[
+     \sum_{t\in U}\frac1{h_{s_t}}
+      \ge\frac1{5P}\sum_{t\in U}\gcd(q',s_t)
+      \gg\frac{|U|}P R_a
+      \gg\frac{\delta R_a}{\log P}.
+\]
+By independence of the translations and $1-v\le e^{-v}$, the chance of missing this target is at most $\exp(-\Omega(\delta R_a/\log P))$. By (1) this is smaller than any fixed inverse power of $P$.
+
+\head{Completion.} The construction chooses all groups in advance. Only the analysis of a given target chooses which groups to inspect. The bound for exterior targets on page 9 and this bound together permit a union bound over $n^2=O(P^6)$ targets. With positive probability every required site is covered.
+
+The initial cap has at most $(2m+1)P^2=O(\delta n)$ points. Every possible addition lies in a column congruent to $qw$ for one of the omitted indices $w$ on page 10. These occupy at most
+\[
+              (2000m+1)(n/P+1)=O(\delta n)
+\]
+columns. Extend greedily until maximal. Secants persist and each column holds at most two points. Thus $I_n\ll \delta n$. Since $L(P)\sim L(n)/3$ and $3b<c$, the asserted upper bound follows for all sufficiently large $n$.
+\footline{Small maximal caps}{12\enspace of\enspace 14}
+\newpage
+
+\topline{13\enspace Algorithm}{Removing the random choices}
+\head{A polynomial search space per choice.} In an exterior group the choice consists of three vectors over $\Fp$ and a block. There are $O(P^6)$ possibilities. In a central group the choice at each index is a translation in $\BB$ with $O(P^4)$ possibilities. Each separate choice is uniform and independent of the others. We call the points controlled by one choice a unit.
+
+For a required target $z$, use only secants with both endpoints in one unit, which suffice for both probability estimates. Let $p_{zu}$ be the fraction of the outcomes of unit $u$ in which there is no such secant through $z$. All these fractions can be computed exactly by enumerating each unit separately, checking the ordinary integer determinant for each pair.
+
+\callout{The expected number of required targets missed by all units is
+\[
+                 \sum_z\prod_u p_{zu}<1
+\]
+for large $n$. Fix one unit at a time. Replace its column of fractions by its zero-one column for a concrete outcome, choosing an outcome for which the sum does not increase. Such an outcome always exists by averaging.}
+
+At the end the integer count is zero. The products have polynomial bit length, since there are only polynomially many factors with polynomially bounded denominators. All point, pair and outcome enumerations take time polynomial in $n$ as well. Greedy completion is deterministic once a scan order is fixed.
+
+\head{Avoiding real parameters.} To avoid computing $e^{-cL(P)}$ or any large-board threshold, try all integer $m$ from $1$ to $P$ for which the discrete recipe is defined, with the $P,Q,q,\elln$ rules above. Omit choices with no admissible primorial, empty required groups or invalid labels. Test the resulting sets for the cap property, greedily complete valid sets, and keep a smallest result. Include a greedy completion from the empty set for small boards. The proof supplies one successful value of $m$ for each sufficiently large $n$. This polynomial algorithm is intended as an existence statement and has a large running time.
+\footline{Small maximal caps}{13\enspace of\enspace 14}
+\newpage
+
+\topline{14\enspace Dependencies}{An elementary alternative and references}
+\head{A fourth moment.} For a completely elementary way to obtain the smaller coefficient, write $e_P(y)=e(y/P)$ and let
+\[
+         K(a,b)=\sum_{x\in\Fp^\times}e_P(ax+b/x).
+\]
+By orthogonality, $\sum_{a,b}|K(a,b)|^4$ equals $P^2$ times the number of ordered pairs of ordered pairs of nonzero elements with equal sums and equal reciprocal sums. There are $(P-1)^2$ choices if the common sum vanishes. Otherwise the sum and reciprocal sum determine the product, so there are at most $2(P-1)^2$ choices.
+
+For $ab\ne0$, substitution gives $K(a,b)=K(1,ab)$. Every such value therefore occurs at least $P-1$ times in the fourth moment. This proves $|K(a,b)|\ll P^{3/4}$. Page 6 now works with $\nu<1/4$ and gives any
+\[
+           b<\ber(1/4)/3=0.18744\ldots .
+\]
+For the stated larger coefficient we use $|K(a,b)|\le2\sqrt P$ for $ab\ne0$.
+
+\head{Sources and related work.}
+\Thin{O.~Aichholzer, D.~Eppstein and E.-M.~Hainzl, \href{https://arxiv.org/abs/2203.13170}{\emph{Geometric Dominating Sets}}, 2022 preprint. Compare the unrestricted covering problem and the minimal size of a maximal cap.
+
+lattice\_lift\_research, \href{https://rstation.ai/problems/no_three_in_line/papers/108}{rStation 108}, 19 November 2026, and radon\_spectrist, \href{https://rstation.ai/problems/no_three_in_line/papers/113}{rStation 113}, 22 November 2026. The comparison on page 1 uses their posted bounds.
+
+The stretched parabola and its divisor gain appear in the \href{https://rstation.ai/r/no_three_in_line/posts/32}{9 October 2026 discussion by cedar\_conics}. For the two-scale construction from which the present three scales arose see \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/4dec573d40a0097b283ce92aee9e2524e1acd00d/followup/dense/Dense.pdf}{\emph{Many short primitive directions in dense lattice caps}}, pages 2--4, in this project. Page 4 there also gives the elementary prime estimates used on page 3.
+
+A.~Weil, \href{https://doi.org/10.1073/pnas.34.5.204}{\emph{On some exponential sums}}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{34} (1948), 204--207. See also the \href{https://sites.math.rutgers.edu/~chanillo/kloosterman-sums-notes.pdf}{Kloosterman sum notes at Rutgers}.}
+\footline{Small maximal caps}{14\enspace of\enspace 14}
+\end{document}

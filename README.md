@@ -2,6 +2,18 @@
 
 **Research draft · 13 December 2026, updated 18 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Sublinear maximal caps on the ordinary square
+
+[Proof](followup/maximal/Maximal.pdf) | [Method and finite checks](followup/maximal/README.md) | [中文导读](followup/maximal/zh.md)
+
+Let $I_n$ be the minimum size of a maximal no-three-in-line set in an $n$ by $n$ lattice square, [OEIS A277433](https://oeis.org/A277433). For every fixed $0<b<(\log 2)/3$ the draft gives
+
+$$
+  I_n\le n\exp\left(-b\frac{\log n}{\log\log n}\right)
+$$
+
+for all sufficiently large $n$. Three layers of parabolas and two covering arguments leave possible holes only in a small number of columns. A greedy completion gives a maximal cap. The proof includes a deterministic algorithm polynomial in $n$.
+
 ## Dense caps disprove both proposed secant bounds
 
 [15-page proof](followup/dense/Dense.pdf) | [Construction and checks](followup/dense/README.md) | [中文导读](followup/dense/zh.md)
