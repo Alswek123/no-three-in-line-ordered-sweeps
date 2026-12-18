@@ -16,7 +16,7 @@ for all sufficiently large $n$. Three layers of parabolas and two covering argum
 
 ## Dense caps disprove both proposed secant bounds
 
-[15-page proof](followup/dense/Dense.pdf) | [Construction and checks](followup/dense/README.md) | [中文导读](followup/dense/zh.md)
+[15-page proof](followup/dense/Dense.pdf) | [Construction and checks](followup/dense/README.md) | [Lean proofs of both counterexamples](followup/dense/lean/README.md) | [中文导读](followup/dense/zh.md)
 
 Two nested parabolas give explicit no-three-in-line sets of positive linear density. Their total reciprocal primitive height exceeds the board side times every fixed power of its logarithm. Both estimates of [Conjecture 5.2 in rStation paper 113](https://rstation.ai/problems/no_three_in_line/papers/113) fail. Separately, a random choice of whole lines allows almost every selected point to have a partner in every one of any fixed finite set of directions, even with exactly $n$ points on an $n$ by $n$ board.
 

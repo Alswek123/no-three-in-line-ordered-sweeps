@@ -1,0 +1,312 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Compiled DenseBase
+Compiled DenseGeoResidue
+Compiled DenseGrowth
+Compiled DenseCount
+Compiled DenseAbel
+Compiled DenseGeo
+Compiled DenseHeight
+Compiled DenseGcdDivisors
+Compiled DenseGcd
+Compiled DenseEnergy
+Compiled DensePrimes
+Compiled DenseFill
+Compiled DenseExamples
+Compiled DenseAllBoards
+Compiled DenseBoth
+Compiled Dense
+def Dense.xs : ℕ → ℕ → Finset ℕ :=
+fun P q => {x ∈ range P | q + 1 ≤ q * x % P ∧ q * x % P ≤ (P - 1) / 2}
+def Dense.pt : ℕ → ℕ → ℕ → ℕ → ℕ × ℕ :=
+fun P q x t => (P * x + q * t, P * (x ^ 2 % P) + t ^ 2)
+def Dense.pts : ℕ → ℕ → Finset (ℕ × ℕ) :=
+fun P q => image (fun i => Dense.pt P q i.1 i.2) (Dense.xs P q ×ˢ Icc 1 q)
+def Dense.det : ℕ × ℕ → ℕ × ℕ → ℕ × ℕ → ℤ :=
+fun a b c => (↑b.1 - ↑a.1) * (↑c.2 - ↑a.2) - (↑b.2 - ↑a.2) * (↑c.1 - ↑a.1)
+def Dense.Cap : Finset (ℕ × ℕ) → Prop :=
+fun S => ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a ≠ b → a ≠ c → b ≠ c → Dense.det a b c ≠ 0
+def Dense.InBoard : ℕ → Finset (ℕ × ℕ) → Prop :=
+fun n S => ∀ a ∈ S, a.1 < n ∧ a.2 < n
+def Dense.height : ℕ × ℕ → ℕ × ℕ → ℕ :=
+fun a b => max (a.1.dist b.1) (a.2.dist b.2) / (a.1.dist b.1).gcd (a.2.dist b.2)
+def Dense.weight : ℕ × ℕ → ℕ × ℕ → ℝ :=
+fun a b => (↑(Dense.height a b))⁻¹
+def Dense.energy : Finset (ℕ × ℕ) → ℝ :=
+fun S => (∑ a ∈ S, ∑ b ∈ S, Dense.weight a b) / 2
+def Dense.R : ℕ → ℝ :=
+fun q => (∑ s ∈ Icc 1 q, ↑(q.gcd s)) / ↑q
+Dense.construction (P q : ℕ) (hp : Nat.Prime P) (hq : 0 < q) (h : 4 * q < P) :
+  Dense.InBoard (P ^ 2 + q ^ 2) (Dense.pts P q) ∧
+    Dense.Cap (Dense.pts P q) ∧
+      #(Dense.pts P q) = q * ((P - 1) / 2 - q) ∧
+        ↑(#(Dense.pts P q)) * (Dense.R q - 1) / 4 ≤ Dense.energy (Dense.pts P q)
+Dense.energy_unordered (S : Finset (ℕ × ℕ)) :
+  Dense.energy S = ∑ a ∈ S, ∑ b ∈ S, if a.1 < b.1 ∨ a.1 = b.1 ∧ a.2 < b.2 then Dense.weight a b else 0
+Dense.row_height (P q x t u : ℕ) (hne : u ≠ t) :
+  Dense.height (Dense.pt P q x t) (Dense.pt P q x u) = max q (t + u) / q.gcd (t + u)
+Dense.vertex_lower {P q : ℕ} (hp : Nat.Prime P) (hq : 0 < q) (h : 4 * q < P) (a : ℕ × ℕ) (ha : a ∈ Dense.pts P q) :
+  (Dense.R q - 1) / 2 ≤ ∑ b ∈ Dense.pts P q, Dense.weight a b
+Dense.R_totient (q : ℕ) : Dense.R q = ∑ d ∈ q.divisors, ↑d.totient / ↑d
+Dense.R_step_exact {p q : ℕ} (hp : Nat.Prime p) (hq : 0 < q) (h : ¬p ∣ q) : Dense.R (q * p) = (2 - 1 / ↑p) * Dense.R q
+Dense.explicit_examples (A C : ℝ) (hc : 0 ≤ C) (N : ℕ) :
+  ∃ P q,
+    Nat.Prime P ∧
+      0 < q ∧
+        4 * q < P ∧
+          P ≤ 8 * q ∧
+            let S := Dense.pts P q;
+            let n := P ^ 2 + q ^ 2;
+            Dense.InBoard n S ∧
+              Dense.Cap S ∧
+                N ≤ #S ∧ #S ≤ n ∧ n ≤ 65 * #S ∧ ∀ (m : ℕ), #S ≤ m → m ≤ n → C * ↑n * Real.log ↑m ^ A < Dense.energy S
+Dense.arbitrary_log_power (A C : ℝ) (hc : 0 ≤ C) (N : ℕ) :
+  ∃ n S,
+    Dense.InBoard n S ∧
+      Dense.Cap S ∧
+        N ≤ #S ∧
+          #S ≤ n ∧
+            n ≤ 65 * #S ∧ C * ↑(#S) * Real.log ↑(#S) ^ A < Dense.energy S ∧ C * ↑n * Real.log ↑n ^ A < Dense.energy S
+Dense.no_fixed_log_power (A : ℝ) :
+  ¬∃ C,
+      0 ≤ C ∧
+        ∃ N,
+          ∀ (n : ℕ) (S : Finset (ℕ × ℕ)),
+            Dense.InBoard n S →
+              Dense.Cap S → N ≤ #S → #S ≤ n → n ≤ 65 * #S → Dense.energy S ≤ C * ↑(#S) * Real.log ↑(#S) ^ A
+Dense.no_board_log_power (A : ℝ) :
+  ¬∃ C,
+      0 ≤ C ∧
+        ∃ N,
+          ∀ (n : ℕ) (S : Finset (ℕ × ℕ)),
+            Dense.InBoard n S → Dense.Cap S → N ≤ n → #S ≤ n → n ≤ 65 * #S → Dense.energy S ≤ C * ↑n * Real.log ↑n ^ A
+Dense.dense_log_false :
+  ¬∃ C,
+      0 ≤ C ∧
+        ∃ N,
+          ∀ (n : ℕ) (S : Finset (ℕ × ℕ)),
+            Dense.InBoard n S →
+              Dense.Cap S → N ≤ #S → #S ≤ n → n ≤ 65 * #S → Dense.energy S ≤ C * ↑(#S) * Real.log ↑(#S)
+Dense.all_large_boards (A C : ℝ) (hc : 0 ≤ C) :
+  ∃ N,
+    ∀ n ≥ N,
+      ∃ S,
+        Dense.InBoard n S ∧
+          Dense.Cap S ∧ #S ≤ n ∧ n ≤ 260 * #S ∧ ∀ (m : ℕ), #S ≤ m → m ≤ n → C * ↑n * Real.log ↑m ^ A < Dense.energy S
+def Dense.shortPairs : Finset (ℕ × ℕ) → ℕ → Finset ((ℕ × ℕ) × ℕ × ℕ) :=
+fun S H => {z ∈ S ×ˢ S | z.1 ≠ z.2 ∧ Dense.height z.1 z.2 ≤ H}
+def Dense.heightCount : Finset (ℕ × ℕ) → ℕ → ℝ :=
+fun S H => ↑(#(Dense.shortPairs S H)) / 2
+Dense.heightCount_unordered (S : Finset (ℕ × ℕ)) (H : ℕ) :
+  Dense.heightCount S H =
+    ↑(#({z ∈ S ×ˢ S | (z.1.1 < z.2.1 ∨ z.1.1 = z.2.1 ∧ z.1.2 < z.2.2) ∧ Dense.height z.1 z.2 ≤ H}))
+Dense.energy_abel {n : ℕ} {S : Finset (ℕ × ℕ)} (hb : Dense.InBoard n S) :
+  Dense.energy S = Dense.heightCount S n / ↑n + ∑ j ∈ Ico 1 n, Dense.heightCount S j / (↑j * (↑j + 1))
+Dense.energy_le_of_counts {n : ℕ} {S : Finset (ℕ × ℕ)} {D : ℝ} (hb : Dense.InBoard n S) (hn : 0 < n) (hd : 0 ≤ D)
+  (bound : ∀ (j : ℕ), 1 ≤ j → j ≤ n → Dense.heightCount S j ≤ D * ↑j) : Dense.energy S ≤ D * (1 + Real.log ↑n)
+Dense.all_large_boards_both (A C : ℝ) (hc : 0 ≤ C) :
+  ∃ N,
+    ∀ n ≥ N,
+      ∃ S,
+        Dense.InBoard n S ∧
+          Dense.Cap S ∧
+            #S ≤ n ∧
+              n ≤ 260 * #S ∧
+                ∃ H,
+                  1 ≤ H ∧
+                    H ≤ n ∧
+                      ∀ (m : ℕ),
+                        #S ≤ m →
+                          m ≤ n →
+                            C * ↑n * Real.log ↑m ^ A < Dense.energy S ∧
+                              C * ↑n * ↑H * Real.log ↑m ^ A < Dense.heightCount S H
+Dense.arbitrarily_large_both (A C : ℝ) (hc : 0 ≤ C) (N : ℕ) :
+  ∃ n S,
+    Dense.InBoard n S ∧
+      Dense.Cap S ∧
+        N ≤ #S ∧
+          #S ≤ n ∧
+            n ≤ 65 * #S ∧
+              ∃ H,
+                1 ≤ H ∧
+                  H ≤ n ∧
+                    ∀ (m : ℕ),
+                      #S ≤ m →
+                        m ≤ n →
+                          C * ↑n * Real.log ↑m ^ A < Dense.energy S ∧
+                            C * ↑n * ↑H * Real.log ↑m ^ A < Dense.heightCount S H
+Dense.normalized_both (A C : ℝ) (hc : 0 ≤ C) (N : ℕ) :
+  ∃ n S,
+    Dense.InBoard n S ∧
+      Dense.Cap S ∧
+        N ≤ #S ∧
+          #S ≤ n ∧
+            n ≤ 65 * #S ∧
+              C * (↑(#S) ^ 2 / ↑n) * Real.log ↑(#S) ^ (A + 1) < Dense.energy S ∧
+                ∃ H, 1 ≤ H ∧ H ≤ n ∧ C * (↑(#S) ^ 2 / ↑n) * ↑H * Real.log ↑(#S) ^ A < Dense.heightCount S H
+Dense.no_normalized_height_power (A : ℝ) :
+  ¬∃ C,
+      0 ≤ C ∧
+        ∃ N,
+          ∀ (n : ℕ) (S : Finset (ℕ × ℕ)),
+            Dense.InBoard n S →
+              Dense.Cap S →
+                N ≤ #S →
+                  #S ≤ n →
+                    n ≤ 65 * #S →
+                      ∀ (H : ℕ), 1 ≤ H → H ≤ n → Dense.heightCount S H ≤ C * (↑(#S) ^ 2 / ↑n) * ↑H * Real.log ↑(#S) ^ A
+Dense.no_normalized_energy_power (A : ℝ) :
+  ¬∃ C,
+      0 ≤ C ∧
+        ∃ N,
+          ∀ (n : ℕ) (S : Finset (ℕ × ℕ)),
+            Dense.InBoard n S →
+              Dense.Cap S → N ≤ #S → #S ≤ n → n ≤ 65 * #S → Dense.energy S ≤ C * (↑(#S) ^ 2 / ↑n) * Real.log ↑(#S) ^ A
+Dense.conjecture52_height_false :
+  ¬∃ C,
+      0 ≤ C ∧
+        ∃ N,
+          ∀ (n : ℕ) (S : Finset (ℕ × ℕ)),
+            Dense.InBoard n S →
+              Dense.Cap S →
+                N ≤ #S →
+                  #S ≤ n → n ≤ 65 * #S → ∀ (H : ℕ), 1 ≤ H → H ≤ n → Dense.heightCount S H ≤ C * (↑(#S) ^ 2 / ↑n) * ↑H
+Dense.conjecture52_energy_false :
+  ¬∃ C,
+      0 ≤ C ∧
+        ∃ N,
+          ∀ (n : ℕ) (S : Finset (ℕ × ℕ)),
+            Dense.InBoard n S →
+              Dense.Cap S → N ≤ #S → #S ≤ n → n ≤ 65 * #S → Dense.energy S ≤ C * (↑(#S) ^ 2 / ↑n) * Real.log ↑(#S)
+'Dense.residue_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.xs_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.pt_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.pts_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.pts_inBoard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.size_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.Geo.cast_ne' depends on axioms: [propext, Quot.sound]
+'Dense.Geo.sum_ne' depends on axioms: [propext, Quot.sound]
+'Dense.Geo.parabola' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.Geo.two_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.Geo.one_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.Geo.repeated_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.Geo.distinct_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.Geo.cyclic' depends on axioms: [propext, Quot.sound]
+'Dense.pts_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.row_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.sum_gcd_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.inverse_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.row_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.row_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.gcd_totient_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.count_dividing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.divisors_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.R_totient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.R_step_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.R_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.weight_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.energy_unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.vertex_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.energy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.board_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.log_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.compare_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.explicit_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.last_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.R_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.fill_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.budget_ge' depends on axioms: [propext, Quot.sound]
+'Dense.budget_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.all_large_boards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.arbitrary_log_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.no_fixed_log_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.no_board_log_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.dense_log_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.hit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.height_symm' depends on axioms: [propext]
+'Dense.heightCount_unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.height_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.height_le' depends on axioms: [propext, Quot.sound]
+'Dense.pair_abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.energy_abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.reciprocal_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.energy_le_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.exists_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.joint_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.all_large_boards_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.arbitrarily_large_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.normalized_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.no_normalized_height_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.no_normalized_energy_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.conjecture52_height_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dense.conjecture52_energy_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+Local modules 16, kernel declarations 150, unsafe/partial compiler auxiliaries skipped 48
+Replayed Dense.residue_inj, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Dense.xs_card, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.pt_inj, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.pts_card, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.pts_inBoard, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.size_bounds, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.Geo.cast_ne, axioms #[propext, Quot.sound]
+Replayed Dense.Geo.sum_ne, axioms #[propext, Quot.sound]
+Replayed Dense.Geo.parabola, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.Geo.two_levels, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.Geo.one_level, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.Geo.repeated_level, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.Geo.distinct_levels, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.Geo.cyclic, axioms #[propext, Quot.sound]
+Replayed Dense.pts_cap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.row_height, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.sum_gcd_shift, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.inverse_slope, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.row_diagonal, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.row_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.gcd_totient_sum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.count_dividing, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.divisors_step, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.R_totient, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.R_step_exact, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.R_step, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.weight_symm, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.energy_unordered, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.vertex_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.energy_lower, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.construction, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.scales, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.board_prime, axioms #[propext, Classical.choice, Quot.sound]
+Replayed Dense.log_board, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.growth, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.compare_energy, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.explicit_examples, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.last_fit, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.R_multiple, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.fill_multiple, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.budget_ge, axioms #[propext, Quot.sound]
+Replayed Dense.budget_log, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.all_large_boards, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.arbitrary_log_power, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.no_fixed_log_power, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.no_board_log_power, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.dense_log_false, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.hit_sum, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.height_symm, axioms #[propext]
+Replayed Dense.heightCount_unordered, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.height_pos, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.height_le, axioms #[propext, Quot.sound]
+Replayed Dense.pair_abel, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.energy_abel, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.reciprocal_tail, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.energy_le_of_counts, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.exists_height, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.joint_transfer, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.all_large_boards_both, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.arbitrarily_large_both, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.normalized_both, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.no_normalized_height_power, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.no_normalized_energy_power, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.conjecture52_height_false, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Dense.conjecture52_energy_false, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of both dense secant counterexamples
+PASS clean verification 16 modules

@@ -1,6 +1,6 @@
 # Many short primitive directions in dense lattice caps
 
-[Proof, 15 pages](Dense.pdf) · [TeX](Dense.tex) · [Finite checks](check.py) · [中文导读](zh.md)
+[Proof, 15 pages](Dense.pdf) · [TeX](Dense.tex) · [Finite checks](check.py) · [Lean proof](lean/README.md) · [中文导读](zh.md)
 
 Research directed and organized by Alswek. OpenAI Codex developed the arguments, code and text. This is an unrefereed draft for independent review.
 
@@ -30,6 +30,20 @@ $$
 $$
 
 The brackets mean least nonnegative residue. For exactly two equal labels in a collinear triple, first divide the difference of those points by $P$. The sum of two offset labels would equal a rescaled sum of two centre labels modulo $P$. The two ranges are disjoint. Three different or three equal labels reduce to a parabola modulo $P$.
+
+## Formalized statements
+
+[Lean 4.19.0 proof and replay instructions](lean/README.md) · [Main theorems](lean/Dense.lean) · [Expanded formulas](lean/Audit.lean)
+
+For each real $A$ and $C\ge0$, on every sufficiently large board the formal proof gives **one** cap with $k\le n\le260k$ and **one** integer $1\le H\le n$ such that for every integer $k\le m\le n$,
+
+$
+ E>C n(\log m)^A,\qquad A(H)>C n H (\log m)^A .
+$
+
+It also states the direct negations of the two proposed estimates with their $k^2/n$ normalization. The verifier rebuilds 16 local modules, replays 150 kernel declarations and checks the axiom dependencies of 65 named results. It reports 48 skipped compiler auxiliaries separately. Two fresh runs succeeded, including one from the normalized source files here.
+
+The formalization covers the two counterexamples. The sharper rates, estimates uniform in a range of heights, and the distinct construction in Part II remain mathematical arguments in the manuscript.
 
 ## A second construction
 
