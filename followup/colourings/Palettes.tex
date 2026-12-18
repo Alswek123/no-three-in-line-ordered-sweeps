@@ -1,0 +1,789 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Linear savings in grid list colouring},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10.7pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} ARC COLOURING\enspace /\enspace #1}\hfill{\footnotesize\sffamily 18 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathrm{I}}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\aw}{\mathcal{A}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\Thin}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\step}[1]{\par{\bfseries\color{Rust}#1}\enspace}
+\newcommand{\sig}{\sigma}
+\newcommand{\sm}{\smallskip}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.31}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\D}{\mathsf D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dx}{\,{\rm d}x}
+\newcommand{\ph}[1]{\centerline{\includegraphics[width=0.982\linewidth]{fig/#1.pdf}}}
+\newcommand{\mi}{\mathop{\rm mid}}
+\newcommand{\lean}[1]{{\color{Navy}\texttt{#1}}}
+\newcommand{\FW}{\mathcal F}
+\newcommand{\val}{\mathcal E}
+\newcommand{\bd}{\color{Navy}\bfseries}
+\newcommand{\capA}{C_*}
+\newcommand{\zk}{\mathbf{0}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\logp}{\log n}
+\newcommand{\sd}{\mathbin\triangle}
+\newcommand{\zero}{\textnormal{0}}
+\newcommand{\arcn}{\chi_{\aw}}
+\newcommand{\cho}{\chi_{\aw,\ell}}
+\newcommand{\wave}{\href{https://arxiv.org/pdf/2612.12629v1\#page=2}{Prellberg's discrete sweep}}
+\newcommand{\Dong}{\href{https://github.com/donghaoxuan13818851792-code/no-three-in-line-colourings/blob/aabb55b306b6e02c1b62c4bdac3db33ae99bb2fb/paper/arxiv.tex\#L2281-L2282}{Dong et al.}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\mc}{\mathcal}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\rt}{\rho}
+\newcommand{\La}{\Lambda}
+\newcommand{\filt}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\I}{\mathrm{I}}
+\newcommand{\oh}{o(1)}
+\newcommand{\main}{\mathcal M}
+\newcommand{\CP}{C_{\rm pair}}
+\newcommand{\qa}{\mathcal Q}
+\newcommand{\gcol}{\chi_{\mathcal A}(G_n)}
+\newcommand{\gain}{\mathcal{G}}
+\newcommand{\cg}{\mathsf{G}}
+\newcommand{\ch}{\mathcal{H}}
+\newcommand{\cn}{\chi_{\mathcal A,\ell}(G_n)}
+\newcommand{\scal}{s}
+\newcommand{\lgh}{\log^+}
+\newcommand{\laa}{\mathcal B}
+\begin{document}
+
+\topline{01\enspace RESULT}{Linear savings in grid list colouring}
+{\large\color{Teal}No three collinear sites may share a colour. How short can the lists be?}
+
+Write $G_n=\{0,\ldots,n-1\}^2$. An \emph{arc} is a set of sites with no three on a common real line. Let $\gcol$ be the least number of colours needed to partition $G_n$ into arcs. Let $\cn$ be the least $k$ for which we can always choose a colour at each site from its own list of $k$ distinct colours, with each colour class an arc.
+
+\head{Theorem 1.} We have
+\[
+ \limsup_{n\to\infty}\frac{\gcol}{n}
+ \ \le\ \limsup_{n\to\infty}\frac{\cn}{n}
+ \ \le\ \frac{1400}{2001}=0.6996501749\ldots
+\]
+In particular, for every sufficiently large $n$, at least $3n/10$ colours can be saved relative to $n$. This gives an affirmative answer to the unboundedness question of \Dong
+
+\ph{example}
+
+\Thin{A small example for the definition. Each class on this $5$ by $5$ board meets every line in at most two sites. The theorem concerns the limit as $n$ grows.}
+
+\head{Theorem 2.} For every sufficiently large $n$, \emph{every} system of lists of length $\lfloor 7n/10\rfloor$ admits at least $n^{0.32n^2}$ distinct legal assignments.
+
+We construct two probability profiles explicitly. A compensated scan selects a single arc. A second, slower process keeps track of which sites remain available after each successive colour. The two processes use different estimates.
+
+\Thin{Research directed by Alswek. OpenAI Codex developed the arguments, text, programs and partial Lean formalization. Draft for independent review.}
+\footline{RESULT}{1\enspace of\enspace 32}
+\newpage
+
+\topline{02\enspace CONTEXT}{The question and the route to a solution}
+\head{Prior bounds.} David Wood asked for the asymptotically best constant in the ordinary colouring problem. The elementary lower bound is $\lceil n/2\rceil$ since a row can contain at most two sites of a given colour. Araujo-Pardo and Mart\'inez-Sandoval obtained an upper bound of $(1+o(1))n$.
+
+Dong, Lewis, Lobo, Prellberg and Wanless constructed infinitely many sizes with at most $n-8$ colours. Their preprint asks whether $n-\gcol$ is unbounded. Theorem 1 makes the difference grow at least linearly for \emph{all} sufficiently large sizes. It leaves the best constant open. Links and versions are on page 32.
+
+\head{Why a large arc is only the first step.} Removing an arc changes the board. Later colours see an irregular set of available sites, and each has its own set of eligible sites when lists vary. The construction has to handle both effects while keeping the surviving conflict counts small. A lower bound on the maximum size of one arc alone gives no such control.
+
+\head{Strategy.} We first give an abstract condition on a few ordered arrays of target probabilities (page 3). The arrays can have very different orders. Their average must cover every site. Two cubic arrays meet the condition by a direct lattice count (pages 4--8).
+
+Pages 9--17 adapt \wave{} to produce exact site probabilities for one colour. Pages 18--23 assign the colours in turn and control the distortion of each later array. A counting argument completes the remaining lists on pages 24--25. Pages 26--29 estimate the number of outputs and give related bounds.
+
+\head{Scope.} The proof concerns all directions and all sites of the square. It gives no integer construction at the conjectured optimum for a single colour of the checkerboard. The lines of the two problems have different populations.
+\footline{CONTEXT}{2\enspace of\enspace 32}
+\newpage
+
+\topline{03\enspace THEOREM}{What one scan has to achieve}
+Write $L$ for a line through at least two sites. Its height $h(L)$ is the larger absolute coordinate of a primitive integer direction vector. Thus $|G_n\cap L|\le 1+(n-1)/h(L)$. There are $O(h)$ directions of height $h$, and $O(n^4)$ lines in total. All logarithms are natural.
+
+A \emph{profile} consists of an order $\prec$ on the sites and nonnegative numbers $m_i$. For any array $z$ put
+\[
+ A_L(z)=\sum_{i\in L}z_i,\quad
+ R_v^\prec(z)=\sum_{\{i,k\}\in P^\prec_v} z_i z_k ,
+\]
+where $P^\prec_v$ consists of unordered pairs of different sites preceding $v$ and collinear with it. We call $R$ the risk. The order determines which pairs count.
+
+\head{Theorem 3 (transfer).} Suppose that for each sufficiently large $n$ there is a finite probability mixture of profiles with the following properties. Fix $K,c,\epsilon>0$ independent of $n$. Every profile satisfies
+\[
+  0\le m_i\le K/n,\qquad A_L(m)\le 2-\epsilon,\qquad
+  R_v^\prec(m)\le(1-\epsilon)\log n                 \tag{1}
+\]
+for every site $i$, every line $L$ and every pivot $v$ with $m_v>0$. At every site $\E_{\rm mix}m_i\ge c/n$. Then every fixed $t>1/c$ gives $\cn\le \lfloor tn\rfloor$ for sufficiently large $n$.
+
+We permit arbitrary finite mixtures since the number of profiles actually drawn will be polynomial in $n$. We always test the order belonging to the profile used for a particular colour.
+
+\head{The role of the two bounds.} The first load prevents overfilling a single line. The risk controls how fast a site has to increase its conditional probability as earlier trials exclude it. Neither constraint is imposed on the average array taken in a single common order.
+\footline{THEOREM}{3\enspace of\enspace 32}
+\newpage
+
+\topline{04\enspace DESIGN}{Two complementary scans}
+Write $x=(X+1/2)/n$ for the column coordinate of a site $(X,Y)$. Visit sites by increasing column and then by increasing row. The mass assigned to the site is $sf(x)/n$, where
+\[
+ s=\frac{2001}{2000},\qquad f(x)=\frac{10}7-(2x-1)+\frac{(2x-1)^3}2.
+\]
+The second scan reflects the first across the vertical midline, including its order. Use equal mixture weights. Since $f(x)+f(1-x)=20/7$, the mean mass at every site is precisely $2001/(1400n)$.
+
+\ph{curves}
+
+\Thin{Left, the two masses multiplied by $n$. Right, the leading upper bound from page 8. The red line marks the threshold 1. The small margin is proved by rational arithmetic.}
+
+\head{Design.} Sites late in a scan face many earlier pairs. We can shift mass towards the beginning, provided the opposite scan repays the shortage. A cubic odd perturbation of a constant both preserves the average and bends the weights back near the endpoints.
+
+\head{Line loads.} For $|z|\le1$,
+\[
+ \frac8{27}-(z-z^3/2)^2=\frac14(2/3-z^2)^2(8/3-z^2)\ge0.
+\]
+Hence $4/5\le f\le99/50$ and $0<sf\le1.99$. Each line contains at most $n$ sites. This proves the load condition in (1).
+\footline{DESIGN}{4\enspace of\enspace 32}
+\newpage
+
+\topline{05\enspace LATTICE}{Counting the earlier pairs}
+Fix a pivot $(X,Y)$ in the forward scan. Two preceding sites collinear with the pivot either both lie in column $X$, or have horizontal gaps $1\le b<a\le X$. All vertical pairs together contribute at most $4$ to the risk, even if we allow $n^2$ pairs.
+
+In the second case write $g=\gcd(a,b)$. The far and near rows must be $Y+(a/g)t$ and $Y+(b/g)t$ for some $t\in\Z$. Indeed, subtract $Y$ from the two rows and use the reduced ratio $a/g:b/g$. If the far row is on the board, the near row is too, since it lies between that row and $Y$.
+
+\ph{gaps}
+
+The number of choices is
+\[
+ 1+\lfloor Yg/a\rfloor+\lfloor(n-1-Y)g/a\rfloor
+ \le 1+ng/a.
+\]
+Write $f_a=f(x-a/n)$. The term $1$ in this upper bound contributes at most another $4$. Thus
+\[
+ R_v(m)\le 8+s^2\,U,\qquad
+ U=\frac1n\sum_{1\le b<a\le X} f_a f_b\,\frac{\gcd(a,b)}{a}.       \tag{2}
+\]
+This bound is uniform in the pivot, including both end columns. The backward version follows by reflection.
+\footline{LATTICE}{5\enspace of\enspace 32}
+\newpage
+
+\topline{06\enspace LATTICE}{A divisor sum with a short bound}
+Euler's totient $\varphi(d)$ counts the integers in $[1,d]$ coprime to $d$. Grouping $1,\ldots,m$ by their greatest common divisor with $m$ gives $\sum_{d\mid m}\varphi(d)=m$. In (2) put $a=dj$ and $b=dk$ for every divisor $d$ common to $a$ and $b$. Define $u=d/n$ and $M_d=\lfloor X/d\rfloor$. We obtain the exact identity
+\[
+ U=\sum_{d=1}^n\frac{\varphi(d)}{d^2}B_d,\qquad
+ B_d=u\sum_{j=1}^{M_d} f(x-ju)
+       \left(\frac1j\sum_{k=1}^{j-1} f(x-ku)\right).               \tag{3}
+\]
+In particular $(M_du)\le X/n\le x$. Empty sums vanish.
+
+\head{A harmonic estimate without a limiting formula.} For any positive integers $n,T$,
+\[
+ \left(\sum_{d=1}^n\frac{\varphi(d)}{d^2}\right)
+ \left(\sum_{k=1}^T\frac1{k^2}\right)
+ \le \sum_{m=1}^{nT}\frac1{m^2}\sum_{d\mid m}\varphi(d)
+ \le 1+\log(nT).
+\]
+Each term on the left occurs on the right with $m=dk$. The last step follows by integration of $1/x$.
+
+For $T=200$ we have $61\sum_{k=1}^{200}\lfloor10^6/k^2\rfloor\ge10^8$, a short integer check. Hence
+\[
+ S_n:=\sum_{d=1}^n\frac{\varphi(d)}{d^2}
+ \le\frac{61}{100}(1+\log n+\log 200).                           \tag{4}
+\]
+The margin in the final answer is small. This rounded estimate already suffices. In addition $\sum_{d\le n}(\varphi(d)/d^2)(d/n)\le1$, so a uniform $O(u)$ error in $B_d$ costs only $O(1)$ in $U$.
+\footline{LATTICE}{6\enspace of\enspace 32}
+\newpage
+
+\topline{07\enspace ANALYSIS}{Estimating the discrete sums}
+For $0\le t\le x$, let
+\[
+ G(x,t)=\int_0^1 f(x-rt)\dd r,\qquad
+ J(x)=2\int_0^x f(x-t)G(x,t)\dd t .
+\]
+For $a\le b$ the monotonicity of $z\mapsto z^3$ gives
+$f(x-b)\le f(x-a)+2(b-a)$. Integrating this comparison at $ra$ and $rb$ yields $G(x,b)\le G(x,a)+2(b-a)$. On $0\le a\le b\le x$ both factors lie in $[0,2]$. Thus $F(t)=f(x-t)G(x,t)$ satisfies
+\[
+ F(b)-F(a)\le 8(b-a).
+\]
+
+\head{A one-sided rectangle rule.} If $H(b)-H(a)\le L(b-a)$ on this interval for $a\le b$ and some $L\ge0$, then for $u>0$ and every integer $m\ge0$ with $mu\le x$,
+\[
+ u\sum_{j=1}^{m} H(ju)\le\int_0^{mu} H(t)\dd t+mu\,Lu .
+\]
+Indeed on $[(j-1)u,ju]$ the right endpoint value is at most $H(t)+Lu$. All functions used here are polynomials.
+
+\head{Apply the rule twice.} In the inner sum of (3) include $k=j$, adding a nonnegative term. The rule applied to $t\mapsto f(x-t)$ gives, after division by $ju$,
+\[
+ \frac1j\sum_{k=1}^{j-1} f(x-ku)\le G(x,ju)+2u .
+\]
+Multiplying by $f(x-ju)\le2$ and summing with mesh $u$ gives an extra term at most $4u$. Use the rule on $F$ with $L=8$ and extend its integral to $x$ by nonnegativity. We conclude
+\[
+ B_d\le J(x)/2+12u,\qquad U\le S_n\,J(x)/2+12.                 \tag{5}
+\]
+\footline{ANALYSIS}{7\enspace of\enspace 32}
+\newpage
+
+\topline{08\enspace ANALYSIS}{A polynomial certificate}
+Expanding the two integrals on page 7 gives
+\[
+\begin{aligned}
+ G(x,t)&=f(x)+(-6x^2+6x-1/2)t+(4x-2)t^2-t^3,\\[2pt]
+ J(x)&=\frac{638}{105}x^7-\frac{319}{15}x^6+\frac{139}6x^5+\frac{341}{84}x^4\\
+     &\quad-\frac{883}{42}x^3+\frac{135}{28}x^2+\frac{729}{98}x .
+\end{aligned}
+\]
+Here is an exact bound with no sampling. For $r=0,1$ express $987840\,J((r+z)/2)$ in the Bernstein basis $\binom7k z^k(1-z)^{7-k}$, $0\le k\le7$. The two columns below are its coefficients, checkable by expansion.
+\[
+\begin{array}{r|rr}
+  k&r=0&r=1\\ \hline
+0&0&2953272\\1&524880&3125352\\2&1106460&3207860\\
+3&1670568&3218919\\4&2150193&3192192\\5&2519540&3164044\\
+6&2781192&3160704\\7&2953272&3232320
+\end{array}
+\]
+On $[0,1]$ the basis functions are nonnegative with sum one. Hence $J(x)\le 481/147$. Combining (2), (4) and (5), write
+\[
+ \rho(x)=\frac{61}{100}\,s^2 J(x)/2,\qquad
+ \max_x\rho(x)\le \frac{61}{100}\,s^2\frac{481}{294}<0.999 .
+\]
+Every forward risk is at most $\rho(x)(\log n+1+\log 200)+21$. The reflected scan satisfies the bound at $1-x$. Thus (1) holds for $\epsilon=1/2000$ once $n$ is sufficiently large. Theorem 3 will now give Theorem 1.
+\footline{ANALYSIS}{8\enspace of\enspace 32}
+\newpage
+
+\topline{09\enspace SAMPLING}{A selection lemma for changing inputs}
+\head{Lemma 4 (one colour).} Fix an order. Suppose a nonnegative array $q$ satisfies, uniformly for some fixed $\epsilon,K,B>0$,
+\[
+ \begin{split}
+ \max_i q_i&\le K(\log n)^B/n,\\
+ A_L(q)&\le 2-\epsilon,\qquad A_L(q)\le K/h(L)+K n^{-1/8},\\
+ R_v(q)&\le(1-\epsilon)\log n.
+ \end{split}                                                        \tag{6}
+\]
+Only pivots with $q_v>0$ need the risk bound. Superscripts on risks are suppressed when the order is clear. For every sufficiently large $n$ there is a random arc $S$ with
+\[
+ \PP(i\in S)=q_i,\qquad
+ \PP(i,k\in S)\le C q_iq_k\quad(i\ne k).                           \tag{7}
+\]
+The constant $C$ depends only on the fixed parameters. In particular the result can be used conditionally after any history satisfying (6).
+
+\head{Information for counting.} Choose an arbitrarily small fixed $\sigma>0$ with $(1+\sigma)^2(1-\epsilon)<1$ and $(1+\sigma)(2-\epsilon)<2$. At the step for $i$, write $p_i$ for a pre-trial probability that bounds the conditional probability of retaining $i$ in $S$. Put $\log^+(0)=0$ and $\log^+u=\max(0,\log u)$ for $u>0$. The construction gives
+\[
+ \E[\I_{\{i\in S\}}\log^+(np_i)]
+ \le q_i\left((1+\sigma)^2 R_i(q)+o(\log n)\right).               \tag{8}
+\]
+The error is uniform. Constants may also depend on $\sigma$.
+
+\head{Origin of the argument.} Pages 10--16 adapt the proof of Theorem 2 in \wave. We need uniform estimates with larger individual probabilities, simultaneous inclusion bounds, and an estimate on the cost of a successful trial. We derive each of these here.
+\footline{SAMPLING}{9\enspace of\enspace 32}
+\newpage
+
+\topline{10\enspace SAMPLING}{A compensated trial at each site}
+Set $m_i=(1+\sigma)q_i$. Omit zero entries. Choose a fixed $0<\eta<1/8$ so that
+\[
+ A_L(m)\le2-\eta,\qquad R_v(m)\le(1-2\eta)\log n.
+\]
+The second load bound in (6) lets us choose a constant $H$ for which $h(L)>H$ implies $A_L(m)\le1-\eta$ for all sufficiently large $n$. We call the lines with $h(L)\le H$ short. Every site belongs to $O(H^2)$ short lines.
+
+\head{Raw selections.} Start each site with weight $W_v=1$. At the turn of a live site $i$, take an independent uniform draw to make a Bernoulli trial $X_i$ of probability $p_i=m_iW_i$. For each later live site $v$, let $L$ join $i$ to $v$. Before the trial define the coefficient
+\[
+ a_{vi}=
+ \begin{cases}
+  1 & L\text{ already has one raw selection},\\
+  1/2 & L\text{ is empty and short},\\
+  0 & L\text{ is empty and long}.
+ \end{cases}
+\]
+Update that site by
+\[
+ W_v\ \longleftarrow\ W_v\frac{1-a_{vi}X_i}{1-a_{vi}p_i}.        \tag{9}
+\]
+Each factor has conditional mean one. A second success on a line gives all its later live sites weight zero. Thus all raw selections together form an arc.
+
+\head{Freezing weights.} Remove sites of weight zero and retire those of weight at least $n^{1-\eta}$ after each update. Then test whether to cancel the rest of this scan, as on page 11. At skipped turns use $X_i=p_i=0$. All probabilities satisfy
+\[
+ p_i\le\beta:=n^{1-\eta}\max_j m_j\le n^{-\eta+o(1)}.
+\]
+For an empty input take $S$ empty. All estimates below concern sufficiently large $n$.
+\footline{SAMPLING}{10\enspace of\enspace 32}
+\newpage
+
+\topline{11\enspace SAMPLING}{Two stopping tests}
+Freeze each weight at removal, retirement, cancellation or just before its own trial, whichever happens first. Denote its terminal value by $Z_v$. The last multiplier is at most $1/(1-\beta)$. Iterated conditional expectation in this finite process gives
+\[
+ \E Z_v=1,\qquad 0\le Z_v\le2 n^{1-\eta}.                        \tag{10}
+\]
+
+\head{Line test.} For each line $L$, multiply together the factors (9) contributed by its tried sites. Use the current occupation of $L$ and its short or long status, even if no later live site remains on $L$. Call the product $F_L$ and its value just before a trial at $i\in L$ $F_L(i)$. The product starts at one. No trial is made after a second raw selection on that line. Track
+\[
+ T_L=\sum_{\text{tried }i\in L}\frac{p_i}{F_L(i)}
+        \ \le\ A_L(m)+1/\log n.                                  \tag{11}
+\]
+Only positive pre-trial divisors are used. This statistic removes the effect of the same line from the probabilities being added.
+
+\head{Interaction test.} For two distinct sites $v,w$, write $L_{vw}$ for their line and $h_{vw}$ for its height. Track
+\[
+ Q_{vw}=\sum_i p_i\I_{\{a_{vi}a_{wi}>0\}}\ \le\ n^{-\eta/2}.       \tag{12}
+\]
+Here $i$ runs over tried sites off $L_{vw}$ that precede both sites while both are live. Thus the coefficients are defined before they are used.
+
+\head{Cancellation.} Include the current trial in both sums before testing. If any bound fails, freeze all further activity. Call this event $\mathcal B$. The independent thinning used on page 17 has no effect on (9)--(12).
+\footline{SAMPLING}{11\enspace of\enspace 32}
+\newpage
+
+\topline{12\enspace SAMPLING}{Why each line stays under control}
+Let $N$ count the raw successes so far on a line. Work before saturation, when $N\le1$.
+
+\head{Short lines.} At every such time
+\[
+ F_L=\frac{2-N}{2-T_L}.
+\]
+At a trial of probability $p$, (9) uses $a=1/(2-N)$. Inserting $N+X$ and $T_L+p/F_L$ gives the updated product. The identity starts at $1$ and implies $F_L\ge1/2$ whenever the denominator is positive.
+
+\head{Long lines.} Through the first success $F_L=1$. Thereafter a failure subtracts $p/F_L$ from $1/F_L$. Thus $1-T_L\le1/F_L\le1$ before saturation.
+
+\head{The final increment.} These arguments are inductive. If $F_L\ge1/2$ before a trial, the increment of $T_L$ is at most $2\beta$. Even a trial causing cancellation leaves $T_L\le A_L(m)+1/\log n+2\beta$. Hence $2-T_L\ge\eta/2$ on a short line and $1-T_L\ge\eta/2$ on a long line. The preceding identities justify the lower bound for the next unsaturated trial and give $F_L=O(1)$ there.
+
+Consequently, on every outcome, including cancellation,
+\[
+ \sum_{i\in L} p_i
+ \le C\left(\frac1{h(L)}+\frac1{\log n}\right),\qquad
+ Q_{vw}\le 2n^{-\eta/2}.                                         \tag{13}
+\]
+For the first bound, sum $F_L(i)$ times the increments of $T_L$ and use (6). For the second, each last increment is at most $\beta$. We also retain the separate estimate
+$A_L(m)=O((\log n)^B/h(L))$ from the size of the entries and the number of sites on a line.
+\footline{SAMPLING}{12\enspace of\enspace 32}
+\newpage
+
+\topline{13\enspace SAMPLING}{Simultaneous products of weights}
+Choose a deterministic set $D$ of distinct positive-mass sites. For each $v\in D$ choose one of four random variables
+\[
+ Z_v,\qquad p_v/m_v,\qquad X_v/m_v,\qquad
+ p_v/(m_v F_L(v))\quad(L\ni v).
+\]
+Define the last three to be zero at skipped turns, without dividing by a line product then. Say the fourth variable omits $L$. Write $M_v$ for the choice. With a constant independent of $|D|$,
+\[
+ \E\prod_{v\in D}M_v\le
+ \exp\left(C\sum_{\{v,w\}\subset D}
+ \left[n^{-\eta/2}+
+ \left(\frac1{h_{vw}}+\frac1{\log n}\right)e_{vw}\right]\right),       \tag{14}
+\]
+where $e_{vw}=0$ if either choice omits $L_{vw}$ and $1$ otherwise.
+
+\head{Proof.} Start all factors at one. Run the weight updates, skipping the multipliers on an omitted line for that factor. Check activity using the actual weights. A skipped site keeps its frozen value for the first choice and gives zero for the others. At a tried site freeze the factor, replacing it by $X_v/m_v$ for the third choice.
+
+At trial $i$ let $b_i$ count varying later factors affected with a nonzero coefficient and no omission. This count is known before the trial. For $b_i\le1$ the usual multipliers have product of conditional mean one. For $b_i\ge2$ their product is at most $(1-p_i)^{-b_i}\le\exp(4p_i\binom{b_i}2)$. If the trial itself supplies an $X_i/m_i$ factor, only success contributes and all the later multipliers on success are at most one. Zeroing factors can only reduce the product.
+
+Discount the product by $\exp(-4p_i\binom{b_i}2)$ at each trial. Its expectation never increases. Each counted pair is charged either to (12) or to its own joining line with $e_{vw}=1$. Use (13) to remove all discounts. This proves (14).
+\footline{SAMPLING}{13\enspace of\enspace 32}
+\newpage
+
+\topline{14\enspace SAMPLING}{Bounding the line test}
+\head{Moment convention.} Expand a power into deterministic index tuples. Fix one entire tuple before using (14). For repeated indices keep the first factor at the site, bounding each later $p$ by $\beta$, each later $X$ by one and each later $p/F$ by $2\beta$. The remaining $p,X,p/F$ at distinct sites each supply a deterministic mass $m$ after normalization in (14). Only then sum over the indices in order. No independence of the retained factors is assumed.
+
+\head{The line test.} Take $k=\lceil(\log n)^3\rceil$. In a moment of $T_L$, all retained factors omit the same line. Every $e_{vw}$ in (14) vanishes. A new index has total mass at most $A_L(m)$ and there are at most $k$ repeated choices at a given position. Thus
+\[
+ \E T_L^k\le
+ \exp(C k^2 n^{-\eta/2})\big(A_L(m)+2k\beta\big)^k .
+\]
+The prefactor tends to one. Since $k\beta=o(1/\log n)$ and $A_L(m)\le2$, the ratio of the quantity in parentheses to the threshold in (11) is at most $1-1/(4\log n)$ for large $n$. The probability of a violation is at most $O(\exp(-(\log n)^2/4))$ for each line, by Markov's inequality.
+
+\head{Fixed moments.} The next two estimates use $k$ fixed as $n$ grows. For at most $3k+1$ factors the exponential in (14) is bounded by a constant depending on $k$. If all joining heights exceed $D_0\to\infty$, this exponential is at most
+\[
+ 1+O_k(1/D_0+1/\log n+n^{-\eta/2}).
+\]
+This distinction will keep the leading coefficient of the risk unchanged.
+\footline{SAMPLING}{14\enspace of\enspace 32}
+\newpage
+
+\topline{15\enspace SAMPLING}{Bounding the interaction test}
+A contributing $i$ in (12) has a prior raw success on each long line $L_{ui}$ for $u=v,w$. Bound the indicator by a product of witness counts, one for each long line, using $\sum_{j\prec i,\,j\in L_{ui}}X_j$. In the $k$th moment, group a trial with these at most two witnesses. The two witness sets are disjoint since the lines meet only at $i$. All indices precede both pivots.
+
+In each group an old trial index, already used in any role, contributes $O_k(\beta)$ in total. Indeed there are $O_k(1)$ old witnesses and the mass of new ones per line is bounded. For a new trial, set $d_{ui}=1$ on short lines and on lines joining $u$ to any old index. Else put $d_{ui}=h_{ui}$. The witness sum for $u$ costs $O_k((\log n)^B/d_{ui})$ by page 12.
+
+\head{Geometry.} After adjusting $O_k(1)$ lines there are still $O_k(d)$ lines of assigned height $d$ through each pivot, each containing $O(n/d)$ sites. For $t$ sites on a line missing $w$, the joining lines to $w$ are distinct. Summing $1/d_{wi}$ costs $O_k(\sqrt t)$ by splitting at $\sqrt t$.
+
+In the half with $d_{vi}=d\le d_{wi}$, each such line through $v$ therefore costs $O_k(\min\{\sqrt{n/d},n/d^2\})$ before the factor $1/d$. Include the other half by symmetry. Splitting at $n^{1/3}$ gives
+\[
+ \sum_{i\notin L_{vw}}\frac1{d_{vi}d_{wi}}
+ \le C_k\sum_{d=1}^n\min\{\sqrt{n/d},n/d^2\}=O_k(n^{2/3}).
+\]
+A new trial thus costs $n^{-1/3+o(1)}$ including its mass. Equation (14) now yields $\E Q_{vw}^k\le n^{-k\eta+o(1)}$. Markov at (12), with $k$ sufficiently large, and a union bound over pairs and lines give $\PP(\mathcal B)=O_A(n^{-A})$ for every fixed $A$.
+\footline{SAMPLING}{15\enspace of\enspace 32}
+\newpage
+
+\topline{16\enspace SAMPLING}{The cost of retiring a site}
+Fix a positive-mass pivot $v$. For earlier pairs through it let
+\[
+ I_v=\sum_{\substack{j\prec i\prec v\\j,i,v\ {\rm collinear}}} X_jp_i.
+\]
+At retirement, or just before an actual trial at $v$,
+\[
+ \log Z_v\le O(1)+(1+O(\beta))I_v .                               \tag{15}
+\]
+Indeed the weight is the product of its line factors. The bounded number of short lines contributes $O(1)$ by page 12. A long line can increase the logarithm only after a first success. Each such increase is at most $-\log(1-p_i)\le(1+O(\beta))p_i$.
+
+\head{Tilt by $Z_v$.} By (10) this gives a probability law. For every fixed integer $k\ge1$ we claim
+\[
+ \E[Z_v I_v^k]\le R_v(m)^k+o((\log n)^k).                        \tag{16}
+\]
+Use (14) with the extra site $v$ and put $D_0=(\log n)^{1/4}$. Call a pair exceptional if an endpoint is old, or either endpoint has joining height at most $D_0$ to the other, the pivot, or any earlier endpoint in the tuple.
+
+Ordinary pairs cost at most $R_v(m)$ per position. An old endpoint forces the other onto one line through $v$ of bounded mass. If both are new, one lies on one of $O_k(D_0^2)$ lines through $v$ or previous endpoints, each of bounded mass. Its partner again lies on one line through $v$. The pair's own line contains $v$, so this accounts for that case too.
+
+Exceptional choices cost $O_k(1+D_0^2)$ per position. With one position marked exceptional, the sum is $O_k((\log n)^{k-1/2})$, including (14). The remaining tuples have multiplier $1+o(1)$ by page 14. This proves (16), including the first moment with $R_v(m)$ itself.
+\footline{SAMPLING}{16\enspace of\enspace 32}
+\newpage
+
+\topline{17\enspace SAMPLING}{Exact marginals and the cost of a success}
+Retirement implies $I_v\ge(1-\eta-o(1))\log n$ by (15). Hence the limsup of the tilted retirement probability, uniformly over admissible inputs and sites, is at most
+\[
+ \left(\frac{1-2\eta}{1-\eta}\right)^k
+\]
+by (16). Let $k$ tend to infinity after taking the limsup. Cancellation also costs $o(1)$ in the tilted law since $Z_v\le2n^{1-\eta}$ and page 15 gives arbitrarily high powers of decay. Removal at weight zero costs nothing. Therefore
+\[
+ \PP(X_v=1)=\E p_v=m_v(1-o(1)).
+\]
+
+\head{Thinning.} Retain each raw success independently with probability $\theta_v=q_v/\PP(X_v=1)$, which is at most one for large $n$. For zero entries set $\theta_v=0$. The probabilities are fixed by the input law of the scan. These coins can be tossed at the time of the trial and ignored by all raw updates. The marginal is exactly $q_v$. The two-site instance of (14) gives (7), since $m_v=(1+\sigma)q_v$.
+
+\head{Cost.} At an actual trial, $p_v=m_v Z_v$ and $\log^+(nm_v)=O(1+\log\log n)$. By pre-trial conditioning and (15), the left side of (8) is at most
+\[
+ \theta_v m_v\left[O(1+\log\log n)
+       +(1+O(\beta))\E[Z_v I_v]\right].
+\]
+Here we used nonnegativity to drop the trial indicator. Apply (16) with $k=1$, use $\theta_vm_v=(1+o(1))q_v$ and $R_v(m)=(1+\sigma)^2R_v(q)$. This completes the proof of Lemma 4.
+
+\Thin{The lemma gives existence. It does not require an efficient way to evaluate the thinning probabilities or a numerical cutoff for the asymptotics.}
+\footline{SAMPLING}{17\enspace of\enspace 32}
+\newpage
+
+\topline{18\enspace PREPARATION}{Assigning a role to each colour}
+\head{Proof of Theorem 3.} Fix $t>1/c$. Trim every list to $k=\lfloor tn\rfloor$ entries, so the union contains $O(n^3)$ distinct colours. Pick $\alpha>0$ so small that $(1-\alpha)tc>1$. Independently for each colour, reserve it with probability $\alpha$. Otherwise draw its profile from the mixture. This choice is global for that colour.
+
+Let $m_{ij}$ be the mass at site $i$ in the profile of colour $j$, set to zero if $j$ is reserved or absent from the list at $i$. For each site the $k$ summands of $S_i=\sum_jm_{ij}$ are independent in $[0,K/n]$. Thus $\E S_i\ge(1-\alpha)kc/n$. Fix an outcome with
+\[
+ S_i\ge 1,\qquad
+ \#\{\text{reserve colours at }i\}\ge \alpha k/2
+ \quad\text{for all }i.                                           \tag{17}
+\]
+For the two equal-weight scans also require that the number of eligible colours of each non-reserve type at every site is $(1-\alpha)k/2+O(n^{3/4})$.
+
+\head{Existence.} For any of these tests scale the summands to $[0,1]$. If $Z$ is a centred summand then $\E e^{uZ}\le e^{u^2}$ for $|u|\le1$, since $e^y\le1+y+y^2$ on $[-1,1]$. Independence and Markov with $u=n^{3/4}/(2k)$ give a two-sided failure probability at most $2e^{-n^{3/2}/(4k)}$ for deviations above $n^{3/4}$. Summing over the tests proves the assertion. The constant slack in (17) absorbs these errors.
+
+Order the non-reserve colours arbitrarily, $j=1,\ldots,M$. Put
+\[
+ \delta=(\log n)^{-2},\qquad x_{ij}=(1-\delta)m_{ij}/S_i .
+\]
+Thus $x_{ij}\le m_{ij}$ and $\sum_{j=1}^M x_{ij}=1-\delta$.
+\footline{PREPARATION}{18\enspace of\enspace 32}
+\newpage
+
+\topline{19\enspace PREPARATION}{How later colours compensate}
+The deterministic remaining mass and the random availability of a site are different. Before processing colour $j$, set
+\[
+ D_i=1-\sum_{\ell<j}x_{i\ell},\qquad
+ Z_i=\I_{\{i\text{ still uncoloured}\}},\qquad Y_i=Z_i/D_i .
+\]
+From this page on $Z$ refers only to availability between colours. We always have $D_i\ge\delta$ and $0\le Y_i\le1/\delta$. Initially $Y_i=1$. If the stopping test on page 20 has not fired, use Lemma 4 for colour $j$ with its own order and
+\[
+ q_i=x_{ij}Y_i .
+\]
+Give colour $j$ to the retained sites. These sites form an arc, are available and contain $j$ in their lists. Use fresh randomness conditional on all preceding colours.
+
+\head{Why compensate.} Write $A_i$ for the indicator that site $i$ receives this colour. Primes denote the state just afterwards. With $x_i=x_{ij}$ for this round,
+\[
+ D_i'=D_i-x_i,\qquad Z_i'=Z_i-A_i,\qquad
+ Y_i'-Y_i=\frac{q_i-A_i}{D_i'} .                               \tag{18}
+\]
+By (7), $\E[A_i\mid\text{past}]=q_i$. Hence the $Y_i$ are martingales. In particular $\E Y_i=1$ before each round even if we stop and freeze all variables.
+
+\head{Interpretation.} A site that misses one colour should have a larger chance of receiving a later colour. Dividing by $D_i$ makes this correction separately for each list. There is no assumption that the remaining board is a uniformly random subset.
+
+\Thin{Stopping the outer process means freezing $D,Z,Y$ and assigning no more main colours. Within a single use of Lemma 4 the cancellation rule is already part of its probability law.}
+\footline{PREPARATION}{19\enspace of\enspace 32}
+\newpage
+
+\topline{20\enspace CONCENTRATION}{What to track after each colour}
+Track the following statistics, including those for colours not yet reached. For a deterministic vector $w$ and a line $L$, or for $w$ and a set $P$ of pairs through a pivot $v$, put
+\[
+ L_w(Y)=\sum_{i\in L}w_iY_i,\qquad
+ B_{w,P}(Y)=\sum_{\{i,k\}\in P} w_i w_kY_iY_k .
+\]
+
+\head{Choose the tests before starting.}
+For each main colour $j$ use $w_i=x_{ij}$ on every line, and at every pivot use the pairs $P_v$ in its order from page 3. Include one extra vector $w_i=1/n$ on every line and at every pivot, this time taking \emph{all} pairs of other sites collinear with the pivot. This last vector tracks the residual board.
+
+The initial line sums are $O(1/h(L))$. All initial pair sums are $O(\log n)$. Indeed through one pivot there are $O(h)$ lines of height $h$, each with $O(n/h)$ sites and $w_i\le\max(K,1)/n$. Sum $O(h/h^2)$ for $1\le h\le n$. There are only polynomially many tests and times.
+
+\head{Stop rule.} After each round, if any statistic differs from its initial value by more than $r=n^{-1/8}$, stop the outer process. The step that crosses the threshold is included in all estimates.
+
+\head{Validity of the next input.} While running, the current line sums and risks of $q$ are among these tests. The initial line values satisfy (1) by $x_{ij}\le m_{ij}$. A pivot with $q_i>0$ also had positive profile mass, so its initial risk satisfies (1). Thus (6) holds with fixed smaller slack and a possibly larger fixed constant. Indeed $q_i\le K(\log n)^2/n$, and the second load bound in (6) follows from the initial $O(1/h)$ bound and the tolerance $r$. We may use the same $\sigma$ in all rounds.
+\footline{CONCENTRATION}{20\enspace of\enspace 32}
+\newpage
+
+\topline{21\enspace CONCENTRATION}{Conditional changes and correlations}
+Fix one of the tests on page 20. Write $\E_j$ for expectation given all information before round $j$, and let $\Delta$ be its change. We will use deterministic upper bounds $d_j,a_j$ for
+\[
+ |\E_j\Delta|\le d_j,\qquad \E_j|\Delta|\le a_j .
+\]
+Throughout, $n^{o(1)}$ can absorb any fixed power of $\log n$. Stopped steps have zero change.
+
+\head{Single-site terms.} By (18) the conditional mean change of $Y_i$ is zero and
+$\E_j|Y_i'-Y_i|\le 2x_i/\delta^2$. Thus a line has $d_j=0$, and we may take $a_j=2\delta^{-2}\sum_{i\in L}w_ix_i$.
+
+\head{Pairs.} The cross term in the product of (18) gives exactly
+\[
+ \E_j(Y_i'Y_k'-Y_iY_k)
+ =\frac{\E_j(A_i A_k)-q_iq_k}{D_i'D_k'} .                         \tag{19}
+\]
+By (7) its absolute value is at most $(C+1)x_i x_k/\delta^4$. Also, by changing one factor at a time and using $Y_i,Y_i'\le1/\delta$,
+\[
+ \E_j|Y_i'Y_k'-Y_iY_k|\le 2(x_i+x_k)/\delta^3.
+\]
+For $d_j$ and $a_j$ sum these two bounds respectively with weights $w_iw_k$ over the fixed test pairs.
+
+\head{Total cost.} Use $\sum_j x_{ij}\le1$ and $\sum_j x_{ij}x_{kj}\le K/n$. The initial line and pair sums on page 20 imply
+\[
+ \sum_j d_j\le n^{-1+o(1)},\qquad \sum_j a_j\le n^{o(1)} .        \tag{20}
+\]
+These deterministic bounds hold even with $O(n^3)$ distinct colours. Counting each round at its worst possible cost without the list sums would lose this property.
+\footline{CONCENTRATION}{21\enspace of\enspace 32}
+\newpage
+
+\topline{22\enspace CONCENTRATION}{How far one colour can move a sum}
+We show $|\Delta|\le b=n^{-1/2+o(1)}$ for every test, on every path, before or after stopping. First replace $D_i$ by $D_i'$ with $Z_i$ fixed, then delete the selected sites. Both changes have a definite sign for every term.
+
+\head{Moving denominators.} Each factor grows by a ratio at most
+\[
+ D_i/D_i'=1+x_i/D_i'\le1+K/(n\delta).
+\]
+Products have at most two factors. Even the crude bound $Y_i\le1/\delta$ and the initial line and pair sums give a total increase of at most $n^{-1+o(1)}$ in any test.
+
+\head{Removing an arc.} Let $S$ be the sites retained for the current colour. A line loses at most two terms, each at most $\max(K,1)/(n\delta)$. For a pair test at $v$, charge every lost pair to a deleted endpoint $i\ne v$, allowing overcounting. Its possible partners lie on $L_{vi}$. Their total deterministic weight is $O(1/h_{vi})$. Thus the total decrease is at most
+\[
+ \frac{C}{n\delta^2}\sum_{i\in S,\ i\ne v}\frac1{h_{vi}}.
+\]
+For heights $h\le\sqrt n$, there are $O(h)$ lines through $v$ at height $h$ and at most two deletions on each. The sum from this part is $O(\sqrt n)$. For larger heights use $|S|\le2n$, by counting rows, to get the same bound. This proves the claimed step bound.
+
+\head{Reason for the square root.} Each arc may cover a linear number of sites. A fixed pivot sees only a bounded number of them on each of its lines, which limits the loss of partners with small joining height.
+\footline{CONCENTRATION}{22\enspace of\enspace 32}
+\newpage
+
+\topline{23\enspace CONCENTRATION}{A tail estimate for all rounds}
+Fix a test and let $\Delta_j$ denote its change at round $j$. For $0\le u\le1/b$ use $e^z\le1+z+z^2$ for $|z|\le1$. The latter follows by bounding the absolute tail of the exponential series by $(e-2)z^2$. For either sign,
+\[
+ \begin{aligned}
+ \E_j e^{\pm u\Delta_j}
+ &\le1+u d_j+u^2\E_j\Delta_j^2\\
+ &\le\exp(u d_j+u^2 b a_j).
+ \end{aligned}
+\]
+The last step uses $\Delta_j^2\le b|\Delta_j|$. The right side is deterministic. Iteration and Markov's inequality at any fixed prefix of rounds give
+\[
+ \PP\left(\left|\sum_{j\le l}\Delta_j\right|>r\right)
+ \le 2\exp\left(-ur+u\sum_jd_j+u^2 b\sum_ja_j\right).              \tag{21}
+\]
+
+\head{A concrete choice.} Set $u=n^{1/3}$ and recall $r=n^{-1/8}$. Then $ub=o(1)$. The negative term is $-n^{5/24}$. By (20) and page 22 the positive terms are at most
+\[
+ n^{-2/3+o(1)}+n^{1/6+o(1)}=o(n^{5/24}).
+\]
+The probability in (21) is therefore at most $2\exp(-n^{5/24}/2)$ for all large $n$.
+
+\head{All tests at once.} A union bound over all tests and all prefixes makes the probability of an outer stop $o(1)$. This works for the stopped process. A first crossing, even though it ends the process, would appear in the prefix ending at that round. No assumption about what later rounds would have done after an unsafe state is needed.
+\footline{CONCENTRATION}{23\enspace of\enspace 32}
+\newpage
+
+\topline{24\enspace COMPLETION}{The uncoloured sites}
+Suppose the outer process completes without a stop. Let $T$ be the uncoloured sites. At the end $D_i=\delta$ for every $i$, so
+\[
+ Y_i=\delta^{-1}\I_{\{i\in T\}}.
+\]
+Apply the extra vector $w_i=1/n$ from page 20. The row tests give $|T|\le\delta n^2(1+r)=o(n^2)$. The all-pairs test at each $v$ gives
+\[
+ \#\{\{i,k\}\subset T\setminus\{v\}\colon i,k,v\text{ collinear}\}
+ \ \le\ n^2\delta^2\big(O(\log n)+r\big)=o(n^2).                  \tag{22}
+\]
+Here $\delta=(\log n)^{-2}$. The factor $\delta^2$ explains why the last sites can be filled economically. Tracking the total number of uncoloured sites alone would provide less information.
+
+\head{Reserve lists.} At each site in $T$ keep only its reserve colours, at least $\alpha k/2$ by (17). Choose $b_0=\lfloor\alpha k/4\rfloor$. Thus $b_0$ is linear in $n$ and lists have size at least $2b_0$. For sufficiently large $n$, (22) bounds the number of \emph{ordered} pairs through every pivot by $b_0^2$, since even twice its right hand side is $o(n^2)$.
+
+\head{Separation.} A colour allocated to the reserve was never used by a main round. Thus a monochromatic triple containing both a site of $T$ and a site outside $T$ cannot occur in the completed assignment. It remains only to colour the induced system on $T$.
+
+The next elementary argument applies to any system of forbidden triples of distinct sites. In particular it does not require independence of colours or of sites in $T$.
+\footline{COMPLETION}{24\enspace of\enspace 32}
+\newpage
+
+\topline{25\enspace COMPLETION}{Filling the reserve by counting}
+\head{Lemma 5.} Suppose every site has at least $2b_0$ colours on its list, where $b_0\ge1$ is an integer. For each site $v$ suppose there are at most $b_0^2$ ordered pairs $(i,k)$ that form a forbidden triple with $v$. Then the system has a legal list colouring.
+
+\head{Proof.} For $S$ a subset of the sites write $N(S)$ for the number of legal assignments on $S$, so $N(\varnothing)=1$. We prove, by strong induction on $|S|$, that for every $v\notin S$
+\[
+ N(S\cup\{v\})\ge b_0 N(S).
+\]
+There are at least $2b_0 N(S)$ candidate extensions. Every bad one matches the colour of $v$ with those of a pair $(i,k)$ from $S$ in a forbidden triple. For each fixed pair the number of such extensions is at most $N(S\setminus\{i\})$. Indeed deleting $v$ and $i$ leaves $k$ present, so the two deleted colours can be recovered uniquely.
+
+By induction $N(S\setminus\{i\})\le N(S)/b_0$. The union over all pairs costs at most $b_0 N(S)$, leaving the required lower bound. If $S$ is empty there are no pairs. This proves the induction and therefore the lemma.
+
+\head{Completion of Theorem 3.} Take the successful history provided by page 23. Lemma 5 fills the reserve lists by (22), so every trimmed list system is solvable. The hypotheses were independent of which colours occur on which lists. This proves Theorem 3.
+
+\head{Completion of Theorem 1.} Use the two scans of pages 4--8 with $c=2001/1400$ and take the infimum over $t>1400/2001$. Giving every site the same list yields the ordinary colouring bound.
+
+\head{Subboards.} Theorem 3 also holds on any $V\subset G_n$ with pointwise coverage required only on $V$. Extend profiles by zero outside $V$, keep lists and availability only on $V$, and take $w_i=\I_{\{i\in V\}}/n$ for the extra tests. All bounds of pages 18--24 still apply. For $|V|=\Theta(n^2)$ the count on pages 26--27 applies with $|V|$ in place of $n^2$ in the normalization and exponent, since $|T|=o(|V|)$.
+\footline{COMPLETION}{25\enspace of\enspace 32}
+\newpage
+
+\topline{26\enspace COUNTING}{Measuring the cost of a final assignment}
+We now count assignments, keeping the lists, the roles of all colours and their order fixed as on page 18. If an outer stop occurs, regard the output as a failure. On completion use any fixed rule to choose a reserve filling from Lemma 5. We count assignments with the actual colour names.
+
+Let $R_{ij}^*$ be the risk at $i$ for the original, untrimmed profile of main colour $j$, before accounting for eligibility, the scaling to $x_{ij}$ or availability. Write
+\[
+ A_n=\frac1{n^2\log n}\sum_{i,j}x_{ij}R_{ij}^* .
+\]
+Suppose $\limsup A_n\le A<1$, uniformly in the list systems. We show that for every $\gamma<1-A$ there are at least $n^{\gamma n^2}$ assignments for all sufficiently large $n$.
+
+\head{Charge.} For a retained site in round $j$, charge $\log^+(np_{ij})$ where $p_{ij}$ is its raw pre-trial probability. Let $C_{\rm tot}$ be the sum of charges. For a running round with $q_i>0$ the tests of page 20 give
+$R_i(q)\le R_{ij}^*+r$. Use (8) conditionally and average over earlier rounds. Since
+\[
+ \E[\I_{\{j\ {\rm runs}\}}q_i]\le x_{ij}\E Y_i=x_{ij},
+\]
+with $Y_i$ taken before that round, we get
+\[
+ \E C_{\rm tot}\le \big((1+\sigma)^2 A+o(1)\big)n^2\log n .
+\]
+The uniform error sums using $\sum_{i,j}x_{ij}\le n^2$.
+
+Fix $A<a<1-\gamma$ and choose the inflation $\sigma>0$ small enough that $(1+\sigma)^2 A<a$. Markov and page 23 give probability bounded away from zero of both completing and having $C_{\rm tot}\le a n^2\log n$. Call these histories good.
+\footline{COUNTING}{26\enspace of\enspace 32}
+\newpage
+
+\topline{27\enspace COUNTING}{How many distinct colourings survive}
+\head{Fix one proposed output.} Let $F$ be a legal assignment. Its sites using non-reserve colours determine a fixed set $U_F$ of required slots $(i,j)$, since each such site must have been retained in its own colour's round. If a good history can give $F$, page 24 implies
+\[
+ |U_F|\ge n^2-\delta n^2(1+r).
+\]
+
+\head{A product test.} Traverse the raw trials, including a dummy slot for each skipped trial. Start at one and at each required slot multiply by
+\[
+ \frac{\I_{\{\text{site retained at this slot}\}}}{p_{ij}},
+\]
+taking the factor to be zero when $p_{ij}=0$. At other slots multiply by one. The decision whether the slot is required is fixed by $F$. The probability $p_{ij}$ is known before the draw. The thinning coin can be tossed immediately. The conditional expected multiplier is therefore at most one even when the raw probabilities were chosen adaptively.
+
+The final product has expectation at most one. On any good history yielding $F$ with positive probability, it is at least
+\[
+ n^{|U_F|}\exp(-C_{\rm tot})\ge n^{(1-a-o(1))n^2},
+\]
+since $1/p\ge n\exp(-\log^+(np))$ for $p>0$. This bounds the probability of \emph{all} good histories yielding $F$ together by $n^{-(1-a-o(1))n^2}$.
+
+\head{Distinct assignments.} The union of the good histories over all outputs has probability bounded below by a positive constant. Summing the last estimate over outputs proves the claim on page 26. No injective encoding of successful paths by colourings has been assumed.
+\footline{COUNTING}{27\enspace of\enspace 32}
+\newpage
+
+\topline{28\enspace COUNTING}{An exact exponent for the cubic bound}
+Use $k=\lfloor7n/10\rfloor$ and the complementary scans. By page 18 the counts of eligible main colours of each orientation at a site are $(1-\alpha)k/2+O(n^{3/4})$. They are multiplied by $sf(x)/n$ and $sf(1-x)/n$ respectively and normalized by their sum to give total $1-\delta$. Consequently
+\[
+ \sum_{j\ {\rm forward}}x_{ij}=\frac{f(x)}{20/7}+o(1),\qquad
+ \sum_{j\ {\rm backward}}x_{ij}=\frac{f(1-x)}{20/7}+o(1).
+\]
+Both estimates are uniform in the site and in the lists.
+
+Use $R_{ij}^*/\log n\le\rho(x)+o(1)$ for the forward colours and the reflected inequality for the others, as on page 8. Averaging over columns is midpoint integration of a fixed polynomial. Reflection gives identical integrals for the two terms. Hence
+\[
+ \begin{aligned}
+ \limsup A_n
+ &\le\frac7{10}\int_0^1 f(x)\rho(x)\dd x\\
+ &=\frac7{10}\,\frac{61}{100}\,\frac{s^2}{2}
+     \int_0^1 f(x)J(x)\dd x\\
+ &=\frac7{10}\,\frac{61}{100}\,\frac{s^2}{2}
+     \cdot\frac{19603}{6174}
+ =\frac{531990703087}{784000000000}=:A.
+ \end{aligned}
+\]
+All integrands are given explicitly on pages 4 and 8. Here $1-A=0.3214404297\ldots$. Taking $\gamma=0.32$ on page 26 proves Theorem 2.
+
+\head{Common lists.} With the same $k$ colours available everywhere, quotienting by colour permutations and the eight symmetries of the board divides the count by at most $8k!=n^{o(n^2)}$. Every exponent strictly below $1-A$ is still valid. These colourings need not minimize the number of colours.
+\footline{COUNTING}{28\enspace of\enspace 32}
+\newpage
+
+\topline{29\enspace EXTENSIONS}{Constant profiles and fractional colourings}
+\head{A shorter route to unbounded savings.} One profile already suffices. Use a constant mass $c/n$ with $c=5/4$, scanning columns in order. Each line has load at most $5/4$. In (2)--(3) use the constant function $1$ and replace $s$ by $c$. The average in parentheses is $(j-1)/j\le1$. Thus $B_d\le x$ and
+\[
+ R_v\le 8+c^2 x\,S_n \le (61/64)\log n+O(1).
+\]
+Theorem 3 gives $\limsup \cn/n\le4/5$. This proof skips the cubic calculation entirely.
+
+\head{More colours, more assignments.} More generally fix $t>\sqrt{61/100}$ and choose $1/t<c<1/\sqrt{61/100}$. The same constant profile has risk coefficient at most $0.61c^2 x$. In the notation of page 26, $\limsup A_n\le0.305c^2$ since $\sum_j x_{ij}=1-\delta$ and the mean column coordinate is $1/2$. Taking $c$ close to $1/t$ proves the lower bound $n^{\gamma n^2}$ for every fixed
+\[
+ \gamma<1-\frac{0.305}{t^2}
+\]
+on arbitrary lists of size $\lfloor tn\rfloor$. For example, length $n$ admits every exponent below $0.695$.
+
+\head{Fractional colourings.} The least total nonnegative weight of arcs covering each site to weight one is at most the ordinary chromatic number. It is also bounded by $n/c$ directly under (1). Draw one profile, apply (7) to that array and scale the arc distribution by $n/c$. This gives a fractional cover, without running the later-colour process. Our bounds do not determine the exact fractional value.
+\footline{EXTENSIONS}{29\enspace of\enspace 32}
+\newpage
+
+\topline{30\enspace VERIFICATION}{What the formal statements prove}
+\head{Deterministic input.} The Lean 4.19.0 project in \tx{lean/} uses natural coordinates in $\{0,\ldots,n-1\}^2$ and an integer determinant for collinearity. The namespace is \tx{ArcColour}. In particular,
+\begin{itemize}
+\item \tx{forward\_precise} and \tx{backward\_precise} bound the actual sum over earlier pairs by the expression on page 8 for any site on a finite board. This includes the lattice counts, the divisor sum, both integral identities and the polynomial inequality.
+\item \tx{cubic\_duo} proves the two-profile conditions at every pivot under the explicit sufficient assumption $\log n\ge500000$. This condition concerns the deterministic inputs alone.
+\item \tx{board\_finish} proves reserve completion from a prepared partial colouring. \tx{weighted\_cost} and \tx{charged\_exact} compute the integral for the counting exponent.
+\end{itemize}
+
+\head{Probability tools.} \tx{pair\_drift} proves (19) under the stated marginal hypotheses. \tx{tail} proves a one-sided version of (21) for finite adaptive laws with given step bounds. \tx{output\_count} relates the probability of good histories to the number of outputs given the product tests. Other lemmas cover compensation and line factors.
+
+\head{Formal boundary.} The file \tx{ArcTransfer.lean} states the remaining preparation result for two profiles as \tx{PaletteTransfer}. The theorem \tx{gap\_of\_transfer} proves eventual linear savings under this explicit hypothesis. Pages 9--24 give the mathematical argument for it. The entire selection process, asymptotic estimates and application of the probability tools have not been verified in Lean. Theorems 1--3 are mathematical arguments for review.
+\footline{VERIFICATION}{30\enspace of\enspace 32}
+\newpage
+
+\topline{31\enspace VERIFICATION}{Reproduction and cross-checks}
+\head{Arithmetic cross-check.} Run \tx{python -B -S verify.py} in this folder. Only the standard library is used. The script compares a fresh transcript with \tx{results.txt}. Its inputs are the rational cubic, the two integer columns from page 8, and three small instances.
+
+\begin{itemize}
+\item \tx{exact.py} integrates by multiplying formal coefficients, expands the Bernstein polynomials back into the power basis, and evaluates the harmonic cutoff, risk margin and counting integral. Altering a Bernstein entry fails the coefficient comparison.
+\item It counts all earlier collinear pairs directly by determinants through side 13 and compares the gap multiplicities at all 819 pivots. It also checks the divisor expansion and mesh bounds. The 5 by 5 colouring on page 1 is checked against all 152 collinear triples, with a deliberate invalid variant as a control.
+\item A finite distribution with shared randomness on four sites tests (18)--(19) over three rounds. It includes strictly positive pair drifts. A separate example counts list assignments on every subset of a five-site system and checks all 80 applications of the growth inequality.
+\end{itemize}
+
+\head{Kernel replay.} The commands in \tx{lean/README.md} build from sources and reconstruct the local proof terms against Mathlib v4.19.0. The transcript in \tx{lean/audit.txt} records 27 modules, 396 replayed declarations and 136 named checks. The audit excludes 84 unsafe or partial compiler auxiliaries from the proof replay. It lists the axiom dependencies of each named result.
+
+\Thin{The small instances help check definitions and normalization. Neither these computations nor the separate numerical optimization of other profiles enters the mathematical proof on pages 3--29.}
+\footline{VERIFICATION}{31\enspace of\enspace 32}
+\newpage
+
+\topline{32\enspace SOURCES}{Context, attribution and open ends}
+\head{The questions.}
+D.~R. Wood, \href{https://users.monash.edu/~davidwo/papers/Wood-GridColouring.pdf\#page=2}{\emph{A note on colouring the plane grid}}, 2004, Question 2. Wood asks for the optimal asymptotic constant. The interval left by the analytic bound here is $[1/2,1400/2001]$.
+
+G.~Araujo-Pardo and L.~Mart\'inez-Sandoval, \href{https://arxiv.org/abs/2601.19043}{\emph{The arc chromatic number for Galois projective planes, affine planes and Euclidean grids}}, 2026. See their Euclidean grid bound and Problem 6.2 on the fractional parameter.
+
+J.~Dong, M.~Lewis, I.~Lobo, T.~Prellberg and I.~Wanless, \href{https://midnightdesk.com/research/the-arc-chromatic-number-of-square-grids/}{\emph{The arc chromatic number of square grids}}, public preprint, 22 September 2026. The unboundedness question appears after the prime construction and again in the \href{https://github.com/donghaoxuan13818851792-code/no-three-in-line-colourings/blob/aabb55b306b6e02c1b62c4bdac3db33ae99bb2fb/paper/arxiv.tex\#L2281-L2282}{conclusion of the source manuscript}.
+
+\head{Probabilistic input.}
+T.~Prellberg, \href{https://arxiv.org/abs/2612.12629v1}{\emph{A discrete wavefront construction for the no-three-in-line problem}}, 7 December 2026, Theorem 2 and its proof. The compensated single scan, the two cancellation tests and the tilted analysis on pages 9--17 come from that method. The list transfer requires its changing-input version and the estimates (7)--(8).
+
+\head{A distinct problem.} T.~Prellberg, \href{https://arxiv.org/abs/2605.09215v2}{\emph{No-three-in-line sets on the checkerboard grid}}, Conjecture 2. Seeking one large arc on one prescribed parity and covering the grid by many arcs are different extremal questions.
+
+\Thin{OpenAI Codex generated this draft and the accompanying checks under the direction of Alswek. No claim of priority, independent human verification or endorsement by the authors cited above is made.}
+\footline{SOURCES}{32\enspace of\enspace 32}
+\end{document}

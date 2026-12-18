@@ -1,0 +1,12 @@
+J (ascending) 0 729/98 135/28 -883/42 341/84 139/6 -319/15 638/105
+Bernstein 0 0 524880 1106460 1670568 2150193 2519540 2781192 2953272
+Bernstein 1 2953272 3125352 3207860 3218919 3192192 3164044 3160704 3232320
+truncated zeta (millionths) 1639863 times 61 100031643
+risk coefficient bound 39160464447/39200000000
+colour ratio 1400/2001 integral fJ 19603/6174
+charge 531990703087/784000000000 count exponent limit from below 252009296913/784000000000
+5 by 5 example 8 8 9 collinear triples 152
+sizes 1 through 13: pivots 819 earlier incident pairs 42500 divisor blocks 819
+correlated test: states 33 transitions 178 positive pair drifts 54
+reserve test: induced subsets 32 growth tests 80 full solutions 961
+PASS exact checks

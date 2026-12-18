@@ -2,6 +2,14 @@
 
 **Research draft · 13 December 2026, updated 18 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Linear savings for arc colourings of the square grid
+
+[Proof](followup/colourings/Palettes.pdf) | [Results and checks](followup/colourings/README.md) | [中文导读](followup/colourings/zh.md) | [Lean scope](followup/colourings/lean/README.md)
+
+[Dong, Lewis, Lobo, Prellberg and Wanless](https://github.com/donghaoxuan13818851792-code/no-three-in-line-colourings/blob/aabb55b306b6e02c1b62c4bdac3db33ae99bb2fb/paper/arxiv.tex#L2281-L2282) ask whether $n-\chi_{\mathcal A}(G_n)$ is unbounded. The draft gives a linear saving for every sufficiently large side. Even arbitrary lists of $\lfloor0.7n\rfloor$ colours per site permit at least $n^{0.32n^2}$ colourings with no monochromatic collinear triple. The analytic upper bound on the asymptotic ratio is $1400/2001$. The deterministic inputs and parts of the probabilistic argument have Lean proofs. The full transfer is a mathematical proof for review.
+
+The checkerboard maximum-size conjecture is a separate question.
+
 ## Sharp site density, disjoint sets and short repeated displacements
 
 [Paper](followup/checkerboard/density/Density.pdf) | [Guide and checks](followup/checkerboard/density/README.md) | [中文导读](followup/checkerboard/density/zh.md) | [Lean scope](followup/checkerboard/density/lean/README.md)
