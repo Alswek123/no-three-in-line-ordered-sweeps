@@ -1,0 +1,769 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=18.5mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,graphicx}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,101,99}
+\definecolor{Rust}{RGB}{158,64,32}
+\definecolor{Pale}{RGB}{236,246,244}
+\usepackage[colorlinks=true,urlcolor=Teal,linkcolor=Teal,
+ pdftitle={Logarithmic growth in the discrete Heilbronn triangle problem},
+ pdfauthor={Research directed by Alswek. Arguments, computations and text by OpenAI Codex.}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.29}
+\newcommand{\head}[1]{\par{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\step}[1]{\par{\bfseries\color{Rust}#1}\enspace}
+\newcommand{\smallnote}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}%
+{\footnotesize\sffamily\bfseries\color{Teal} DISCRETE HEILBRONN\enspace /\enspace #1}\hfill{\footnotesize\sffamily 18 December 2026}\par
+{\color{Navy}\LARGE\bfseries\raggedright #2\par}
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[1]{\par\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research draft\enspace /\enspace OEIS A248866\hfill #1\enspace /\enspace \thepage\enspace of\enspace 13}}
+\newcommand{\pg}[1]{\footline{#1}\newpage}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{Pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+\color{Navy}#1\end{minipage}}\par\endgroup}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ex}{\mathcal E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\dist}[2]{\lVert #1-#2\rVert_\infty}
+\newcommand{\bnd}{\frac{245}{374}-\frac{3}{\pi^2}}
+\newcommand{\qe}{\hfill{\color{Teal}$\square$}}
+\newcommand{\oeis}{\href{https://oeis.org/A248866}{OEIS A248866}}
+\newcommand{\prell}{\href{https://arxiv.org/pdf/2612.12629v1\#page=2}{Prellberg's ordered construction}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+\topline{01\enspace The theorem}{Logarithmic growth in the\texorpdfstring{\\}{ }discrete Heilbronn triangle problem}
+\smallnote{Research directed by Alswek. OpenAI Codex developed the arguments, computations and text.\\Unrefereed research draft.}
+
+Choose $n$ points on an $n$ by $n$ square lattice of unit spacing.
+How large can one make the area of the smallest triangle?
+For $n\ge3$ write $B_n=\{0,\ldots,n-1\}^2$ and put
+\[
+ D(v,i,j)=\det(i-v,j-v),\qquad
+ a(n)=\max_{\substack{S\subseteq B_n\\ |S|=n}}
+          \ \min_{\substack{v,i,j\in S\\\text{pairwise distinct}}}
+                 |D(v,i,j)|.
+\]
+The determinant gives twice the area in absolute value, including zero
+for collinear points. All logarithms are natural.
+
+\callout{\textbf{Theorem.}\quad With this normalization,
+\[
+ \displaystyle\liminf_{n\to\infty}\frac{a(n)}{\log n}
+      \ \ge\ \bnd\ >\ \frac{7}{20}.
+\]
+Consequently every fixed integer occurs only finitely often in $a(n)$.}
+
+\head{The conjecture.}
+The comments in \oeis\ state
+\emph{“It is conjectured that the sequence has an infinite repetition of only two integers.”}
+Already the bound $a(n)>(\log n)/8$ for all sufficiently large $n$ disproves
+this prediction. We address the lattice sequence. Points in the continuous
+unit square have a different normalization and admissible domain.
+
+\head{How the proof works.}
+Scan columns from left to right. Each point has a small target probability.
+An earlier pair can prevent a future point from being selected by
+forming a triangle of small area with it. When a trial fails, compensate
+the sites that would have been lost on success. We prove that this
+recovers nearly all the target probability at each site under a
+bound on the total mass of its threatening pairs.
+
+\head{Reading guide.}
+Pages 2--3 give the short count. Pages 4--9 prove the selection lemma
+used in both bounds. Readers interested only in the conjecture may stop
+there. Pages 10--13 refine the count and choose a nonuniform column profile.
+
+\smallnote{\textbf{Method.} The scan adapts \prell\ for collinear triples,
+adding a separation rule and estimates for nonzero determinants. We give
+the full probabilistic proof here.}
+
+\pg{Result and scope}
+
+\topline{02\enspace The short count}{A column sweep with constant density}
+
+Order all sites deterministically, writing $j<i$ if $j$ comes first.
+For positive masses $m_i$ and a nonnegative integer $T$, set
+\[
+ R_v=\sum_{\substack{j<i<v\\|D(v,i,j)|\le T}}m_i m_j.
+ \tag{1}
+\]
+Each pair is counted once. The order and masses may vary with $n$.
+
+\callout{\textbf{Selection lemma.}
+Suppose $T=O(\log n)$, $m_i\le 19/(10n)$, and for some fixed
+$0<\eta<1/20$ every $R_v\le (1-2\eta)\log n$ for all sufficiently large $n$.
+There is a random subset with all triple determinants greater than $T$
+in absolute value, in which every $v$ is selected with probability
+at least $(1-o(1))m_v$, uniformly in $v$.}
+
+Take the lexicographic order on the two coordinates. For $v=(r,y)$
+write the displacements of two predecessors as $(-a,z)$ and $(-b,w)$ with
+$r\ge a\ge b\ge0$. Both $z,w$ lie in the same interval $I$ of $n$
+consecutive integers. We need $|bz-aw|\le T$.
+
+\head{Ties.}
+For $a=b=0$ there are at most $n^2$ pairs. If $a>0=b$ then $w\ne0$,
+so the number is at most $2nT\sum_{1\le a\le T}1/a$.
+The mass bound makes their total cost $O(1)$ in (1). For $a=b>0$ we may count both orders.
+Allowing repeated endpoints also gives a valid upper bound.
+
+\head{Positive gaps.}
+For $1\le b\le a$ put $g=\gcd(a,b)$. The determinant is a multiple of $g$.
+Fix its value. Then $z$ is fixed modulo $a/g$ and determines $w$, giving
+at most $1+ng/a$ choices. There are at most $2T/g$ nonzero multiples.
+For masses $m_i=s/n$ with $s=1001/1000$, this gives
+\[
+ \frac{R_v}{s^2}\le O(1)
+   +\underbrace{\frac1n\sum_{a\le n}\frac1a\sum_{b\le a}\gcd(a,b)}_{\text{zero determinant}}
+   +\underbrace{\frac{2T}{n^2}\sum_{a\le n}\sum_{b\le a}
+            \left(\frac1g+\frac na\right)}_{\text{nonzero determinants}} .
+ \tag{2}
+\]
+Here and below, unspecified lower limits in arithmetic sums are $1$.
+The second sum with its prefactor is at most $3T+T/n$, by $1/g\le1$.
+The term $1$ in $1+ng/a$ costs only $O(1)$ for zero determinants.
+Page 3 evaluates the remaining sum.
+
+\head{Example.}
+For $a=6$ and $b=4$, the equation $4z-6w=2$ gives
+$z\equiv2\pmod3$ and $w=(2z-1)/3$. Regardless of the row of the
+pivot, at most $1+n/3$ values of $z$ occur. An odd determinant
+is impossible for these two gaps.
+
+\pg{Uniform masses}
+
+
+\topline{03\enspace The short count}{Why the logarithm appears}
+
+Let $\phi(d)$ count the integers $1\le e\le d$ coprime to $d$.
+Grouping $1/a,\ldots,a/a$ by reduced denominator gives
+$\sum_{d\mid a}\phi(d)=a$. Expanding the gcd by this identity yields
+\[
+ \frac1n\sum_{a\le n}\frac1a\sum_{b\le a}\gcd(a,b)
+ =\frac1n\sum_{a\le n}\sum_{d\mid a}\frac{\phi(d)}d
+ =\underbrace{\sum_{d\le n}\frac{\phi(d)}{d^2}}_{F(n)}+O(1).
+\]
+Indeed each floor $\lfloor n/d\rfloor$ costs at most one and
+$\phi(d)/d\le1$. For real $x\ge1$ use the same sum for $F(x)$.
+
+\head{The leading term.}
+Substituting $a=\sum_{d\mid a}\phi(d)$ into $a/a^2$ and putting
+$a=kd$ gives
+\[
+ \log n+O(1)=\sum_{a\le n}\frac1a=\sum_{k\le n}k^{-2}F(n/k).
+\]
+Replacing $F(n/k)$ by $F(n)$ costs $O(1)$ in total since the difference
+is at most $1+\log k$. Extending the sum to infinity costs
+$O((1+\log n)/n)$. Consequently
+\[
+ F(n)=\frac{6}{\pi^2}\log n+O(1). \tag{3}
+\]
+
+\head{Verification of the constant.}
+For completeness, factoring $u^N-1$ at the roots of unity with $u=e^{2\mathrm i x}$
+gives $\sin(Nx)=C_N\prod_{j=0}^{N-1}\sin(x+\pi j/N)$ for a nonzero constant
+$C_N$. Differentiating the logarithm of the absolute value twice near $0$
+gives $N^2\csc^2(Nx)=\sum_{j=0}^{N-1}\csc^2(x+\pi j/N)$.
+Subtract the $j=0$ term and use $\csc^2 x=x^{-2}+1/3+O(x^2)$
+as $x\to0$. This gives
+\[
+ \sum_{j=1}^{N-1}\csc^2(\pi j/N)=(N^2-1)/3 .
+\]
+Divide by $N^2$ and use symmetry. For $j\le N/2$,
+$\sin(\pi j/N)\ge 2j/N$, so the tails are bounded by tails of
+$\sum 1/(4j^2)$ on each side. Passing to the limit gives
+$2\pi^{-2}\sum_{j\ge1}j^{-2}=1/3$, as used in (3).
+
+\step{The short conclusion.}
+Set $T=\lfloor(\log n)/8\rfloor$. Equations (2)--(3) give
+\[
+ R_v\le
+ \left(\frac{1001}{1000}\right)^2
+ \left(\frac6{\pi^2}+\frac38\right)\log n+O(1)
+ \le 0.99\log n
+\]
+for large $n$, since the coefficient is strictly below $0.99$ by $\pi>3.14$
+(a rational check is on page~13).
+The selection lemma with $\eta=1/200$ gives expected size at least
+$(1-o(1))\,1.001n>n$. Restrict one such outcome to $n$ points.
+By integrality, $a(n)\ge T+1>(\log n)/8$.
+
+\pg{An elementary count}
+
+\topline{04\enspace The selection lemma}{One update per trial}
+
+We prove the lemma on page 2. Put $d=n^{1/3}$ and use maximum norm.
+For a line $L$ through two board sites, its height $h(L)$ is the maximum norm
+of a primitive integer direction vector. Write $h_{vi}=h(vi)$ for
+the line joining $v$ and $i$. At height $h$ there are at most $4h$
+unoriented directions. A line has at most $1+n/h\le2n/h$ sites and
+at most $n$ sites by projection onto a nonconstant coordinate. Thus
+\[
+ A_L:=\sum_{i\in L}m_i\le\min(19/10,4/h).
+\]
+Call heights $h\le64$ low, and all others high.
+
+\head{Separation.}
+Let $\ex(v,i,j)$ mean $0<|D(v,i,j)|\le T$ and all three pairwise
+distances are at least $d$. In such a triple any side vector equals $g$
+times a primitive vector with $1\le g\le T$, since $g$ divides the determinant.
+Its height is at least $d/T>64$ for large $n$. For a fixed pair of height $h$,
+the possible third sites lie on at most $2T$ parallel lines, so
+\[
+ \sum_{j:\,\ex(v,i,j)}m_j\le 8T/h_{vi},
+ \qquad
+ \sum_{j:\,\ex(v,i,j)}m_j\le 8T^2/d .
+ \tag{4}
+\]
+If $T=0$ the relation is empty and all arguments using $d/T$ are vacuous.
+
+\head{Capacity rules.}
+Split each low line into two parts in advance, independently of the
+partitions on other lines. Assign each site to the lighter part in turn.
+The final mass difference is at most the largest mass, by induction.
+Thus each part has mass at most $0.95+0.95/n\le0.96$ for large $n$.
+Write $A_B=\sum_{i\in B}m_i$ for the mass of a part $B$.
+Give each such part capacity one. Each high line forms one part
+of capacity two. A site belongs to one part on each incident line.
+
+\head{Trial at $i$.}
+All sites start active with weight $W_v=1$. At each active site $i$
+in order draw a Bernoulli variable $X_i$ of conditional mean $p_i=m_iW_i$.
+Keep $i$ precisely if $X_i=1$. On a skip set $p_i=X_i=0$ and do nothing.
+
+Before the draw, for each active future site $v$ set $c_{vi}=1$ if
+a success at $i$ would fill a part containing both $i,v$, or if some
+selected $j<i$ satisfies $\ex(v,i,j)$. Otherwise set $c_{vi}=0$.
+After the draw make just one update to each such weight,
+\[
+ W_v\ \longleftarrow\ W_v U_i(c_{vi}),\qquad
+ U_i(c)=\frac{1-cX_i}{1-cp_i}. \tag{5}
+\]
+Filling a part gives weight zero to all remaining active sites in it.
+On a low line the two capacities impose at most two successes in total.
+
+\pg{The scan}
+
+
+\topline{05\enspace The selection lemma}{Stopping rules and line factors}
+
+\head{Local retirement.}
+After each update retire future sites whose weight is zero or
+at least $n^{1-\eta}$. On a success also retire all future sites
+within distance strictly less than $d$ of it. A retired site is skipped.
+This ensures separation. Any collinear triple would exceed a part capacity.
+For a forbidden nonzero triple the second selection would retire its
+last site by $\ex$. Thus every output is legal.
+
+Freeze the weight after retirement, on global cancellation below, or
+immediately before the site's trial, whichever comes first. Write $Z_v$
+for its final value. Put $\beta=2n^{-\eta}$ and $\tau=n^{-\eta/2}$.
+An active trial has $p_i\le\beta<1/2$ for large $n$, so no increase
+can exceed a factor of two. As each multiplier has conditional mean one,
+\[
+ 0\le Z_v\le2n^{1-\eta},\qquad \E Z_v=1 .
+ \tag{6}
+\]
+
+\head{Global cancellation.}
+Start $F_B=1$ and $S_B=0$ for each part $B$.
+At every active trial $i\in B$, add $p_i/F_B(i)$ to $S_B$ using the
+pretrial value. If $B$ has just one place left before this trial, multiply
+$F_B$ by $U_i(1)$, even when no future site in $B$ is active.
+Skipped summands count as zero, including when $F_B(i)=0$.
+For distinct sites $v,w$ also maintain
+\[
+ Q_{vw}=\sum_{\substack{i<v,\,i<w,\,i\notin vw\\
+             i,v,w\ \mathrm{active\ before}\ i\\c_{vi}c_{wi}>0}} p_i .
+\]
+Cancel all later trials if any $Q_{vw}>\tau$ or any $S_B>\theta_h$,
+using the height $h$ of the line containing the part, where
+\[
+ \theta_h=\begin{cases}39/40 &h\le64,\\8/h+\tau&h>64.\end{cases}
+\]
+Always complete the triggering trial, including (5), before cancelling.
+
+\head{Deterministic bounds.}
+The factor $F_B$ stays one until the part has a single place left.
+Thereafter each failure subtracts $p_i/F_B(i)$ from $1/F_B$.
+Thus before saturation $1\le F_B\le(1-S_B)^{-1}$. At saturation
+$F_B=0$ and there is no further active trial in $B$.
+The overshoot in $S_B$ is at most $\beta$. Even after overshoot
+$1-\theta_h-\beta$ is bounded away from zero. Hence $F_B\le 50$
+on low lines and $F_B\le2$ on high lines. In particular
+\[
+ \sum_{i\in L}p_i\le C(1/h+\tau),\qquad Q_{vw}\le2\tau ,
+ \tag{7}
+\]
+for an absolute $C$, since $h\le64$ in the low case and each line has
+at most two parts. These bounds include all increments at cancellation.
+
+\pg{Deterministic control}
+
+\topline{06\enspace The selection lemma}{Products of dependent observations}
+
+Take any distinct sites. At each choose one of these variables, with
+$B$ a specified part containing $v$ in the last case,
+\[
+ M_v\in\left\{Z_v,\ \frac{p_v}{m_v},\
+                \frac{X_v}{m_v},\ \frac{p_v}{m_v F_B(v)}\right\}.
+\]
+Only the last variable \emph{omits} a part. The last three vanish on a skip.
+Write $e_{vw}=0$ when either site omits its part on $vw$ and $e_{vw}=1$
+otherwise. For an absolute $C$, independently of the number of sites,
+\[
+ \E\prod_v M_v\le
+ \exp\!\left(C\sum_{v<w}\left(\tau+\frac{T}{d}+
+                              \frac{e_{vw}}{h_{vw}}\right)\right).
+ \tag{8}
+\]
+
+\head{Proof.}
+Follow each weight until its freeze time. For the last variable omit
+the multiplier whenever $i\in B$ and $B$ has one place left before trial $i$.
+If both rules apply, omit the single update. Retain any update caused
+solely by $\ex$. On an active trial of $v$ the resulting weight is exactly
+$W_v/F_B(v)$, as the omitted factors multiply to $F_B(v)$.
+If the site is skipped, set this variable to zero at its slot.
+This description needs no division when $F_B(v)=0$.
+
+At a trial $i$ let $r$ be the number of tracked future weights receiving
+nontrivial, nonomitted multipliers. This is known before $X_i$.
+For $r\le1$ their product has conditional mean one.
+For $r\ge2$ that product vanishes on success and equals
+$(1-p_i)^{-r}$ on failure. Its conditional mean is
+\[
+ (1-p_i)^{1-r}\le \exp\!\left(4p_i\binom r2\right).
+\]
+Any required zero on a skip can only decrease the product.
+For a test $X_i/m_i$ at an active $i$, replace the tracked $W_i$
+by $X_i/m_i$. Its conditional mean is $W_i$, and on success
+every future multiplier is at most one. The same upper estimate holds. At an active trial for either of the
+two tests involving $p_i$, leave its tracked value unchanged.
+
+Discount the running product by $\exp(-4\sum_i p_i\binom r2)$, using
+the corresponding $r$ at each slot. Its conditional expectation never
+increases, so its final expectation is at most one.
+For a pair $v,w$ the off-line part of the sum costs at most $Q_{vw}$.
+On their joining line use (7). If a part on this line is omitted, a joint
+update there requires $\ex$ on that side, forcing $1/h_{vw}\le T/d$.
+These pathwise bounds prove (8).\qe
+
+\smallnote{For a fixed number of distinct sites (8) is $O(1)$. It is
+$1+o(1)$ as an upper bound when all nonomitted joining heights tend to infinity.}
+
+\pg{A product estimate}
+
+
+\topline{07\enspace The selection lemma}{Bounding the chance of cancellation}
+
+Let $\G$ be the event of global cancellation. We will prove
+$\PP(\G)=O_A(n^{-A})$ for each fixed $A>0$.
+There are fewer than $n^4$ lines determined by board sites and
+fewer than $n^4$ unordered pairs.
+
+\head{Sums on lines.}
+Use $k=\lceil(\log n)^2\rceil$. In the expansion of $S_B^k$ retain
+the first occurrence of each site in tuple order and bound each repeated
+summand pointwise by $\beta$. In (8) all first occurrences omit the same
+part $B$, so every $e_{vw}$ vanishes. At each position the total charge
+for new sites is at most $A_B$ and that for repeats at most $k\beta$.
+Hence
+\[
+ \E S_B^k\le\exp\!\big(O(k^2(\tau+T/d))\big)
+                     (A_B+k\beta)^k .
+ \tag{9}
+\]
+The exponential is $1+o(1)$. Uniformly, $A_B+k\beta\le0.99\theta_h$
+for large $n$, since $A_B\le0.96$ for low lines, $A_B\le4/h$ for high
+lines and $k\beta=o(\tau)$. Markov's inequality gives the desired
+bound after summing over at most $2n^4$ parts.
+
+\head{Off-line sums.}
+Fix $v,w$ and now take $k$ to be a fixed positive integer.
+For $u=v,w$ with $i\notin vw$, a positive $c_{ui}$ has a witness of
+one of the following types.
+\[
+\begin{array}{c|l|c}
+ \text{type}&\text{condition}&\text{factor}\\ \hline
+ \text{low}&h_{ui}\le64\ \text{(one dummy witness)}&1\\
+ \text{line}&j<i\ \text{selected on }ui&X_j\\
+ \text{area}&j<i\ \text{selected with }\ex(u,i,j)&X_j
+\end{array}
+\]
+Bound $Q_{vw}$ from above by summing $p_i$ times the two witness
+factors over $i<v,w$ off $vw$ and all such choices.
+Selection is encoded by $X_j$. An actual witness is distinct from
+both pivots $v,w$ and from $i$.
+
+\head{Charging a tuple.}
+Expand the $k$th power into groups $(i,\text{two witnesses})$.
+Each new actual site costs its mass, each repeated trial factor $p_i$
+costs $\beta$, and a repeated witness factor costs one. Indeed for
+each fixed tuple keep the first factor at each site and apply (8)
+once to the distinct sites, at a total extra cost $O_k(1)$.
+The remaining summation is deterministic. In particular this argument
+requires no conditional independence between groups.
+
+\head{Example of a repeat.}
+If two groups share a trial site but have four distinct actual witnesses,
+their contribution is bounded by
+$\beta\,\E[p_i X_jX_l X_{j'}X_{l'}]$, hence by
+$O(\beta\,m_i m_jm_lm_{j'}m_{l'})$. A witness later reused as a
+trial likewise costs at most $\beta$ on its second occurrence.
+
+\pg{Line sums and witness counts}
+
+\topline{08\enspace The selection lemma}{Two witnesses at a common trial}
+
+Fix the earlier groups in tuple order. At most $3k$ sites are now \emph{old}.
+We bound the sum of charges for one more group.
+For fixed $i$ either witness has total charge $O_k(1)$ by (4)
+and $A_L\le19/10$, even if the other witness has also become old.
+An old $i$ has at most $3k$ choices and its repeated trial factor
+costs at most $\beta$. Thus it costs $O_k(\beta)$ in total. For a new $i$ and an old
+area witness $j$, fixing $j$ restricts $i$ to mass $O(T^2/d)$
+by (4) with the roles exchanged. The other witness costs $O_k(1)$.
+
+\head{Distinct witnesses.}
+Include dummy choices here, treating them as distinct.
+For $u=v,w$ give each low line through $u$, and each line through $u$
+and an old site, effective height one. All other lines retain their
+height. There are $O_k(l)$ lines of effective height $l$ through $u$,
+each with $O(n/l)$ sites.
+Writing $l_{ui}$ for this height, the witness charge on side $u$
+is $O_k((1+T)/l_{ui})$, by (4) and the line mass bound.
+This uses the exclusion of old area witnesses.
+An old common witness cannot be collinear on both sides, since
+$i\notin vw$. Thus in this case the two separate witness charges multiply
+as an upper bound.
+
+We claim $\sum_{i\notin vw}1/(l_{vi}l_{wi})=O_k(n^{2/3})$.
+Consider $l=l_{vi}\le l_{wi}$, the other order being symmetric.
+On one such line through $v$ the sites give distinct lines through $w$.
+For $t$ sites the sum of reciprocals of their second heights is
+at most
+\[
+ \sum_{j\le\sqrt t}\frac{O_k(j)}{j}+\frac{t}{\sqrt t}=O_k(\sqrt t).
+\] It is also at most
+$t/l$. With $t\le 2n/l$, summing over lines and including $1/l$ gives
+\[
+ O_k\left(\sum_{l\le n}
+              \min\{\sqrt{n/l},\,n/l^2\}\right)=O_k(n^{2/3}),
+\]
+by splitting at $n^{1/3}$. Including the trial mass gives
+$O_k((1+T)^2 n^{-1/3})$ for this case.
+
+\head{One fresh witness for both sides.}
+Let it be $j$. Since $i\notin vw$, at least one side uses $\ex$.
+Thus $z=i-j$ has primitive height at least $d/T$.
+Both $|\det(z,v-j)|$ and $|\det(z,w-j)|$ are at most $T$, so
+$|\det(z,v-w)|\le2T$. There are $O(n(1+T))$ possible $z$
+by fixing one coordinate and solving for the other at each determinant. For each, $j$ lies on $O(1+T)$ lines of
+that height, giving $O(n(1+T)T/d)$ choices. Multiplying these counts by $m_i m_j\le4/n^2$
+gives total cost $O((1+T)^3/d)$.
+
+\step{Conclusion.}
+Each group costs $O_k(n^{-\eta})$, uniformly in previous choices.
+Hence $\E Q_{vw}^k=O_k(n^{-k\eta})$ and
+$\PP(Q_{vw}>\tau)=O_k(n^{-k\eta/2})$. Choose $k>2(A+4)/\eta$
+and sum over pairs. Together with (9) this proves the claim for $\G$.
+
+\pg{Off-line sums}
+
+
+\topline{09\enspace The selection lemma}{Recovering the target probabilities}
+
+For each $v$, use the probability law $\PP_v(E)=\E[Z_v\ind_E]$, valid
+by (6). Then $\PP(X_v=1)=m_v\PP_v(v\text{ active at its slot})$.
+Under this law a zero weight costs nothing. Cancellation costs
+at most $2n^{1-\eta}\PP(\G)=o(1)$. By (8), retirement due to a
+nearby selection costs at most
+\[
+ \sum_{i<v:\,\dist{i}{v}<d}\E[Z_v X_i]=O(d^2/n)=o(1).
+\]
+
+\head{Upper retirement.}
+For $Z_v>0$ the low lines contribute at most a constant to $\log Z_v$.
+Indeed there are boundedly many such directions and the multiplier
+product on each is its part factor at freezing, at most $50$.
+Every high-line increase has a previous selected witness, so
+\[
+ \log Z_v\le O(1)+(1+O(\beta))I_v,\qquad
+ I_v=\sum_{\substack{j<i<v\\D(v,i,j)=0\ \mathrm{or}\ \ex(v,i,j)}}
+                         X_jp_i ,
+ \tag{10}
+\]
+by $-\log(1-p_i)\le(1+O(\beta))p_i$. Including terms after retirement
+can only increase the right side.
+
+\head{Fixed moments.}
+For each fixed positive integer $k$,
+\[
+ \E[Z_v I_v^k]\le R_v^k+o((\log n)^k). \tag{11}
+\]
+Expand in ordered tuples of $k$ pairs. As on page 7, charge each new
+endpoint its mass and repeats at most one. Put $D_0=(\log n)^{1/4}$.
+For tuples with distinct endpoints and every joining height among them
+and $v$ greater than $D_0$, (8) costs $1+o(1)$, giving at most
+$(1+o(1))R_v^k$.
+
+For the rest (8) costs $O_k(1)$. At a given step a repeated endpoint
+has $O_k(1)$ choices and its partner costs $O_k(1)$ by the line bound
+and (4), allowing repeats. A fresh endpoint joined at height at most $D_0$
+to $v$ or a previous endpoint lies on $O_k(D_0^2)$ lines of
+bounded mass each.
+A joining height at most $D_0$ within the new pair forces collinearity
+with $v$, since $D_0<d/T$ when $T>0$. In each case the other endpoint
+costs $O_k(1)$. Choose one exceptional step and use the sum of the
+ordinary and exceptional bounds at every other step. This gives
+\[
+ O_k\left((1+D_0^2)(1+D_0^2+R_v)^{k-1}\right)
+                 =o((\log n)^k).
+\]
+
+\step{Finish.}
+Upper retirement implies $\log Z_v\ge(1-\eta)\log n$.
+By (10) this requires $I_v\ge(1-\eta-o(1))\log n$. Using (11) in
+Markov's inequality gives, for each fixed $k$,
+\[
+ \limsup_{n\to\infty}\max_{v\in B_n}\PP_v(Z_v\ge n^{1-\eta})
+      \le\left(\frac{1-2\eta}{1-\eta}\right)^k.
+\]
+Only now let $k$ tend to infinity. This proves the selection lemma
+and finishes the short proof.\qe
+
+\pg{End of the short proof}
+
+
+\topline{10\enspace Sharpening the count}{Varying the density from column to column}
+
+Choose a positive Lipschitz function $f$ on $[0,1]$ with integral one
+and $\max f<19/10$. At $v=(r,y)$ put $x=r/n$ and $m_v=sf(x)/n$,
+where $s>1$ is fixed with $s\max f<19/10$. Keep the lexicographic
+order of page 2 and let $T=\lfloor c\log n\rfloor$ for fixed $c>0$.
+
+Use the continuous functions
+\[
+ G_x(t)= f(x-t)\int_0^1 f(x-tu)\,du,\qquad
+ K_f(x)=\int_0^x G_x(t)\,dt,\qquad 0\le t\le x .
+\]
+For $t>0$ the inner integral is the mean of $f$ on $[x-t,x]$.
+This is the continuum counterpart of averaging over the smaller gap $b$
+once the larger gap $a$ is fixed. The displayed form works also at $t=0$.
+The functions $G_x$ have uniformly bounded Lipschitz constants
+by the boundedness and Lipschitz continuity of $f$.
+We shall prove uniformly in $v$ that
+\[
+ R_v\le s^2\left(\frac6{\pi^2}+2c\right) K_f(x)\log n
+            +o(\log n).
+ \tag{12}
+\]
+
+\head{Zero determinants.}
+Write $f_a=f(x-a/n)$. The terms with $b=0$ and the unit rounding
+error per positive column pair cost $O(1)$ here, as on page 2.
+After dividing by $s^2$, the remaining upper bound is
+\[
+\begin{aligned}
+ \frac1n\sum_{a\le r}\frac{f_a}{a}\sum_{b\le a} f_b\gcd(a,b)
+ &=\frac1n\sum_{d'\le n}\frac{\phi(d')}{d'}
+       \sum_{k\le r/d'} f_{d'k}\frac1k\sum_{l\le k}f_{d'l}\\
+ &= K_f(x)\sum_{d'\le n}\frac{\phi(d')}{(d')^2}+O(1).
+\end{aligned}
+\tag{13}
+\]
+In the first equality expand the gcd as on page 3 and use
+$a=d'k$, $b=d'l$. For the second, the inner average is a right
+Riemann sum for $\int_0^1 f(x-(d'k/n)u)\,du$ with error $O(d'/n)$.
+Summing this error over $k$ costs $O(1)$. Also
+\[
+ \sum_{k\le r/d'}G_x(d'k/n)=\frac n{d'}K_f(x)+O(1)
+\]
+by the same rule with a possible final partial interval, even when
+$d'>r$. The total error in (13) is bounded since $\phi(d')\le d'$.
+This proves the first contribution in (12) by (3).
+
+\head{What remains.}
+The unit rounding error per \emph{nonzero} determinant in (2) costs
+order $T$. We now average the row congruences to reduce that error
+to $o(T)$, using only finite geometric sums.
+
+\pg{The weighted gcd sum}
+
+
+\topline{11\enspace Sharpening the count}{Averages of residues in a cyclic interval}
+
+Write $[a]_+=\max(a,0)$. Let $J\ge1$, $h>2J^2$ be integers.
+For any interval $A$ of consecutive residues modulo $h$, allowing
+wraparound and the empty interval, one has
+\[
+ \frac1h\sum_{u\bmod h}
+ \left[\frac1J\sum_{j=1}^J\ind_A(ju)-\frac{|A|}{h}\right]_+
+ \le C\,\frac{\log(2J)}{\sqrt J}.
+ \tag{14}
+\]
+The positive part lets us restrict the sum to any subset while keeping
+the denominator $h$. We will need the subset of invertible residues.
+
+\head{A smooth upper bound.}
+Put $q=\lceil h/\sqrt J\rceil$, $A^+=A+\{0,\ldots,q-1\}$ and
+$g(t)=q^{-1}\sum_{r=0}^{q-1}\ind_{A^+}(t+r)$.
+If $t\in A$, then $t+r\in A^+$ for every summand. Hence $g\ge\ind_A$.
+Its mean is $|A^+|/h\le|A|/h+q/h$.
+Write $e_h(t)=\exp(2\pi\mathrm i t/h)$. The coefficients
+$\widehat g(k)=h^{-1}\sum_{t\bmod h}g(t)e_h(-kt)$ satisfy
+\[
+ |\widehat g(k)|\le
+ C\min\left\{\frac1{|k|},\,\frac{\sqrt J}{|k|^2}\right\}
+ \quad(0<|k|\le h/2).
+ \tag{15}
+\]
+Indeed a geometric sum over an interval of length $b$ has absolute
+value at most $\min\{b,h/(2|k|)\}$, using
+$|\sin(\pi k/h)|\ge2|k|/h$. Apply this first to $A^+$ with divisor
+$h$, then to the averaging interval with divisor $q$.
+
+\head{Orthogonality.}
+The mean of $e_h(ku)$ over all $u$ is one if $h\mid k$, zero otherwise.
+This gives $g(t)=\sum_{-h/2<k\le h/2}\widehat g(k)e_h(kt)$ by expansion.
+For $1\le |k|\le J$ it also gives
+\[
+ \frac1h\sum_{u\bmod h}
+   \left|\frac1J\sum_{j=1}^J e_h(kju)\right|^2
+ =\frac1J,
+\]
+since $|k(j-j')|<h$ and only $j=j'$ survives.
+Cauchy--Schwarz bounds the mean absolute value by $J^{-1/2}$.
+
+\head{Combining the estimates.}
+Substitute $g$ for $\ind_A$ and use the triangle inequality on
+the nonconstant Fourier terms. The left side of (14) is at most
+\[
+ \frac qh+\frac{1}{\sqrt J}\sum_{0<|k|\le J}|\widehat g(k)|
+        +\sum_{J<|k|\le h/2}|\widehat g(k)|.
+\]
+The small frequencies therefore cost $O(\log(2J)/\sqrt J)$ by (15).
+The remaining frequencies cost $O(\sqrt J\sum_{k>J}k^{-2})$
+by the trivial bound one for the exponential average.
+Together with $q/h=O(J^{-1/2})$ this proves (14).\qe
+
+\pg{An elementary Fourier estimate}
+
+\topline{12\enspace Sharpening the count}{The cost of nonzero determinants}
+
+Return to the positive column gaps on page 2. Write
+\[
+ a=gh,\qquad b=gl,\qquad \gcd(h,l)=1,\qquad
+ 1\le g\le T,\qquad J=\lfloor T/g\rfloor .
+\]
+Larger $g$ gives no nonzero determinants of the required size.
+Let $N_{a,b}$ count row pairs $z,w\in I$ with $0<|bz-aw|\le T$.
+For each $1\le |j|\le J$ we need $lz-hw=j$.
+Once $z$ is fixed this determines $w$, so we may drop the constraint
+$w\in I$ for an upper bound.
+
+\head{Full periods and a remainder.}
+For $h>2J^2$, each $j$ requires $z\equiv j\bar l\pmod h$ with $\bar l$
+the multiplicative inverse of $l$ modulo $h$.
+The $n$ consecutive integers of $I$ consist of $\lfloor n/h\rfloor$
+full periods and a residual cyclic interval $A$ of length $n\bmod h$.
+For each sign the deviation above $Jn/h$ is bounded above by
+\[
+ J\left[\frac1J\sum_{j=1}^J\ind_A(\pm j\bar l)-\frac{|A|}{h}\right]_+ .
+\]
+Each map $l\mapsto\pm\bar l$ permutes the invertible residues.
+Thus (14) gives
+\[
+ \sum_{\substack{l\le h\\\gcd(h,l)=1}}
+ \left[N_{gh,gl}-2Jn/h\right]_+
+ \le C h\sqrt J\log(2J).
+ \tag{16}
+\]
+For $h\le2J^2$, including $h=1$, the crude bound $2Jh$
+for this sum follows from the extra $1$ per determinant on page 2.
+
+\head{Summation.}
+The weights $f_a f_b$ are bounded. Summing the errors over $h\le r/g$
+and $g\le T$ and dividing by $n^2$ gives at most a constant times
+\[
+ \frac1{n^2}\sum_{g\le T}
+    \left(J^5+(n/g)^2\sqrt J\log(2J)\right)
+ =O\!\left(\frac{T^5}{n^2}+\sqrt T\log(2T)\right)=o(T).
+\]
+The main term $2Jn/h$ is at most $2Tn/a$. After restoring the weights,
+dividing by $n^2$ and extending the sum to all positive gaps, this gives
+\[
+ \frac{2T}{n}\sum_{a\le r}\frac{f_a}{a}\sum_{b\le a}f_b
+       =2T K_f(x)+O(T/n)
+\]
+by page 10 with mesh $1/n$. Including the $O(1)$ contribution at $b=0$,
+multiplying by $s^2$ and adding the bound from (13) gives exactly (12).
+
+\pg{Averaging the rounding errors}
+
+
+\topline{13\enspace Sharpening the count}{Two quadratic profiles}
+
+Writing $M=\max_{0\le x\le1} K_f(x)$, equation (12) allows any
+\[
+ 0<c<\frac{1}{2M}-\frac3{\pi^2}.
+ \tag{17}
+\]
+Indeed choose $s>1$ sufficiently close to one and then $\eta>0$
+sufficiently small that $s\max f<19/10$ and
+$s^2(6/\pi^2+2c)M<1-2\eta$ with $\eta<1/20$.
+The total mass is $sn+O(1)$ by a Riemann sum. The selection lemma
+gives expected size greater than $n$ and hence $a(n)>c\log n$
+for all sufficiently large $n$.
+
+\head{Calculating $M$.}
+Set $z=1-x$. For $f(x)=A+Bz^2$ the integral on page 10 reads
+\[
+ K_f(x)=\int_0^{1-z}
+      (A+B(z+t)^2)\big(A+B(z^2+zt+t^2/3)\big)\,dt .
+\]
+The profiles below have $A+B/3=1$ and $A+B<19/10$. Both put
+more mass in the first columns, where there are fewer predecessors.
+
+\step{First profile.}
+Take $f(x)=(3+6z^2)/5$. Termwise integration gives
+\[
+ K_f(x)=\frac{97-z(85z^2-50z+15)-47z^5}{125}\le\frac{97}{125}.
+\]
+The quadratic has negative discriminant. Equality holds at $z=0$,
+giving $125/194-3/\pi^2>0.34$ in (17).
+
+\step{Second profile.}
+For $f(x)=(4+9z^2)/7$ one obtains
+\[
+ K_f(x)=\frac{748-z(680z^2-420z+65)-423z^5}{980}\le\frac{187}{245}.
+\]
+Here $34(680z^2-420z+65)=5(68z-21)^2+5$.
+Again equality holds at $z=0$. Taking the supremum in (17)
+proves the claimed lower bound $\bnd>0.35$.\qe
+
+{\color{Navy}\textbf{Numerical inequalities.} The tangent addition formula
+gives $\pi/4=4\arctan(1/5)-\arctan(1/239)$. Integrating
+$1-t^2\le(1+t^2)^{-1}\le1$ gives
+$\pi>16(1/5-1/375)-4/239>3.14$, enough for all strict comparisons.}
+
+\smallnote{\textbf{References.}
+Gordon Hamilton, \oeis, definition and \href{https://oeis.org/A248866/internal}{comments}.
+Thomas Prellberg, \href{https://arxiv.org/abs/2612.12629v1}{\emph{A discrete wavefront construction for the no-three-in-line problem}},
+arXiv:2612.12629v1, Theorem 2 and its proof.}
+
+\footline{The constant and references}
+\end{document}

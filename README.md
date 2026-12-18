@@ -2,6 +2,18 @@
 
 **Research draft · 13 December 2026, updated 18 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Logarithmic growth in the discrete Heilbronn triangle problem
+
+[Standalone proof](followup/heilbronn/Lattice.pdf) | [Statement and reproduction](followup/heilbronn/README.md) | [中文说明](followup/heilbronn/zh.md) | [Checks](followup/heilbronn/CHECKS.md)
+
+The comments in [OEIS A248866](https://oeis.org/A248866) predict that only two integers repeat infinitely often. For exactly $n$ points on an $n$ by $n$ unit lattice, let $a(n)$ be the largest possible minimum **doubled** triangle area. This draft proves
+
+$$
+\liminf_{n\to\infty}\frac{a(n)}{\log n}\ \ge\ \frac{245}{374}-\frac{3}{\pi^2}>0.35.
+$$
+
+It follows that every fixed integer occurs only finitely often. The short argument on pages 2–9 already gives $a(n)>(\log n)/8$ for all sufficiently large $n$. It uses an ordered scan with a separation rule and a single compensating update per threatened site. The proof is self-contained and awaits independent review. The checks cover specific identities and finite cases.
+
 ## Linear savings for arc colourings of the square grid
 
 [Proof](followup/colourings/Palettes.pdf) | [Results and checks](followup/colourings/README.md) | [中文导读](followup/colourings/zh.md) | [Lean scope](followup/colourings/lean/README.md)
