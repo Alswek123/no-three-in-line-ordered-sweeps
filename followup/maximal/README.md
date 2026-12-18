@@ -1,5 +1,7 @@
 # Sublinear maximal caps on the ordinary square lattice
 
+**Later results.** The [joint treatment of small maximal caps and prescribed points](../gardner/README.md) improves the sublinear upper bound to $N(\log N)^C/\Delta(\sqrt N)$ and gives a lower bound $N^{4/5-o(1)}$. The present paper records the earlier construction.
+
 [Proof, 14 pages](Maximal.pdf) · [TeX](Maximal.tex) · [中文导读](zh.md) · [Finite checks](check.py)
 
 Research directed and organized by Alswek. OpenAI Codex developed the arguments, computations and text. This is an unrefereed draft for independent review.

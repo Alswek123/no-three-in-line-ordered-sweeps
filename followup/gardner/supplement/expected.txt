@@ -1,0 +1,33 @@
+figure-1.py
+u x y step_x step_y sites_on_line reciprocal_height
+1 12 1 12 1 13 1/12
+2 24 4 6 1 25 1/6
+3 36 9 4 1 37 1/4
+4 48 16 3 1 49 1/3
+5 60 25 12 5 13 1/12
+6 72 36 2 1 73 1/2
+7 84 49 12 7 13 1/12
+8 96 64 3 2 49 1/3
+9 108 81 4 3 37 1/4
+10 120 100 6 5 25 1/6
+11 132 121 12 11 13 1/12
+12 144 144 1 1 145 1
+Pivot total 10/3
+
+checks/conic_pivot_check.py
+PASS {'densities': 17029, 'signed_pivots': 1243}
+
+checks/identities.py
+PASS {'witness_identity': 170240, 'collinear': 2374, 'vertical': 768, 'index_identity': 35568, 'signed_pairs': 177600, 'factorization_checks': 1420800, 'scale_vertices': 10, 'small_vertices': 4, 'medium_vertices': 5, 'large_vertices': 4, 'sweep_scales': 2}
+
+checks/mask_check.py
+PASS
+coincident_centres 47
+colour_and_chord_identities 5053
+conditional_prefixes 34101
+local_densities 16
+nonresonances 453024
+prefix_cutoffs 50698
+same_centre_exclusions 906048
+weighted_divisor_pairs 1003
+

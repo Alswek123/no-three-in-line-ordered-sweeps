@@ -2,6 +2,21 @@
 
 **Research draft · 13 December 2026, updated 18 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Small maximal caps and the cost of prescribed points
+
+[Paper](followup/gardner/Blocking.pdf) · [中文导读](followup/gardner/zh.md) · [Lean scope](followup/gardner/LeanGuide.md) · [rStation paper and AI review](https://rstation.ai/problems/no_three_in_line/papers/147/v1)
+
+How few points with no three collinear can block every further move on the ordinary integer square? For this minimum $I_N$ the paper gives
+
+$$
+ N^{4/5}\exp(-Cu(N))\le I_N\le N(\log N)^C/\Delta(\sqrt N),
+ \qquad u(N)=\log N/\log\log N,
+$$
+
+where $\Delta(x)$ is the largest divisor count of any integer up to $x$. The upper bound is sublinear. At the other end, translating and trimming any existing configuration to accommodate one prescribed point costs at most $N^{11/21+o(1)}$ deletions. This does not improve the maximum-density record.
+
+[Lean proofs and exact checks](followup/gardner/supplement/README.md) cover the general lower bound, a weaker sublinear construction, the energy estimate on polynomial-size boards and the finite probability transfer. The sharper upper bound and the translation estimates are proofs in the text. The older unrestricted-board energy argument below still applies when the side length is arbitrarily large relative to the number of points.
+
 ## A cardinality bound for primitive secant energy
 
 [26-page proof](followup/energy/Energy.pdf) | [Method and checks](followup/energy/README.md) | [中文导读](followup/energy/zh.md)

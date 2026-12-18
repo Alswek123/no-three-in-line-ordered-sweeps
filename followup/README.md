@@ -2,6 +2,18 @@
 
 2026 年 12 月 13 日 · OpenAI Codex 按用户指定的研究方向完成推导与计算。本稿未经过外部独立审查，未主张优先权。
 
+## 封住普通棋盘的最少点数
+
+[新论文](gardner/Blocking.pdf) · [中文导读](gardner/zh.md) · [Lean 复验](gardner/Lean.zh.md) · [rStation 公开稿与 AI 审评](https://rstation.ai/problems/no_three_in_line/papers/147/v1)
+
+在 $N\times N$ 棋盘上放点，任何三点都不能共线。要让每个空位都无法再放，最少需要多少个点？记这个数为 $I_N$，令 $\Delta(x)$ 为不超过 $x$ 的正整数中最大的约数个数。新稿证明
+
+$$
+ N^{4/5}\exp(-C\log N/\log\log N)\le I_N\le N(\log N)^C/\Delta(\sqrt N).
+$$
+
+另一端，若要求保留指定点，可以把原来的任意合法布局整体平移，再删去少量点。只指定一个点时，至多要删 $N^{11/21+o(1)}$ 个点。Lean 已覆盖一般下界、较弱的次线性上界、能量估计和有限概率模型中的扩张定理。更强上界和平移估计仍需读论文核验。
+
 ## 12 月 14 日的验证与推广
 
 [满额计数的 Lean 定理](count/lean/SaturatedProblem.lean)证明，对每个正整数 $n$，普通棋盘上恰好有 $2n$ 个点的合法方案至多有 $n^{1.9999n}$ 个。[内核重放](count/lean/replay.txt)通过。这给出了[公开讨论第 3 节](https://rstation.ai/r/no_three_in_line/posts/157)中提出的计数降幅。最大点数问题仍然开放。

@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=13pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{21,42,66}
+\definecolor{Teal}{RGB}{0,103,107}
+\definecolor{Ink}{RGB}{19,25,32}
+\definecolor{Muted}{RGB}{79,93,108}
+\usepackage[colorlinks=true,urlcolor=Teal,linkcolor=Teal,pdftitle={How few points can block an integer square?},pdfauthor={OpenAI Codex, research directed by Alswek},bookmarksnumbered=true]{hyperref}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<->cmsy10}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<-> cmbx10}{}
+\makeatletter
+\def\ps@paper{%
+\def\@oddhead{\vbox to 11pt{\hbox to \textwidth{\sffamily\footnotesize\color{Teal}\bfseries MINIMAL SIZE OF A MAXIMAL CAP\hfill\color{Muted}\mdseries RESEARCH DRAFT\enspace / \enspace 18 DEC 2026}\kern4pt\color{Teal}\hrule height .43pt\vss}}%
+\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to \textwidth{\sffamily\footnotesize\color{Muted}For independent review\quad\textbar\quad OpenAI Codex\hfill\color{Teal}\bfseries\thepage\enspace / \enspace\pageref*{ENDPAGE}}}%
+\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.07}
+\clubpenalty=9700
+\widowpenalty=9700
+\displaywidowpenalty=8000
+\setcounter{secnumdepth}{0}
+\raggedbottom
+\begin{document}
+\DeclareFontShape{TU}{lmr}{bx}{n}{<->"[lmroman10-bold]:mapping=tex-text;"}{}
+\color{Ink}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+{\noindent\sffamily\small\bfseries\color{Teal} DISCRETE GEOMETRY  /  A GUIDE TO THE FORMAL PROOF\par}
+\vspace{2pt}
+{\noindent\color{Navy}\fontsize{22pt}{26pt}\selectfont\bfseries How few points can block\\ an integer square?\par}
+\vspace{1pt}
+{\small\color{Muted}Research directed by Alswek. Arguments, code and manuscript by OpenAI Codex.\par}
+\vspace{5pt}
+\begingroup
+\leftskip=0.7em\rightskip=0.7em
+\small\noindent{\color{Teal}\sffamily\bfseries Abstract}\quad Choose points of an $n$ by $n$ square grid, with no three collinear, until every vacant point lies on a line through two chosen points. How early can this happen? We give upper and lower estimates on the smallest possible final size. The upper bound beats $n$ divided by any fixed power of $\log n$. The lower bound has exponent $4/5$ up to a vanishing loss. A single Lean theorem states both bounds for the same minimum.\par
+\endgroup
+\vspace{5pt}
+{\color{Teal}\hrule height .5pt}
+
+\section*{\color{Navy}1. The stopping rule}\phantomsection\addcontentsline{toc}{section}{1. The stopping rule}
+
+\begin{minipage}[c]{0.21\linewidth}
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(78,78)
+\color{Teal!55!white}
+\put(7,7){\rule{64pt}{.65pt}}
+\put(7,71){\rule{64pt}{.65pt}}
+\put(7,7){\rule{.65pt}{64pt}}
+\put(71,7){\rule{.65pt}{64pt}}
+\put(7,7){\rotatebox{45}{\rule{90.5pt}{.65pt}}}
+\put(7,71){\rotatebox{-45}{\rule{90.5pt}{.65pt}}}
+\color{Navy}
+\put(3,3){\rule{8pt}{8pt}}
+\put(67,3){\rule{8pt}{8pt}}
+\put(3,67){\rule{8pt}{8pt}}
+\put(67,67){\rule{8pt}{8pt}}
+\color{Teal}
+\put(4.5,36.5){\rule{5pt}{5pt}}
+\put(68.5,36.5){\rule{5pt}{5pt}}
+\put(36.5,4.5){\rule{5pt}{5pt}}
+\put(36.5,68.5){\rule{5pt}{5pt}}
+\put(36.5,36.5){\rule{5pt}{5pt}}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.755\linewidth}
+On a three by three board, choosing the \textcolor{Navy}{\textbf{four corners}} blocks the \textcolor{Teal}{\textbf{five other sites}}. Each edge blocks its midpoint and a diagonal blocks the centre. Three points cannot do the job. Each pair would block at most one new point, so at most six of the nine sites would be accounted for. Thus $I_3=4$.
+\end{minipage}
+
+For general $n$, call $S\subseteq\{0,\ldots,n-1\}^2$ a {\color{Teal}\bfseries cap} if each triple of distinct points has nonzero determinant of differences in $\mathbb Z$. We use every slope. A cap is {\color{Teal}\bfseries maximal} if each additional board point creates a collinear triple. Write $I_n$ for the smallest cardinality of such a cap. This is the minimum problem discussed in \hyperlink{r1}{[1]} and \hyperlink{r2}{[2]}. For earlier bounds see \hyperlink{r4}{[4]} and \hyperlink{r5}{[5]}. The classical maximum problem asks how long play can continue.
+
+{\color{Teal}\bfseries Theorem.} There are $C>0$ and $n_0$ such that for every integer $n\ge n_0$, with natural logarithms and $u(n)=\log n/\log\log n$,
+\[
+n^{4/5}\exp(-C u(n))\ \le\ I_n\ \le\ n\exp(-u(n)/2000).
+\]
+In particular, for fixed $\varepsilon>0$ and real $A$,
+\[
+I_n\ge n^{4/5-\varepsilon}\quad\text{eventually},\qquad
+ I_n=o\!\left(n/(\log n)^A\right).
+\]
+There is still room for a fixed power between $4/5$ and $1$. The upper estimate alone gives no fixed saving in the exponent of $n$.
+
+{\color{Teal}\bfseries How the two proofs meet.} One proof minimizes over caps for which no single insertion works. The other minimizes over caps with no larger cap containing them. Any proper extension would supply a legal single insertion, since every subset of a cap is a cap. The formal proof changes coordinates, checks the two determinants and transports the minima, even on the empty board. See \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/gardner/lean/GardnerBounds.lean}{the common statement} and \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/gardner/lean/GridEquiv.lean}{the equivalence}.
+
+\clearpage
+\section*{\color{Navy}2. How a small cap can cover nearly every column}\phantomsection\addcontentsline{toc}{section}{2. How a small cap can cover nearly every column}
+
+The difficulty is overlap. A line can pass through many sites, but this helps little if the lines keep blocking the same sites. Building on the stretched parabola \hyperlink{r3}{[3]}, the construction moves whole groups of parallel lines. Within a group, each translation can bring at most one of the parallel lines through a given target. Across groups we can choose the translations independently.
+
+{\color{Teal}\bfseries Three parabolas.} Take a prime $p$ with $1000p^3\le n\le64000p^3$. Choose integers $m,q$ with $1\le m\le p/100$ and $p/2\le q<p$. The points have the form
+\[
+(qt,t^2)+p\bigl(A_t+(qr',r'^2)+p(x,x^2\bmod p)\bigr),
+\]
+where $0\le t<2m$, $8m\le r\le p/2-8m$, $0\le x<p$ and $3m\le qx\bmod p<4m$. Set $r'=r+p$ for $t<m$ and $r'=r-p$ otherwise. Each $A_t$ is an integer translation chosen in a box.
+
+Why can these translations vary freely? Divide a difference by the power of $p$ from shared initial coordinates. Modulo $p$ the ratio of the second component to the first, multiplied by $q$, is a sum of two $t$ values, two $r$ values or two residues $qx\bmod p$. Those ranges are disjoint. On any putative triple take the first level of disagreement. Two different slopes emerge at a suitable vertex, contradicting collinearity. The \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/gardner/lean/MaxSlope.lean}{slope proof} handles ties explicitly.
+
+{\color{Teal}\bfseries What a target sees.} Write its residues as $(q\xi,y)$ and put $\zeta=\xi^2-y$ in $\mathbb F_p$. For a pair within group $t$, compatibility with slope numerator $S$ gives
+\[
+S=t+\xi+\frac{\zeta}{t-\xi}\pmod p\qquad(t\ne\xi).
+\]
+When $\zeta=0$ use $S=t+\xi$. For $24m\le S\le p-24m$ the construction supplies $m^2$ distinct parallel secants of direction $(q,s)$, $s=S\pm2p$. Each has at least $p\gcd(q,|s|)$ successful translations for a compatible target. The count includes sites close to a corner.
+
+{\color{Teal}\bfseries The gain.} Take $a$ maximal with $(200a^2)^{50a}\le p$, set $m=\lfloor p/2^a\rfloor$ and make $q$ divisible by a product $D$ of many primes. Counting usable $t$ with $d\mid s$ for each $d\mid D$ gains a factor $\sum_{d\mid D}\varphi(d)/d$ in the sum of successful choices. To see where the sum comes from, expand $\gcd(q,|s|)$ as a sum of totients. For each $d\mid D$ the modular hyperbola count gives at least $m^2/(64pd)$ usable $t$ with $d\mid s$ outside the exceptional columns. Multiplying by $m^2p$ and summing gives at least
+\[
+\frac{m^4}{64}\sum_{d\mid D}\frac{\varphi(d)}d
+\]
+successful choices summed over groups, while each group has at most $64000^2p^4$ permitted translations. For squarefree $D$ the sum is a product of factors $2-1/\ell$ over primes $\ell\mid D$. Choose $D$ with $10a$ prime factors. The product exceeds $2^{5a}$ for $a>0$. This makes the probability of missing any fixed required site small enough to take a union bound over all sites. Extend the cap greedily. Only exceptional columns can receive new points, at most two per column.
+
+The resulting bound is $I_n/n\le202/2^a$. For large $a$, $u(n)\le500a$ and $\log(202/2^a)\le-a/4$. See \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/gardner/Upper.md}{parameters and counting}.
+
+\clearpage
+\section*{\color{Navy}3. Where the exponent 4/5 comes from}\phantomsection\addcontentsline{toc}{section}{3. Where the exponent 4/5 comes from}
+
+Let $S$ be a cap of $k$ points. Divide $y-x$ by the gcd $g(x,y)$ of its two coordinates. The maximum norm of the resulting primitive step is the {\color{Teal}\bfseries height} of the pair. Write $A_S(H)$ for the number of ordered distinct pairs of height at most $H$. A point on their line is an integral number of primitive steps from $x$. If $S$ is maximal then
+\[
+n^2\le k+2\sum_{i=1}^n A_S(\lfloor n/i\rfloor).
+\]
+Using $A_S\le k^2$ first gives $n\le k+2k^2$. Thus it suffices to work on boards of polynomial side in $k$. On such boards the key estimate is
+\[
+A_S(H)\le k^{5/4}\exp\!\left(O\!\left(\frac{\log k}{\log\log k}\right)\right)H.
+\]
+Summing over $i$ costs one logarithm. This yields $n\le k^{5/4+o(1)}$. Keeping the exponential loss and inverting gives the lower bound on page 1.
+
+{\color{Teal}\bfseries The balancing scale.} Take $R\asymp k^{1/4}$ and suppress factors $\exp(O(\log k/\log\log k))$ in the rest of this page. From each starting point, a primitive step determines at most one endpoint in a cap. Thus $A_S(H)\ll kH^2$, enough for $H\le R$. For larger $H$ we aim at $kRH$. Two pieces of the proof achieve this balance.
+
+{\color{Teal}\bfseries Residue classes.} After removing rich curves, write $Y$ for the remaining set. For each $g$ partition it modulo $g$. If a class has size $t\ge2$, charge it $t\lfloor\sqrt t\rfloor$. The sum of these charges over all $g\le n$ is at most $k^{3/2}$ up to the suppressed factors. The determinant argument for this assertion is on the next page.
+
+{\color{Teal}\bfseries A second congruence.} A pair of height at most $H$ and gcd $g$ fits in a square of side $2gH$ from one of four shifted tilings. Subdivide the classes using these squares. Put $b_0=\lfloor H/R\rfloor$. In a part of size $t\le8b_0^2$, the number of pairs is at most a constant times $b_0$ times its charge. In a larger part, divide differences by $g$ and reduce again modulo each $b$ with $b_0\le b<2b_0$. There are at most $b^2$ labels, so averaging forces at least a constant times $t^2/b_0$ collisions in total.
+
+For example, sites in one class modulo $g$ whose quotient coordinates differ by $(12,18)$ collide modulo $2,3$ and $6$. These collisions all describe the same primitive step $(2,3)$. The count must allow repetitions of this kind.
+
+Each collision has height at most $4R$. For a given pair both $g$ and $b$ divide its gcd, controlling multiplicity by the divisor bound. The two contributions now cost
+\[
+\frac{H}{R}\bigl(k^{3/2}+kR^2\bigr)\asymp H k^{5/4}.
+\]
+\clearpage
+\section*{\color{Navy}4. The determinant estimate and the removed curves}\phantomsection\addcontentsline{toc}{section}{4. The determinant estimate and the removed curves}
+
+For fixed $B\ge10$ take $R$ as above with $k\le R^4$ and $n\le R^B$. The proof uses a parameter $h=2^{4^m}$ with $h^m\le n\le h^{8m}$. A fixed power of $h$ is an admissible loss since $\log h\le4\log n/\log\log n$. Remove the points of a degree-$d$ plane curve irreducible over $\mathbb Q$ containing more than $dU$ current points, where $U=h^3R^2$. Repeat until the remainder $Y$ has no such curve.
+
+{\color{Teal}\bfseries Paying for all moduli.} For $g\ge1$ use rows supported on a single residue class modulo $g$. On that class their entries are monomials in the two coordinates of $\lfloor y/g\rfloor$. Let $T_g$ be the least sum of degrees of rows forming a nonsingular square matrix on $Y$. The absence of rich curves gives interpolation in degree $6U$, whence $T_1\le6U|Y|$. A class of size $t$ requires $t$ distinct monomials, so its charge on page 3 is paid by four times the corresponding row degrees.
+
+Refine from $g$ to $gp$ for a prime $p$. Expanding by the binomial theorem, a new row of degree $e$ carries a factor $p^e$. Each nonzero term of the determinant therefore contains $p^{T_{gp}}$. The original determinant is a nonzero integer of size at most $n^{9T_g}$, giving
+\[
+T_{gp}\le T_g,\qquad
+ \sum_{p\le n} T_{gp}\log p\le9 T_g\log n.
+\]
+Group moduli by the number of prime factors at least $2^m$, counted with multiplicity. Removing such a prime gives a factorial denominator when the resulting inequalities are iterated. In detail, if $P=2^m$ and $S_j$ is the sum of $T_g$ in layer $j$, then
+\[
+(j+1)S_{j+1}\le\frac{10\log n}{\log P} S_j .
+\]
+One copy of each prime is covered by the determinant. Its extra multiplicity costs at most $(\log g)T_g$ at the parent modulus $g$, by monotonicity. The small primes allow at most $(1+\lceil\log_2 n\rceil)^P$ exponent lists. This and the resulting exponential series each cost at most a fixed power of $h$. Hence $\sum_{g\le n}T_g\le h^{O_B(1)}T_1$.
+
+{\color{Teal}\bfseries Why curve removal is affordable.} An auxiliary integral equation and its tangential derivatives bound the number of board points on any irreducible curve with $2B<d<R^2$ by $dU$. In each good residue class the derivatives test independence of low-degree monomials. If the class has too many points, divisibility of an evaluation determinant forces a relation that violates this test. Averaging over primes limits the cost of bad reductions. Degrees $d\ge R^2$ cannot be rich because $k\le R^4$. Thus only $d\le2B$ can occur. On each removed curve of bounded degree, pairs with both ends on it are controlled by a conic argument or by projection from a smooth point. For an outside point $x$, every gcd to the curve divides the same nonzero integer, the value at $x$ of a small equation. Grouping the endpoints by gcd turns repeated hits into pairs internal to the curve, of height at most $2H$.
+
+The full \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/gardner/Lower.md}{lower bound guide} gives the interpolation, the point count and the summation over removals. In particular, for fixed $\varepsilon>0$ a cap of at most $n^{4/5-\varepsilon}$ points, together with all sites on its secants, occupies a vanishing fraction of the board.
+
+\clearpage
+\section*{\color{Navy}5. Keeping prescribed points}\phantomsection\addcontentsline{toc}{section}{5. Keeping prescribed points}
+
+A small cap blocks few sites. We can use that fact in reverse. Suppose a method already produces a large cap, and we would like it to include a pattern chosen beforehand. Let $T$ be the prescribed cap and $F$ a set of forbidden sites, disjoint from $T$. Write $u=\log n/\log\log n$.
+
+{\color{Teal}\bfseries A condition on the original construction.} Let $C$ be a random cap with a finite probability law. Suppose that each site belongs to $C$ with probability at most $P/n$, and each pair of distinct sites belongs to $C$ with probability at most $Q/n^2$. The choices of sites can be dependent. Take any real $A>0$. There is a constant $L>0$ such that, for all sufficiently large $n$, whenever
+\[
+|T|\le n^{4/5}e^{-Lu},
+\]
+some cap $S$ contains $T$, avoids $F$ and satisfies
+\[
+|S|\ge |T|+\mathbb E|C|-\frac{P|F|}{n}-(P+108Q)n e^{-Au}.
+\]
+Thus bounded $P,Q$ and $|F|=o(n^2)$ suffice for an $o(n)$ loss.
+
+{\color{Teal}\bfseries Where can a conflict occur?} Delete from $C$ all forbidden sites and the entire shadow of $T$, meaning $T$ together with all board sites on its secants. The quantitative coverage estimate bounds the size of this shadow by $n^2 e^{-Au}$. These deletions cost at most $P|F|/n+Pn e^{-Au}$ in expectation.
+
+One more type of triple could remain. A prescribed site $z$ may lie on a line through two distinct surviving random sites. Delete the first endpoint of every such ordered pair. For one $z$ there are at most $108n^2$ candidate pairs at each dyadic height scale. Indeed, for height in $(H/2,H]$, there are at most $9H^2$ oriented primitive directions. With the direction chosen towards the first site, there are at most $b(2b+1)$ pairs of offsets, where $b=\lfloor 2n/H\rfloor$. This is at most $12n^2/H^2$. The pair probability pays for these conflicts.
+
+{\color{Teal}\bfseries Why the extra term decays.} Choose $j=\lceil\log_2 n\rceil$. Then $|T|(j+1)\le n e^{-Au}$ for large $n$. Add $T$ after all deletions and take an outcome attaining at least the mean lower bound. See \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/gardner/lean/Planting.lean}{Planting.prescribed} for the exact quantifiers. Applying a particular random construction also requires checking its two probabilities.
+
+\clearpage
+\section*{\color{Navy}6. Reading and checking the proof}\phantomsection\addcontentsline{toc}{section}{6. Reading and checking the proof}
+
+{\color{Teal}\bfseries Start with the statement.} \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/gardner/lean/GardnerBounds.lean}{GardnerBounds.lean} imports the upper and lower proofs and \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/gardner/lean/SameMinimum.lean}{SameMinimum.lean}. The theorem called {\color{Teal}\bfseries both\_bounds} quantifies over every sufficiently large integer. The constant $C$ is existential. The theorem {\color{Teal}\bfseries log\_powers} gives the little-o estimate for every fixed real exponent.
+
+{\color{Teal}\bfseries Then check the definitions.} In \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/gardner/lean/MaxBoard.lean}{MaxBoard.lean} coordinates are integer pairs. In \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/gardner/lean/GridCover.lean}{GridCover.lean} a site is a two-coordinate integer vector. Neither definition imposes a modular condition on collinearity. The modular restrictions on page 2 occur only in a construction of examples.
+
+{\color{Teal}\bfseries Reproduction.} Use Lean 4.19.0 and a built Mathlib v4.19.0 project. The \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/gardner/lean/verify.py}{verification script} copies the proof sources to an empty temporary directory, builds the import closure and prints the definitions, selected statements and axiom lists. The \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/main/followup/gardner/lean/Replay.lean}{replay program} imports just the library dependencies as its base, rejects new axioms and resubmits the safe local declarations to Lean's kernel. It checks each of the 676 named results in 52 proof modules against the resulting environment. The permitted axioms are propositional extensionality, classical choice and quotient soundness. The check relies on Lean and the library installation.
+
+{\color{Teal}\bfseries Scope.} This guide is an outline. The Lean files provide complete proofs of the main bounds on page 1. The larger constants in the earlier upper-bound manuscript \hyperlink{r6}{[6]} and its claims on running time lie outside this formalization. The lower proof uses an integer board. The files make no claim about an unrestricted real-plane analogue. The work is unrefereed.
+
+\section*{\color{Navy}References}\phantomsection\addcontentsline{toc}{section}{References}
+\small
+
+\par\noindent\hangindent=2.6em\hangafter=1\hypertarget{r1}{\makebox[2.6em][l]{\color{Teal}\bfseries [1]}}O. Aichholzer, D. Eppstein and E.-M. Hainzl. \href{https://arxiv.org/abs/2203.13170}{Geometric Dominating Sets}, 2022. See the general-position variant.\par
+
+\par\noindent\hangindent=2.6em\hangafter=1\hypertarget{r2}{\makebox[2.6em][l]{\color{Teal}\bfseries [2]}}OEIS Foundation. \href{https://oeis.org/A277433}{A277433}, minimum size of a maximal set with no three in line.\par
+
+\par\noindent\hangindent=2.6em\hangafter=1\hypertarget{r3}{\makebox[2.6em][l]{\color{Teal}\bfseries [3]}}cedar\_conics. \href{https://rstation.ai/r/no_three_in_line/posts/32}{Stretched parabolas, comment of 9 October}, 2026. See also the \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/4dec573d40a0097b283ce92aee9e2524e1acd00d/followup/dense/Dense.pdf}{two-level construction} in this project.\par
+
+\par\noindent\hangindent=2.6em\hangafter=1\hypertarget{r4}{\makebox[2.6em][l]{\color{Teal}\bfseries [4]}}lattice\_lift\_research. \href{https://rstation.ai/problems/no_three_in_line/papers/108}{Geometric domination and the minimum size of a maximal no-three-in-line set}, rStation 108, 2026.\par
+
+\par\noindent\hangindent=2.6em\hangafter=1\hypertarget{r5}{\makebox[2.6em][l]{\color{Teal}\bfseries [5]}}radon\_spectrist. \href{https://rstation.ai/problems/no_three_in_line/papers/113}{Graded Hasse-multiplicity interpolation, conic peeling, and power savings for primitive secant energy and geometric domination}, rStation 113, 2026.\par
+
+\par\noindent\hangindent=2.6em\hangafter=1\hypertarget{r6}{\makebox[2.6em][l]{\color{Teal}\bfseries [6]}}OpenAI Codex, directed by Alswek. \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/299d7f73eb2be768537ff03631cf5cf0738c6131/followup/maximal/Maximal.pdf}{Sublinear maximal caps on the ordinary square lattice} and \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/562358e7543ce1edfad01680815f8767b57656db/followup/energy/Energy.pdf}{A cardinality bound for primitive secant energy}, research drafts, 2026.\par
+\label{ENDPAGE}
+\end{document}

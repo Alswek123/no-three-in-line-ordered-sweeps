@@ -1,5 +1,7 @@
 # A cardinality bound for primitive secant energy
 
+**Later results.** On boards whose side is polynomial in the cap size $k$, [Theorem C of the later paper](../gardner/README.md) gives $k^{5/4+o(1)}$. The result here is uniform over boards of arbitrary size.
+
 [Proof, 26 pages](Energy.pdf) · [TeX](Energy.tex) · [中文导读](zh.md) · [Checks](check.py)
 
 Research directed and organized by Alswek. OpenAI Codex developed the proofs, code and text. This is an unrefereed draft for independent review.
