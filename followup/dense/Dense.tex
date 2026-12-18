@@ -1,0 +1,474 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=19mm,bottom=19mm]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Many short primitive directions in dense lattice caps},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} DENSE CAPS\enspace /\enspace #1}\hfill{\footnotesize\sffamily 18 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathrm{I}}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\aw}{\mathcal{A}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\Thin}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\step}[1]{\par{\bfseries\color{Rust}#1}\enspace}
+\newcommand{\sig}{\sigma}
+\newcommand{\sm}{\smallskip}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.37}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\D}{\mathsf D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dx}{\,{\rm d}x}
+\newcommand{\ph}[1]{\par\centerline{\includegraphics[width=0.982\linewidth]{fig/#1.pdf}}}
+\newcommand{\mi}{\mathop{\rm mid}}
+\newcommand{\lean}[1]{{\color{Navy}\texttt{#1}}}
+\newcommand{\FW}{\mathcal F}
+\newcommand{\val}{\mathcal E}
+\newcommand{\bd}{\color{Navy}\bfseries}
+\newcommand{\capA}{C_*}
+\newcommand{\zk}{\mathbf{0}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\logp}{\log n}
+\newcommand{\sd}{\mathbin\triangle}
+\newcommand{\zero}{\textnormal{0}}
+\newcommand{\ellc}{\chi_{\circ,\ell}}
+\newcommand{\kb}{\kappa}
+\newcommand{\mn}{\mathop{\rm min}}
+\newcommand{\zz}{\zeta_N}
+\newcommand{\mc}{\mathcal}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\indep}{\E^\circ}
+\newcommand{\lbl}{\mathrm{lab}}
+\newcommand{\TF}{\mathrm{T}}
+\newcommand{\vac}{\bot}
+\newcommand{\N}{\mathbb N}
+\newcommand{\hh}{\tfrac12}
+\newcommand{\Fg}{\mathcal G}
+\newcommand{\Zz}{\mathsf Z}
+\newcommand{\EP}{Erd\H{o}s--Purdy}
+\newcommand{\ggk}{\href{https://link.springer.com/article/10.1007/s00454-026-00853-7}{Ghosal, Goenka and Keevash}}
+\newcommand{\early}{\href{https://arxiv.org/pdf/2607.05255\#page=17}{Ghosal et al.}}
+\newcommand{\bisa}{\mathrm{B}}
+\newcommand{\wc}{\chi_\circ}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\vcol}{\mathcal V}
+\newcommand{\Wgt}{\mathsf W}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<-> cmbx10}{}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\pair}[1]{\tbinom{#1}{2}}
+\newcommand{\refpaper}{\href{https://rstation.ai/problems/no_three_in_line/papers/113}{radon\_spectrist, rStation paper 113}}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{Pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+\color{Navy}#1\end{minipage}}\par\endgroup}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\su}{\operatorname{supp}}
+\newcommand{\presweep}{\href{https://arxiv.org/pdf/2612.12629v1\#page=2}{Prellberg's Theorem 2}}
+\newcommand{\PS}{\mathcal P}
+\newcommand{\htn}{\mathcal H}
+\newcommand{\ZZ}{\mathbb Z}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+\topline{01\enspace Results}{Large secant energy on dense boards}
+\Thin{Research directed by Alswek. OpenAI Codex developed the arguments, code and text.\\Unrefereed research draft. All logarithms are natural.}
+
+Let $S$ be a \emph{cap}, a set of $k$ points of $G_n=\{0,\ldots,n-1\}^2$ with no three on a line. A secant is a line through two of the points. Its height $h$ is the maximum absolute coordinate of its primitive integer direction. Write
+\[
+ A_S(H)=\#\{\ell:h(\ell)\le H\},\quad
+ E(S)=\sum_{\ell}\frac1{h(\ell)},\quad L(n)=\frac{\log n}{\log\log n},
+\]
+where $\ell$ ranges over secants. There is one per unordered pair.
+
+\callout{\textbf{Theorem 1.}\quad On every sufficiently large board there is an explicit cap with $k\asymp n$ and
+\[
+ E(S)\ge k\exp\!\left(\left(\tfrac12\log 2+o(1)\right)L(n)\right).
+\]
+The same family has $A_S(H)\asymp_B kH^2$ simultaneously for $1\le H\le(\log n)^B$, for every fixed $B>0$. Along infinitely many boards $k/n\to1/17$.}
+
+\head{The question.} Conjecture 5.2 of \refpaper\ (v1, 22 November 2026, Section 5.2) proposes the bounds
+\[
+  A_S(H)\ll(k^2/n)H,\qquad E(S)\ll(k^2/n)\log k
+       \qquad (n=O(k)).
+\]
+Both fail, even allowing any fixed extra power of $\log k$. For the first assertion take $H$ to be a larger power. This also refutes the cardinality bound of Conjecture 5.1 within the dense regime itself.
+
+\head{Two constructions.} Part I, pages 2--7, uses two parabolas and gives extra estimates at every fixed power scale below $\sqrt n$. On page 8 we start an independent probabilistic argument attaining the sharp leading constant at fixed heights, even with exactly $n$ points.
+\footline{Secants of dense lattice caps}{1\enspace of\enspace 15}
+\newpage
+
+\topline{02\enspace Explicit construction}{Two parabolas at different scales}
+Let $P$ be an odd prime and $4\le q\le(P-1)/4$. Denote least nonnegative residues by $[\,\cdot\,]_P$. Use centres and offsets
+\[
+ \begin{split}
+ X&=\{0\le x<P:q<[qx]_P<P/2\},\\
+ C_x&=(x,[x^2]_P),\qquad T_t=(qt,t^2),\\
+ S&=\{P C_x+T_t:x\in X,\ 1\le t\le q\}.
+ \end{split}
+\]
+The first coordinate modulo $P$ recovers $t$, then the site recovers $x$. Thus $k=q((P-1)/2-q)$. The board of side $P^2+q^2$ suffices.
+
+\head{Separation.} The reason for choosing $X$ is that, for $x,y\in X$,
+\[
+     [q(x+y)]_P=[qx]_P+[qy]_P\in[2q+2,P-1].
+\]
+No two offset parameters have their sum in this interval.
+
+\head{No collinear triple.} Suppose three distinct sites have determinant zero, using differences from one of them. If their three parameters are distinct, reduction modulo $P$ leaves the offsets. Their determinant is, up to sign, $q$ times the product of the three parameter differences, nonzero modulo $P$.
+
+If the three parameters coincide, subtract their common offset and divide by $P$. The distinct centres would be collinear. Reducing again gives the ordinary parabola over the prime field, with nonzero determinant.
+
+If exactly two parameters equal $t$, take the difference between those two sites, with centres $x,y$. Divide \emph{this difference} by $P$ before reducing the determinant. Writing $u$ for the remaining parameter, we obtain
+\[
+          (x-y)(u-t)\big(u+t-q(x+y)\big)\equiv0\pmod P .
+\]
+The first two factors are nonzero modulo $P$ and the last is excluded by separation. This proves the cap property.
+
+\head{Example.} For $P=17$ and $q=4$ we have $X=\{2,6,10,14\}$. The four sites over $x=2$ are $(38,69),(42,72),(46,77),(50,84)$. All offsets have their chord sums between $3$ and $7$. The centre values after multiplication by $q$ have pair sums between $11$ and $15$ for distinct centres.
+\footline{Secants of dense lattice caps}{2\enspace of\enspace 15}
+\newpage
+
+\topline{03\enspace Arithmetic}{One period at every point}
+\head{The earlier example.} In a \href{https://rstation.ai/r/no_three_in_line/posts/32}{9 October 2026 discussion}, cedar\_conics gave the stretched parabola, its divisor calculation and the primorial counterexample to a cardinality bound. That example has only $\sqrt n$ points at side $n$. A \href{https://rstation.ai/u/cedar_conics/comments?after=gzpGOimSnycqEJsy}{separate permutation example} for ordinary pairs allows collinear triples. The extra layer on page 2 keeps the full cap property at positive density.
+
+Call a secant internal if both points have the same centre. From a fixed point with parameter $t$ to a different parameter $u$ at that centre the difference is $(u-t)(q,t+u)$. Write
+\[
+       d=\frac{q}{\gcd(q,t+u)},\qquad
+       d\le h=\frac{\max(q,t+u)}{\gcd(q,t+u)}\le2d .
+\]
+As $u$ runs through all $q$ indices including $t$, the sums $t+u$ run through a complete period. The number with reduced denominator $d$ is $\varphi(d)$ for $d\mid q$, using Euler's totient.
+
+\head{Every point gains energy.} Set $R(q)=\sum_{d\mid q}\varphi(d)/d$. Omitting $u=t$ costs at most one in the reciprocal-denominator sum. If $E_{\rm int}$ counts only internal pairs then
+\[
+       \frac{k}{4}(R(q)-1)\le E_{\rm int}\le\frac{k}{2}R(q).
+\]
+Here we divide by two for unordered pairs. Similarly, if $J_t(H)$ counts internal secants through a given site of parameter $t$ and height at most $H$, then
+\[
+   \sum_{\substack{d\mid q\\d\le H/2}}\varphi(d)-1
+          \ \le\ J_t(H)\ \le\ \sum_{\substack{d\mid q\\d\le H}}\varphi(d). \tag{A}
+\]
+
+\Thin{The energy claim now needs only a suitable scale. For the height bounds we will count divisors in prescribed ranges.}
+
+\head{A check on slopes.} In fact a secant of slope $s/q$, $2\le s\le 2q$ an integer, must be internal. With unequal labels, reduction modulo $P$ forces $t+u=s$. The offset difference already has this slope, so distinct centres would require it too, contradicting separation. Equal labels would directly force the same forbidden centre slope.
+\footline{Secants of dense lattice caps}{3\enspace of\enspace 15}
+\newpage
+
+\topline{04\enspace Growth}{Putting many primes into the stretch}
+\head{Prime sizes.} We use $\pi(x)\asymp x/\log x$ for the number of primes up to $x$. Indeed, in $\binom{2m}m$ each prime contributes a power at most $2m$, since its exponent is a sum of terms $\lfloor2m/p^a\rfloor-2\lfloor m/p^a\rfloor$ equal to zero or one. The lower bound follows from
+\[
+   4^m/(2m+1)\le\binom{2m}m\le(2m)^{\pi(2m)}.
+\]
+All primes between $m$ and $2m$, excluding $m$, divide this coefficient, which is at most $4^m$. Their number is $O(m/\log m)$. Sum over dyadic intervals above $\sqrt x$ and count the rest trivially. In particular the $j$th prime satisfies $p_j\asymp j\log(2j)$.
+
+\head{Scales.} Choose the largest prime $P$ with $P^2+\lfloor P/4\rfloor^2\le n$. The prime estimates guarantee $P\asymp\sqrt n$ by taking a sufficiently large fixed ratio between interval endpoints. Use the largest primorial $Q=p_1\cdots p_r$ at most $P/\log P$. Set
+\[
+          q=Q\left\lfloor\frac{P}{4Q}\right\rfloor\sim P/4.
+\]
+Then $k\sim P^2/16$. Taking $n=P^2+\lfloor P/4\rfloor^2$ along the primes gives the ratio $1/17$ in the limit.
+
+We have $r=O(\log P)$, and maximality of $Q$ gives $\log Q=\log P+O(\log\log P)$. Summing $\log p_j$ yields $\log Q\sim r\log r$, hence $r\sim L(n)/2$ and $p_r\gg\log n$. Consequently
+\[
+    R(q)\ge R(Q)=\prod_{j=1}^r(2-1/p_j)=\exp((\log 2+o(1))r).
+\]
+This proves the energy claim. Its leading exponent for the internal contribution is exact, since $R(q)$ is at most the divisor count, bounded by $2^r(q/Q)$ with $\log(q/Q)=O(\log\log n)$ for large $n$.
+
+\Thin{The finite check in \texttt{check.py} recomputes directions from integer coordinates for six instances, the largest with $1,848$ points. It checks all $2,214,252$ pairs, the exact multiplicities of the slopes on page 3, and both sides of (A) for each template index. The proof uses no finite enumeration.}
+\footline{Secants of dense lattice caps}{4\enspace of\enspace 15}
+\newpage
+
+\topline{05\enspace Distribution}{Divisors at polylogarithmic heights}
+Fix $B>0$. For all large $n$ and $2\le W\le(\log n)^B$ we claim
+\[
+             \sum_{d\mid Q,\,d\le W}\varphi(d)\gg_B W^2. \tag{B}
+\]
+It suffices to consider large $W$. Choose an integer $j>\max(2,2B)$, put $a=1/j-1/(4j^2)$ and $b=1/j+1/(4j^2)$. Form $D$ from $j-1$ distinct primes in $(W^a,W^b]$ and put $Y=W/D$. Thus
+\[
+    W^{3/(4j)}<Y<W^{5/(4j)}=o(\log n).
+\]
+Any squarefree $m\in[Y/2,Y]$ coprime to $D$ gives a divisor $d=mD$ of $Q$, since $p_r\gg\log n$.
+
+\head{Totient weight.} At most $(Y/2)\sum_{l\ge2}l^{-2}+O(\sqrt Y)$ integers in this interval fail squarefreeness. The sum is at most $3/4$ by the integral test. Excluding multiples of primes in $D$ loses $o_j(Y)$ more. Since
+\[
+  \sum_{m\le Y}\sum_{p\mid m,\ p\ {\rm prime}}\frac1p\le Y,
+\]
+discarding $m$ with inner sum above $32$ leaves $\gg Y$ choices. Each has $\varphi(m)/m\ge e^{-64}$ by $\log(1-v)\ge-2v$ on $[0,1/2]$. Using $\varphi(D)\gg_j D$ and coprimality, each $D$ contributes $\gg_j DY^2=W^2/D$.
+
+By partial summation of the prime estimates, $\sum_{W^a<p\le W^b}1/p\ge c\log(b/a)-O_j(1/\log W)$ for an absolute $c>0$. Deleting any $j$ primes costs $O_j(W^{-a})$, so $\sum_D1/D\gg_j1$. Each $d\le W$ has at most $1/a$ factors that are distinct primes above $W^a$, giving bounded repetition. This proves (B).
+
+Take $W=H/2$ in (A). For bounded $H\ge1$, use the $\gg q$ pairs with $t+u=q$ per centre. The upper bound is $k/2$ pairs per direction and at most $4h$ directions of height $h$. This completes Theorem 1.
+\footline{Secants of dense lattice caps}{5\enspace of\enspace 15}
+\newpage
+
+\topline{06\enspace Power scales}{The exponent for one template}
+The same family also gives many secants of height up to $n^\beta$ for every fixed $0<\beta<1/2$. Write
+\[
+      \htn(v)=-v\log v-(1-v)\log(1-v),\qquad H=n^\beta .
+\]
+\callout{\textbf{Refinement.}\quad At every point of the cap on page 2, with the choices on page 4, the number of internal secants through it satisfies
+\[
+       J_t(H)=H\exp\!\left((\tfrac12\htn(2\beta)+o(1))L(n)\right).
+\]
+In particular $A_S(H)\ge(k/2)\min_t J_t(H)$. We make no corresponding upper claim about pairs from different centres.}
+
+\head{Upper bound.} Write $q=MQ$ with $\log M=O(\log\log n)$. Every divisor of $q$ is a product $e\prod_{i\in I}p_i$ with $e\mid M$ and $I\subseteq\{1,\ldots,r\}$. These representations need not be unique. Uniformly in $I$,
+\[
+        \sum_{i\in I}\log p_i=|I|\log r+o(r\log r).
+\]
+Indeed $p_i\ll r\log(2r)$, while $p_i\ge r/\log r$ except for at most $r/\log r$ indices.
+
+Divisors $d$ between $H e^{-2r}$ and $H$ therefore have $|I|=(2\beta+o(1))r$. There are at most $\exp((\htn(2\beta)+o(1))r)$ such divisors, by the binomial estimate from $\log l!=l\log l-l+O(\log(2l))$ and $M=\exp(o(r))$. Their individual weights $\varphi(d)$ are at most $H$.
+
+The contribution of smaller divisors to the upper sum in (A) is at most $2^r M H e^{-2r}=o(H)$. This proves the required upper bound.
+\footline{Secants of dense lattice caps}{6\enspace of\enspace 15}
+\newpage
+
+\topline{07\enspace Power scales}{Enough divisors near the threshold}
+\head{Lower bound.} We need many squarefree divisors of $Q$ just below $H/2$. Put $b=r^{2/3}$ and
+\[
+            v=\frac{\log(H/2)-b}{\log Q}\ \longrightarrow\ 2\beta .
+\]
+For large $n$, choose each prime $p_i$ independently with probability $v$, obtaining an index set $I$ and product $d$. Then
+\[
+ \E\log d=\log(H/2)-b,\qquad
+ \var(\log d)=v(1-v)\sum_{i\le r}(\log p_i)^2
+                =O(r\log^2 r)=o(b^2).
+\]
+Also $\E|I|=rv$ and $\var(|I|)=O(r)$. By Chebyshev's inequality, with probability tending to one,
+\[
+              (H/2)e^{-2b}\le d\le H/2,\qquad
+              \big||I|-rv\big|\le b.
+\]
+Every such $I$ has probability
+\[
+       v^{|I|}(1-v)^{r-|I|}
+                    =\exp((-\htn(2\beta)+o(1))r)
+\]
+uniformly. Unique factorization now gives at least $\exp((\htn(2\beta)+o(1))r)$ distinct divisors in this interval. At each of them
+\[
+    \frac{\varphi(d)}d
+       \ge \prod_{i\le r}\left(1-\frac1{p_i}\right)
+       \ge\prod_{i\le r}\frac{i}{i+1}=\frac1{r+1}.
+\]
+Since $b=o(r)$, the lower sum in (A) gives the refinement.
+
+\head{The middle scale.} At $\beta=1/4$ we have $\htn(2\beta)=\log2$. A single height cutoff $n^{1/4}$ thus suffices to see the full exponential factor of the internal energy, up to $\exp(o(L(n)))$. All bounds in Part I hold in the ordinary integer square.
+\footline{Secants of dense lattice caps}{7\enspace of\enspace 15}
+\newpage
+
+\topline{08\enspace The result}{Partners in many directions}
+\Thin{Part II uses only the sweep theorem cited on page 9. The counterexamples in Part I are independent of this input.}
+
+A point of a cap is \emph{paired} in direction $d$ if its line parallel to $d$ contains another point of the cap. A direction here means a primitive integer vector up to sign.
+
+\callout{\textbf{Theorem 2.}\quad For any fixed finite set $\cD$ of directions and any $0<\alpha\le7/5$, there are caps of size $\lfloor\alpha n\rfloor$ in $G_n$, for all sufficiently large $n$, in which all but $o(n)$ points are paired in \emph{every} direction in $\cD$.}
+
+\head{What this adds.} For any fixed $H$, parallel secants are disjoint pairs. Thus their count in each direction is at most $k/2$. The theorem shows that this elementary bound is asymptotically attainable in every direction of height at most $H$ simultaneously, even when the number of points exceeds the side of the board. We can also arrange that the secants cover all but $o(n^2)$ sites.
+
+\head{Method.} Take a mass distribution from which an ordered randomized sweep can select a cap with very little loss. In each prescribed direction retain a random collection of lines. Increase the mass of each surviving site to restore the right expectation. Keeping only about half as many lines as there will be selected points forces most lines used in that direction to hold pairs.
+
+Multiplying several such restrictions may create strong dependencies. The key is that any given pair of distinct points shares at most one of the random variables. The effect of revealing a line on the risk at a pivot off that line is small because its points are seen from the pivot in distinct directions.
+
+\head{Quantifiers.} We keep the number of directions fixed while letting $n$ increase. No practical board-size cutoff is claimed.
+\footline{Secants of dense lattice caps}{8\enspace of\enspace 15}
+\newpage
+
+\topline{09\enspace Method}{A random restriction on whole lines}
+\head{Input.} Fix an order $<$ on $G_n$ and masses $0\le m_i\le K/n$. Set $M=\sum_i m_i$. For fixed $K$ and $0<\eta<1/4$ assume
+\[
+ M_L=\sum_{i\in L}m_i\le 2-\eta,\qquad
+ R_z(m)=\sum_{\substack{j<i<z\\z,i,j\ {\rm collinear}}}m_im_j
+        \le (1-2\eta)\log n. \tag{1}
+\]
+Here $L$ ranges over lines determined by grid points and the second test is required at positive sites. The order and masses may vary with $n$. By \presweep\ (arXiv:2612.12629v1), the support contains a cap of size at least $M-o(n)$. This is the only selection theorem used below.
+
+\head{The restriction.} Fix a nonempty finite family $\cD$ of directions. Write $D=|\cD|$ and $b=\max_{d\in\cD}h(d)$. Use a line for every nonempty fibre of every projection $i\mapsto\det(d,i)$, even when the fibre is a singleton. This gives at most $2bn$ lines per direction. Call their union as a family of lines $\cL$.
+
+Choose constants $0<\theta<\eta$ and $0<\delta<1$. Keep each $L\in\cL$ by an independent Bernoulli variable $B_L$ of mean
+\[
+       \rho_L=\max\left\{\delta,\frac{M_L}{2-\theta}\right\}\le1 .
+\]
+Define new masses, retaining the original order, by
+\[
+ m'_i=m_i\prod_{L\in\cL:\ i\in L}\frac{B_L}{\rho_L}.
+ \tag{2}
+\]
+Every site has exactly $D$ factors, so $\E m'_i=m_i$ and $0\le m'_i\le U/n$, with $U=K\delta^{-D}$. We can choose $\theta$ and $\delta$ very small after $\cD$ is fixed. The resulting $U$ is still independent of $n$.
+\footline{Secants of dense lattice caps}{9\enspace of\enspace 15}
+\newpage
+
+\topline{10\enspace Concentration}{Preserving the full line constraints}
+\head{Three estimates.} With probability tending to one, the new masses have the following properties simultaneously.
+\begin{align}
+  \sum_i m'_i &= M+O(n^{3/4}), \tag{3}\\
+  \sum_{i\in L} m'_i &\le 2-\theta/2 &&\text{for all lines } L, \tag{4}\\
+  N_d &\le \frac{M}{2-\theta}+2b\delta n+n^{3/4}
+                         &&\text{for all }d\in\cD .\tag{5}
+\end{align}
+Here $N_d$ is the number of retained lines in direction $d$, whether occupied or empty.
+
+We use the independent bounded differences inequality. If changing input $s$ changes a function by at most $c_s$, the probability of an absolute deviation from its mean of at least $t$ is at most
+\[
+ 2\exp\left(-2t^2\big/\sum_s c_s^2\right).
+\]
+For completeness, reveal the inputs one at a time and take conditional expectations of the function. Each centered increment has conditional range of length at most $c_s$. Its conditional log moment generating function has second derivative at most $c_s^2/4$, the variance bound for any tilt within that range. Integrating twice, iterating conditional expectations and optimizing the exponential Markov bound proves the inequality.
+
+For (3) there are $O(n)$ inputs and changing any one affects at most $n$ sites, hence changes the sum by at most $U$. For (5) use $\rho_L\le\delta+M_L/(2-\theta)$ and apply the same estimate to the count.
+
+For (4) condition on $B_L$ if $L\in\cL$. All remaining variables affecting distinct points of $L$ are disjoint, because two points determine their line. The conditional mean sum is then at most $M_L/\rho_L\le 2-\theta$. On a line outside $\cL$ the mean sum is $M_L$. Each summand is bounded by $U/n$. Even after summing over $O(n^4)$ lines, deviations above $n^{-1/4}$ have probability $o(1)$.
+\footline{Secants of dense lattice caps}{10\enspace of\enspace 15}
+\newpage
+
+\topline{11\enspace Pair risk}{A bounded differences estimate}
+\head{The potential obstruction.} If two earlier sites are on the same retained line, the product of their new masses can be unusually high. At a fixed pivot $z$, all such pairs lie on the $D$ prescribed lines through $z$.
+
+Remove those directions from the new risk temporarily, calling the remainder $F_z$. Every product in $F_z$ uses disjoint sets of inputs, so
+\[
+                  \E F_z\le R_z(m).
+\]
+For $L\in\cL$, an upper bound $c_L$ for the effect of changing $B_L$ is $U^2/n^2$ times the number of pairs in the geometric sum for $F_z$ with an endpoint in $L$. Include zero-mass endpoints for this bound. If $z\in L$, its effect vanishes.
+
+For $z\notin L$ the directions from $z$ to the sites $i\in L$ are distinct. At height $h$ there are at most $4h$ directions and at most $n/h$ possible other sites on a given line through $z$. Splitting at $\sqrt n$ gives
+\[
+ \sum_{i\in L}\frac1{h(zi)}
+   \le\sum_{h\le\sqrt n}\frac{4h}h+\frac{n}{\sqrt n}\le5\sqrt n,
+ \qquad \max_L c_L\le5U^2n^{-1/2}.
+\]
+Each pair contributes to at most $2D$ bounds. Thus
+\[
+ \sum_L c_L\le\frac{2DU^2}{n^2}
+    \sum_{h\le n}4h\,\frac{n^2}{2h^2}=O(\log n),
+ \qquad \sum_L c_L^2=O(n^{-1/2}\log n).
+\]
+A deviation of one has negligible probability even over all $n^2$ pivots. On (4) the discarded directions each cost at most $2^2/2$. We may therefore fix the choices in (2) so that (3)--(5) hold and
+\[
+            R_z(m')\le R_z(m)+1+2D\qquad\text{for all }z. \tag{6}
+\]
+\footline{Secants of dense lattice caps}{11\enspace of\enspace 15}
+\newpage
+
+\topline{12\enspace Output}{From few projections to many partners}
+For large $n$, (4) and (6) give (1) for the new masses with slack $\theta/2$ in place of $\eta$. Every positive site already satisfied the original risk condition. Apply \presweep\ to obtain a cap in the new support, of size at least $M-o(n)$. Trim any surplus above $\lfloor M\rfloor$.
+
+\head{Counting singletons.} If $k$ points of a cap occupy $r$ lines parallel to $d$, the numbers of lines containing one and two points are respectively $2r-k$ and $k-r$. Since $r\le N_d$, the number of points without a partner in a prescribed direction $d$ is at most
+\[
+ 2N_d-k\ \le\ \frac{\theta}{2-\theta}M+4b\delta n+o(n). \tag{7}
+\]
+Take the sum over the $D$ directions. As $M\le2n$ by rows, we may make the resulting coefficient of $n$ arbitrarily small. First fix $\cD$, then take $\theta,\delta$ small and finally $n$ sufficiently large.
+
+\callout{\textbf{Transfer principle.}\quad Any input satisfying (1) and $m_i\le K/n$ yields caps in its support of size $M-o(n)$, with at most $o(n)$ points lacking a partner in one or more prescribed directions.}
+
+For clarity, to obtain the two little-oh errors at once, for tolerance $1/j$ fix parameters making the losses smaller than $n/j$ above a threshold $n_j$. Increase the thresholds strictly and use the largest available $j$.
+
+\head{Exact target sizes.} If the inputs can be chosen with $M/n$ approaching $\alpha$ from strictly above, with fixed slack and $K$ at each stage, arrange $0<M/n-\alpha<1/j$ and make the size error smaller than this surplus. Trim to $\lfloor\alpha n\rfloor$. Each deletion can destroy the partnership of at most one other point per prescribed direction, so the same diagonal argument applies.
+\footline{Secants of dense lattice caps}{12\enspace of\enspace 15}
+\newpage
+
+\topline{13\enspace An analytic input}{A cap of density seven fifths}
+Use increasing columns, breaking ties by row, with
+\[
+           m_{(a,b)}=\frac{c}{n}f(a/n),\qquad f(u)=\frac75-\frac45 u.
+\]
+Here $c$ may be slightly above $7/5$. The total is $cn+O(1)$ and every line has mass at most $7c/5<2$.
+
+Fix a pivot in column $a=nx$. Pairs in this column contribute $O(1)$. Otherwise take earlier columns at distances $1\le l<r\le a$. The farther row must differ from the pivot row by a multiple of $r/\gcd(r,l)$ and determines the nearer row. There are at most $1+n\gcd(r,l)/r$ choices. Consequently
+\[
+ R_z(m)\le O(1)+\frac{c^2}n\sum_{r\le a}\frac{f(x-r/n)}r
+     \sum_{l\le r}\gcd(r,l)f(x-l/n).
+\]
+Write $\gcd(r,l)=\sum_{d\mid r,\,d\mid l}\varphi(d)$ with Euler's totient. For $r=dt$ the average over $l=d,2d,\ldots,dt$ of $f(x-l/n)$ is
+$F_x(r/n)+O(1/t)$, where $F_x(s)=\int_0^1 f(x-sv)\dd v$.
+The error contributes $O(n^{-1}\sum_{d\le n}(1+\log(n/d)))=O(1)$. In detail the main expression after swapping the sums is
+\[
+ \frac{c^2}n\sum_{d\le n}\frac{\varphi(d)}d
+    \sum_{t\le a/d} f(x-dt/n)F_x(dt/n).
+\]
+The $t$-sum is a Riemann sum with error $O(1)$ before multiplication by $c^2\varphi(d)/(nd)$. Thus
+\[
+ R_z(m)\le c^2\bigg(\sum_{d\le n}\frac{\varphi(d)}{d^2}\bigg)
+             \int_0^x f(x-s)F_x(s)\dd s+O(1).
+\]
+The totient sum is $(6/\pi^2)\log n+O(1)$ by expanding $\varphi(d)/d=\sum_{a\mid d}\mu(a)/a$ and summing the harmonic series. With $w=1-x$ the integral is
+\[
+ \frac{62}{75}+\frac{w}{25}-\frac{3w^2}{5}-\frac{4w^3}{15}
+ \le\frac{62}{75}+\frac{1}{1500}<\frac56.
+\]
+At $c=7/5$ the risk coefficient is less than $9.8/\pi^2<1$. This provides strict inputs above every target of Theorem 2.
+\footline{Secants of dense lattice caps}{13\enspace of\enspace 15}
+\newpage
+
+\topline{14\enspace Consequence}{The sharp height law on dense boards}
+Let $D(H)$ be the number of directions of height at most $H$. The square shell of height $h$ contains $4\varphi(h)$ unoriented primitive directions, including $h=1$. Thus
+\[
+ D(H)=4\sum_{h\le H}\varphi(h)=\frac{12}{\pi^2}H^2+O(H\log(2H)).
+\]
+For the last estimate expand $\varphi(h)=\sum_{a\mid h}\mu(a)h/a$ and sum over the remaining factor first.
+
+In a cap, parallel secants have disjoint endpoints. With $k=\lfloor\alpha n\rfloor$ and $0<\alpha\le7/5$, Theorem 2 gives, for each fixed integer $H\ge1$,
+\[
+     \lim_{n\to\infty}\max_{\substack{S\subseteq G_n\ {\rm cap}\\|S|=k}}
+      \frac{2A_S(H)}{kD(H)}=1 . \tag{8}
+\]
+The same cap attains this limit simultaneously at all smaller heights, since the common exceptional set of points is $o(n)$. Taking $H\to\infty$ sufficiently slowly gives a second counterexample to the height estimate. In particular with $k=n$, the ratio $A_S(H)/(nH)$ is unbounded.
+
+\head{The weighted count.} On the same examples the contribution of heights through $H$ to $E(S)$ is
+\[
+   (1-o(1))\,\frac{k}{2}\sum_{h\le H}\frac{4\varphi(h)}h
+      =\left(\frac{12}{\pi^2}+o(1)\right)kH
+\]
+for $H\to\infty$ sufficiently slowly. The totient estimate again follows by expanding $\varphi(h)/h$.
+
+\head{Different scales.} The transfer in this part gives no lower bound on the rate of growth of $H$ relative to $\log n$. For the total energy counterexample the explicit construction of Part I is essential to this proof.
+\footline{Secants of dense lattice caps}{14\enspace of\enspace 15}
+\newpage
+
+\topline{15\enspace Coverage}{An arbitrarily large covered fraction}
+\head{Geometric domination.} A site is covered if it lies on a line through two cap points. For every $0<\alpha\le7/5$ there are caps of size $\lfloor\alpha n\rfloor$ covering $(1-o(1))n^2$ sites. The conclusion of Theorem 2 can be imposed simultaneously.
+
+Use the input on page 13 with $c$ just above $\alpha$. Let $\cD$ consist of all directions of height at most a large fixed $H$. For a site $z$ at least $tn$ from each side, $0<t<1/2$, and large $n$, there are at least $tn/h$ sites on its line of height $h\le H$. Each such site has mass at least $3\alpha/(5n)$. Thus a line through $z$ in a prescribed direction is retained with probability at least $3\alpha t/(10h)$.
+
+The draws for distinct lines are independent. The probability that no retained line passes through such a $z$ is at most
+\[
+        \exp\left(-\frac{3\alpha tD(H)}{10H}\right).
+\]
+By Markov's inequality we can impose (3)--(6) and keep the number of these exceptional interior sites at most twice this bound times $n^2$. The boundary costs at most $4tn^2+O(n)$ sites.
+
+\head{From retained lines to secants.} In direction $d$, at most $2N_d-k$ retained lines fail to contain two final points. Indeed, this expression counts singletons once and empty retained lines twice. By (5) and trimming on page 12, the sum of these counts over all directions can be made arbitrarily small compared with $n$. Each such line contains at most $n$ sites.
+
+First take $t$ small, then $H$ large, then make $c-\alpha,\theta,\delta$ small. Let $n$ exceed the resulting threshold. Diagonalizing also in $\alpha\downarrow0$ gives caps of size $o(n)$ covering all but $o(n^2)$ sites. The argument does not ensure maximality, which requires that every remaining site be covered.
+\footline{Secants of dense lattice caps}{15\enspace of\enspace 15}
+\end{document}

@@ -2,6 +2,12 @@
 
 **Research draft · 13 December 2026, updated 18 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Dense caps disprove both proposed secant bounds
+
+[15-page proof](followup/dense/Dense.pdf) | [Construction and checks](followup/dense/README.md) | [中文导读](followup/dense/zh.md)
+
+Two nested parabolas give explicit no-three-in-line sets of positive linear density. Their total reciprocal primitive height exceeds the board side times every fixed power of its logarithm. Both estimates of [Conjecture 5.2 in rStation paper 113](https://rstation.ai/problems/no_three_in_line/papers/113) fail. Separately, a random choice of whole lines allows almost every selected point to have a partner in every one of any fixed finite set of directions, even with exactly $n$ points on an $n$ by $n$ board.
+
 ## Sharp growth for affine parabolas and coverage by lattice secants
 
 [Paper](followup/secants/Secants.pdf) | [Statement](followup/secants/README.md) | [中文导读](followup/secants/zh.md)
