@@ -2,6 +2,12 @@
 
 **Research draft · 13 December 2026, updated 18 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## A counterexample to a height bound for secants
+
+[Paper](followup/secants/Secants.pdf) | [Sharp estimate and coverage](followup/secants/README.md) | [中文导读](followup/secants/zh.md)
+
+A stretched parabola with many distinct primes in its scale disproves the fixed logarithmic power in [Conjecture 5.1 of rStation paper 113](https://rstation.ai/problems/no_three_in_line/papers/113). We determine the sharp leading exponent for every nonsingular integer affine image of the consecutive parabola. We also construct a cap with fewer than $N/(\log N)^C$ points, for every fixed $C$ and sufficiently large $N$, whose secants cover a fixed positive fraction of the lattice square. Complete coverage and the separate dense-board conjecture remain open in this note.
+
 ## Logarithmic growth in the discrete Heilbronn triangle problem
 
 [Standalone proof](followup/heilbronn/Lattice.pdf) | [Statement and reproduction](followup/heilbronn/README.md) | [中文说明](followup/heilbronn/zh.md) | [Checks](followup/heilbronn/CHECKS.md)

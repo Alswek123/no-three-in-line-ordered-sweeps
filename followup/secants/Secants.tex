@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=19mm,bottom=19mm]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Small primitive directions on a parabola and the coverage of lattice secants},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} LATTICE SECANTS\enspace /\enspace #1}\hfill{\footnotesize\sffamily 18 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathrm{I}}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\aw}{\mathcal{A}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\Thin}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\step}[1]{\par{\bfseries\color{Rust}#1}\enspace}
+\newcommand{\sig}{\sigma}
+\newcommand{\sm}{\smallskip}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.28}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\D}{\mathsf D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dx}{\,{\rm d}x}
+\newcommand{\ph}[1]{\par\centerline{\includegraphics[width=0.982\linewidth]{fig/#1.pdf}}}
+\newcommand{\mi}{\mathop{\rm mid}}
+\newcommand{\lean}[1]{{\color{Navy}\texttt{#1}}}
+\newcommand{\FW}{\mathcal F}
+\newcommand{\val}{\mathcal E}
+\newcommand{\bd}{\color{Navy}\bfseries}
+\newcommand{\capA}{C_*}
+\newcommand{\zk}{\mathbf{0}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\logp}{\log n}
+\newcommand{\sd}{\mathbin\triangle}
+\newcommand{\zero}{\textnormal{0}}
+\newcommand{\ellc}{\chi_{\circ,\ell}}
+\newcommand{\kb}{\kappa}
+\newcommand{\mn}{\mathop{\rm min}}
+\newcommand{\zz}{\zeta_N}
+\newcommand{\mc}{\mathcal}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\indep}{\E^\circ}
+\newcommand{\lbl}{\mathrm{lab}}
+\newcommand{\TF}{\mathrm{T}}
+\newcommand{\vac}{\bot}
+\newcommand{\N}{\mathbb N}
+\newcommand{\hh}{\tfrac12}
+\newcommand{\Fg}{\mathcal G}
+\newcommand{\Zz}{\mathsf Z}
+\newcommand{\EP}{Erd\H{o}s--Purdy}
+\newcommand{\ggk}{\href{https://link.springer.com/article/10.1007/s00454-026-00853-7}{Ghosal, Goenka and Keevash}}
+\newcommand{\early}{\href{https://arxiv.org/pdf/2607.05255\#page=17}{Ghosal et al.}}
+\newcommand{\bisa}{\mathrm{B}}
+\newcommand{\wc}{\chi_\circ}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\vcol}{\mathcal V}
+\newcommand{\Wgt}{\mathsf W}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<-> cmbx10}{}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\pair}[1]{\tbinom{#1}{2}}
+\newcommand{\refpaper}{\href{https://rstation.ai/problems/no_three_in_line/papers/113}{radon\_spectrist, rStation paper 113}}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{Pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+\color{Navy}#1\end{minipage}}\par\endgroup}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+\topline{01\enspace Result}{Small primitive directions on a parabola}
+\Thin{Research directed by Alswek. OpenAI Codex developed the arguments, code and text.\\Unrefereed research note. All logarithms are natural.}
+
+A \emph{cap} is a finite subset of $\Z^2$ with no three points on a line. A secant is a line through two points of the cap. Its \emph{height} $h$ is the maximum norm of a primitive integer direction vector. For a cap $S$ with $k$ points, define
+\[
+ A_S(H)=\#\{l:h(l)\le H\},\qquad
+ E(S)=\sum_{\text{secants }l}\frac{1}{h(l)},\qquad
+ L(k)=\frac{\log k}{\log\log k}\quad(k\ge3).
+\]
+Here $l$ ranges over secants, one per unordered pair. Conjecture 5.1 of \refpaper\ (version 1, November 2026) proposes $A_S(H)\ll kH(\log k)^C$ for an absolute fixed $C$. Page 2 gives a counterexample by choosing a stretch with many distinct prime factors in the paper's own parabolic family.
+
+\callout{\textbf{Theorem 1.}\quad Let $\mathcal P_k$ consist of
+\[
+       \{Z+tU+t^2V:1\le t\le k\},
+       \qquad Z,U,V\in\Z^2,\quad\det(U,V)\ne0.
+\]
+As $k\to\infty$, both suprema below have logarithm $(\log 2+o(1))L(k)$.
+\[
+ \sup_{S\in\mathcal P_k}\sup_{H\ge1}\frac{A_S(H)}{kH},
+ \qquad
+ \sup_{S\in\mathcal P_k}\frac{E(S)}{k}.
+\]
+The upper bound is uniform in the affine map, with no restriction on the size of its coefficients.}
+
+The height of a secant is also a measure of its reach on an integer board. Counting reach with multiplicity can be misleading when many lines hit the same sites. The next result concerns distinct sites.
+
+\head{Theorem 2.}
+For every sufficiently large $N$, some cap in $\{0,\ldots,N-1\}^2$ has
+\[
+ k=N\exp\!\big(-(\tfrac12\log 2+o(1))L(N)\big)
+\]
+points and its secants cover at least $cN^2$ different sites for an absolute $c>0$. For some $H$, it also has $A_S(H)\gg NH/\log N$. Thus even on boards of side $k^{1+o(1)}$ the proposed fixed power of $\log k$ fails. Here $k/N\to0$. Conjecture 5.2, which assumes $N=O(k)$, is left open here.
+\footline{Small primitive directions}{1\enspace of\enspace 9}
+\newpage
+
+\topline{02\enspace Counterexample}{A complete period of sums}
+Consider the $q$ points
+\[
+ P_t=(qt,t^2),\qquad 1\le t\le q.
+\]
+For fixed $t$ the slopes $(t+u)/q$ to the other points are distinct. Thus the set is a cap. For $s=t+u$ we have
+\[
+ h(P_t P_u)=\frac{\max(q,s)}{\gcd(q,s)},\qquad
+ \frac{\gcd(q,s)}{2q}\le\frac1{h(P_t P_u)}\le\frac{\gcd(q,s)}q .
+ \tag{1}
+\]
+
+\head{A complete period.}
+Let $\phi$ be Euler's totient and put
+\[
+ R(q)=\sum_{d\mid q}\frac{\phi(d)}d.
+\]
+For each fixed $t$, letting $u$ run over \emph{all} $q$ labels makes $t+u$ run once over the residues modulo $q$. By $\sum_{d\mid m}\phi(d)=m$,
+\[
+ \frac1q\sum_{u=1}^q\gcd(q,t+u)
+   =\frac1q\sum_{d\mid q}\phi(d)\,\frac qd=R(q).
+\]
+The omitted term $u=t$ in a secant count costs at most one in this average. In particular every point satisfies the same two bounds
+\[
+ \frac{R(q)-1}{2}\le \sum_{u\ne t}\frac{1}{h(P_t P_u)}
+                      \le R(q).
+ \tag{2}
+\]
+For $q$ the product of the first $r$ primes, $R(q)=\prod_{p\mid q}(2-1/p)\ge(3/2)^r$. Page 3 gives the elementary estimates on prime sizes and the precise growth of this product.
+
+\head{A small example.}
+For $q=30=2\cdot3\cdot5$ we have $R(30)=(3/2)(5/3)(9/5)=9/2$. At $t=7$ the omitted diagonal term is $\gcd(30,14)/30=1/15$.
+
+\head{One height threshold suffices.}
+Write $B(S)=\sup_{H\ge1} A_S(H)/H$. For any integer $D\ge1$, group the heights $h\le D$ into the intervals $2^{j-1}<h\le2^j$, starting with $j=0$. Then
+\[
+ \sum_{h(l)\le D}\frac1{h(l)}
+    \le 2(1+\lceil\log_2 D\rceil)B(S).
+ \tag{3}
+\]
+All heights in (1) are at most $2q$. Equations (2) and (3) yield $B(S)\gg qR(q)/\log q$ along the indicated products. Consequently no fixed logarithmic power can work once $r/\log\log q\to\infty$.
+
+\Thin{Section 5.2 of \refpaper\ takes $q^2$ points at stretch $q$ and already displays the relevant divisor factor. We use $q$ points to get a full period at each vertex and the sharp exponent.}
+\footline{Small primitive directions}{2\enspace of\enspace 9}
+\newpage
+
+\topline{03\enspace Divisors}{The exponential factor}
+\head{Primorials.}
+Write $p_j$ for the $j$th prime and $Q_r=p_1\cdots p_r$. We only need $j+1\le p_j\ll j\log(2j)$. To see the upper bound, each exponent of $p$ in $\binom{2m}m$ is a sum of terms $\lfloor 2m/p^a\rfloor-2\lfloor m/p^a\rfloor$ in $\{0,1\}$. Its prime power contributes at most $2m$. Hence, writing $\pi$ for the prime counting function,
+\[
+ \frac{4^m}{2m+1}\le\binom{2m}m\le(2m)^{\pi(2m)}.
+\]
+The left inequality follows by taking the largest binomial coefficient. Choosing $m=\lceil Cj\log(2j)\rceil$ for a sufficiently large absolute $C$ gives $\pi(2m)\ge j$.
+
+By summing the logarithms of the prime bounds, using $\log(r!)=r\log r+O(r)$ from integral comparison,
+\[
+ \log Q_r=(1+o(1))r\log r,\qquad
+ \log R(Q_r)=(\log 2+o(1))r .
+\]
+The second formula follows by averaging $\log(2-1/p_j)\to\log2$. For the largest $q=Q_r\le X$ it follows that
+\[
+ \log(X/q)=O(\log\log X),\qquad
+ \log R(q)=(\log 2+o(1))L(X).
+ \tag{4}
+\]
+In particular this exceeds every fixed multiple of $\log\log X$ for large $X$. For Theorem 1 use $X=k$ and extend the parameter range in (1) from $q$ to $k$. All the old secants remain distinct, and $\log(k/q)=o(L(k))$. This proves both lower bounds.
+
+\head{A divisor estimate.}
+Write $\tau(m)$ for the number of positive divisors. Uniformly for $m\le k^{b+o(1)}$, with $b>0$ fixed,
+\[
+ \log\tau(m)\le (b\log2+o(1))L(k).
+ \tag{5}
+\]
+Indeed fix $0<\eps<1$. The primes up to $(\log k)^{1-\eps}$ contribute at most $O((\log k)^{1-\eps}\log\log k)=o(L(k))$ to the logarithm, since any exponent is $O_b(\log k)$. There are at most $(b+o(1))L(k)/(1-\eps)$ larger prime factors with multiplicity. Each contributes at most $\log 2$ by $a+1\le 2^a$. Let $\eps$ decrease to zero. This argument gives the upper estimate in the classical maximal order of the divisor function without requiring the prime number theorem.
+\footline{Small primitive directions}{3\enspace of\enspace 9}
+\newpage
+
+\topline{04\enspace Upper bound}{How large can an affine change be?}
+For $S\in\mathcal P_k$ the directions of chords are
+\[
+ v_s=U+sV,\quad 3\le s\le 2k-1,\qquad
+ g_s=\gcd((v_s)_1,(v_s)_2),\qquad w_s=v_s/g_s .
+\]
+Each $s$ occurs for at most $k$ pairs. Distinct $s$ give nonparallel vectors by $\det(U,V)\ne0$. This also proves the cap property. Divide $U,V$ by the common gcd of their four entries at the outset. This leaves the primitive directions unchanged. Put
+\[
+ \D=|\det(U,V)|,\qquad
+ J=\{s : \norm{w_s}\le H\},\qquad T=|J|.
+\]
+We need only consider $1\le H\le k$, since $A_S(H)\le \binom{k}{2}$. We can assume $T\ge3$.
+
+\head{Recovering a bounded map.}
+Choose three distinct $s\in J$. For unknown vectors $X,Y$ impose
+$\det(X+sY,w_s)=0$ at these three parameters. The three homogeneous equations in four coordinates have rank three. Indeed
+$\det(X+tY,U+tV)$ has degree at most two and vanishes at the three parameters. Identical vanishing first gives $X=aU$ and $Y=bV$ from its outer coefficients, then $a=b$ from its middle coefficient.
+
+The signed three-row minors therefore give a nonzero integer multiple of $(U,V)$ by primitivity. Each column for $X$ is bounded by $H$ and each column for $Y$ by $2kH$. Thus
+\[
+ \norm U\ll k^2 H^3,\qquad \norm V\ll kH^3,\qquad
+ \D\ll k^3H^6\ll k^9 .
+ \tag{6}
+\]
+
+\head{One arithmetic progression.}
+Each $g_s$ divides $\D$. At every prime dividing $g_s$, some component of $V$ is a unit, since otherwise both components of $U$ would also vanish modulo the prime. Hence for any fixed value $d=g_s$, all the corresponding $s$ occupy one residue class modulo $d$.
+
+Write $M=\norm V$ and $F=\min_s\norm{U+sV}$ over the full parameter range. For $s\in J$ with $g_s=d$ one has $d\ge F/H$, and $\norm{U+sV}\le dH$ restricts $s$ to an interval of length at most $2dH/M$. From both length bounds,
+\[
+ T\le\tau(\D)\big(1+\min\{2H/M,\,2kH/F\}\big).
+ \tag{7}
+\]
+\footline{Small primitive directions}{4\enspace of\enspace 9}
+\newpage
+
+\topline{05\enspace Upper bound}{Separating small and large heights}
+We prove $T\le H\exp((\log 2+o(1))L(k))$ uniformly. It suffices to consider sequences with $T\ge\max(3,H)$. Pass to a subsequence along which $\log H/\log k$ has a limit. A sequence violating the bound by a fixed positive amount in the exponent would also have such a subsequence.
+
+\head{A positive limit.}
+Equations (5) and (6) give $\tau(\D)=k^{o(1)}=o(H)$. Then (7) and $T\ge H$ force
+\[
+ M\le 4\tau(\D),\qquad F\le4k\tau(\D).
+\]
+Taking the determinant with $V$ at the minimizing parameter gives
+$\D\le2MF\le k^{1+o(1)}$. Use (5) again with $b=1$ in (7).
+
+\head{A zero limit.}
+Now $H=k^{o(1)}$. Take $V_0$ primitive in the direction of $V$,
+$D=|\det(U,V_0)|$ and
+\[
+ c_s=|\det(w_s,V_0)|=D/g_s\qquad (s\in J).
+\]
+For $s\ne t$ in $J$,
+\[
+ \gcd(c_s,c_t)\ \mid\ \det(w_s,w_t),\qquad
+ 1\le|\det(w_s,w_t)|\le2H^2 .
+\]
+Indeed the common divisor divides both coordinates of $\det(w_s,w_t)V_0$ by the three-vector identity. Use primitivity of $V_0$.
+
+Fix $0<\gamma<1$. At most $O_\gamma(1)$ parameters have $c_s>k^\gamma$. Otherwise choose $m=\lceil 12/\gamma\rceil$ of them. Their least common multiple divides $D\le\D\ll k^9$, yet is at least
+$k^{m\gamma}/(2H^2)^{\binom m2}$ by multiplying the numbers and dividing by all pairwise gcds. This last bound follows prime by prime.
+
+For $c_s\le k^\gamma$, count the possible divisors of $D$. The primes up to $\sqrt{\log k}$ give $\exp(o(L(k)))$ choices as on page 3. The remaining factors form a submultiset of at most $20L(k)$ objects, of size at most $2\gamma L(k)$. Distinguishing copies only increases the count. By $\binom ab\le(ea/b)^b$ the number of distinct values is
+\[
+ \#\{c_s:s\in J,\ c_s\le k^\gamma\}\le
+ \exp\big((O(\gamma\log(2/\gamma))+o(1))L(k)\big).
+\]
+Each value fixes $g_s$, hence occurs at most $1+2H$ times by page 4. Let $\gamma$ decrease to zero.
+
+\step{Conclusion.}
+Since $A_S(H)\le kT$, this proves the height bound. Apply (3) up to $D=k$ and use $\binom{k}{2}/k$ for the energy tail. This proves Theorem 1.
+\footline{Small primitive directions}{5\enspace of\enspace 9}
+\newpage
+
+\topline{06\enspace Coverage}{Randomly translated parabolas}
+We now count actual sites on the secants. Write $G_N=\{0,\ldots,N-1\}^2$. All subsequent implied constants are absolute.
+
+\head{Scales.}
+Use the largest primorial $q\le\sqrt{N/16}$ and write $R=R(q)$. By (4),
+\[
+ q=N^{1/2+o(1)},\qquad
+ R=\exp\big((\tfrac12\log 2+o(1))L(N)\big).
+\]
+Thus $R$ grows faster than any fixed power of $\log N$. The $q$-point template from page 2 is contained in $[0,N/16]^2$.
+
+\head{Placement.}
+Take $a>0$ a small absolute constant to be chosen at the end. Place
+\[
+ m=\left\lfloor\frac{aN}{qR}\right\rfloor
+\]
+copies of the template, translating each by an independent uniform lattice vector in $[N/4,N/2]^2$. A label is a copy and a parameter. Initially labels from different copies may coincide. Each individual label has probability at most $C/N^2$ of landing at any specified site.
+
+Call a line between two labels in the same copy an internal secant. Each copy has internal energy between $q(R-1)/4$ and $qR/2$ by (2). Every point lies at distance at least $N/5$ in maximum norm from the board boundary for large $N$. Thus an internal secant of height $h\le 2q$ contains between $c_0N/h$ and $2N/h$ sites of $G_N$ for an absolute $c_0>0$. For the lower bound take steps in a primitive direction from one endpoint. For the upper bound use a coordinate of step size $h$.
+
+\callout{\textbf{Initial count.}\quad Even before averaging, the number of incidences between board sites and internal secants, counted once per site and labelled secant, is at least
+\[
+ b\,mNqR\ \ge\ (b/2)a N^2
+ \tag{8}
+\]
+for an absolute $b>0$ and all sufficiently large $N$.}
+
+We delete all labels involved in a coincidence or in a collinear triple of distinct sites. Page 7 bounds the expected lost incidences. Pages 8--9 control multiplicities of the remaining coverage.
+\footline{Small primitive directions}{6\enspace of\enspace 9}
+\newpage
+
+\topline{07\enspace Alteration}{Removing every forbidden triple}
+Fix a label $x$. We bound the probability that it is deleted. The bound is uniform over all labels. Write $\delta=mq/N\le a/R$.
+
+\head{Coincidences.}
+There are at most $mq$ labels in other copies. Conditional on the first copy, each has probability $O(N^{-2})$ of hitting $x$. The total cost is $O(\delta/N)$.
+
+\head{Three distinct copies.}
+Fix $x$ and count ordered pairs of other sites collinear with it. There are at most $4h$ unoriented primitive directions of height $h$, and a line of that height has at most $2N/h$ sites. Thus the pair count is
+\[
+ \sum_{h=1}^{N}4h(2N/h)^2=O(N^2\log N).
+\]
+Two labels from two further distinct copies have joint mass at most $C^2/N^4$ per ordered pair. A union bound over choices costs $O(\delta^2\log N)$.
+
+\head{Two labels in the copy of $x$.}
+Condition on that whole copy. By (2) its internal secants incident with $x$ together contain at most $2NR$ board sites, counting overlaps. A label in another copy has probability $O(R/N)$ of hitting them. Thus the cost is $O(\delta R)$.
+
+\head{Two labels in one other copy.}
+Condition now on the copy containing the pair. Its internal secants together contain at most $NqR$ board sites by the internal energy bound. The independent label $x$ hits this set with probability $O(qR/N)$. The sum over the other copies is $O(\delta R)$.
+
+No three labels in a single copy are collinear. For each fixed $0<a\le1$, the preceding bounds give
+\[
+ \PP(x\text{ is deleted})\le C_1a
+ \tag{9}
+\]
+for large enough $N$, since $R^2/\log N\to\infty$.
+
+\step{The lost count.}
+Removing one label costs at most $2NR$ internal incidences, even if every affected line is discarded in full. By (9) the expected loss from (8) is at most $2C_1a\,mqNR\le 2C_1a^2N^2$. This estimate does not require independence of deletions. Every surviving labelled point is now a distinct site of a cap.
+\footline{Small primitive directions}{7\enspace of\enspace 9}
+\newpage
+
+\topline{08\enspace Intersections}{Counting repeated lattice incidences}
+We first bound the number of pairs of distinct internal secants within one template whose intersection is a lattice point. Translating the template by an integer vector does not change this number.
+
+\head{An integrality constraint.}
+The line through $P_t,P_u$ with $s=t+u$ has equation
+\[
+ qy=sx-qtu.
+\]
+For another secant use $t',u',s'=t'+u'$. Distinct lines of equal slope do not meet. Otherwise put $l=|s-s'|$, $g=\gcd(q,s,l)$ and $D=l/g$. Solving the two line equations gives
+\[
+ x=\frac{q(tu-t'u')}{s-s'},\qquad
+ y=\frac{s(tu-t'u')}{s-s'}-tu .
+\]
+Both coordinates are integral precisely when $D\mid tu-t'u'$. Since $s\equiv s'\pmod D$, this is equivalent to
+\[
+          D\mid(t-t')(s-t-t').
+ \tag{10}
+\]
+
+\head{Counting both factors.}
+Fix $s,s'$. For some $e\mid D$, (10) requires
+$e\mid t-t'$ and $D/e\mid s-t-t'$. Modulo $D$, there are $D/e$ permissible differences and $e$ permissible sums. Any fixed sum and difference leave at most two pairs of residues, because $2t$ is specified and $t'$ then follows. As $D\le2q$, each residue class has at most $3q/D$ representatives in $[1,q]$. Thus there are at most
+\[
+  18q^2\,\frac{\tau(D)}D
+    \le 18q^2\,\frac{\tau(l)}l\,\gcd(q,s,l)
+\]
+possibilities. We allowed all $t,t'$ in the range to get an upper bound.
+
+\head{Summing over slopes.}
+At fixed gap $l$ at most two choices of $s'$ occur per $s$. Also
+$\sum_{s=1}^{2q}\gcd(q,s,l)=2q\sum_{d\mid\gcd(q,l)}\phi(d)/d\le2q\tau(l)$.
+The total number of intersections, with multiplicity, is therefore
+\[
+ O\left(q^3\sum_{l\le2q}\frac{\tau(l)^2}{l}\right)
+   =O\big(q^3(1+\log(2q))^4\big).
+ \tag{11}
+\]
+Indeed $\tau(l)^2$ is bounded by the number of ordered factorizations of $l$ into four positive integers. Check $(a+1)^2\le\binom{a+3}{3}$ on prime powers, then bound the four harmonic sums separately.
+\footline{Small primitive directions}{8\enspace of\enspace 9}
+\newpage
+
+\topline{09\enspace Consequences}{How much of the board is blocked?}
+\head{Inside one copy.}
+Summing (11) over $m$ copies bounds the number of repeated incidences from within copies by $O(mq^3\log^4(2q))=o(aN^2)$. Here $q^2\le N$ and $\log^4(2q)=o(R)$. Every pair of distinct intersecting lines contributes at most one common site.
+
+\head{Between copies.}
+For $z\in G_N$ let $Y_i(z)$ be the number of internal secants from copy $i$ through $z$, before any deletions. The possible translation vectors that place a given line through $z$ lie on a line of the same height. Thus
+\[
+ \E Y_i(z)\le\frac C{N^2}\sum_{l\text{ in the template}}\frac{2N}{h(l)}
+                \le \frac{CqR}{N}.
+\]
+For distinct copies the counts at $z$ are independent. Consequently
+\[
+ \E\sum_{z\in G_N}\sum_{i<j}Y_i(z)Y_j(z)
+       \le C^2m^2q^2R^2\le C^2 a^2 N^2 .
+\]
+This counts common sites even for lines of different copies that coincide.
+
+\head{Distinct sites.}
+Let $Y(z)$ count only internal secants whose endpoints both survive. Use
+$\ind_{\{Y(z)>0\}}\ge Y(z)-\binom{Y(z)}2$. We have bounded the expected sum of $Y(z)$ from below on pages 6--7. All the repeated incidences can be charged before deletion. Thus the expected number of covered sites is at least
+\[
+ \big(ba/2-(2C_1+C^2)a^2-o(a)\big)N^2 .
+\]
+Fix $a$ sufficiently small and then take $N$ large. Some outcome covers at least $cN^2$ sites using internal secants alone.
+
+\step{Cardinality and heights.}
+For this outcome let $E_*$ be the remaining internal energy. Each secant covers at most $2N/h$ sites. By (2),
+\[
+ cN/2\le E_*\le kR/2,\qquad k\le mq\le aN/R .
+\]
+Thus $k\asymp N/R$ and (3) for $D=2q$ gives $B(S)\gg N/\log N$. The endpoint sites themselves account for at most $k$ covered sites. This proves Theorem 2.
+
+\Thin{\textbf{Scope.} A positive fraction of sites are blocked. Full coverage, which would make the cap maximal, is a stronger condition. The conjecture numbers refer to Section 5.2 of \refpaper, \emph{Graded Hasse-Multiplicity Interpolation, Conic Peeling, and Power Savings for Primitive Secant Energy and Geometric Domination}, 22 November 2026.}
+\footline{Small primitive directions}{9\enspace of\enspace 9}
+\end{document}
