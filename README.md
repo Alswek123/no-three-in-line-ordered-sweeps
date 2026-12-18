@@ -2,6 +2,16 @@
 
 **Research draft · 13 December 2026, updated 18 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## Sharp site density, disjoint sets and short repeated displacements
+
+[Paper](followup/checkerboard/density/Density.pdf) | [Guide and checks](followup/checkerboard/density/README.md) | [中文导读](followup/checkerboard/density/zh.md) | [Lean scope](followup/checkerboard/density/lean/README.md)
+
+On one colour, near-optimal fractional packings have sharp asymptotic minimum peak $62.98738023955\ldots/n$. Its reciprocal gives the sharp rate of disjoint near-optimal integer sets for the partial direction tests on page 2, still forbidding four points on every line within each set.
+
+Any near-optimal **all-direction** legal sequence would have to evade every zero set of total degree at most 125 over primes $p\ge n$ on more than $n/64000$ sites. It would have linearly many disjoint groups of 25 equal-vector pairs with displacement bounded by $10\sqrt n$ in both coordinates. These are necessary conditions. The integer checkerboard conjecture remains open in this work.
+
+The draft includes exact arithmetic, two partial Lean projects and a separate account of the analytic and probabilistic inputs.
+
 ## Exact marginals, two adjacent sizes and a deterministic sweep
 
 [Paper](followup/sweeps/balanced/Balance.pdf) | [Reproduction](followup/sweeps/balanced/README.md) | [Chinese guide](followup/sweeps/balanced/zh.md) | [Lean scope](followup/sweeps/balanced/lean/README.md)

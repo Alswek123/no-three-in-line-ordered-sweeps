@@ -1,0 +1,810 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={Peak mass and repeated differences on one colour},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9.6pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} CHECKERBOARD\enspace /\enspace #1}\hfill{\footnotesize\sffamily 18 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\htg}{\operatorname{ht}}
+\newcommand{\aw}{\mathcal{A}}
+\newcommand{\ow}{\mathcal{O}}
+\newcommand{\ord}{\preceq}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\mm}{\mathbf m}
+\newcommand{\ww}{\mathbf w}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\slc}{\delta}
+\newcommand{\Thin}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\step}[1]{\par{\bfseries\color{Rust}#1}\enspace}
+\newcommand{\sig}{\sigma}
+\newcommand{\walk}{\href{https://arxiv.org/pdf/2612.12629v1\#page=2}{Prellberg's Theorem 2}}
+\newcommand{\paperWave}{\href{https://arxiv.org/pdf/2612.12629v1}{Prellberg's discrete wavefront paper}}
+\newcommand{\Ctwo}{\href{https://arxiv.org/pdf/2605.09215v2\#page=9}{Prellberg's Conjecture 2}}
+\newcommand{\old}[2]{\href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/c1eaf82dd848b0e9bb7cbe9b48029c29f04b2e10/followup/#1}{#2}}
+\newcommand{\cgrid}{\old{mono/angle160/Sweep.pdf}{one-colour input}}
+\newcommand{\agrid}{\old{sweeps/ordinary160/Square.pdf}{ordinary input}}
+\newcommand{\sm}{\smallskip}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.255}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\D}{\mathsf D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dx}{\,{\rm d}x}
+\newcommand{\ph}[1]{\centerline{\includegraphics[width=0.982\linewidth]{fig/#1.pdf}}}
+\newcommand{\mi}{\mathop{\rm mid}}
+\newcommand{\sel}{\old{mono/selective.md}{selective sweep}}
+\newcommand{\lean}[1]{{\color{Navy}\texttt{#1}}}
+\newcommand{\FW}{\mathcal F}
+\newcommand{\val}{\mathcal E}
+\newcommand{\bd}{\color{Navy}\bfseries}
+\newcommand{\capA}{C_*}
+\newcommand{\zk}{\mathbf{0}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\logp}{\log n}
+\newcommand{\sd}{\mathbin\triangle}
+\newcommand{\zero}{\textnormal{0}}
+\begin{document}
+\topline{01\enspace Peak mass}{How concentrated must one colour be?}
+\Thin{Research directed by Alswek. OpenAI Codex developed the argument, computations, Lean files and text. Computer-assisted research draft for independent review.}
+
+On one prescribed colour of $\{0,\ldots,n-1\}^2$, put mass $w_v\ge0$ at each site. The basic lines are the rows, columns and two main diagonal directions. Give every such line capacity two. Call a sequence \emph{near optimal} if its total mass is $(\alpha+o(1))n$, where
+\[
+ \alpha=1.5768233968738\ldots,\qquad
+ 401\alpha^3-1744\alpha^2+2240\alpha-768=0
+\]
+and the middle root is intended. We recall the upper bound on pages 4--7.
+
+\head{Theorem 1.}
+Every near-optimal sequence satisfies
+\[
+ \liminf_{n\to\infty} n\max_v w_v\ \ge\ \capA=\frac4h
+       =62.98738023955\ldots .
+\]
+Here $h$ is the algebraic number on page 4. The constant is sharp. Even if we give \emph{every} line capacity two, there are weights of total mass $\alpha n-O(1)$ with $w_v\le\capA/n$ at every site.
+
+\ph{contact}
+
+\Thin{A rotation turns the colour into a square lattice. Equality forces a limiting measure onto the shaded pieces. Folding the signs leaves two outer polygons, their transposes and a small central hexagon. Its narrow ends determine the sharp constant.}
+
+\head{Scope.}
+\Ctwo\ asks for $0$--$1$ weights of size $(\alpha+o(1))n$ under all the line constraints. The results here leave that question open.
+\footline{Sharp fractional peak}{1\enspace of\enspace 28}
+\newpage
+
+\topline{02\enspace Consequences}{Many disjoint sets on one colour}
+\head{Theorem 2.}
+On one fixed colour, let $q_n$ pairwise disjoint sets each meet every basic line at most twice. If they are near optimal \emph{on average}, then
+\[
+                \limsup q_n/n \ \le\ h/4=0.01587619609\ldots .
+\]
+Conversely, one can have $q_n=(h/4+o(1))n$ pairwise disjoint sets, \emph{each} of size $(\alpha+o(1))n$ uniformly. One can impose both of the following additional requirements on each set.
+
+\begin{itemize}
+\item Every line contains at most three points of the set.
+\item Every line in a tested direction contains at most two points of the set. The basic directions are always tested. Choose either row of the table for the extra tests.
+\end{itemize}
+
+Write $(a_0,b_0)$ for an original primitive step, defined up to overall sign. Divide $(a_0+b_0,a_0-b_0)$ by the gcd of its components to get a primitive step $(u,v)$ in the rotated lattice. Put $d=\max(|u|,|v|)$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{ll}
+\hline
+{\bd Choice}&{\bd Additional tests}\\\hline
+I & $d\le n^{1/64}$\\
+II & $61\mid a_0+b_0$\quad or\quad $d\le n^{1/10000}$\quad or\quad $d\ge n^{9999/10000}$\\\hline
+\end{tabular}
+\end{center}
+
+Both versions include every fixed direction eventually. In II the congruence alone specifies a fixed family of natural density $1/62$. The cutoff for the two ends of the height range does not depend on the congruence.
+
+\head{Why disjointness matters.}
+An average of $q_n$ disjoint sets has peak at most $1/q_n$. This proves the upper bound from Theorem 1. For the converse we draw the sets sequentially. A point used in one round is unavailable in all future rounds. The compensation for this loss is explicit on pages 17--20.
+
+\Thin{The \old{mono/parity/Parity.pdf}{earlier 55 percent result} asks for a single set under a different family of tests. We do not obtain that larger family at the sharp disjointness constant.}
+\footline{Exact packing rate under partial direction tests}{2\enspace of\enspace 28}
+\newpage
+
+\topline{03\enspace Consequences}{Modular curves and repeated vectors}
+A set is \emph{legal} if it is on one colour and no three of its points are collinear. Write $S_n$ for a near-optimal legal sequence, allowing any unbounded subsequence of board sizes. Both conclusions on this page are necessary conditions. Their use does not presuppose existence.
+
+\head{Theorem 3.}
+For primes $p\ge n$, let $F_n$ be any nonzero polynomial modulo $p$ in the two site coordinates of total degree at most 125. Then, for all sufficiently large indices,
+\[
+        |\{v\in S_n:F_n(v)\ne0\pmod p\}|>n/64000 .
+\]
+A union of a bounded number of zero sets, possibly over different primes, obeys the same estimate if the sum of their degrees is at most 125. Page 9 gives a weighted version and identifies the two external point-counting inputs.
+
+\head{Theorem 4.}
+Call 25 ordered pairs of sites a \emph{group} if the second point of each pair equals the first plus the same nonzero vector $d$, and the 50 endpoints are distinct. The following alternatives hold for every sufficiently large index. Each row gives groups in $S_n$ with every endpoint used at most once in the entire collection.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{cc}
+\hline
+{\bd Bound on $\|d\|_\infty$}&{\bd Number of disjoint groups at least}\\\hline
+$(26/5)\sqrt n$ & $\lfloor n/13000000\rfloor$\\
+$10\sqrt n$ & $\lfloor n/150000\rfloor$\\\hline
+\end{tabular}
+\end{center}
+
+The vectors of different groups may agree. For any fixed $\eta>0$, one also gets $\Omega_\eta(n)$ disjoint groups with $\|d\|_\infty\le\eta n$ and the vectors distinct even up to sign. Page 26 gives a version on intermediate scales.
+
+\head{What changes from four directions.}
+A quadratic test uses projections in the symmetry orbit of the normal $(2,1)$ in the rotated lattice. The four basic constraints force most of its value. The extra constraint raises the certified bound past 24. The integrality of pair counts then gives 25.
+\footline{Restrictions on any near-optimal legal sequence}{3\enspace of\enspace 28}
+\newpage
+
+\topline{04\enspace Coordinates}{Working on a square lattice}
+\head{Parameters.}
+Let $w$ be the root of $w^3-24w+14=0$ in $(4,5)$. Set
+\[
+ \begin{aligned}
+ b&=(w-4)/6,& a&=2b^2+3b+1/3,& q&=-2b^2-b+5/3,\\
+ m_0&=1/(a+4b+2),& L&=1-am_0,& h&=2bm_0 .
+ \end{aligned}
+\]
+Then $2L=\alpha$, as substitution in the cubic on page 1 and $1.576823<2L<1.576824$ show. The normalized constants are
+\[
+\begin{aligned}
+ g&=h/L=0.08054774490\ldots, &W&=1/L, & H&=W+g-1,\\
+ A&=1/2-g=m_0/L, & B&=1/2+g,\\
+ F&=1-g/2, & E&=1+g/2 .
+\end{aligned}
+\]
+We have $0<2g<H<F<1<E<W$. All the equalities are in the ordered field $\Q(w)$. The polynomial is strictly increasing on $(4,5)$ and has no rational root.
+
+\head{Rotation.}
+Put $m=Ln$ (a real scale). Represent site $(i,j)$ by
+\[
+        x=\frac{i+j-(n-1)}{2m},\qquad y=\frac{i-j}{2m}.
+\]
+On either colour this is a translate of $m^{-1}\Z^2$ cut by $|x|+|y|\le(n-1)/(2m)$. Each point carries mass $w_{ij}/m$. Basic line levels are consecutive on a mesh of step $1/m$ in the variables $x,y,x+y,x-y$.
+
+\head{Limits.}
+The measures are supported in a common compact set. Even the rows alone bound the total by $2n/m$. Pass to a weakly convergent subsequence with limit $\mu$. It is supported in $|x|+|y|\le W/2$. Each of the four pushforwards is bounded by twice Lebesgue measure. Indeed an interval of length $l$ contains at most $ml+1$ levels. Use open intervals and weak convergence. The same argument applies to any primitive integer form $ix+jy$ whose lines were tested. A near-optimal sequence gives mass two.
+\footline{Scale and normalization}{4\enspace of\enspace 28}
+\newpage
+
+\topline{05\enspace Duality}{A cover by four prices}
+For clarity we give the cover argument in these units. It is the price calculation of \href{https://arxiv.org/pdf/2605.09215v2\#page=10}{Prellberg}, with the \old{checkerboard/exact/room/Room.pdf}{earlier equality analysis}.
+
+Put $r=2|x|$, $s=2|y|$, $t=r+s$, $d=|r-s|$. Thus $t\le W$. The two numbers $t,d$ in some order are $2|x+y|,2|x-y|$. Each of $r,s$ has density at most two and the sum of the $t,d$ laws has density at most four.
+\[
+ \gamma=\frac{H^2-15g^2/4}{2H-4g},\quad \delta=2\gamma-H,\quad
+ C=g(\gamma-g),\quad \omega=2-3\gamma+H\delta.
+\]
+Here $.259<\gamma<.260$, $.169<\delta<.170$ and $\gamma-g>.178$. Write $z=u-1/2$ and continue the following polynomials to all real arguments.
+\[
+\begin{aligned}
+ D_m(u)&=3/4-\gamma+C-(1-\gamma)z,\\
+ D_i(u)&=D_m(u)-\gamma z-z^2-C,\\
+ D_o(u)&=D_m(u)+\gamma z-z^2-C=(1-u)(1+u-2\gamma),\\
+ P(u)&=(u-H)(u-\delta)/2,\qquad N(u)=P(u)+(u-F)(E-u)/2 .
+\end{aligned}
+\]
+The two prices on $[0,W]$ are given by
+\[
+\begin{array}{c|cccc}
+ u &[0,A]&[A,B]&[B,1]&[1,W]\\\hline
+ D&D_i&D_m&D_o&0
+\end{array}\qquad
+\begin{array}{c|cccc}
+ u &[0,H]&[H,F]&[F,E]&[E,W]\\\hline
+ J&0&P&N&P .
+\end{array}
+\]
+The pieces agree at the breaks. $D$ decreases strictly up to 1 and $J$ increases strictly after $H$. They are nonnegative and
+\[
+             4\int_0^W (D+J)\dd u=2\omega .
+\]
+For the last identity integrate each quadratic by its two endpoint values and four times its midpoint value, times the length divided by six. Substitution and $w^3=24w-14$ give the displayed answer. The \tx{prices} routine in \tx{checks.py} carries out this calculation exactly.
+\footline{Four projections and their prices}{5\enspace of\enspace 28}
+\newpage
+
+\topline{06\enspace Equality}{Why the support has sixteen pieces}
+Temporarily sort so that $r\ge s$. Expansion using $H\delta=4C+g^2/4$ gives
+\[
+ D_o(r)+D_i(s)+P(t)+P(d)=D_m(r)+D_m(s)+N(t)=\omega .
+\]
+Let $U=D(r)+D(s)+J(t)+J(d)$. We claim $U\ge\omega$, with equality precisely on
+\[
+\begin{array}{ll}
+ \cM:&r,s\in[A,B],\quad F\le t\le E,\\
+ \cQ:&r\in[B,1],\quad s\in[0,A],\quad H\le d\le F,\quad
+ t\in[H,F]\cup[E,W].
+\end{array}
+\]
+
+\head{Case 1.} Suppose $d\ge .171$. Everywhere $D\ge\max(D_o,D_i)$. In the middle interval the two differences are $(g\mp z)(\gamma-g\mp z)$. Elsewhere compare the two quadratics using $D_o-D_i=2\gamma z$, and truncate at zero above 1. Equality with $D_o$ requires $u\in[B,1]$, equality with $D_i$ requires $u\in[0,A]$.
+
+As $t\ge d>\delta$, both $J$ terms dominate $P$, with equality only in $[H,F]\cup[E,W]$. In an equality case $d\le r\le1<E$. Thus the first polynomial identity gives exactly $\cQ$.
+
+\head{Case 2.}
+If $d<.171$ and $|t-1|\le.175$, both arguments of $D$ have $|z|\le .173<\gamma-g$. The excess above $D_m$ outside $[A,B]$ is $(|z|-g)(\gamma-g-|z|)>0$. Also $J(d)=0$ and $J(t)\ge N(t)$ with equality precisely on $[F,E]$. The second identity gives $\cM$.
+
+\head{Case 3.}
+Otherwise, with $d<.171$ and $|t-1|>.175$, the two excesses above $D_o(r),D_i(s)$ sum to at least $\gamma(|t-1|-d)_+$. This follows by replacing each polynomial by the larger one. Since $J(u)-P(u)\ge-\gamma(\delta-u)_+$,
+\[
+ U-\omega\ge\gamma\{ |t-1|-d-(\delta-d)_+-(\delta-t)_+\}>0 .
+\]
+For $t\ge\delta$ the braces exceed $.004$. For $t<\delta$ they equal $1-2\delta$.
+\footline{A direct proof of the equality set}{6\enspace of\enspace 28}
+\newpage
+
+\topline{07\enspace Projection laws}{What every optimal limit must fill}
+Integration of the cover gives $\omega\|\mu\|\le\int U\dd\mu\le2\omega$. Thus every sequence satisfying the four capacities has total mass at most $(\alpha+o(1))n$ on the original board. At equality $\mu$ is supported on the contacts on page 6, restoring the signs and the coordinate order. This proves the claim in the first figure.
+
+\head{Folding.}
+Average over the eight symmetries generated by sign changes and interchange. This preserves all our limiting bounds, including any bound by a constant times area. A folded density on the $(r,s)$ square is then the same numerical density as at $(r/2,s/2)$, since the four quadrants compensate the Jacobian. The following laws make sense also for singular measures.
+
+\begin{itemize}
+\item In $[0,1]$, each of $r,s$ is uniform with density 2, by its capacity and total mass. The middle thus has mass $4g$, and each ordering of the outer region has mass $2A$.
+\item The sum of the laws of $t$ and $d$ equals density 4 on $[H,W]$. Only $d$ in the middle lies below $H$, contributing exactly $4g$ there. The remaining $4-4g$ fills the entire capacity $4(W-H)$.
+\item On $[F,E]$ this forces density 4 in the $t$ projection of the middle. On $[H,F]\cup[E,W]$ the sum of the two outer projections, for just the order $r\ge s$, has density 2. This last assertion uses interchange symmetry.
+\end{itemize}
+
+The individual levels carry no mass because each projection is bounded by length. In particular the common boundaries of the regions cost nothing.
+
+\head{A useful distinction.}
+The bound by length holds for each of $2|x+y|$ and $2|x-y|$. Folding does not tell us that $t$ and $d$ separately have that same bound. It gives their \emph{sum}. After the sign average, each signed-diagonal absolute value receives half of this sum. This is why the outer construction uses a pooled projection.
+\footline{Equalities forced at mass two}{7\enspace of\enspace 28}
+\newpage
+
+\topline{08\enspace Two edge strips}{A sharp lower bound on the peak}
+Suppose a submeasure of the limiting mass is bounded by $LC_0$ times area in the rotated $(x,y)$ coordinates. Multiply the remaining mass by $L$ and call the result $U_0$, so it is in units of points per original side. Average the submeasure and its complement by the same symmetry as on page 7.
+
+\ph{bands}
+
+In the folded middle take $r\in[A,A+t_0]\cup[B-t_0,B]$ with $0<t_0\le g/2$. At distance $u$ from either end, the available $s$ interval has length $g/2+u$ by the two bounds on $r+s$. The two strips together have area $gt_0+t_0^2$. Their mass must be $4t_0$ by the marginal of $r$. With $x_0=Lt_0$ we get
+\[
+ \boxed{\quad U_0\ge (4-h C_0)x_0-C_0x_0^2\qquad(0<x_0\le h/2).\quad} \tag{1}
+\]
+In particular $U_0=0$ forces $C_0\ge4/h$ by letting $x_0\downarrow0$. For $2\le h C_0<4$, take $x_0=(4-h C_0)/(2C_0)$ to obtain
+\[
+                U_0\ge(4-h C_0)^2/(4C_0).
+\]
+At $C_0=62$ this exceeds $1/64000$.
+
+\head{Applying (1) to site weights.}
+If $n\max_v w_v\le C_0$ along a subsequence, any fixed rectangle of area $a_0$ contains at most $a_0m^2+O(m+1)$ sites. Its limiting mass is bounded by $a_0LC_0$, first for open rectangles and then for Borel sets by regularity. Use the entire measure to prove the lower bound in Theorem 1.
+\footline{What is lost under a density ceiling}{8\enspace of\enspace 28}
+\newpage
+
+\topline{09\enspace Residues}{How much a curve can cover}
+Count each geometrically irreducible nonlinear component of each zero set once, over the algebraic closure. Suppose the total number of components (including lines) and their degrees are bounded, every prime used tends to infinity and
+\[
+                   \limsup\sum_{\rm nonlinear} n/p \le C_0<\infty .
+\]
+For the near-optimal legal sets of page 3, let $U_0$ be the lower limit of the number of uncovered sites divided by $n$. Then (1) holds. Pass to a subsequence realizing the lower limit, fixing the numbers and degrees of components and taking limits of the ratios for the nonlinear components.
+
+\head{Linear components.}
+An affine line over the prime field lifts to a translate of a lattice of index $p$. Differences of points of $\{0,\dots,\lceil\sqrt p\rceil\}^2$ give a nonzero lattice vector $v$ of length $O(\sqrt p)$ by pigeonholing. Determinants with $v$ are multiples of $p$. Parallel lines in direction $v$ containing lattice points are thus separated by at least $p/|v|$. There are only $O(1+n/\sqrt p)$ such lines crossing the board, each carrying at most two sites. A component not defined over the prime field meets its distinct Frobenius conjugate in $O(1)$ points by B\'ezout. For nonlinear components with $p\ge c n$ for fixed $c>0$ this lifts to $O(1)$ sites. For a linear component the rational locus is contained in a prime-field line.
+
+\head{Nonlinear components over the prime field.}
+Use the integer coordinates $(i+j-e)/2,(i-j-e)/2$ with $i+j\equiv e\bmod 2$. This affine change is invertible modulo odd $p$. For $p\asymp n$, a fixed rotated rectangle of area $a_0$ has at most
+\[
+            a_0m^2/p+O(\sqrt p\log^2p+1)
+\]
+solutions, splitting at period boundaries and applying \href{https://arxiv.org/pdf/1110.4691\#page=3}{Mak and Zaharescu, Theorem 1(1)}, with both moduli 1. For $p/n\to\infty$ take the enclosing integer box $B_0$ of side $O(n)$ and $T=\{1,\dots,n\}^2$. Apply \href{https://arxiv.org/pdf/2609.33327v1\#page=21}{Le, Corollary 8.3}, to $B_0+T,T$ modulo $p$. Each solution contributes $n^2$ pairs, giving $O(n^{2/3}+1+n^2/p)=o(n)$ solutions.
+
+Sum and divide by $m$. The covered part has limiting density at most $LC_0$. With $p\ge n$ and degree budget 125, use $C_0=62$ on page 8.
+\footline{Application of two finite-field estimates}{9\enspace of\enspace 28}
+\newpage
+
+\topline{10\enspace Construction}{Sixteen triangles in the middle}
+We construct a measure of mass two on the signed square. Its density $\rho$ will be at most $4/g$ and every primitive integer form will have projected density at most 2. It suffices to give laws in the folded coordinates, assign independent uniform signs to $(r/2,s/2)$ and average also over interchange.
+
+\head{The middle.}
+Use a probability law on $[0,4]^2$. Put uniform mass $1/16$ on each coloured triangle in the figure. They have disjoint interiors and area $1/4$ each. Thus the density is $1/4$ on their union.
+
+\ph{middle}
+
+These labels are the enumeration in \tx{witness.py}. In every unit cell take the four edges in order from the bottom, counterclockwise. Join each to the centre and retain just the triangles inside $|U-V|\le1$. Visit columns first, from the left, moving upwards in each column. The chosen labels are
+\[
+ 0,3,4,5,6,7,10,13,15,16,18,21,23,24,25,26 .
+\]
+The $U,V$ marginals have density $1/4$ on $[0,4]$ and $U-V$ has density $1/2$ on $[-1,1]$. Page 11 gives the exact slice test. Under
+\[
+               r=A+gU/2,\qquad s=B-gV/2
+\]
+multiply the mass by $4g$. This gives the required middle laws of $r,s,t$ and area density at most $4/g$. The density of $U+V$ is at most $1/4$ since, at fixed sum, $|U-V|\le1$ allows at most a unit interval of $U$. Thus $d=g|U+V-4|/2$ has density at most 4 after restoring mass. Its support lies below $H$.
+\footline{A uniform area construction}{10\enspace of\enspace 28}
+\newpage
+
+\topline{11\enspace Construction}{A law on the two outer polygons}
+In the ordering $r\ge s$ put $r=1-Au$, $s=Av$. The two components of $\cQ$ become
+\[
+        (u,v)\in[0,1]^2,\quad b\le u+v\le q,\quad
+                  u-v\in[-a,-b]\cup[b,q].
+\]
+Here $Aq=1-H$, $Ab=g/2$ and $Aa=W-1$. Seek a probability with both marginals uniform and the \emph{sum} of its $u+v$ and $u-v$ laws equal to length on $[-a,-b]\cup[b,q]$. Multiplying by $2A$ and taking also the transpose gives exactly the required outer laws.
+
+\ph{outer}
+
+\head{The data.}
+\tx{outer.txt} gives 107 uniform triangles. Each row contains the mass followed by three coordinate pairs. Each number is stored as four integers $(i,j,k,l)$ representing $(i+jw+kw^2)/l$. The right panel samples the two-dimensional density for illustration. The proof uses exact arithmetic.
+
+\head{Continuous tests.}
+Under any nonconstant linear form, a probability triangle projects to a density with knots $\lambda\le\mu\le\nu$ at the projected vertices, by similarity of parallel sections. It rises linearly from 0 to $2/(\nu-\lambda)$ on $(\lambda,\mu)$ and falls linearly to 0 on $(\mu,\nu)$. Omit an empty interval. The value at an endpoint is immaterial.
+
+The script \tx{witness.py} takes all knots and prescribed breaks of each law, testing at the two trisection points of every intervening span. Both sides are affine there. The middle takes $8,8,2$ spans and the outer part $15,12,48$.
+\footline{Both outer polygons in normalized coordinates}{11\enspace of\enspace 28}
+\newpage
+
+\topline{12\enspace Construction}{Certifying the area bound}
+\head{Peak of the outer law.}
+For a triangle of probability $m_\Delta$ and area $|\Delta|$ write $c_\Delta=m_\Delta/|\Delta|$. The check gives, away from triangle boundaries,
+\[
+                   \sum_{\Delta\ni z}c_\Delta < 10.361 < 2A/g .
+\]
+The map to the ordered outer region multiplies mass by $2A$ and area by $A^2$. Thus this region also has density at most $4/g$. Symmetrization preserves the bound, and all pieces are in $|x|+|y|\le W/2$.
+
+\head{How to certify a maximum without a mesh.}
+Maintain a convex polygon $V$, an already charged height $c$, and a list of triangles still available. Start with the unit square and $c=0$. Ignore boundaries, a set of area zero. The following steps bound the height at every remaining point of $V$.
+
+\begin{enumerate}
+\item Require $c<10.361$. Remove every triangle whose intersection with $V$ has zero area. If $c$ plus all remaining heights is below the bound, return.
+\item In decreasing order of height, consider the first remaining triangle containing the point. For each possible first triangle $\Delta$, recurse on $V\cap\Delta$, add $c_\Delta$ to $c$ and retain only later triangles.
+\item Stop the loop once even the sum of the remaining heights and $c$ is below the bound. Points in none of the triangles have height $c$.
+\end{enumerate}
+
+Each recursive domain may be larger than needed because it does not exclude preceding triangles. Within the branch those earlier heights were absent by definition. Convex clipping and signed areas suffice. There are 64 calls including the root.
+
+\head{Finding the weights.}
+The nine corners on page 11 generate 47 points by taking horizontal and vertical lines through the corners and intersecting these lines with each other or the boundaries inside either polygon. There are 3,553 candidate triangles. We searched numerically with slice constraints, adding density bounds at high overlaps. On the chosen support the projection system had 87 pivots. We rounded the other 20 weights to rationals and solved for the pivots in $\Q(w)$. Only the resulting data are needed.
+\footline{Bounding positive overlap}{12\enspace of\enspace 28}
+\newpage
+
+\topline{13\enspace Slopes}{All remaining primitive directions}
+After the sign and interchange average the table has $8(107+16)=984$ summands, with possible repeats. Page 7 and the middle small-diagonal bound give the four basic capacities. For any other primitive normal it suffices to take $(i,j)$ with $0<j<i$. At a fixed value of $ix+jy$ one integrates over an interval of $y$ of length at most one and divides by $i$. Since $4/g<50$, this settles $i\ge25$.
+
+\head{First enclosure.}
+For the remaining 179 normals, \tx{angles.py} shifts the argument by $i$, making all knots nonnegative. On each nonempty half of a projected triangle, round its slope and intercept upwards to multiples of $10^{-12}$. Adding those two coefficients at the left knot and subtracting them at the right keeps an affine majorant on every open span. The knot order is exact. For each span evaluate the majorant at the appropriate endpoint, rounding the abscissa outwards in the direction of increase.
+
+The rounding uses the bracket of width $10^{-24}$ on $w$ obtained by bisection. For a field element bound each power by the bracket endpoint chosen according to its coefficient sign. The largest upper bound is
+\[
+               1.808465793555\quad\text{at }(2,1).
+\]
+
+\head{Second enclosure.}
+\tx{bins.py} works with the same inputs and scale $B_0=2^{32}$. For each distinct projected knot $x$ it finds an integer $u$ with $u\le B_0x<u+2$. Successive integers differ by more than 2. Map the scaled knots to their integers, interpolating linearly between them. This preserves the sides of jumps and moves every argument left by less than 2.
+
+For a projected mass $m_\Delta$ with integer labels $u\le v\le w_0$ use height at most $2B_0m_\Delta/(w_0-u-2)$. In a mapped unit bin $k$ multiply this by
+\[
+   \frac{k+3-u}{v-u-2}\ (u\le k<v),\qquad
+   \frac{w_0+2-k}{w_0-v-2}\ (v\le k<w_0).
+\]
+These bound the ratios of the actual distances in the tent formula. Omit empty ranges. Rounding the height and then the positive factors before multiplying by the integer numerators gives a maximum below $1.808467$.
+\footline{Two upper enclosures, one triangle list}{13\enspace of\enspace 28}
+\newpage
+
+\topline{14\enspace Discretization}{From a density to a board}
+\head{Pointwise conventions.}
+Choose the area density inside the triangles of the construction, giving zero on the union of their edges. This is a nonnegative lower semicontinuous function, since away from finitely many closed segments it is locally constant. Write $M=4/g$. Then $0\le \rho\le M$ everywhere and $\int\rho=2$. The projected density at every level of a primitive integer form is bounded by 2. Indeed the integral along a parallel chord is lower semicontinuous by Fatou's lemma, so an almost-everywhere upper bound is valid at every level.
+
+\head{Sampling.}
+At each grid site of the chosen colour put
+\[
+                        w_{ij}=\rho(x,y)/m,\qquad m=Ln .
+\]
+Take the whole translated lattice if desired. A site beyond any edge of the board has $|x|+|y|\ge(n+1)/(2m)>W/2$, so it carries zero mass. Integrating over lattice squares, only $O(m)$ squares that meet edges of the fixed triangles can need an error of $O(1/m)$ in the mass. Thus the total is $2m+O(1)=\alpha n+O(1)$. The site cap is $M/m=4/(hn)$.
+
+\head{Uniformity in the direction.}
+On any line with primitive step $e=(u,v)$ in the rotated grid, write the points as $p+je/m$. The restriction $t\mapsto\rho(p+te)$ has bounded variation uniformly in $p,e$. Each triangle gives one interval, and the boundary convention can introduce only a bounded number of cuts even along an edge. Consequently
+\[
+  \sum_{j\in\Z}\frac1m\,\rho(p+je/m)
+      =\int_{\R}\rho(p+te)\dd t+O(1/m) \le 2+O(1/m).
+\]
+The integral is the density of the form $-vx+uy$ at the corresponding level, by the unit determinant in the coordinates level and $t$. The grid change of variables preserves collinearity and takes every line through two same-colour sites to such a line.
+
+A single factor $1-O(1/m)$, at most one and chosen for the worst upper error, enforces all capacities. This proves sharpness in Theorem 1.
+\footline{The first assertion and its converse}{14\enspace of\enspace 28}
+\newpage
+
+\topline{15\enspace Directions}{Earlier pairs in an ordered sweep}
+We now prove the lower bound for disjoint sets in Theorem 2. Work in the rotated lattice, whose occupied sites fit in a translate of a square grid of side $n$. Order by increasing first coordinate and break ties arbitrarily. For site $v$ at $p$ let
+\[
+ R_v(w)=\sum_{\substack{i<j<v\\ i,j,v\ \mathrm{on\ a\ tested\ line}}} w_iw_j .
+\]
+This measures obstruction from pairs of earlier points in a random sweep. Count only directions tested in the chosen row on page 2.
+
+\head{One-sided chords.}
+For a primitive step $e$ of height $d=\|e\|_\infty$ with positive first coordinate put
+\[
+ A_p(e/d)=\int_0^\infty \rho(p-te/d)\dd t .
+\]
+By the variation argument on page 14, the mass preceding $v$ along this line is $A_p(e/d)/d+O(1/n)$ uniformly. Ignore the single vertical direction at a cost $O(1)$ in $R_v$. The sum of pair products on a line is at most half the square of its earlier mass. There are $O(d)$ directions of height $d$, and
+$\sum_{d\le n}d(1/(nd)+1/n^2)=O(1)$. Hence
+\[
+             R_v(w)\le\frac12\sum_{e\,{\rm tested}}
+                       \frac{A_p(e/d)^2}{d^2}+O(1).
+\]
+
+\head{Angle measure.}
+Use the two charts $(1,z)$ and $(z,1)$ with $-1\le z\le1$, reversing the latter vector when $z<0$ to keep the first coordinate positive. Integrate $A_p^2$ in $z$ and sum over both charts, calling the result $J_p$. For fixed $t>0$ the integrand defining $A_p$ crosses only boundedly many edges as $z$ varies, also allowing the reversal. Its variation is uniformly bounded, and $0\le t\le 1$ suffices inside the unit square for $p$ in the positive support. Thus $A_p$ and its square have bounded variation, uniformly in $p$.
+\footline{Ordering along one axis}{15\enspace of\enspace 28}
+\newpage
+
+\topline{16\enspace Directions}{A uniform bound for two families}
+For any uniformly bounded chart integrand $G$ of uniformly bounded variation, coprime samples up to height $X$ give
+\[
+       \sum_{d\le X}\frac1{d^2}
+          \sum_{\substack{|j|\le d\\(d,j)=1}}G(j/d)
+       =\frac{\log X}{\zeta(2)}\int_{-1}^1G(z)\dd z+O(1).
+\]
+Insert $\sum_{k\mid d,\,k\mid j}\mu_{\rm Mob}(k)$, put $d=kl$, and use the Riemann sum $l\int G+O(1)$. The error follows from $\sum k^{-2}(1+\log k)<\infty$. Overcounted diagonal directions cost $O(1)$.
+
+\head{The congruence.}
+Requiring the first component divisible by $p=61$ multiplies the leading term by $1/(p+1)$. For $p\mid k$ nothing changes. For $p\nmid k$ the first chart retains $p\mid l$, the second retains every $p$th numerator. Both have factor $1/p$ with bounded harmonic or Riemann error. For example $\sum_{p\mid l,\,l\le Y}1/l=(\log Y)/p+O_p(1)$. The Euler factor changes by the ratio $(1/p-1/p^2)/(1-1/p^2)$. Dividing the rotated step by a gcd of 1 or 2 leaves the congruence on page 2 unchanged. The same calculation without the factor $d^{-2}$, using $\sum_{l\le Y}l=Y^2/2+O(Y)$ for $Y\ge1$, gives natural density. A primitive linear congruence $p\mid a_0+b_0$ also selects one numerator class modulo $p$ when $p\nmid k$.
+
+\head{A uniform angular bound.}
+Change from $z$ to direction angle $\theta$. Since $\dd z=\pm(1+z^2)\dd\theta$, the two metric factors cancel in $A_p^2|\dd z|$. On each ray put $f(t)=\rho(p-t e_\theta)$ for a unit vector $e_\theta$. Then
+\[
+ (\int_0^\infty f)^2=2\int_0^\infty f(t)\int_0^t f(s)\dd s\dd t
+       \le 2M\int_0^\infty t f(t)\dd t .
+\]
+Integrate over the half circle. Thus $J_p\le 2M\int\rho=4M<200$. Writing $c=1/64$ or $c=1/62+(61/62)(2/10000)$ by the height ranges in the table, we have $R_v(w)\le (3/\pi^2)c J_p\log n+O(1)$, with $600c<\pi^2$ in either case.
+\footline{The logarithmic share of each family}{16\enspace of\enspace 28}
+\newpage
+
+\topline{17\enspace Packing}{Exact selection in one round}
+\head{Selection lemma.}
+On a square grid of side $n$, choose an order and a family of tested lines including every line of height at most $H_n$, where $H_n\to\infty$. Fix positive constants $K,\eps$. Let $0\le x_i\le K/n$ satisfy, with $R_v$ as on page 15,
+\[
+     x(L)\le 2-\eps\quad\text{for every line},\qquad
+     R_v(x)\le(1-\eps)\log n\quad\text{at every positive site}.     \tag{2}
+\]
+For large $n$ there is a random subset with inclusion probabilities exactly $x_i$, with at most two points per tested line and three on any other line. The assertion is uniform over these inputs.
+
+\head{Input from the sweep.}
+Apply the \sel, a variant of \walk, to $y=(1+\sigma)x$ with fixed $\sigma>0$ small enough for both inequalities to retain fixed slack. Its two conclusions needed here are
+\[
+       \PP(i\in U)=(1-o(1))y_i,\qquad
+       \PP(D\subseteq U)\le C_4\prod_{i\in D}y_i
+             \quad (|D|=4).
+\]
+The first error is uniform in the positive sites. The selected set has at most two points on a tested line. The linked argument uses the original compensation on every short line and on tested long lines with a previous success. Coefficients on untested long lines are zero. Both monitors are retained, as is the mixed product bound behind the second inequality. We use the linked proof as a mathematical input.
+
+\head{Removing violations.}
+Remove every point of every selected collinear quadruple. A given point $i$ loses probability at most
+\[
+ C_4 y_i\sum_{\substack{L\ni i\\{\rm untested}}}y(L)^3
+       =O\left(y_i\sum_{d>H_n}d/d^3\right)=o(y_i).
+\]
+Indeed each line of height $d\le n$ has at most $1+n/d$ sites, and there are $O(d)$ lines of height $d$ through $i$. The remaining inclusion probabilities dominate $x_i$. Thin each surviving site independently by the appropriate ratio. No deletion can violate any upper capacity.
+\footline{A pointwise use of the selective sweep}{17\enspace of\enspace 28}
+\newpage
+
+\topline{18\enspace Packing}{Several rounds without replacement}
+Fix $0<\lambda<1/2$. Use $x_i=(1-\lambda)w_i$ from page 14, and
+\[
+             q_n=\lfloor hn/4\rfloor .
+\]
+All line and pair bounds have fixed slack by pages 14 and 16. A site can supply $q_n x_i\le 1-\lambda$ mass. Put
+\[
+  D_i(j)=1-jx_i,\qquad
+  Z_i(j)=\ind\{i\text{ unused after }j\text{ rounds}\},\qquad
+  Y_i(j)=Z_i(j)/D_i(j).
+\]
+All denominators are at least $\lambda$. At stage $j$ propose $x_iY_i(j)$ as the probability of using site $i$ in the next round. Previous selections automatically have probability zero.
+
+\head{Stopping rule.}
+For every line $L$ of height $d\le n/(\log n)^4$ and every prefix $P$ of the fixed order on that line, including the whole line, require
+\[
+        \left|\sum_{i\in P}x_i(Y_i(j)-1)\right|
+                    \le 1/(d\log n).                                      \tag{3}
+\]
+If any test fails, freeze all $Y_i$ permanently. Otherwise (2) holds for the proposed masses, with possibly smaller fixed slack. Indeed the site bound is $O_\lambda(1/n)$, and any taller line has total $O_\lambda(1/d)$. For pairs, an earlier line mass is $O_\lambda(1/d)$. Its square changes by $O_\lambda(1/(d^2\log n))$ on monitored lines. The sum over these heights is $O_\lambda(1)$. For higher lines, the entire sum of squares is $O_\lambda(\log\log n)$. Use the half-square upper estimate on page 15 also for the original prefix masses. These errors fit in the slack.
+
+\head{One more set.}
+Use page 17 whenever the tests pass. The proposed law exists for every possible history before stopping, by uniformity. With $\FW_j$ the past, each $Y_i$ is a martingale since
+\[
+  \E[Z_i(j+1)\mid\FW_j]=Z_i(j)(1-x_i/D_i(j)).
+\]
+This identity is used only on live rounds.
+\footline{Maintaining availability}{18\enspace of\enspace 28}
+\newpage
+
+\topline{19\enspace Packing}{Controlling all earlier line sums}
+Fix one of the sums in (3), centered at zero. An increment is the change due to the smaller denominator, less the contribution from the newly used sites. More precisely it is
+\[
+  \sum_{i\in P}\frac{x_i^2 Z_i(j)}{D_i(j)D_i(j+1)}
+       -\sum_{i\in P\ {\rm newly\ used}}\frac{x_i}{D_i(j+1)}.
+\]
+On a live round, the first term is $O_\lambda(1/(nd))$ by the original line bound $x(L)=O(1/d)$. The second is at most $O_\lambda(1/n)$ because the new set uses at most three sites of the entire line. Their conditional expectations agree. On a frozen round both changes are zero.
+
+\head{Variation.}
+It follows that the absolute increment is at most $C_\lambda/n$ and its conditional expected absolute value is at most $C_\lambda/(nd)$. Multiplying the two bounds and summing over $O(n)$ rounds gives conditional variance sum at most $C'_\lambda/(nd)$.
+
+\head{Tail estimate.}
+For a martingale with increments bounded by $b_0$ in absolute value and conditional variance sum bounded by $V_0$, the probability of either sign of deviation at least $t$ by the horizon is at most
+\[
+                   2\exp\{-t^2/[4(V_0+b_0 t)]\}.
+\]
+Indeed for an increment $X$ and $s b_0\le1$, use $e^{sX}\le1+sX+s^2X^2$. Exponentiate the sum minus its variance correction $s^2\sum\E[X^2\mid{\rm past}]$. Stop the resulting nonnegative supermartingale at the first crossing and take $s=t/(2(V_0+b_0t))$. Apply the argument to each sign.
+
+At $t=1/(d\log n)$, the exponent in absolute value is at least
+\[
+             c_\lambda n/(d(\log n)^2)\ \ge\ c_\lambda(\log n)^2 .
+\]
+There are at most polynomially many line prefixes since two sites determine a line and a line contains at most $n$ sites. The union bound gives a probability $o(1)$ of stopping.
+\footline{A martingale estimate for line prefixes}{19\enspace of\enspace 28}
+\newpage
+
+\topline{20\enspace Packing}{Attaining the disjointness bound}
+\head{Counting all used sites.}
+Consider the martingale
+\[
+                      B_j=\sum_i D_i(q_n) Y_i(j).
+\]
+On a live round at most $3n$ sites are used, and $D_i(j)\ge\lambda$. The change due to denominators alone is $O_\lambda(\sum_i x_i)=O_\lambda(n)$. Thus $|B_{j+1}-B_j|=O_\lambda(n)$ also for the stopped process. The same estimate on page 19, or the second moment, gives
+\[
+                 |B_{q_n}-B_0|\le n^{7/4}
+\]
+with probability $1-o(1)$. Indeed the variance sum is $O_\lambda(n^3)$.
+
+When the process completes, $B_{q_n}$ counts unused sites and $B_0$ is the number of sites minus $q_n\sum_i x_i$. There is therefore a realization with $q_n$ disjoint sets and average size
+\[
+          \sum_i x_i+O(n^{7/4}/q_n)
+            =(1-\lambda)\alpha n+o_\lambda(n).
+\]
+
+\head{From the average to individual sizes.}
+Take $\lambda\downarrow0$ along a sufficiently slow diagonal sequence. This is possible since for each fixed $\lambda$ the argument works for all sufficiently large $n$. The sets now have average size $(\alpha+o(1))n$. The uniform upper bound on page 7 applies to each of them individually since the basic lines are tested.
+
+Choose $e_n>0$ tending to zero so every size is at most $(\alpha+e_n)n$ and the average is at least $(\alpha-e_n)n$. The proportion smaller than $(\alpha-\sqrt{e_n})n$ is at most $2\sqrt{e_n}$. Discard those sets. This retains $(h/4+o(1))n$ sets with the required uniform size and completes Theorem 2.
+
+\head{Limits of the argument.}
+It is the small share $c$ in the earlier-pair bound on page 16 that permits the selection lemma. Taking every direction would replace $c$ by 1. We have no way to make that substitution with the required slack.
+\footline{Extraction of near-optimal integer sets}{20\enspace of\enspace 28}
+\newpage
+
+\topline{21\enspace Translations}{A test for repeated differences}
+We now prove Theorem 4. Take a near-optimal legal sequence and a subsequential limit $\mu$ as on page 4. In this case every primitive integer form has projected density at most two. We construct a bounded test function $p$ such that
+\[
+                    2\int p\dd\mu-\int_{\R^2}p^2\dd x\dd y
+                          > 24.118657014 .                         \tag{4}
+\]
+There is no assumption that $\mu$ has a density. The same $p$ works for every such $\mu$.
+
+\head{Prices for the saturated laws.}
+Use the coordinates of page 5. Let $P_0,\ldots,P_5$ be the polynomials on the intervals on page 22. Define $p_0$ on the interior of the contacts. In the middle take
+\[
+                  p_0=P_0(r)+P_0(s)+P_1(t).
+\]
+In the outer region sort so $r\ge s$ and take
+\[
+                 p_0=P_2(r)+P_3(s)+P_4(d)+
+                  \begin{cases}P_4(t)&t\le F,\\P_5(t)&t\ge E.\end{cases}
+\]
+This is invariant under the square symmetries. Its integral is the same as after averaging $\mu$. The laws on page 7 specify that integral exactly.
+
+\head{One additional slope.}
+Put $\psi(z)=10.54(1-20\,||z|-3/4|)_+$, the sum of two tents. In the contact interiors set
+\[
+        p=p_0-\frac14\sum_{(i,j)\in\{(2,1),(2,-1),(1,2),(1,-2)\}}\psi(ix+jy).
+\]
+Extend both functions by zero elsewhere. Each tent pair has integral $1.054$ over the real line. The integral of the subtracted term against $\mu$ is at most $2.108$. The cut to the contact interiors does not affect integrals against $\mu$, whose projections have no atoms at the boundaries.
+
+\head{How we chose the test.}
+We fitted polynomial prices to the forced marginal equations by a quadratic optimization. A high projected density near $3/4$ in the next direction suggested the localized subtraction. The proof uses only the displayed test and exact integration.
+\footline{The extra price uses the all-direction hypothesis}{21\enspace of\enspace 28}
+\newpage
+
+\topline{22\enspace Translations}{The polynomial coefficients}
+Let $\ell_j,r_j$ denote the endpoints in the table and $L_k$ the usual Legendre polynomial, normalized to $L_k(1)=1$. For $v\in[\ell_j,r_j]$ put
+\[
+      P_j(v)=\frac1{100}\sum_{k=0}^{24} c_{jk}
+                 L_k\left(\frac{2v-r_j-\ell_j}{r_j-\ell_j}\right).
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|cccccc}
+$j$&0&1&2&3&4&5\\\hline
+$[\ell_j,r_j]$&$[A,B]$&$[F,E]$&$[B,1]$&$[0,A]$&$[H,F]$&$[E,W]$
+\end{tabular}
+\end{center}
+
+Each entry below gives $c_{j0}$ through $c_{j24}$ in order across two lines.
+{\small
+\begin{verbatim}
+P0    1334 0 999 0 713 0 -279 0 16 0 141 0
+      -125 0 20 0 65 0 -67 0 11 0 41 0 -47
+P1    667 0 555 0 -253 0 141 0 -94 0 68 0
+      -52 0 41 0 -34 0 29 0 -25 0 22 0 -20
+P2    246 62 236 158 -203 -168 117 40 -72 25 -16 -50
+      89 36 -62 -7 -5 9 23 -39 -6 45 -3 -20 6
+P3    246 136 454 248 38 210 168 59 -29 -66 -18 48
+      83 20 -47 -43 -22 12 37 28 -6 -31 -12 9 11
+P4    177 -271 210 26 24 -67 29 12 -5 4 -18 26
+      -3 -33 21 8 -8 5 -4 1 -3 -2 12 -6 -3
+P5    315 159 -18 40 9 -39 -18 23 23 -4 -15 -4
+      8 8 -3 -9 -3 6 5 -2 -5 -1 4 3 -1
+\end{verbatim}
+}
+By orthogonality to constants in positive degrees and the laws of page 7,
+\[
+        \int p_0\dd\mu=4\sum_{j=0}^5(r_j-\ell_j)c_{j0}/100 .
+\]
+For example the two middle magnitudes each have density 2, so their common price receives weight 4. The two orders in the outer region together give weight 4 to the larger magnitude, the smaller magnitude and the pooled diagonal prices.
+
+\head{Pointwise bound.}
+On $[-1,1]$ one has $|L_k|\le1$. For $k>0$, the Legendre equation gives derivative $2x(L'_k)^2/(k(k+1))$ for $L_k^2+(1-x^2)(L'_k)^2/(k(k+1))$. Its maximum is at an endpoint. The sums of absolute coefficients after division by 100 are $38.58,20.01,17.43,20.81,9.78,7.25$. Thus $p\le p_0<98$ on the contact set. This upper bound will also control losses under deletion.
+\footline{All 150 coefficients}{22\enspace of\enspace 28}
+\newpage
+
+\topline{23\enspace Translations}{Computing the square integral twice}
+Because $p$ is symmetric the area integral of $p^2$ equals the folded integral in $(r,s)$, taking the middle once and the two sorted outer components twice. All operations are in $\Q(w)$.
+
+\head{First evaluation.}
+In \tx{energy.py}, clip the three polygons along the changes of slope of all four tent pairs. In each resulting polygon, expand the Legendre recurrence and square. For each oriented edge from $a$ to $b$, integrate a monomial $r^i s^j$ on the signed triangle $(0,a,b)$ by
+\[
+  \frac{\det(a,b)\ i!\,j!}{(i+j+2)!}
+      [X^iY^j]\frac{1}{(1-a_1X-a_2Y)(1-b_1X-b_2Y)} .
+\]
+This follows by expanding the two linear forms in simplex coordinates and integrating their powers. Signed triangles sum to the polygon.
+
+\head{Second evaluation.}
+In \tx{edges.py}, use Rodrigues' coefficients for the Legendre polynomials. Expand by pairs of univariate terms, enumerating the vertices of each pairwise intersection from pairs of bounding lines. To integrate $f(u)g(v)$ in independent affine coordinates $u,v$, take $F'=f$. Sum the oriented edge integrals of $F(u)g(v)\dd v$ and divide by the signed Jacobian. For parallel arguments, first combine the two factors and use a perpendicular second coordinate. This computation uses the same coefficients and field arithmetic, with different integration and clipping methods.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{lr}\hline
+{\bd Quantity}&{\bd Floor after multiplying by $10^9$}\\\hline
+$\int p_0\dd\mu$&26198439888\\
+$T=\int p_0\dd\mu-2.108$&24090439888\\
+Middle area integral of $p^2$&9850480321\\
+Outer area integral, $t\le F$, both orders&5169796074\\
+Outer area integral, $t\ge E$, both orders&9041946366\\
+$J=\int p^2\dd x\dd y$&24062222762\\
+$2T-J$&24118657014\\\hline
+\end{tabular}
+\end{center}
+Use exact totals before taking floors. This proves (4), with strictness checked by the field comparison.
+\footline{Exact integration in the cubic field}{23\enspace of\enspace 28}
+\newpage
+
+\topline{24\enspace Translations}{A finite inequality and a margin}
+Write $S=S_n$ and take a finite set $T$ of $K$ integer shifts, each with even coordinate sum. For now suppose $\max_{a\in T}\|a\|_\infty=o(n)$. At every site $z$ of the translated parity class, put
+\[
+ N_z=\sum_{a\in T}\ind\{z-a\in S\},\qquad
+ f_z=(K/m)\,p(x_z,y_z).
+\]
+Use the same affine map as on page 4, extending it off the board. Sum over any finite box in the parity class containing $S+T$ and the support of $f$.
+
+\head{Passage to the limit.}
+The measures giving mass $N_z/(mK)$ to the rotated sites have the same weak limits as the original ones, by uniform continuity on a fixed compact set. The discontinuities of $p$ lie on finitely many levels of the four basic forms. They are null for every limiting measure. Bounded convergence under weak convergence for such tests and the area Riemann sum give
+\[
+ \liminf\frac{\mathcal S(S,T)}{K^2}>24.11865,\qquad
+ \mathcal S(S,T)=\sum_z(2f_z N_z-f_z^2).
+\]
+Indeed the limit on any convergent subsequence is the expression in (4), bounded below by the same constant $2T_{\rm price}-J$, where $T_{\rm price}$ is the number marked $T$ on page 23. The argument works for arbitrary nonempty shift sets of the stated radii. For a rational test one can round each $f_z$ down with error at most $K/n^3$. There are $O(n^2)$ sites in a sufficient box and $\sum N_z=K|S|$, so the normalized loss is $o(1)$.
+
+\head{Counting differences.}
+Let $m_S(d)=|\{x\in S:x+d\in S\}|$. Completing the square and counting the same pairs twice, once by destination and once by shifts, gives
+\[
+    \mathcal S(S,T)\le\sum_z N_z^2=\sum_{a,b\in T}m_S(a-b).
+\]
+If every nonzero shift difference has multiplicity at most 24, the right side is at most $24K^2+K|S|$.
+\footline{No density assumption on the limiting measure}{24\enspace of\enspace 28}
+\newpage
+
+\topline{25\enspace Translations}{Many groups with disjoint endpoints}
+Take a rational test as on page 24 with $f_z\le 125K/n$, possible because $98<125L$. For the rest of the argument fix this test, the summation box and $T$. If $S'\subseteq S$ loses $j$ points, then
+\[
+             \mathcal S(S,T)-\mathcal S(S',T)
+               \le 250K^2j/n .                                     \tag{5}
+\]
+Indeed each removed point decreases the counts by one at $K$ destinations. This estimate needs only an upper bound on the test and remains valid when a test value is negative.
+
+\head{The two choices.}
+For an integer $a>0$ use
+\[
+       T=\{(2i+e,2j+e):0\le i,j<a,\quad e=0,1\}.
+\]
+Here $i,j$ are integers and $K=2a^2$. The difference of two shifts has both coordinates of absolute value at most $2a$.
+\begin{center}
+\renewcommand{\arraystretch}{1.48}
+\begin{tabular}{ccc}
+\hline
+{\bd Choice of $a$}&{\bd Upper bound $r$ on $|S|/K$}&{\bd Divisor $D_0$}\\\hline
+$\lfloor(13/5)\sqrt n\rfloor$ & $2/17$ & $13000000$\\
+$\lfloor5\sqrt n\rfloor$ & $1/31$ & $150000$\\\hline
+\end{tabular}
+\end{center}
+The middle column holds for large $n$ since $|S|/n\le 79/50$ eventually. In each row,
+\[
+                24+r+12500/D_0<24.11865 .
+\]
+For $j\le 50\lfloor n/D_0\rfloor$, (5) therefore forces some $a_1\ne a_2$ in $T$ with $m_{S'}(a_1-a_2)\ge25$.
+
+\head{Greedy extraction.}
+Take 25 such pairs. No endpoint can be repeated, since the only possible overlap between distinct pairs of equal nonzero displacement $d$ would give $x,x+d,x+2d$. Delete their 50 endpoints and repeat to obtain $\lfloor n/D_0\rfloor$ disjoint groups. This proves the two numerical statements of Theorem 4.
+\footline{The loss is linear in the number of deleted points}{25\enspace of\enspace 28}
+\newpage
+
+\topline{26\enspace Translations}{Forcing different displacements}
+\head{A uniform radius.}
+There are constants $\eta_0>0$ and $n_0$ for the given near-optimal sequence such that every nonempty set $T$ of even-parity shifts with $\|a\|_\infty\le \eta_0 n$ for all $a\in T$ admits the score bound of page 24, for all indices $n\ge n_0$. Otherwise choose counterexamples of radii at most $n/j$ with $n$ increasing to infinity as $j\to\infty$. Page 24 contradicts this. We may take $\eta_0\le1$.
+
+\head{A reservoir of shifts.}
+Let $0\le R\le\eta_0 n$ and let $B_R$ consist of all even-parity shifts in $[0,R]^2$. Set $K=\lceil18m\rceil$. For all sufficiently large indices one can take at least
+\[
+      \left\lfloor\min\left(\frac{n}{13000000},
+                     \frac{|B_R|}{2K}\right)\right\rfloor
+\]
+disjoint groups with pairwise distinct vectors up to sign and $\|d\|_\infty\le R$.
+
+After $j$ groups have been chosen, join two elements of $B_R$ when their difference agrees, up to sign, with an earlier group vector. This graph has degree at most $2j$. If another group is required, then $|B_R|\ge 2(j+1)K$. Greedily taking a vertex and removing its neighbours gives an independent set of size at least $K$. Use any $K$ of its shifts as the next $T$.
+
+The score is first evaluated on the original $S$ using this new $T$. Now allow for the at most $50j$ deletions using (5). Since $|S|/K\le2/17$ for all large $n$, the first-row margin on page 25 still forces a group. Its displacement is new by construction.
+
+\head{Consequence.}
+Taking $R=\min(\eta,\eta_0)n$ proves the last claim of Theorem 4. For $\sqrt n\ll R=o(n)$ with $R/\sqrt n\to\infty$, the bound grows at least as a constant times $R^2/n$. Two different vectors may have the same slope.
+\footline{The set of shifts can be chosen anew after each group}{26\enspace of\enspace 28}
+\newpage
+
+\topline{27\enspace Verification}{What the two Lean projects check}
+\head{Two separate Lean 4.19.0 runs.}
+These checks have different purposes and separate build directories. Both rebuild in temporary directories and replay the safe declarations using the kernel. Neither relies on a numerical solver for a proof term.
+
+\step{1. The 107 outer triangles.}
+The \tx{outerlean} directory adapts the \old{checkerboard/exact/room/small/lean}{31-triangle proof}. It encodes the new masses, rescales the vertices by 180 and uses the basis $1,w-4,(w-4)^2$. The seven finite checks for count, scale, total, support, axes and diagonals use kernel reduction. In particular they validate all divisions occurring in the compressed moments.
+
+\lean{Board.allMoments} includes positivity, membership in the unit square, nondegeneracy and exact moment identities. \lean{Board.continuous\_projections} proves the two uniform marginals and the pooled diagonal formula against every continuous test. The existing continuous optimum proof also runs on the substituted data. The transcript covers 25 modules and 691 declarations, skipping 1,717 unsafe or partial compiler auxiliaries. Its middle construction is inherited. The different middle pattern on page 10 and the new height bound are checked by the arithmetic programs.
+
+\step{2. Finite consequences of inequalities.}
+The \tx{lean} directory has 8 modules and a replay of 86 declarations with 73 compiler auxiliaries skipped. It inspects 37 named results. \lean{GridPeak} deduces the peak, curve loss and disjointness ceilings from the two-strip inequality. \lean{GridScore} proves the score drop under deletion. In \lean{GridPack}, \lean{radius\_small} and \lean{radius\_ten} prove the group counts for the specified shift sets under the finite score, size, scale and peak hypotheses. The bounds on $\|d\|_\infty$ are $2a$ there, with $a$ supplied as an integer.
+
+\head{Review boundary.}
+The limiting arguments, clipping, angular checks, external point counts, sequential sweeps and the passage to a score above the threshold require mathematical or program review outside these two Lean runs. Neither replay establishes the integer conjecture.
+\footline{Two partial formalizations}{27\enspace of\enspace 28}
+\newpage
+
+\topline{28\enspace Sources}{Dependencies and reproduction}
+\head{The problem and the two sweeps.}
+Thomas Prellberg, \href{https://arxiv.org/pdf/2605.09215v2\#page=9}{\emph{No-three-in-line sets on the checkerboard grid}}, Conjectures 1 and 2 and the following dual certificate, gives the original problem. Our \old{checkerboard/exact/room/Room.pdf}{contact analysis} and \old{checkerboard/octagon/Polygons.pdf}{polygon reduction} explain the earlier geometry. Pages 4--8 give the arguments needed here directly.
+
+For the selection input see Thomas Prellberg, \href{https://arxiv.org/pdf/2612.12629v1\#page=2}{\emph{A discrete wavefront construction for the no-three-in-line problem}}, Theorem 2, Lemmas 3--4 and the retirement estimate in its proof. Page 17 uses our \sel\ including its pointwise and fixed-order joint bounds. The disjoint packing claim uses this probabilistic input. The peak bound, modular obstruction and displacement test do not use it.
+
+\head{Only for the modular corollary.}
+Kit-Ho Mak and Alexandru Zaharescu, \href{https://arxiv.org/pdf/1110.4691\#page=3}{\emph{Lehmer points and visible points on affine varieties over finite fields}}, Theorem 1(1), gives the box estimate on page 9. Le Quang-Ham, \href{https://arxiv.org/pdf/2609.33327v1\#page=21}{\emph{A planar algebraic Zarankiewicz theorem over prime fields}}, Corollary 8.3, supplies the estimate for large characteristics. In that use the degree is fixed, at least two and eventually below the characteristic. We take these results as external inputs, including the latter preprint.
+
+\head{Reproduction.}
+Run from the directory containing this note. The first command uses Python 3.10 or later with only its standard library. The last two require Lean 4.19.0 and built Mathlib at the matching tag on the search path. The repository and standalone bundle include the shared proof sources.
+\begin{verbatim}
+python -B -S verify.py
+python -B -S lean/verify.py
+python -B -S outerlean/verify.py
+\end{verbatim}
+
+\Thin{See \tx{results.txt}, \tx{lean/audit.txt} and \tx{outerlean/audit.txt} for the arithmetic and kernel transcripts. The numerical search and rendered figures are unnecessary for these checks. All results are proposed for independent review.}
+\footline{Reproduction and references}{28\enspace of\enspace 28}
+\end{document}

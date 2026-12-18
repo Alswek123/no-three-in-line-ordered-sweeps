@@ -1,0 +1,13 @@
+name = "gridpeakProof"
+version = "0.1.0"
+defaultTargets = ["GridPeakProof"]
+moreLeanArgs = ["-s", "32768"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "GridPeakProof"
+roots = ["GridShifts", "GridEnergy", "GridPairs", "GridNearby", "GridPeak", "GridGroups", "GridScore", "GridPack"]

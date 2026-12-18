@@ -1,0 +1,48 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking GridShifts
+Checking GridEnergy
+Checking GridPairs
+Checking GridNearby
+Checking GridPeak
+Checking GridGroups
+Checking GridScore
+Checking GridPack
+Local modules 8, kernel declarations 86, unsafe/partial compiler auxiliaries skipped 73
+Replayed GridDensity.moved_card, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.mem_moved, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.mult_zero, axioms #[propext, Quot.sound]
+Replayed GridDensity.mult_formula, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.overlap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.square_hits, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.sum_limit, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.numerics, axioms #[propext, Quot.sound]
+Replayed GridDensity.large_second, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.large_score, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.no_chain, axioms #[propext, Quot.sound]
+Replayed GridDensity.matching, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.endpoints, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.twenty_five, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.block_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.shifts_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.member, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.shift_box, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.shift_even, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.long_enough, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.short_vector, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.area_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.cap, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.band_loss, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.curve_loss, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.density_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.curves_count, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.disjoint_upper, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.restrict_legal, axioms #[propext, Quot.sound]
+Replayed GridDensity.take_pairs, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.extract, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.count_all, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.score_drop, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.score_if_few, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.robust, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.radius_small, axioms #[propext, Quot.sound, Classical.choice]
+Replayed GridDensity.radius_ten, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the displacement and peak lemmas
