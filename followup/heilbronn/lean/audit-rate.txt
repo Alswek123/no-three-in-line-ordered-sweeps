@@ -1,0 +1,174 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Compiled Grid
+Compiled MomBase
+Compiled RiskDivisors
+Compiled GeoCount
+Compiled Book
+Compiled GeoLine
+Compiled Discount
+Compiled GeoScore
+Compiled GeoIncidence
+Compiled MomExpansion
+Compiled Bundle
+Compiled GeoPencil
+Compiled MomBound
+Compiled Average
+Compiled GeoTail
+Compiled MomLine
+Compiled Plan
+Compiled GeoBucket
+Compiled GeoPrice
+Compiled GeoTracks
+Compiled Records
+Compiled RiskVolume
+Compiled Guards
+Compiled GeoLowLoss
+Compiled RiskNear
+Compiled Tilt
+Compiled Deleted
+Compiled GeoHighLoss
+Compiled Sweep
+Compiled GeoDebit
+Compiled GeoLoss
+Compiled Chosen
+Compiled Joint
+Compiled GeoGuard
+Compiled RateGeoHigh
+Compiled RateGeoNear
+Compiled GeoGuardSum
+Compiled MomRegular
+Compiled RateGeoLoss
+Compiled MomMixed
+Compiled RateGeoGuard
+Compiled GeoDual
+Compiled MomTicket
+Compiled RateGeoBoard
+Compiled MomAccount
+Compiled RiskDual
+Compiled RiskWitness
+Compiled MomCharge
+Compiled RiskColumn
+Compiled MomPair
+Compiled MomGuard
+Compiled RiskSum
+Compiled RiskCut
+Compiled MomProcess
+Compiled Risk
+Compiled RateRisk
+Compiled MomStop
+Compiled RiskFibre
+Compiled RateCut
+Compiled RateRiskFibre
+Compiled MomScale
+Compiled RiskFinish
+Compiled RiskException
+Compiled MomSize
+Compiled MomRisk
+Compiled RateMomCoeff
+Compiled RateDegree
+Compiled RiskLoss
+Compiled RateRiskDegree
+Compiled RateMomBound
+Compiled RiskBoardMixed
+Compiled RateMomSize
+Compiled RateLoss
+Compiled RiskBoard
+Compiled RateMomCross
+Compiled RateMixed
+Compiled RateGrowth
+Compiled HeilbronnRate
+@[reducible] def Heil.Site : ℕ → Type :=
+fun n => Fin n × Fin n
+def Heil.area : {n : ℕ} → Heil.Site n → Heil.Site n → Heil.Site n → ℤ :=
+fun {n} i j k => (↑↑j.1 - ↑↑i.1) * (↑↑k.2 - ↑↑i.2) - (↑↑j.2 - ↑↑i.2) * (↑↑k.1 - ↑↑i.1)
+def Heil.Safe : {n : ℕ} → ℕ → Finset (Heil.Site n) → Prop :=
+fun {n} B S => ∀ i ∈ S, ∀ j ∈ S, ∀ k ∈ S, i ≠ j → i ≠ k → j ≠ k → B < (Heil.area i j k).natAbs
+def Heil.detValues : {n : ℕ} → Finset (Heil.Site n) → Finset ℕ :=
+fun {n} S =>
+  Finset.image (fun p => (Heil.area p.1 p.2.1 p.2.2).natAbs)
+    ({p ∈ S ×ˢ S ×ˢ S | p.1 ≠ p.2.1 ∧ p.1 ≠ p.2.2 ∧ p.2.1 ≠ p.2.2})
+def Heil.minimumDet : {n : ℕ} → Finset (Heil.Site n) → ℕ :=
+fun {n} S => if h : (Heil.detValues S).Nonempty then (Heil.detValues S).min' h else 0
+def Heil.score : ℕ → ℕ :=
+fun n => (Finset.powersetCard n Finset.univ).sup Heil.minimumDet
+Heil.log_grid_existence :
+  ∃ N,
+    ∀ n ≥ N,
+      ∃ S, S.card = n ∧ ∀ i ∈ S, ∀ j ∈ S, ∀ k ∈ S, i ≠ j → i ≠ k → j ≠ k → Real.log ↑n / 8 < ↑(Heil.area i j k).natAbs
+Heil.score_log_eighth : ∀ᶠ (n : ℕ) in Filter.atTop, Real.log ↑n / 8 < ↑(Heil.score n)
+Heil.score_rate_ratio : ∀ᶠ (n : ℕ) in Filter.atTop, 1 / 8 < ↑(Heil.score n) / Real.log ↑n
+Heil.score_tendsto_of_rate : Filter.Tendsto Heil.score Filter.atTop Filter.atTop
+Heil.finite_fibres_of_rate (B : ℕ) : {n | Heil.score n = B}.Finite
+'Heil.RateRisk.eventually_badPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.RateRisk.harmonic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.RateRisk.degree_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.RateRisk.touches_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Rate.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Rate.risk_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Rate.loss_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Rate.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Rate.aim_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Rate.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Rate.board_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Rate.pool_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Rate.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Risk.rate_B_le_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Risk.eventually_rate_nearRoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Mom.qCoeff_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Mom.qBudget_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Mom.haltCost_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Mom.eventually_board_cross_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Board.eventually_rateLineRoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Board.rate_line_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Board.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Average.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Plan.tilted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Plan.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Plan.Reach.total_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Board.joint_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.Risk.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.rate_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.rate_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.log_grid_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.score_log_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.score_rate_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.score_tendsto_of_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heil.finite_fibres_of_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Local modules 78, kernel declarations 1056, unsafe/partial compiler auxiliaries skipped 777
+Replayed Heil.RateRisk.eventually_badPairs, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.RateRisk.harmonic_bound, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.RateRisk.degree_of, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.RateRisk.touches_card, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Rate.exceptional, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Rate.risk_moment, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Rate.loss_power, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Rate.loss, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Rate.aim_cost, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Rate.cut, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Rate.board_sharp, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Rate.pool_degree, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Rate.growth, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Risk.rate_B_le_R, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Risk.eventually_rate_nearRoom, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Mom.qCoeff_growth, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Mom.qBudget_rate, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Mom.haltCost_rate, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Mom.eventually_board_cross_rate, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Board.eventually_rateLineRoom, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Board.rate_line_loss, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Board.safe, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Average.joint, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Plan.tilted, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Plan.sample, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Plan.Reach.total_detect, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Board.joint_fine, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.Risk.finish, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.rate_parameters, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.rate_safe, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.log_grid_existence, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.score_log_eighth, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.score_rate_ratio, axioms #[propext, Quot.sound, Classical.choice]
+Replayed Heil.score_tendsto_of_rate, axioms #[Quot.sound, propext, Classical.choice]
+Replayed Heil.finite_fibres_of_rate, axioms #[propext, Quot.sound, Classical.choice]
+PASS kernel replay of the logarithmic Heilbronn theorem
+PASS clean verification 78 modules

@@ -30,6 +30,14 @@ $$
 
 逐点扫描的方法借鉴了 [Thomas Prellberg 关于无三点共线问题的工作](https://arxiv.org/pdf/2612.12629v1#page=2)。本稿在文内给出了所用的概率论证。
 
+## 已完成的 Lean 形式化
+
+[对数下界的 Lean 定理](lean/HeilbronnRate.lean) · [直接用坐标表述](lean/AuditRate.lean) · [构建与重放](lean/audit-rate.txt) · [复现说明](lean/README.md)
+
+Lean 4.19.0 已经证明，对所有充分大的 $n$，可以在 $n$ 阶方格中恰好选出 $n$ 个点，使每个三点组的绝对行列式都大于 $(\log n)/8$。因此 $a(n)$ 趋于无穷，每个固定整数都只出现有限次。[固定阈值的形式化](lean/Heilbronn.lean)也直接证明了这一结论。两条证明都不依赖手稿的未形式化部分。末页更强的系数仍属纸面论证。
+
+对数下界的构建通过了 78 个证明模块，内核重放 1,056 个声明。固定阈值证明通过了 64 个模块，重放 980 个声明。两组模块有重叠。每次都核查了 35 个指定结论的公理依赖，仅涉及 `propext`、`Classical.choice`、`Quot.sound`。
+
 ## 怎样核查
 
 在当前目录运行以下命令。Python 检查只使用标准库。第二条命令需要 Tectonic 已缓存所需的 TeX 文件。

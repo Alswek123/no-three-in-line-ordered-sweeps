@@ -20,6 +20,14 @@ Here $\log$ denotes the natural logarithm. It follows that no fixed integer occu
 
 For earlier finite constructions, see [Yassir Essai, *Explicit Lower Bounds for the Discrete Heilbronn Triangle Problem*](https://github.com/axiom-archivist/heilbronn-a248866) and the associated [Palomar record PALOMAR-2026-12-06-000059, v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000059&version=1). Essai gives witnesses for $a(14)\ge 6$, $a(16)\ge 8$, $a(20)\ge 7$ and $a(32)\ge 7$.
 
+## Formal proof of the recurrence question
+
+[Logarithmic theorem](lean/HeilbronnRate.lean) · [Coordinate statement](lean/AuditRate.lean) · [Reproduction](lean/README.md) · [Replay log](lean/audit-rate.txt)
+
+Lean 4.19.0 proves $a(n)>(\log n)/8$ for every sufficiently large $n$. This implies that no integer occurs infinitely often. A second [fixed-threshold proof](lean/Heilbronn.lean) establishes the same conclusion directly. Each statement has been checked with integer coordinates and sets of exactly $n$ sites. Neither proof assumes a result from the manuscript.
+
+The logarithmic build checks 78 modules and replays 1,056 kernel declarations. The fixed-threshold build checks 64 modules and replays 980 declarations. The two dependency graphs overlap. Each audit checks 35 named theorems for axiom dependencies, using only subsets of `propext`, `Classical.choice` and `Quot.sound`. The optimized coefficient on page 13 of the paper remains a paper result.
+
 ## How to read the paper
 
 - **Pages 1–3** reduce the short bound $a(n)>(\log n)/8$ to a selection lemma and elementary sums over column gaps. This bound suffices to address the prediction.
@@ -37,4 +45,4 @@ python -B check.py
 tectonic --only-cached Lattice.tex
 ~~~
 
-[The script](check.py) recomputes the rational constants, integral polynomials, sample lattice counts and local weight identities. The [verification record](CHECKS.md) lists the ranges. These finite checks leave the asymptotic and probabilistic arguments to mathematical review. This draft claims neither independent human verification nor a complete Lean proof, and makes no claim of priority.
+[The script](check.py) recomputes the rational constants, integral polynomials, sample lattice counts and local weight identities. The [verification record](CHECKS.md) lists the ranges. These finite checks leave the asymptotic and probabilistic arguments to mathematical review. The full quantitative paper awaits independent review and formalization. The Lean proofs cover the short logarithmic bound and divergence. No claim of priority is made.

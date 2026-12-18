@@ -14,6 +14,8 @@ $$
 
 It follows that every fixed integer occurs only finitely often. The short argument on pages 2–9 already gives $a(n)>(\log n)/8$ for all sufficiently large $n$. It uses an ordered scan with a separation rule and a single compensating update per threatened site. The proof is self-contained and awaits independent review. The checks cover specific identities and finite cases.
 
+**Lean 4.** For all sufficiently large $n$ the [formal proof](followup/heilbronn/lean/README.md) gives $a(n)>(\log n)/8$. See the [coordinate-level statement](followup/heilbronn/lean/AuditRate.lean) and [kernel replay](followup/heilbronn/lean/audit-rate.txt). This rules out every infinitely recurring value. The optimized coefficient remains a paper result.
+
 ## Linear savings for arc colourings of the square grid
 
 [Proof](followup/colourings/Palettes.pdf) | [Results and checks](followup/colourings/README.md) | [中文导读](followup/colourings/zh.md) | [Lean scope](followup/colourings/lean/README.md)

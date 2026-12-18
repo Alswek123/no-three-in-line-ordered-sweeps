@@ -1,0 +1,72 @@
+"""Offline clean build with Lean 4.19.0 and secondary replay in the kernel."""
+from pathlib import Path
+import os, re, shutil, subprocess, tempfile, concurrent.futures as cf
+ROOT = Path(__file__).resolve().parent
+BOOT = (ROOT / "../../../../lean4").resolve()
+LEAN = BOOT / "lean-4.19.0-windows/bin/lean.exe"
+MATH = BOOT / "mathsrc/.lake"
+DEPS = [MATH / "build/lib/lean", *(MATH / "packages").glob("*/.lake/build/lib/lean")]
+LEAN = os.environ.get("HEIL_LEAN") or (str(LEAN) if LEAN.is_file() else shutil.which("lean"))
+if not LEAN:
+    raise SystemExit("Set HEIL_LEAN to the path of the Lean 4.19.0 executable")
+if not DEPS[0].is_dir() or os.environ.get("HEIL_EXTERNAL"):
+    DEPS = [Path(p).resolve() for p in os.environ.get("LEAN_PATH","").split(os.pathsep)
+            if p and Path(p).resolve() != ROOT]
+WORKERS = int(os.environ.get("HEIL_JOBS","3"))
+FINAL = "HeilbronnRate"
+def verify(tmp):
+    env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join(map(str,[tmp,*DEPS])))
+    def run(*args):
+        r = subprocess.run([LEAN,"-j","1","-s","32768",*args],cwd=tmp,env=env,
+                           stdout=subprocess.PIPE,stderr=subprocess.STDOUT,encoding="utf-8",errors="replace")
+        if r.stdout: print(r.stdout,end="",flush=True)
+        r.check_returncode()
+        if any(x in r.stdout for x in ("sorryAx","warning:","error:","PANIC")):
+            raise RuntimeError("Unclean output")
+        return r.stdout
+    if "version 4.19.0" not in run("--version"): raise RuntimeError("Wrong Lean version")
+    mods = {}
+    def visit(m):
+        if m in mods or m.startswith("Mathlib."): return
+        if not m.isidentifier(): raise ValueError(m)
+        src = (ROOT/(m+".lean")).read_bytes()
+        txt = src.decode("utf-8-sig")
+        if re.search(r"\b(sorry|admit|axiom|native_decide|unsafe|extern)\b",txt):
+            raise ValueError("Forbidden token in "+m)
+        deps = re.findall(r"^import\s+(\S+)",txt,re.M)
+        for d in deps: visit(d)
+        mods[m] = [d for d in deps if d in mods]
+        (tmp/(m+".lean")).write_bytes(src)
+    done = set()
+    def build(*roots):
+        for m in roots: visit(m)
+        running = {}
+        with cf.ThreadPoolExecutor(max_workers=WORKERS) as pool:
+            while len(done) < len(mods):
+                for m, deps in mods.items():
+                    if len(running) >= WORKERS: break
+                    if m not in done and m not in running.values() and all(d in done for d in deps):
+                        running[pool.submit(run,"-o",m+".olean",m+".lean")] = m
+                if not running: raise RuntimeError("Missing dependency")
+                for f in cf.wait(running,return_when=cf.FIRST_COMPLETED).done:
+                    f.result()
+                    m = running.pop(f)
+                    done.add(m)
+                    print("Compiled",m,flush=True)
+    build(FINAL)
+    for m in mods:
+        name = m+".lean"
+        if (ROOT/name).read_bytes() != (tmp/name).read_bytes(): raise RuntimeError("Source changed: "+name)
+    shutil.copyfile(ROOT/"AuditRate.lean",tmp/"Audit.lean")
+    shutil.copyfile(ROOT/"ReplayRate.lean",tmp/"Replay.lean")
+    out = run("Audit.lean")
+    if "Heil.score_log_eighth" not in out or out.count("depends on axioms:") != 35:
+        raise RuntimeError("Missing theorem audit")
+    replay = run("--run","Replay.lean",*mods)
+    if "PASS kernel replay" not in replay or "Replayed Heil.score_log_eighth," not in replay:
+        raise RuntimeError("Missing main replay")
+    if replay.count("Replayed Heil.") != 35: raise RuntimeError("Incomplete replay")
+    print("PASS clean verification",len(mods),"modules",flush=True)
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory(dir=ROOT,prefix="clean-") as folder:
+        verify(Path(folder))
