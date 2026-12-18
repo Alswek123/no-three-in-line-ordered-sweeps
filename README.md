@@ -2,6 +2,12 @@
 
 **Research draft · 13 December 2026, updated 18 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
 
+## A cardinality bound for primitive secant energy
+
+[26-page proof](followup/energy/Energy.pdf) | [Method and checks](followup/energy/README.md) | [中文导读](followup/energy/zh.md)
+
+For $k$ sites with no three collinear, the sum of inverse primitive heights is at most $k^{29/20+o(1)}$, uniformly in the size of the board. This gives $I_n\ge n^{20/29-o(1)}$ for the smallest maximal cap. The proof also gives an estimate on every fixed-degree irreducible curve in a polynomial-sized board, addressing the question in [rStation 113, Section 6.1](https://rstation.ai/problems/no_three_in_line/papers/113).
+
 ## Sublinear maximal caps on the ordinary square
 
 [Proof](followup/maximal/Maximal.pdf) | [Method and finite checks](followup/maximal/README.md) | [中文导读](followup/maximal/zh.md)

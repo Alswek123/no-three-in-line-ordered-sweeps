@@ -1,0 +1,745 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=19mm,bottom=19mm]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,graphicx,xcolor}
+\definecolor{Navy}{RGB}{19,43,69}
+\definecolor{Teal}{RGB}{0,104,101}
+\definecolor{Rust}{RGB}{166,71,37}
+\definecolor{Pale}{RGB}{237,247,244}
+\usepackage[colorlinks=true,urlcolor=Teal,pdftitle={A cardinality bound for primitive secant energy},pdfauthor={OpenAI Codex, user-directed research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{Teal}#1}\enspace}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\footnotesize\sffamily\bfseries\color{Teal} SECANT ENERGY\enspace /\enspace #1}\hfill{\footnotesize\sffamily 18 December 2026}\par
+{\color{Navy}\LARGE\bfseries #2}\par
+{\color{Teal}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\footline}[2]{\vfill{\color{Teal}\rule{\linewidth}{0.5pt}}\par
+{\footnotesize\sffamily Research note for review\enspace /\enspace OpenAI Codex\hfill #1\enspace /\enspace #2}}
+\newcommand{\tx}[1]{\texttt{#1}}
+
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathrm{I}}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\aw}{\mathcal{A}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\Thin}[1]{{\small\color{Navy}#1\par}}
+\newcommand{\step}[1]{\par{\bfseries\color{Rust}#1}\enspace}
+\newcommand{\sig}{\sigma}
+\newcommand{\sm}{\smallskip}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.32}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\D}{\mathsf D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dx}{\,{\rm d}x}
+\newcommand{\ph}[1]{\par\centerline{\includegraphics[width=0.982\linewidth]{fig/#1.pdf}}}
+\newcommand{\mi}{\mathop{\rm mid}}
+\newcommand{\lean}[1]{{\color{Navy}\texttt{#1}}}
+\newcommand{\FW}{\mathcal F}
+\newcommand{\val}{\mathcal E}
+\newcommand{\bd}{\color{Navy}\bfseries}
+\newcommand{\capA}{C_*}
+\newcommand{\zk}{\mathbf{0}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\logp}{\log n}
+\newcommand{\sd}{\mathbin\triangle}
+\newcommand{\zero}{\textnormal{0}}
+\newcommand{\ellc}{\chi_{\circ,\ell}}
+\newcommand{\kb}{\kappa}
+\newcommand{\mn}{\mathop{\rm min}}
+\newcommand{\zz}{\zeta_N}
+\newcommand{\mc}{\mathcal}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\indep}{\E^\circ}
+\newcommand{\lbl}{\mathrm{lab}}
+\newcommand{\TF}{\mathrm{T}}
+\newcommand{\vac}{\bot}
+\newcommand{\N}{\mathbb N}
+\newcommand{\hh}{\tfrac12}
+\newcommand{\Fg}{\mathcal G}
+\newcommand{\Zz}{\mathsf Z}
+\newcommand{\EP}{Erd\H{o}s--Purdy}
+\newcommand{\ggk}{\href{https://link.springer.com/article/10.1007/s00454-026-00853-7}{Ghosal, Goenka and Keevash}}
+\newcommand{\early}{\href{https://arxiv.org/pdf/2607.05255\#page=17}{Ghosal et al.}}
+\newcommand{\bisa}{\mathrm{B}}
+\newcommand{\wc}{\chi_\circ}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\vcol}{\mathcal V}
+\newcommand{\Wgt}{\mathsf W}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<-> cmbx10}{}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\pair}[1]{\tbinom{#1}{2}}
+\newcommand{\refpaper}{\href{https://rstation.ai/problems/no_three_in_line/papers/113}{radon\_spectrist, rStation paper 113}}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{Pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+\color{Navy}#1\end{minipage}}\par\endgroup}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\su}{\operatorname{supp}}
+\newcommand{\presweep}{\href{https://arxiv.org/pdf/2612.12629v1\#page=2}{Prellberg's Theorem 2}}
+\newcommand{\PS}{\mathcal P}
+\newcommand{\htn}{\mathcal H}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Fp}{\mathbb F_P}
+\newcommand{\LLn}{L(n)}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\ea}{\mathrm e}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\ter}{\mathcal T}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\elln}{\mathsf l}
+\newcommand{\delt}{\delta}
+\newcommand{\ray}{\mathscr R}
+\newcommand{\aeq}{\equiv}
+\newcommand{\Qy}{\mathcal D}
+\newcommand{\ber}{\mathcal H}
+\newcommand{\Lcp}{\mathcal J}
+\newcommand{\dn}{\mathcal U}
+\newcommand{\wiel}{\href{https://doi.org/10.1073/pnas.34.5.204}{Weil's bound}}
+\newcommand{\xy}{\boldsymbol x}
+\newcommand{\ry}{\boldsymbol y}
+\newcommand{\HHt}{\mathcal H}
+\newcommand{\Aset}{\mathcal A}
+\newcommand{\nc}{n_P}
+\newcommand{\Hasse}{\partial^{[\,\cdot\,]}}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\geo}{\mathrm{geo}}
+\newcommand{\lt}{\ell}
+\newcommand{\Rel}{\mathfrak R}
+\newcommand{\gsel}{g^\star}
+\newcommand{\hxt}{\mathsf X}
+\newcommand{\hyt}{\mathsf Y}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\kap}{\kappa}
+\newcommand{\proj}{\mathbb P}
+\newcommand{\St}{\mathcal S}
+\newcommand{\rep}{\mathsf r}
+\newcommand{\Bpt}{\mathbf P}
+\newcommand{\Ival}{\mathscr I}
+\newcommand{\Fpr}{\mathbb F_p}
+\newcommand{\rp}{\mathbf p}
+\newcommand{\bG}{\mathbf G}
+\newcommand{\VSpace}{\mathsf V}
+\newcommand{\fff}{\mathbf f}
+\newcommand{\VV}{\mathbf V}
+\newcommand{\NN}{\mathsf N}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\Pal}{\mathscr P}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+\topline{01\enspace Results}{A bound independent of the board}
+\Thin{Research directed and organized by Alswek. OpenAI Codex developed the arguments, computations and text. Unrefereed draft for independent review.}
+
+For a line with a primitive integer direction $(u,v)$ put $H(L)=\max(|u|,|v|)$. Its weight is $1/H(L)$. All other lines have weight zero. For $k$ distinct points $S$ in the real plane let $\ee(S)$ be the total weight of the lines containing at least two of them. Count each line once.
+
+\callout{\textbf{Theorem 1.}\quad For every $\eps>0$, if no three of the points are collinear, then
+\[
+               \ee(S)\ll_{\eps} k^{29/20+\eps}.
+\]
+The constant is uniform in the coordinates. The same estimate holds if at most a fixed number of points lie on any horizontal line, with the implied constant allowed to depend on that number.}
+
+More generally, write $L_v(S)$ for the largest number of points on a line parallel to a primitive vector $v$, and $H(v)=\norm v$.
+
+\head{Theorem 2.} Suppose some $v$ satisfies $H(v)L_v(S)\le C k^\lambda$ with $0\le\lambda<1/2$ and $C$ fixed. Set
+\[
+  \delta=1/2-\lambda,\qquad r=\ceil{20/\delta^2},
+              \qquad \sigma=\frac1{4(r+1)} .
+\]
+Then $\ee(S)\ll_{\lambda,C,\eps} k^{3/2-\sigma+\eps}$ for every $\eps>0$.
+
+The proof combines the graded interpolation idea of \refpaper, a local choice of scale using divisibility, and two determinant arguments. Theorem 3 on page 8 deals separately with secants of an algebraic curve of any fixed degree in a polynomial-sized lattice square.
+\footline{Primitive secant energy}{1\enspace of\enspace 26}
+\newpage
+
+\topline{02\enspace Consequences}{Small maximal sets and prescribed sites}
+A \emph{cap} has no three points on a line. Let $I_n$ be the minimum size of an inclusion-maximal cap in $G_n=\{0,\ldots,n-1\}^2$. This is \href{https://oeis.org/A277433}{Gardner's minimum problem with all slopes}.
+
+\callout{\textbf{Corollary 1.}\quad For every $\eps>0$,
+\[
+                     I_n\gg_\eps n^{20/29-\eps}.
+\]
+In particular $20/29=2/3+2/87$.}
+
+Indeed, every maximal cap with $n\ge2$ has at least two sites, and its secants cover the board. Each such line holds at most $1+(n-1)/H(L)\le2n/H(L)$ sites. Thus $n\le 2\ee(S)$ and Theorem 1 applies with a sufficiently small exponent loss.
+
+For comparison, the exponent from \refpaper\ is $80/119$ up to an arbitrary loss. Our separate \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/299d7f73eb2be768537ff03631cf5cf0738c6131/followup/maximal/Maximal.pdf}{sublinear construction} gives $I_n\le n\exp(-b\log n/\log\log n)$ for every $b<(\log2)/3$ and all large $n$. These estimates leave a gap.
+
+\head{Corollary 2.} Prescribe an arbitrary cap $T\subseteq G_n$ of at most $n^{20/29-\eps}$ sites, and forbid any disjoint set of $o(n^2)$ other sites. Every strict ordered input as on page 24 can still attain its leading mass with a cap containing $T$ and avoiding the forbidden set.
+
+This application uses \presweep\ and its mixed moment bound. For example, subject to that preprint and the separate computation cited on page 24, one gets at least $(1.568603294-o(1))n$ points. No practical lower cutoff for $n$ is asserted.
+\footline{Primitive secant energy}{2\enspace of\enspace 26}
+\newpage
+
+\topline{03\enspace Conventions}{Lines, heights and polynomial size}
+\head{Edges.} For each line of positive weight choose any one representative pair of distinct sites on it. Its weight is the line weight. At a site, two incident edges cannot have the same unoriented direction. There are $O(H^2)$ directions of height less than $2H$, including the vertical.
+
+\head{Sizes.} All logarithms are natural. For a positive quantity $Z$ on a sequence with $k\to\infty$, saying it has exponent $w$ means $Z=k^{w+o(1)}$. We take subsequences for finitely many bounded exponents whenever needed. Restriction to one of polynomially many \emph{in $\log k$} dyadic classes can then preserve an exponent. A polynomial bound always means $k^{O(1)}$, with parameters held fixed.
+
+A rational site is written as
+\[
+                 (A/c,B/c),\qquad (A,B,c)\in\Z^3,\quad
+             c\ge1,\quad \gcd(A,B,c)=1 .
+\]
+We call $(A,B,c)$ its primitive triple. Polynomial height bounds the three absolute values by a polynomial. We do not require a common denominator of polynomial size.
+
+\head{Two elementary estimates.} For $0<|w|\le k^{O(1)}$,
+\[
+ \tau(|w|)\le \exp\big(O(\log k/\log\log k)\big).
+\]
+For a quick proof, primes up to $\sqrt{\log k}$ contribute at most $(1+O(\log k))^{\sqrt{\log k}}$. The sum of exponents of larger primes is $O(\log k/\log\log k)$, and $a+1\le2^a$.
+
+If a rational linear system of bounded size and polynomial height has a nonzero null vector, it has one of polynomial height by minors. The same holds if there are more equations but boundedly many unknowns, by taking a row basis.
+\footline{Primitive secant energy}{3\enspace of\enspace 26}
+\newpage
+
+\topline{04\enspace Outline}{Why a local normalization matters}
+A possible obstruction to a strong bound is a large graph of directions of about the same height $H$. A second choice of scale records the distances between the endpoints. On an integer grid at distance $M$, each such pair has a common coordinate divisor of order $M/H$.
+
+\head{The main difficulty.} Several neighbours of the same site may repeat almost the same divisibility information. A product of the divisors would greatly overstate the modulus one can actually use. We first choose a divisor at the site, keep a large subset of its neighbours and change scale. The remaining divisors can be made almost coprime to any fixed finite list of relevant integers.
+
+\head{Why small denominators matter.} The board can initially be arbitrarily large. A sequence of line intersections expresses new sites in terms of old ones without using the distances. A bounded number of rounds suffices to retain a dense portion of the graph with rational coordinates of polynomial height. Its denominators vary. The new scale is chosen by a calculation on primitive triples.
+
+\head{From many neighbours to few roots.} Fix several neighbours, called anchors. Interpolation forces all possible common sites, the roots, onto a bounded-degree curve. Low degrees can be treated by congruence alone. At higher degrees one more anchor gives a large modulus for the roots on each component. A second determinant then forces only a bounded number of roots per residue class.
+
+\head{Route through the proof.} Pages 5--10 give the curve estimates. Pages 11--16 construct the tuples. Pages 17--21 bound their multiplicity, and pages 22--23 compare the exponents. Only the extension application on page 24 uses an external ordered sweep.
+
+On a polynomial-sized integer board, compression and conic removal can be skipped for caps by Theorem 3 and the off-curve estimate. The normalized denominators are then all one.
+\footline{Primitive secant energy}{4\enspace of\enspace 26}
+\newpage
+
+\topline{05\enspace Determinants}{Points in one smooth residue class}
+We use the following elementary form of the $p$-adic determinant argument. All polynomials on this page have coefficients in the $p$-adic integers $\Z_p$. Write $v_p$ for the valuation, with $v_p(p)=1$.
+
+\callout{\textbf{Lemma 1.}\quad Suppose $z_1,\ldots,z_m\in\Z_p^2$ lie on $F=0$ and agree modulo $p^a$ with $a\ge1$. Suppose one partial derivative of $F$ at $z_1$ is a unit. For any $m$ polynomials $P_j$,
+\[
+                 v_p\det(P_j(z_i))_{i,j}\ \ge\ a\binom m2 .
+\]}
+
+Translate $z_1$ to the origin and take the second partial to be a unit. There is a unique formal power series $f(X)\in X\Z_p[[X]]$ with $F(X,f(X))=0$. Indeed each new coefficient solves a linear equation with the same unit coefficient. At $X\in p\Z_p$ the series converges. Any other root $Y\in p\Z_p$ equals $f(X)$ since the divided difference in the second coordinate is a unit.
+
+Each column is now a convergent combination of the power columns $(X_i^\nu)_i$. In a determinant of truncations the nonzero terms use distinct nonnegative exponents. Their sum is at least $\binom m2$. Each $X_i$ belongs to $p^a\Z_p$, which proves the bound on passing to the limit.
+
+\head{If a partial has valuation $c$ with $2c<a$.} After translation let the second partial have that valuation. Substitute
+\[
+                X=p^{2c}U,\qquad Y=p^c V,
+\]
+and divide $F$ by $p^{2c}$. All coefficients are integral and the new second partial is a unit. The points now agree modulo $p^{a-2c}$. Compose the test polynomials with the substitution, without dividing those polynomials. This gives the same lemma with $a-2c$ in place of $a$.
+\footline{Primitive secant energy}{5\enspace of\enspace 26}
+\newpage
+
+\topline{06\enspace Projection}{Directions determined by a fixed site}
+Fix a polynomial height bound, a degree bound, and a rational site $x$ of polynomial height. Suppose $Q$ is an integral polynomial of polynomial height, irreducible over $\Q$, of degree $j$. Let $\mu$ be its multiplicity at $x$, zero if $Q(x)\ne0$, and put $e=j-\mu$.
+
+\callout{\textbf{Lemma 2.}\quad When $e\ge2$, the number of rational sites $y\ne x$ of polynomial height on $Q=0$ with $H(xy)\le H$ is
+\[
+                   \ll (H^{2/e}+\log k)\log k,\qquad 1\le H\le k^{O(1)} .
+\]
+Constants may also depend on the fixed bounds.}
+
+Translate $x$ to zero and clear the polynomial's denominators, keeping polynomial bounds. Write $y=(A/c,B/c)=g(u,v)/c$ where $g=\gcd(A,B)>0$. Discard the vertical and the singular points. There are $O_j(1)$ of these by B\'ezout, since $Q$ has degree at least two and cannot divide a nonzero partial.
+
+Take $D=\ceil{\log k}$ and use $m=e(D+1)$ columns, evaluated at the remaining points,
+\[
+          u^b v^{D-b} y_1^i,\qquad 0\le b\le D,\quad 0\le i<e .
+\]
+These columns correspond, up to a common nonzero row factor, to the polynomials $Y_1^bY_2^{D-b}Y_1^i$. They are linearly independent modulo $Q$.
+
+Indeed put $T=Y_2/Y_1$. The polynomial $Q(Y_1,TY_1)/Y_1^\mu$ is irreducible over $\Q(T)$ in $Y_1$ and has degree $e$. To see irreducibility, first invert $Y_1$, which makes the change of variables invertible. Remove the power of $Y_1$ and apply Gauss's lemma. Now divide any proposed dependence by $Y_1^D$ and use the independence of $1,Y_1,\ldots,Y_1^{e-1}$ over $\Q(T)$.
+\footline{Primitive secant energy}{6\enspace of\enspace 26}
+\newpage
+
+\topline{07\enspace Projection}{The determinant on the projected curve}
+Call a point good at $p$ if $c,g$ are units and the gradient is nonzero modulo $p$. Use the primes in $[P,2P]$, with
+\[
+                P=C_0\max\big(\log k,H^{2/e}\big).
+\]
+Every point is good at at least half these primes for $C_0$ large. Indeed $c,g$ and the numerator of one nonzero partial have polynomial size. Their product has at most $O(\log k/\log P)$ prime factors this large, whereas the interval has $\gg P/\log P$ primes by the prime number theorem. Fix a prime good for at least half the sites by averaging.
+
+In one good residue class multiply the rows of the display on page 6 by $c^{e-1}$. The entries are integers. Any $m$-row determinant $\Delta$ satisfies
+\[
+       |\Delta|\le m!\big(H^D k^{C_1}\big)^m ,
+\]
+where $C_1$ depends on the height and degree bounds and is independent of $D$. Up to $p$-adic units in each row this is a polynomial evaluation determinant from page 6, since $c/g$ is a unit. Lemma 1 gives $p^{\binom m2}\mid\Delta$.
+
+We have $(m-1)/e\ge D$. For $C_0$ sufficiently large,
+\[
+ p^{(m-1)/2}\ge H^D C_0^{(m-1)/2}>m H^D k^{C_1}.
+\]
+Thus all these determinants vanish. A nontrivial rational column dependence holds on the class. Its polynomial has degree at most $D+e-1$ and is not divisible by $Q$. By B\'ezout each class has $O_j(D)$ points.
+
+There are $O_j(p)$ good classes by polynomial zero counting. Even one good class ensures a nonzero reduction. Doubling the bound on good sites proves Lemma 2.
+
+\Thin{In using B\'ezout, a rational test polynomial sharing a component of a $\Q$-irreducible curve must share all conjugate components, hence be divisible by the defining polynomial.}
+\footline{Primitive secant energy}{7\enspace of\enspace 26}
+\newpage
+
+\topline{08\enspace Curves}{Internal energy in a polynomial box}
+\callout{\textbf{Theorem 3.}\quad Let $Q$ be irreducible over $\Q$ of fixed degree $j\ge2$. For any $m\le k$ integral sites on $Q=0$ in a square $[0,k^B]^2$ with fixed $B$, the sum of reciprocal primitive heights over \emph{all pairs} is
+\[
+                              \ll_{B,j,\eps} m k^\eps .
+\]
+For $j\ge3$ one may also take rational sites of polynomial height, with $O(m\log^2 k)$ for cubics and $O(m\log k)$ in higher degrees. Here $k\ge2$. Constants depend on the fixed bounds.}
+
+The coefficient height of $Q$ may initially be unrestricted. If $m>j^2$, every degree-at-most-$j$ polynomial vanishing on these points is proportional to $Q$ by B\'ezout. Minors give a polynomial height representative. Smaller sets satisfy the assertion trivially. The singular sites are bounded in number and contribute $O_j(m)$ in total.
+
+At a smooth site $x$ the projection degree in Lemma 2 is $j-1$. Up to height $\log k$ count directions trivially with at most $j-1$ partners each, at a cost $O_j(\log k)$ at $x$. For $j\ge3$ each higher dyadic range costs by Lemma 2
+\[
+        O\big((H^{2/(j-1)-1}+H^{-1}\log k)\log k\big).
+\]
+There are $O(\log k)$ such ranges. The first term sums geometrically for $j>3$, giving the stated estimates.
+
+For an integral conic translate $x$ to the origin, writing $Q=Q_2+Q_1$ in homogeneous parts. Each other site has the form $g(u,v)$ with $g>0$ integral and $(u,v)$ primitive. Then
+\[
+           gQ_2(u,v)=-Q_1(u,v).
+\]
+The forms have no common projective zero by irreducibility. Therefore $Q_2(u,v)$ is a nonzero divisor of a fixed polynomial-sized integer. Indeed if $Q_1=aU+bV$, then $Q_2(-b,a)$ is nonzero and is divisible by $Q_2(u,v)$, by multiplying by $u^2$ and $v^2$ and reducing modulo $Q_2(u,v)$.
+
+Each nonzero level of $Q_2$ contains $O(H)$ integer vectors in the $2H$-box by polynomial zero counting. The divisor estimate and dyadic summation conclude the proof, since each direction permits at most one other site.
+\footline{Primitive secant energy}{8\enspace of\enspace 26}
+\newpage
+
+\topline{09\enspace Conics}{Comparing two pencils of lines}
+The integral argument for conics used $g$ integral. Compression will give rational points, with different denominators. The following weaker bound suffices for them and even allows arbitrary real sites.
+
+\callout{\textbf{Lemma 3.}\quad For $m$ distinct real points on a nonsingular conic, the number of pairs of rational direction and height $\le 2H$ is
+\[
+                \ll_\eps H^\eps(m^{3/2}+H m^{5/4})
+                            \qquad(H\ge 1).
+\]}
+
+Use a projective parameter $t=(t_0:t_1)$ on the conic. For clarity, send a real point to $(0:0:1)$ by a projective change. In the new coordinates the conic has the form $F_2(X,Y)+Z F_1(X,Y)=0$. Then
+\[
+            (t_0 F_1(t):t_1 F_1(t):-F_2(t))
+\]
+parametrizes it, with inverse $(X:Y)$ away from the starting point. Apply the inverse projective change so all directions are measured in the original affine plane. The resulting homogeneous coordinates are quadratic forms $P_1(t),P_2(t),P_3(t)$.
+
+For a fixed finite point $x$ of parameter $s$, the direction from $x$ to the point of parameter $t$ is given by
+\[
+   \big(P_i(t)P_3(s)-P_i(s)P_3(t)\big)_{i=1,2}.
+\]
+Cancel $s_0t_1-s_1t_0$. The two bilinear forms give a matrix $T_s$ applied to $t$, with entries linear in $s$. This matrix is invertible since projection from $x$ has nonconstant direction.
+
+For fixed $s$, the projective matrices $T_{s'} T_s^{-1}$ run injectively over a subset of a projective line in matrix space. Otherwise two distinct sites would give identical directions to a third site of the conic, which is impossible.
+\footline{Primitive secant energy}{9\enspace of\enspace 26}
+\newpage
+
+\topline{10\enspace Conics}{Counting common neighbours}
+Join precisely the pairs in Lemma 3. For sites $x,x'$ with three or more common neighbours the projectivity $T_{s'} T_s^{-1}$ is represented by a primitive integral matrix $A$ of height $H^{O(1)}$ up to a constant. Indeed three pairs of distinct rational directions determine it by linear equations and minors. For fixed $x$, the number of such matrices up to sign with $\norm A\le R$ is $O(R^2)$, by projecting the two-dimensional vector space on two independent entries. Here $\norm A$ denotes the largest absolute entry.
+
+Every common neighbour gives a different primitive $u$ up to sign with
+\[
+     \norm u\le2H,\qquad \norm{Au}\le2Hd,\qquad
+                  d=\gcd((Au)_1,(Au)_2)\mid|\det A| .
+\]
+The divisibility follows by the adjugate matrix. For fixed $d$, the lattice $Au\equiv0\pmod d$ has index $d$ in $\Z^2$, by Smith form and primitivity of $A$. The intersection of the two indicated boxes in the $u$-plane has area $O(H^2d/\norm A)$ by a largest entry.
+
+In a symmetric convex body of area $V$, a lattice of index $d$ contains $O(1+V/d)$ vectors primitive in $\Z^2$. Indeed, arrange the primitive vectors by angle and join consecutive ones to zero. If they span the plane these triangles have disjoint interiors and each has area at least $d/2$. On a single line there are at most two.
+
+The common-neighbour count is therefore $O_\eps(H^\eps(1+H^2/\norm A))$. Summing over $x'$ for fixed $x$ costs $O_\eps(H^\eps(m+H^2\sqrt m))$, since the $i$-th smallest norm is $\gg\sqrt i$. Including the diagonal gives
+\[
+              \sum_z \deg(z)^2\ll_\eps H^\eps(m^2+H^2m^{3/2}).
+\]
+Cauchy--Schwarz proves Lemma 3.
+\footline{Primitive secant energy}{10\enspace of\enspace 26}
+\newpage
+
+\topline{11\enspace Compression}{Starting from a large energy}
+We now prove Theorems 1 and 2. Define
+\[
+ t_*=\begin{cases}
+        9/20 & \text{for Theorem 1},\\
+        1/2-\sigma & \text{for Theorem 2}.
+       \end{cases}
+\]
+Use $\lambda=0$ for Theorem 1. A cap has at most two sites per horizontal line. Suppose contrary to the desired estimate there is a sequence with $k\to\infty$ and energy at least $k^{1+t_2}$ for $t_*<t_2<1/2$. Choose $t_*<t<t_1<t_2$.
+
+Above height $k^2$ the total weight is at most one. There are $O(\log k)$ dyadic ranges left. In one of them, $[H,2H)$, the representative graph has at least $k^{1+t_1}H$ edges. By repeatedly deleting vertices of small degree we obtain a nonempty subgraph of minimum degree at least $D_0=k^{t_1}H/2$. Write $H=k^{h+o(1)}$ on a subsequence. The bounds $O(H^2)$ and $k$ on the degrees give
+\[
+                       t_1\le h\le 1-t_1 .
+\]
+
+\head{Two initial sites.} Some two vertices have a set $X$ of $\gg D_0^2/k$ common neighbours, by counting pairs of neighbours at each vertex and averaging. Each point of $X$ is an intersection of two lines from the initial sites with known primitive directions of height below $2H$. The two lines cannot be parallel because they represent distinct incident edges.
+
+Its coordinates are therefore rational linear expressions in the four coordinates of the initial sites, with coefficients of polynomial height. This also holds for any vertex with two neighbours in $X$, by another line intersection. The property persists for any fixed number of rounds, since only a bounded number of bounded-height field operations is needed per expression.
+\footline{Primitive secant energy}{11\enspace of\enspace 26}
+\newpage
+
+\topline{12\enspace Compression}{Replacing real sites by rational sites}
+Take $0<\zeta<t_1-t$. Given $X$, let $X'$ consist of vertices having at least two neighbours in $X$. There are at least $D_0 |X|-k$ ordered incidences from $X$ to $X'$. Initially $D_0|X|\gg D_0^3/k\gg k^{1+c}$ for some $c>0$, since $t_1+h>9/10$.
+
+Replace $X$ by $X'$ while $|X'|>k^\zeta |X|$. There are at most $1/\zeta+1$ rounds. At the stopping step $|X'|\gg D_0$ by counting incidences, and the union of size $s=|X\cup X'|$ carries at least
+\[
+                (D_0|X|-k)/2\gg s k^{t_1-\zeta}H
+\]
+distinct representative edges. Keep these edges. Write $s=k^{b+o(1)}$, $b\le1$.
+
+\head{Specialization.} Impose the linear equations on the four initial coordinates saying that every retained difference is parallel to its prescribed direction. The preceding expressions and these equations have polynomial-height coefficients. Use a basis of at most four rows and solve in terms of free parameters.
+
+Require sites to remain distinct, all originally noncollinear triples to remain noncollinear, and all originally unequal values of $\det(v,x)$ to stay unequal, for the direction $v$ in Theorem 2 or the horizontal in Theorem 1. These are nonvanishing tests of degree at most two. For a pair of distinct points use one coordinate on which they differ. The product is nonzero since the original real parameters pass the tests. It has degree $O(k^3)$ and cannot vanish on the entire integer grid in the parameters with side larger than this degree, by univariate interpolation successively.
+
+\callout{We now have $s$ rational sites of polynomial height. All retained edge directions are unchanged. Different representative lines remain different, and the bound $H(v)L_v\ll k^\lambda$ still holds.}
+\footline{Primitive secant energy}{12\enspace of\enspace 26}
+\newpage
+
+\topline{13\enspace Selection}{Removing heavily populated curves}
+Fix a large degree bound $J$ depending only on the parameters of the theorem. Page 23 explains the choice, which can be made in advance. Call a geometrically irreducible curve of degree between $2$ and $J$ rich if it contains at least $k^{4/5}$ current sites.
+
+The sum of their populations is $O(s)$. Indeed for any finite subfamily of $n_c$ curves with sum $M_c$, counting how many curves contain each point and using B\'ezout gives
+\[
+     M_c^2\le s\big(M_c+ J^2 n_c^2\big),\qquad
+                   n_c\le M_c k^{-4/5}.
+\]
+The second term after substitution is $o(M_c^2)$. This proves the bound and also finiteness. Each rich curve has a rational equation of polynomial height by the minors argument on page 8, since it is determined up to scale by rational sites.
+
+Delete all edges with both endpoints on any one rich curve. For degree at least three the loss from a curve of population $m$ is $O(mH\log^2 k)$ by Theorem 3. For conics, Lemma 3 bounds it by
+\[
+               k^{o(1)}m(k^{1/2}+H k^{1/4}).
+\]
+Thus the total loss is $o(s k^t H)$.
+
+\head{Choosing the roots.} Orient each remaining edge from the endpoint with larger denominator to the other, breaking ties arbitrarily. Fix dyadic ranges for the sup-distance $M$ and the two denominators $C_x,C_y$ with $C_x\ge C_y$, keeping at least $s k^t H$ edges. There are only $O(\log^3 k)$ classes, since all coordinates have polynomial height and $t_1-\zeta>t$.
+
+Stratify the initial vertices by outgoing degree. We obtain $k^{s_0+o(1)}$ roots $x$ of degree $k^{a+o(1)}$ each, with
+\[
+               s_0+a\ge b+t+h,\qquad a\ge t+h .
+\]
+\footline{Primitive secant energy}{13\enspace of\enspace 26}
+\newpage
+
+\topline{14\enspace Normalization}{A divisor chosen at each root}
+For sites with primitive triples $(A_i,B_i,c_i)$ define
+\[
+ G(x,y)=\gcd(A_x c_y-A_y c_x,\ B_x c_y-B_y c_x)>0 .
+\]
+For an edge in our chosen ranges, $G(x,y)\asymp M C_x C_y/H$. Here a dyadic range denoted by $M$ means $[M,2M)$, and similarly for the denominators.
+
+Fix a root $x$. Write $N_x(d)$ for the number of outgoing neighbours $y$ with $d\mid G(x,y)$. Choose a positive integer $d=d_x$ maximizing
+\[
+                  d^\eta N_x(d),\qquad
+              \eta=(\log\log k)^{-1/4}.
+\]
+Let $Y_x$ be the corresponding set of neighbours. Since $d$ is polynomially bounded, comparison with $d=1$ gives $|Y_x|=k^{a+o(1)}$.
+
+\callout{\textbf{Divisor selection.} For any nonzero integer $w$ of polynomial size, and for all but $o(|Y_x|)$ of the choices $y\in Y_x$,
+\[
+            \gcd(g,w)\le k^\eta,\qquad
+                         g=G(x,y)/d . \tag{1}
+\]}
+
+Indeed any divisor $e$ of $|w|$ with $e>k^\eta$ accounts for at most
+\[
+          N_x(de)\le e^{-\eta} N_x(d)
+                      \le k^{-\eta^2}|Y_x|
+\]
+exceptions. Summing over divisors proves (1) by the estimate on page 3. The estimate is uniform for each fixed polynomial size bound.
+
+In particular $w$ can depend on the root and on earlier choices of neighbours. It can include all previously selected values of $g$ as factors. The statement does not require any unproved uniformity of the prime factors of the sites.
+\footline{Primitive secant energy}{14\enspace of\enspace 26}
+\newpage
+
+\topline{15\enspace Normalization}{The new grid and its denominators}
+Set $D=\gcd(d,c_x)$ and $d'=d/D$. Primitivity at $x$ implies $D\mid c_y$ for every $y\in Y_x$. Multiply both coordinates by $D$. The primitive denominators become $c_i/D$ with the numerators unchanged. The cross gcd $G$ divides by $D$.
+
+Now $c_x/D$ is a unit modulo $d'$. The two cross differences are zero modulo $d'$, so each $c_y/D$ is also a unit, by primitivity at $y$. In particular $\gcd(d,c_y)=D$. All the new rational coordinates have a common vector residue modulo $d'$. Subtract its least integer representative, then divide by $d'$. This leaves the new denominators unchanged. The cross gcd of a root and neighbour is now $g=G(x,y)/d$.
+
+\head{Recovering the transformation.} Any two distinct retained neighbours $y,z$ have $d\mid G(y,z)$ in the original coordinates, by reversing the two steps. Thus $d$ has only $k^{o(1)}$ options given $y,z$. For each option $D$ and the common translation can be recovered from $y$. The transformation preserves directions and all new primitive triples have polynomial height.
+
+Fix dyadic ranges for $d,D$ among the roots, retaining the exponent $s_0$. Define scales using the actual values at a root
+\[
+ W=M D/d',\qquad X=C_x/D,\qquad Y=C_y/D .
+\]
+Distances are now of order $W$ and denominators of order $X,Y$. Denote the limiting exponents of $W Y^2,W X^2,W XY,Y$ by $U,V,R,l$, respectively. Thus $l\ge0$ and $V\ge R=(U+V)/2\ge U$.
+
+The projected values $\det(v,y)$ lie in an interval of length $O(H(v)W)$ with spacing $\gg1/Y^2$ between distinct values. Thus
+\[
+ |Y_x|\ll k^\lambda(1+W Y^2),\qquad U\ge a-\lambda>0,
+                \qquad g=k^{R-h+o(1)}.
+\]
+\footline{Primitive secant energy}{15\enspace of\enspace 26}
+\newpage
+
+\topline{16\enspace Selection}{Choosing anchors in general position}
+Use the new coordinates from now on. Write $c'_x$ for the normalized denominator. Require (1) with $c'_x$ included as a factor of $w$. Then
+\[
+              \gsel=g/\gcd(g,c'_x)=k^{R-h+o(1)} .
+\]
+All three two-row minors of the primitive triples of $x,y$ vanish modulo $\gsel$. Indeed $c'_x$ times the remaining minor is a combination of the two cross differences. Thus the triples agree projectively modulo $\gsel$. At each prime power one entry is a unit by primitivity, so the triples differ by a unit scalar there.
+
+\head{Avoiding a curve.} Any fixed nonzero polynomial of degree at most $J$ contains only $o(|Y_x|)$ eligible choices on its zero set, uniformly in the polynomial. Factor into geometric components. Those with fewer than $k^{4/5}$ sites are harmless since $a>9/10$. A rich nonlinear component through $x$ has lost its internal edges on page 13. For a rich component off $x$ of degree at least two, Lemma 2 with $e\ge2$ gives $O((H+\log k)\log k)$ choices. Richness and the minors argument ensure polynomial height, also after normalization.
+
+A line through $x$ accounts for at most one edge. A line off $x$ containing at least two sites has a polynomial-height integral equation. Then $\gsel$ divides its nonzero homogeneous value at $x$, giving $k^{o(1)}$ possibilities. For each one, the anchors have a common projective residue. Distinct projected values now have spacing $\gg\gsel/Y^2$, by divisibility of their cross differences. Thus the total on the line is at most
+\[
+ k^{\lambda+o(1)}(1+k^{U-R+h})\le k^{\lambda+h+o(1)}=o(|Y_x|).
+\]
+
+\head{General position.} For any fixed $r$ choose $r$ distinct anchors successively. Require (1) for $c'_x$ times the product of all previous gcd values $g$. For any $j\le J$ each subset of at most $\binom{j+2}2$ evaluations in degree $\le j$ can be kept independent. To extend a proper span, avoid the zeros of one nonzero polynomial annihilated by it. Only boundedly many tests are needed. Almost all tuples pass.
+\footline{Primitive secant energy}{16\enspace of\enspace 26}
+\newpage
+
+\topline{17\enspace Interpolation}{A graded box for homogeneous forms}
+Let $r\ge9$ and choose fixed integers $N>L\ge1$ with
+\[
+ \begin{aligned}
+  N(N+1)(N+2)&>rL(L+1)(3N-2L+2),\\
+  N(N+1)(N+2)&>2rL(L+1)(L-1),\\
+                       N R&<Lr(R-h).
+ \end{aligned}                                                    \tag{2}
+\]
+We verify feasibility on page 23. Take $J\ge N$. Fix the $r$ anchors and $d$, hence the normalization and the scales $W,X,Y$, using the dyadic ranges chosen earlier. They are independent of which compatible root we consider. All sites involved are within $O(W)$ of the first normalized anchor $z$.
+
+Use degree-$N$ homogeneous forms with integer coefficients in $(A,B,c)$. In the basis of monomials
+\[
+        (A-z_1c)^i(B-z_2c)^j c^{N-i-j},\qquad i+j\le N,
+\]
+their coefficient vectors form a lattice of covolume one by triangularity. Consider a box with side lengths $(W Y)^N W^{-(i+j)}$ in these coordinates. The exponent of its volume is
+\[
+       \binom{N+2}2 N\,\frac{U+l}3 .                     \tag{3}
+\]
+Indeed the average of $i+j$ is $2N/3$ and $\log_k W=U-2l+o(1)$.
+
+A translate of the box contains at least its volume in lattice points. This follows by averaging the count over a fundamental region. Subtract one such point from the others, including itself, to get distinct integral forms with absolute coefficients bounded by the indicated side lengths in the translated basis.
+
+\callout{At the primitive triple of any compatible root each form is $O((W XY)^N)$ in absolute value. This uses $|A-z_1c|,|B-z_2c|\ll W X$ at the root and $c\ll X$.}
+
+The lattice step matters when either some side lengths or $W$ are smaller than one.
+\footline{Primitive secant energy}{17\enspace of\enspace 26}
+\newpage
+
+\topline{18\enspace Interpolation}{Forcing a common zero}
+At an anchor evaluate the coefficients in the expansion
+\[
+              F(A+u,B+v,c)=\sum_{i,j}F_{ij}(A,B,c)u^i v^j .
+\]
+These are integers at the primitive triple. For $i+j=t<L$ each has size $O((W Y^2)^N(W Y)^{-t})$, by the box bounds and $|A-z_1c|,|B-z_2c|\ll W Y$. Its exponent bound $(N-t)U+t l$ is positive. Therefore the whole list for $r$ anchors takes at most $k^{P+o(1)}$ different values, where
+\[
+           P=r\sum_{t=0}^{L-1}(t+1)((N-t)U+t l).
+\]
+The first two inequalities of (2) say that the coefficients of $U$ and of $l$ in (3) exceed the corresponding coefficients in $P$. Since $U>0$, two forms agree on the list.
+
+Their difference $F$ is nonzero, integral and of polynomial height in the original basis by the height bounds. It vanishes to order at least $L$ at the primitive triple of each anchor in \emph{all three} variables. Indeed the third coordinate is nonzero and homogeneity identifies the order there with the order on a transverse affine slice. Thus all integral expansion coefficients below order $L$ vanish exactly.
+
+\head{Divisibility.} For an anchor, the root triple agrees modulo $\gsel$ with an integral multiple of the anchor triple. By homogeneity the same orders vanish at that multiple. Expansion gives $(\gsel)^L\mid F(\text{root triple})$.
+
+For any $q'$ of our anchors, the least common multiple of their $\gsel$ has size at least $k^{q'(R-h)-o(1)}$, by (1) at successive choices. Taking all of them gives
+\[
+ k^{Lr(R-h)-o(1)}>k^{NR+o(1)}
+\]
+by (2). The value has to vanish by page 17. Fix one such form using only the anchors, $d$ and the prescribed ranges. The same form works for every compatible root.
+\footline{Primitive secant energy}{18\enspace of\enspace 26}
+\newpage
+
+\topline{19\enspace Components}{Low degrees and exceptional points}
+We count roots with the same anchor tuple and $d$. Set
+\[
+                  q=\fl{\frac V{R-h}}+1,\qquad
+                  r\ge\binom{q+1}2+q-1 .                       \tag{4}
+\]
+The lower bound on $r$ is a further condition verified on page 23. Note $R-h\ge t-\lambda>0$.
+
+Factor the nonzero polynomial $F(A,B,1)$ over $\Q$. There are $O_N(1)$ nonconstant irreducible factors. Take primitive integral representatives $Q$ and write $Q^\mathrm{h}$ for the homogenization to the degree $j$ of $Q$. The factor heights are polynomially bounded.
+
+For the last fact substitute $A=T$, $B=T^{N+1}$. All coefficients are preserved individually. A primitive factor gives a nonzero integral divisor of the resulting univariate polynomial by Gauss's lemma. The absolute leading coefficient is bounded by that of the product, and the Cauchy root bound and elementary symmetric functions give polynomial bounds for the remaining coefficients, since the degrees are fixed.
+
+\head{Low degrees.} If $j<q$, general position leaves at least $q$ anchors off $Q=0$. For each of them the corresponding $\gsel$ divides the fixed nonzero value of $Q^\mathrm{h}$ on its triple by projective congruence. There are $k^{o(1)}$ lists of possible divisors. In any one list the corresponding roots agree projectively for a modulus at least
+\[
+                   k^{q(R-h)-o(1)} .
+\]
+Indeed take the least common multiple of the listed moduli and use the congruences of the minors. Both cross differences of any two such roots are $O(W X^2)=k^{V+o(1)}$. They must vanish, so the affine root is unique for the list.
+
+For all degrees the singular points cost only $O_N(1)$ roots, by intersecting with a nonzero partial. For constant $F(A,B,1)$ there are no roots at all.
+\footline{Primitive secant energy}{19\enspace of\enspace 26}
+\newpage
+
+\topline{20\enspace Components}{The final anchor}
+For every root that is smooth on a component $Q$ of degree $j\ge q$, append one more anchor $y\in Y_x$. Require it to be off the component, and apply (1) using the product of the normalized root denominator and the value of one nonzero first partial of $Q^\mathrm{h}$ at the root triple. Choose that partial first, taking one of the first two coordinates. Its value has polynomial size.
+
+The component and the form used to get it are fixed by the prefix, including $d$. Therefore pages 14 and 16 apply, and almost all choices work. When a root belongs to more than one component, choose any applicable component by a fixed rule. For the exceptional roots already counted on page 19, append any anchor.
+
+\head{Fixing the last anchor.} Now fix the entire ordered list of $r+1$ anchors and $d$. For the high-degree component under consideration, the new modulus $\gsel$ divides $Q^\mathrm{h}$ evaluated at the last anchor. This gives at most $k^{o(1)}$ options, since the value is nonzero. Fix one such modulus $g_0$.
+
+\callout{All corresponding roots on this component are in one projective class modulo $g_0=k^{R-h+o(1)}$. At every such root there is a nonzero first partial value $w$ with
+\[
+                       \gcd(g_0,w)\le k^\eta.
+\]
+We will bound the number of these roots by a constant using $j(R-h)>V$.}
+
+Choose a fixed large integer $P\ge j$. Take the monomials of degree $\le P$ in two variables not divisible by the leading monomial of $Q$ in a graded monomial order. Their number and their degree sum are
+\[
+ n_P=\binom{P+2}2-\binom{P-j+2}2=jP+O_j(1),\qquad
+                  jP^2/2+O_j(P).
+\]
+They are independent modulo $Q$ by the leading term property. Every divisor of a chosen monomial is also chosen.
+\footline{Primitive secant energy}{20\enspace of\enspace 26}
+\newpage
+
+\topline{21\enspace Components}{A determinant with a composite modulus}
+Evaluate the chosen monomials on any $n_P$ of these affine roots, multiplying each row by its denominator to the power $P$. The determinant $\Delta$ is integral. Centering the monomials at the first anchor does not change it, by triangularity and closure under divisors. Thus
+\[
+ \begin{aligned}
+     |\Delta|&\ll_{P,j} X^{P n_P}W^{\,jP^2/2+O_j(P)}\\
+              &\le k^{VjP^2/2+O(P)+o(1)}.
+ \end{aligned}
+\]
+The constant in $O(P)$ depends only on the previous bounds. The $o(1)$ here is for fixed $P$.
+
+Fix the first row and its partial value $w$ from page 20. Consider a prime power $p^a\Vert g_0$, with $a>2c$ where $c=v_p(w)$. Choose a projective chart by setting a coordinate that is a unit at the first row equal to one. The same coordinate is a unit throughout the class and the affine coordinates in this chart agree modulo $p^a$.
+
+At least one partial derivative of the equation in this chart has valuation at most $c$ at the first row. If the selected partial belongs to the coordinate set to one, this follows from Euler's identity for the homogeneous form at a zero. Scaling by units does not affect the valuations. The homogenized test monomials become integral polynomials in the chart up to the same unit per row.
+
+By page 5 the determinant has valuation at least $(a-2c)\binom{n_P}2$. Multiplying over the primes and using the same $w$, if $\Delta\ne0$ then
+\[
+        |\Delta|\ge\left(\frac{g_0}{k^{2\eta}}\right)^{\binom{n_P}2}
+            = k^{(R-h)j^2P^2/2+O(P)+o(1)} .
+\]
+This is impossible for sufficiently large fixed $P$, since $j(R-h)>V$. The vanishing determinants give a rational dependence on this class. The monomial choice and B\'ezout now bound the number of roots by $jP$, as required.
+\footline{Primitive secant energy}{21\enspace of\enspace 26}
+\newpage
+
+\topline{22\enspace Counting}{Counting the same tuples twice}
+At each of $k^{s_0+o(1)}$ roots we used $r+1$ choices from $Y_x$. At each step only a vanishing fraction was excluded. The number of ordered tuples, counted with the root, is at least
+\[
+                      k^{s_0+(r+1)a-o(1)}.
+\]
+
+On the other hand there are at most $k^{2b+o(1)}$ choices for the first two anchors, which are distinct, and only $k^{o(1)}$ choices for $d$ by page 15. The normalization is then fixed. Every other anchor lies in a square of side $O(W)$ about the first one with denominator of order $Y$. Projecting as on page 15 gives at most $k^{u+o(1)}$ options per anchor, with $u=\min(b,U+\lambda)$.
+
+When all anchors are fixed, pages 19--21 give at most $k^{o(1)}$ roots. There are only boundedly many factors, and the affine normalization is invertible. Consequently
+\[
+                 s_0+(r+1)a\le 2b+(r-1)u .
+\]
+But $s_0+a\ge b+t+h$ and $a\ge t+h$. For a contradiction it suffices that
+\[
+                  (r+1)(t+h)-b-(r-1)u>0.
+\]
+Since $b\le1$ it suffices to check this at $b=1$ and $u=\min(1,U+\lambda)$.
+
+\callout{\textbf{Remaining inequality.}\quad Set $Z=\max(0,1-U-\lambda)$. We need
+\[
+          1-(r+1)(1-t-h)+(r-1)Z>0.                     \tag{5}
+\]}
+
+All exponents used here are limits along a subsequence. The choice of interpolation parameters can be made from a finite menu specified before passing to that subsequence.
+\footline{Primitive secant energy}{22\enspace of\enspace 26}
+\newpage
+
+\topline{23\enspace Exponents}{Four rational inequalities}
+Write $\theta=1-h/R$. We have $V=2R-U$ and $R\ge U\ge t+h-\lambda$. Thus
+\[
+           \frac V{R-h}=2+\frac{2h-U}{R-h}.
+\]
+
+\head{Theorem 1.} Here $\lambda=0$ and $9/20<t\le h\le1-t$. The last display is at most $2+(h-t)/t<3$, so $q\le3$. Set $p=h/(1-Z)\le h/(t+h)\le0.55$ with $Z$ from page 22. Then $\theta\ge1-p$. Use the following integers.
+\[
+\begin{array}{c|rrr|rr}
+\text{range of }p & r&N&L&\text{first slack in (2)}& \text{lower bound}\,{}^*\\\hline
+ p\le.462 &9&397&82&14028&44\\
+ .462<p\le.485 &10&211&41&5256&150\\
+ .485<p &14&88&14&5160&200
+\end{array}
+\]
+Here ${}^*$ denotes a lower bound for $1000(Lr\theta-N)$. The remaining checks in (2),(4) follow by substitution. For $r=9$, (5) holds since $t+h>.9$. For the other rows its left side is
+\[
+     1-(r+1)(1-t-p)+(r-1-(r+1)p)Z.
+\]
+The coefficient of $Z$ is positive. The constant exceeds $1-11(.088)$ or $1-15(.065)$, respectively.
+
+\head{Theorem 2.} Take $r=\ceil{20/\delta^2}$ as on page 1. Then $t-\lambda>\delta-\sigma\ge\delta/2$ and $\theta\ge(t-\lambda)/(1-\lambda)\ge\delta/2$. The display at the top gives $q\le3+3/\delta$ since $h\le1-t<.55$ and $R-h\ge t-\lambda$. Hence (4) holds. Take $L=4$ and $N=\ceil{8\sqrt r}$. Then $N^2\ge64r>60r$ and $Lr\theta\ge2r\delta>N$, giving (2). Finally (5) follows from $(r+1)(1-2t)<1/2$.
+
+This proves both bounds. In each proof one may fix $J$ to be the largest $N$ used, or larger, before page 13.
+\footline{Primitive secant energy}{23\enspace of\enspace 26}
+\newpage
+
+\topline{24\enspace Applications}{Extending any strict ordered input}
+Give sites in $G_n$ masses $0\le m_i\ll1/n$ and a fixed order $\prec$ of the positive sites. A strict ordered input satisfies, for some fixed $0<\eta<1/4$ and all large $n$,
+\[
+ \sum_{i\in L}m_i\le2-\eta,\qquad
+ \sum_{\substack{i\prec j\prec z\\i,j,z\ \mathrm{collinear}}}m_i m_j
+                    \le(1-2\eta)\log n
+\]
+for every grid line $L$ and each ordered site $z$. Write $M_n=\sum_i m_i$.
+
+By \href{https://arxiv.org/pdf/2612.12629v1\#page=2}{Prellberg's Theorem 2 and Lemma 3}, the sweep gives a random cap $B$ of expected size $M_n-o(n)$ with
+\[
+                \Pr(i\in B)\le m_i,\qquad
+                \Pr(i,j\in B)\ll m_i m_j\quad(i\ne j).
+\]
+Use the selection indicators divided by the masses in that lemma. Its exponent for a pair is bounded since the height is at least one.
+
+For $T$ as in Corollary 2, Theorem 1 gives $\ee(T)=o(n)$ by a small enough exponent loss. Delete from $B$ any points in $T$, in the forbidden set, or on a secant of $T$. This touches a pool of $o(n^2)$ sites by the line count on page 2, hence costs $o(n)$ points in expectation.
+
+For a single $z\in T$, lines of height $d$ through it number $O(d)$, with $O(n/d)$ sites each for $d\le n$. Thus there are $O(n^2\log n)$ pairs collinear with $z$. The pair bound gives $O(\log n)$ selected pairs in expectation. Delete one endpoint for each, at cost $O(|T|\log n)=o(n)$ in total expectation. Adjoining $T$ now gives a cap avoiding all forbidden sites. Some outcome has size at least $M_n-o(n)$.
+
+For the numerical example on page 2 take the input from the separate \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/1c491d904c4ac3c4b875c05aa69d7c60236bdabc/followup/sweeps/ordinary160}{square sweep draft and its finite checks}.
+\footline{Primitive secant energy}{24\enspace of\enspace 26}
+\newpage
+
+\topline{25\enspace Checks}{Parameters and finite verification}
+\head{Checking the exponents.} The first slack in the table on page 23 is
+\[
+           N(N+1)(N+2)-rL(L+1)(3N-2L+2).
+\]
+The second slacks, subtracting $2rL(L+1)(L-1)$ instead, are
+\[
+                  53121246,\qquad 8150316,\qquad 628440.
+\]
+All the table checks use integer arithmetic. The endpoint inequalities for $p$ in the last two rows also have positive margins.
+
+For Theorem 2 one can check (4) directly using $q\le 3+3/\delta$ and
+\[
+ \delta^2\left(\frac{q(q+1)}2+q-1\right)
+       \le \frac{(3\delta+3)(4\delta+3)}2+2\delta^2+3\delta
+       \le 13.25<20 .
+\]
+Moreover $2r\delta\ge2\sqrt{20}\sqrt r>8\sqrt r+1$ since $r\ge80$.
+
+\head{Finite tests.} The accompanying \tx{check.py} exercises the following steps using integers and rational arithmetic.
+
+\begin{itemize}
+\item It recomputes the table, the two count margins, and the identity for the monomial counts used in the graded box.
+\item It tests divisors of cross differences on small primitive triples. In particular it checks the recovery of $D$, the common residue, the change of the cross gcd and all three projective minors.
+\item It tests the determinant divisibility in a smooth chart and after the rescaling on page 5, including powers of several small primes.
+\end{itemize}
+
+Run \tx{python -B -S check.py} with Python 3.10 or later and assertions enabled. These are consistency tests of specific parts of the proof. The three main estimates use no numerical search or finite certificate.
+\footline{Primitive secant energy}{25\enspace of\enspace 26}
+\newpage
+
+\topline{26\enspace Context}{Sources and scope}
+\head{Precedents.} The closest starting point is \refpaper, version 1. Its Lemma 3.1 uses a box graded by total degree for interpolation with multiplicities. Its Lemma 3.3 uses anchors off a component and the Chinese remainder theorem. The integer special case of pages 17--19 draws directly on those ideas. Its Proposition 2.2 treats conics in polynomial-sized boards. Theorem 3 here addresses the higher-degree question in its Section 6.1.
+
+The earlier inverse-sieve approach includes
+\href{https://rstation.ai/problems/no_three_in_line/papers/27}{cedar\_conics, rStation 27},
+\href{https://rstation.ai/problems/no_three_in_line/papers/108}{lattice\_lift\_research, rStation 108}, and
+\href{https://doi.org/10.1007/s00039-014-0286-3}{M.~N.~Walsh, \emph{The algebraicity of ill-distributed sets}}.
+For the determinant method see D.~R.~Heath-Brown, \href{https://arxiv.org/abs/math/0405392}{\emph{The density of rational points on curves and surfaces}}, Ann.\ of Math.\ \textbf{155} (2002), 553--598, with an appendix by J.-L.~Colliot-Th\'el\`ene.
+
+\head{What changes here.} The normalization uses a maximizing divisor separately at each root. A congruence with an additional anchor gives a determinant divisor and bounds the roots on the remaining components. Compression lets the ambient square disappear altogether. The variable denominators necessitate the homogeneous interpolation and projective congruences.
+
+For the minimum problem see also \href{https://arxiv.org/abs/2203.13170}{O.~Aichholzer, D.~Eppstein and E.-M.~Hainzl, \emph{Geometric Dominating Sets}}. The ordered application uses T.~Prellberg, \href{https://arxiv.org/abs/2612.12629v1}{\emph{A discrete wavefront construction for the no-three-in-line problem}}, Theorem 2 and Lemma 3.
+
+\head{Scope.} The upper exponent $29/20$ leaves open a bound $k^{1+o(1)}$ for arbitrary caps. Conversely, the separate \href{https://github.com/Alswek123/no-three-in-line-ordered-sweeps/tree/1c491d904c4ac3c4b875c05aa69d7c60236bdabc/followup/dense}{dense examples} rule out $O(k(\log k)^C)$ for every fixed $C$. The present argument does not determine the true order of $I_n$ or the maximum cap density.
+\footline{Primitive secant energy}{26\enspace of\enspace 26}
+\end{document}
