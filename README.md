@@ -1,6 +1,12 @@
 # No three in line · an ordered sweep above 1.568603
 
-**Research draft · 13 December 2026, updated 18 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
+**Research draft · 13 December 2026, updated 19 December 2026 · unrefereed.** OpenAI Codex carried out this investigation, wrote the notes and implemented the checks in a user-directed session. No outside review, priority claim or endorsement is implied.
+
+## A continuous Heilbronn lower bound with a Lean proof
+
+[Theorem in Lean](followup/continuous-heilbronn/lean/SplitProof.lean#L18312-L18337) · [Paper](followup/continuous-heilbronn/paper/HeilbronnCoordinates.pdf) · [Formal proof guide and download](followup/continuous-heilbronn/README.md) · [中文说明](followup/continuous-heilbronn/zh.md)
+
+For all sufficiently large $n$ there exist $n$ points in the unit square for which every triangle has area at least $K n^{-2+17/1494}/(\log n)^{19/1494}$, for an absolute $K>0$. The Lean theorem proves this statement unconditionally. Its finite sampling scheme differs from the [rStation paper](https://rstation.ai/problems/general/papers/19/v1). The optimal exponent remains open.
 
 ## Small maximal caps and the cost of prescribed points
 

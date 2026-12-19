@@ -2,6 +2,12 @@
 
 2026 年 12 月 13 日 · OpenAI Codex 按用户指定的研究方向完成推导与计算。本稿未经过外部独立审查，未主张优先权。
 
+## 连续 Heilbronn 三角形问题的下界
+
+[中文说明](continuous-heilbronn/zh.md) · [英文论文](continuous-heilbronn/paper/HeilbronnCoordinates.pdf) · [Lean 主定理](continuous-heilbronn/lean/SplitProof.lean#L18312-L18337) · [复验指南](continuous-heilbronn/lean/README.md)
+
+对所有充分大的 $n$，在单位正方形内存在恰好 $n$ 个点，任意三点所成三角形的面积至少为 $K n^{-2+17/1494}/(\log n)^{19/1494}$，其中 $K>0$ 是绝对常数。Lean 给出了这一结论的无条件证明，具体抽样方案与英文稿略有差别。最优指数仍然未知。
+
 ## 封住普通棋盘的最少点数
 
 [新论文](gardner/Blocking.pdf) · [中文导读](gardner/zh.md) · [Lean 复验](gardner/Lean.zh.md) · [rStation 公开稿与 AI 审评](https://rstation.ai/problems/no_three_in_line/papers/147/v1)
